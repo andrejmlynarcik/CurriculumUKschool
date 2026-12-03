@@ -48,6 +48,16 @@ The boundary rule is enforced by ESLint and covered by
 `tests/architecture/import-boundaries.test.ts`: code in `src/modules` and
 `src/shared` cannot import Firebase, AI provider SDKs or `src/infrastructure`.
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs `npm ci`, `npm run check` and `npm run build`
+on every pull request and on pushes to `main`. To block merging when it fails,
+turn on branch protection for `main` in the GitHub repository settings and
+require the **Typecheck, lint, format, test and build** check.
+
+Dependabot (`.github/dependabot.yml`) proposes weekly updates for npm packages
+and GitHub Actions.
+
 ## Documentation
 
 Read `CLAUDE.md` and the documents in `docs/` before making changes.
