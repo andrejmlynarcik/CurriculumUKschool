@@ -27,7 +27,9 @@ npm run dev      # http://localhost:3000
 | `npm run typecheck`    | Generate route types and run `tsc --noEmit`   |
 | `npm run lint`         | ESLint, including architecture boundary rules |
 | `npm run format:check` | Check formatting with Prettier                |
-| `npm run check`        | Typecheck, lint and format check together     |
+| `npm run test`         | Run unit and component tests once (Vitest)    |
+| `npm run test:watch`   | Run tests in watch mode                       |
+| `npm run check`        | Typecheck, lint, format check and tests       |
 
 ## Project layout
 
@@ -39,10 +41,11 @@ src/components UI components
 src/modules/   Domain modules – no Firebase or AI SDK imports allowed
 src/infrastructure/  Firebase and AI provider adapters
 src/shared/    Shared types, validation and utilities
-tests/         Cross-module and end-to-end tests
+tests/         Test setup, architecture tests, later end-to-end tests
 ```
 
-The boundary rule is enforced by ESLint: code in `src/modules` and
+The boundary rule is enforced by ESLint and covered by
+`tests/architecture/import-boundaries.test.ts`: code in `src/modules` and
 `src/shared` cannot import Firebase, AI provider SDKs or `src/infrastructure`.
 
 ## Documentation

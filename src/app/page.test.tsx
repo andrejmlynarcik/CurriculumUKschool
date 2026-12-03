@@ -1,0 +1,23 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+
+import HomePage from "./page";
+
+describe("HomePage", () => {
+  it("shows the product name as the main heading", () => {
+    render(<HomePage />);
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Year 8 Learning Adventure",
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it("renders its content inside a main landmark", () => {
+    render(<HomePage />);
+
+    expect(screen.getByRole("main")).toBeInTheDocument();
+  });
+});
