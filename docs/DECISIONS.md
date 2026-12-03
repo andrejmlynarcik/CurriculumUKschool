@@ -1,0 +1,225 @@
+# Product and Architecture Decisions
+
+Version: 1.0
+Owner: Andrej Mlynarcik
+Status: Approved Baseline
+
+## Decision Register
+
+| ID   | Decision                | Approved Approach                                                                                      |
+| ---- | ----------------------- | ------------------------------------------------------------------------------------------------------ |
+| D001 | Learning Experience     | Hybrid education and gamification                                                                      |
+| D002 | Home Screen             | Smart Hybrid Dashboard                                                                                 |
+| D003 | AI Tutor                | Intelligent Learning Mentor                                                                            |
+| D004 | Learning Journey        | School-aligned adaptive learning                                                                       |
+| D005 | Curriculum Management   | Intelligent Curriculum Hub                                                                             |
+| D006 | Gamification            | Adaptive Learning Adventure                                                                            |
+| D007 | Exam Preparation        | Complete Exam Success System                                                                           |
+| D008 | Parent Experience       | Intelligent Parent Companion                                                                           |
+| D009 | Platform                | PWA first, native later                                                                                |
+| D010 | Scalability             | Initially one family, expandable                                                                       |
+| D011 | Visual Design           | Adaptive visual experience                                                                             |
+| D012 | Knowledge Base          | Verified curriculum and AI                                                                             |
+| D013 | AI Safety               | Educational guardrails                                                                                 |
+| D014 | Learning Schedule       | Intelligent flexible planner                                                                           |
+| D015 | Progress Measurement    | Holistic Learning Intelligence                                                                         |
+| D016 | Delivery Strategy       | Architecture-first, incremental                                                                        |
+| D017 | Planning Strategy       | Product blueprint before architecture                                                                  |
+| D018 | Teaching Methods        | Intelligent multimodal learning                                                                        |
+| D019 | Personalisation         | Intelligent learning companion                                                                         |
+| D020 | Hosting                 | Cloud-agnostic, Vercel and Firebase                                                                    |
+| D021 | AI Integration          | Multi-provider architecture                                                                            |
+| D022 | Initial AI Provider     | Evaluate OpenAI and Gemini                                                                             |
+| D023 | Curriculum Storage      | Firestore as authoritative versioned store; JSON/Markdown in Git for authoring (superseded by ADR-002) |
+| D024 | Assessment              | Hybrid intelligent assessment                                                                          |
+| D025 | Adaptive Engine         | Deterministic rules and AI                                                                             |
+| D026 | Learning Memory         | Privacy-conscious structured memory                                                                    |
+| D027 | Curriculum Quality      | AI-assisted pipeline with quality gates                                                                |
+| D028 | Development Quality     | AI-assisted development and automated tests                                                            |
+| D029 | Environments            | Development, preview and production                                                                    |
+| D030 | Cost Management         | Intelligent optimisation, free-tier-first                                                              |
+| D031 | Initial Build           | Vertical slice development                                                                             |
+| D032 | Implementation Planning | Technical blueprint before coding                                                                      |
+| D033 | Development Method      | AI-driven with engineering oversight                                                                   |
+
+## Architectural Constraints
+
+The following decisions must not be changed
+without product owner approval:
+
+- PWA-first strategy
+- Vercel and Firebase baseline
+- Modular monolith architecture
+- Multi-provider AI gateway
+- Verified curriculum requirement
+- Hybrid assessment approach
+- Privacy-conscious learning memory
+- Free-tier-first infrastructure
+- Automated quality gates
+
+## Decision Change Process
+
+When proposing a change:
+
+1. Identify the existing decision.
+2. Explain the reason for change.
+3. Describe alternatives.
+4. Evaluate cost, security and complexity.
+5. Recommend an approach.
+6. Request approval.
+7. Record the approved outcome.
+
+## Architecture Decision Record Template
+
+### ADR-XXX: Decision Title
+
+Status:
+Proposed / Approved / Superseded
+
+Context:
+Why is the decision necessary?
+
+Options:
+What alternatives were considered?
+
+Decision:
+What approach was selected?
+
+Rationale:
+Why was it selected?
+
+Consequences:
+What trade-offs follow?
+
+Approval:
+Who approved the decision?
+
+Date:
+When was it approved?
+
+## Architecture Decision Records
+
+### ADR-001: Student Sign-in Method
+
+Status:
+Approved
+
+Context:
+A 12-13-year-old student needs a simple sign-in
+that a parent can manage without the student
+owning an email address.
+
+Options:
+Parent-created email link; username and PIN;
+the student's Google account.
+
+Decision:
+Students sign in with a username and PIN.
+Google and other sign-in providers may be
+linked to the same account later.
+
+Rationale:
+Simple for the student and fully parent-managed.
+
+Consequences:
+Username and PIN is not a built-in Firebase
+method. The server verifies a salted PIN hash
+and issues a Firebase custom token. Attempts
+must be rate-limited with temporary lockout.
+Only a linked parent may reset a PIN.
+
+Approval:
+Andrej Mlynarcik (product owner)
+
+Date:
+2026-12-03
+
+### ADR-002: Curriculum Master Copy
+
+Status:
+Approved
+
+Context:
+D023 named Markdown, Git and Firebase without
+stating which is authoritative.
+
+Options:
+Git as master with Firestore as a published copy;
+Firestore as master.
+
+Decision:
+Cloud Firestore is the authoritative store
+for curriculum content and student data.
+JSON and Markdown in Git may be used for
+authoring and seed content, validated before
+import.
+
+Rationale:
+One data platform for content and progress.
+
+Consequences:
+Git history no longer records content changes.
+Every curriculum document carries a version
+number; earlier versions are archived in
+Firestore, never overwritten. Assessment
+attempts reference the content version used.
+
+Approval:
+Andrej Mlynarcik (product owner)
+
+Date:
+2026-12-03
+
+### ADR-003: Firestore Region
+
+Status:
+Approved
+
+Context:
+The Firestore location cannot be changed after
+a project is created, and the user is in England.
+
+Options:
+`europe-west2` (London); other EU or US regions.
+
+Decision:
+Use `europe-west2` (London) for all Firebase
+projects (preview and production).
+
+Rationale:
+Keeps UK children's data in the UK and
+gives low latency.
+
+Consequences:
+Some Firebase features are not available
+in every region; check before adopting them.
+
+Approval:
+Andrej Mlynarcik (product owner)
+
+Date:
+2026-12-03
+
+### ADR-004: Package Manager and Runtime
+
+Status:
+Approved
+
+Context:
+The repository needs a package manager and
+Node.js version.
+
+Decision:
+npm and Node.js 22 LTS, with Next.js App Router.
+
+Rationale:
+npm ships with Node.js, so no extra tool is needed.
+
+Consequences:
+Lockfile is `package-lock.json`.
+
+Approval:
+Andrej Mlynarcik (product owner)
+
+Date:
+2026-12-03

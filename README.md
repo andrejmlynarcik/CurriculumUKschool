@@ -1,1 +1,51 @@
-# CurriculumUKschool
+# Year 8 Learning Adventure
+
+A progressive web app that helps a Year 8 student in England learn the school
+curriculum, with verified content, adaptive practice, an AI tutor and a parent
+view.
+
+Current milestone: **M1 – Project Foundation**. See `docs/DEVELOPMENT_PLAN.md`.
+
+## Requirements
+
+- Node.js 22 (see `.nvmrc`)
+- npm (ships with Node.js)
+
+## Getting started
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+```
+
+## Scripts
+
+| Command                | What it does                                  |
+| ---------------------- | --------------------------------------------- |
+| `npm run dev`          | Start the development server                  |
+| `npm run build`        | Production build                              |
+| `npm run typecheck`    | Generate route types and run `tsc --noEmit`   |
+| `npm run lint`         | ESLint, including architecture boundary rules |
+| `npm run format:check` | Check formatting with Prettier                |
+| `npm run check`        | Typecheck, lint and format check together     |
+
+## Project layout
+
+```
+docs/          Product, architecture and decision documents
+curriculum/    Curriculum authoring and seed files (imported into Firestore)
+src/app/       Next.js routes (student, parent, API)
+src/components UI components
+src/modules/   Domain modules – no Firebase or AI SDK imports allowed
+src/infrastructure/  Firebase and AI provider adapters
+src/shared/    Shared types, validation and utilities
+tests/         Cross-module and end-to-end tests
+```
+
+The boundary rule is enforced by ESLint: code in `src/modules` and
+`src/shared` cannot import Firebase, AI provider SDKs or `src/infrastructure`.
+
+## Documentation
+
+Read `CLAUDE.md` and the documents in `docs/` before making changes.
+Architecture decisions are recorded in `docs/DECISIONS.md`.
