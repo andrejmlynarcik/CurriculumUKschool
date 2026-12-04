@@ -1,0 +1,47 @@
+import { expect, type Browser, type Page } from "@playwright/test";
+
+/** A username no earlier test has used (the emulators keep data per run). */
+export function uniqueUsername(): string {
+  return `s${Math.random().toString(36).slice(2, 10)}`;
+}
+
+export async function signUpParent(page: Page): Promise<void> {
+  await page.goto("/parent/sign-in");
+  await page.getByRole("button", { name: /create a parent account/i }).click();
+  await page.getByLabel("Email").fill(`${uniqueUsername()}@example.test`);
+  await page.getByLabel("Password").fill("correct-horse-42");
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page).toHaveURL("/parent");
+}
+
+export async function newParentPage(browser: Browser): Promise<Page> {
+  const page = await (await browser.newContext()).newPage();
+  await signUpParent(page);
+  return page;
+}
+
+export async function addStudent(
+  page: Page,
+  student: { username: string; displayName: string; pin: string },
+): Promise<void> {
+  await page.getByLabel("Username").fill(student.username);
+  await page.getByLabel("Display name").fill(student.displayName);
+  await page.getByLabel("PIN", { exact: true }).fill(student.pin);
+  await page.getByRole("button", { name: "Add student" }).click();
+}
+
+export async function signInStudent(
+  page: Page,
+  username: string,
+  pin: string,
+): Promise<void> {
+  await page.getByLabel("Username").fill(username);
+  await page.getByLabel("PIN").fill(pin);
+  const submit = page.getByRole("button", { name: "Sign in" });
+  await submit.click();
+}
+
+/** The form's own message, not Next.js's route announcer. */
+export function formAlert(page: Page) {
+  return page.locator("p[role=alert]");
+}
