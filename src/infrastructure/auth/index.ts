@@ -7,6 +7,7 @@ import { getServerEnv } from "@/infrastructure/config/server-env";
 import {
   getAdminAuth,
   getAdminFirestore,
+  isFirebaseConfigured,
 } from "@/infrastructure/firebase/admin";
 import { createFirestoreRateLimiter } from "@/infrastructure/rate-limit/firestore-rate-limiter";
 import type { PinHasher } from "@/modules/identity/pin";
@@ -25,9 +26,9 @@ import { createSessionRoutes, sessionCookieName } from "./route-handlers";
 import { createScryptPinHasher } from "./scrypt-pin-hasher";
 import { createStudentRoutes } from "./student-routes";
 
-/** Null until a Firebase project is configured (emulators only for now). */
+/** Null when no Firebase backend (emulators or test project) is set up. */
 export function getAuthGateway(): AuthGateway | null {
-  if (!getServerEnv().firebaseUseEmulators) return null;
+  if (!isFirebaseConfigured()) return null;
   return createFirebaseAuthGateway(getAdminAuth());
 }
 

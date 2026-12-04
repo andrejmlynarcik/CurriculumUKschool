@@ -26,6 +26,7 @@ describe("parseServerEnv", () => {
       firebaseProjectId: undefined,
       pinPepper: undefined,
       parentSignUpAllowlist: undefined,
+      firebaseProject: undefined,
     });
   });
 
@@ -89,31 +90,90 @@ describe("parseServerEnv", () => {
     expect(error.issues[0]?.variable).toBe("FIREBASE_PROJECT_ID");
   });
 
-  it("requires a PIN pepper with a real Firebase project", () => {
-    const error = captureError({
-      FIREBASE_PROJECT_ID: "year8-preview",
+  describe("with a real (test) Firebase project", () => {
+    const privateKey =
+      "-----BEGIN PRIVATE KEY-----\nnot-a-real-key\n-----END PRIVATE KEY-----\n";
+    const serviceAccount = (projectId = "year8-learning-test") =>
+      JSON.stringify({
+        type: "service_account",
+        project_id: projectId,
+        client_email: `server@${projectId}.iam.gserviceaccount.com`,
+        private_key: privateKey,
+      });
+    const realProject = {
+      VERCEL_ENV: "preview",
+      FIREBASE_PROJECT_ID: "year8-learning-test",
+      FIREBASE_WEB_API_KEY: "AIzaSyTESTONLY-0123456789abcdefghij",
+      FIREBASE_SERVICE_ACCOUNT_KEY: serviceAccount(),
+      PIN_PEPPER: "p".repeat(40),
       PARENT_SIGN_UP_ALLOWLIST: "parent@example.test",
+    };
+    const without = (name: keyof typeof realProject) =>
+      Object.fromEntries(
+        Object.entries(realProject).filter(([key]) => key !== name),
+      );
+
+    it("builds the project settings, with a default auth domain", () => {
+      expect(parseServerEnv(realProject).firebaseProject).toEqual({
+        projectId: "year8-learning-test",
+        webApiKey: realProject.FIREBASE_WEB_API_KEY,
+        authDomain: "year8-learning-test.firebaseapp.com",
+        serviceAccount: {
+          clientEmail: "server@year8-learning-test.iam.gserviceaccount.com",
+          privateKey,
+        },
+      });
     });
 
-    expect(error.issues.map((issue) => issue.variable)).toEqual(["PIN_PEPPER"]);
-    expect(
-      parseServerEnv({
-        FIREBASE_PROJECT_ID: "year8-preview",
-        PIN_PEPPER: "x".repeat(32),
-        PARENT_SIGN_UP_ALLOWLIST: "parent@example.test",
-      }).pinPepper,
-    ).toBe("x".repeat(32));
-  });
-
-  it("requires a parent sign-up allowlist with a real Firebase project", () => {
-    const error = captureError({
-      FIREBASE_PROJECT_ID: "year8-preview",
-      PIN_PEPPER: "x".repeat(32),
+    it("accepts a base64-encoded service account key", () => {
+      const env = parseServerEnv({
+        ...realProject,
+        FIREBASE_SERVICE_ACCOUNT_KEY:
+          Buffer.from(serviceAccount()).toString("base64"),
+      });
+      expect(env.firebaseProject?.serviceAccount.privateKey).toBe(privateKey);
     });
 
-    expect(error.issues.map((issue) => issue.variable)).toEqual([
+    it.each([
+      "PIN_PEPPER",
       "PARENT_SIGN_UP_ALLOWLIST",
-    ]);
+      "FIREBASE_WEB_API_KEY",
+      "FIREBASE_SERVICE_ACCOUNT_KEY",
+    ] as const)("requires %s", (name) => {
+      expect(
+        captureError(without(name)).issues.map((issue) => issue.variable),
+      ).toEqual([name]);
+    });
+
+    it.each(["production", "test"] as const)("is refused in %s", (appEnv) => {
+      const error = captureError({
+        ...without("VERCEL_ENV"),
+        APP_ENV: appEnv,
+      });
+      expect(error.issues.map((issue) => issue.variable)).toEqual([
+        "FIREBASE_PROJECT_ID",
+      ]);
+    });
+
+    it("refuses a key for another project, or something else entirely", () => {
+      for (const key of [serviceAccount("year8-production"), "garbage"]) {
+        const error = captureError({
+          ...realProject,
+          FIREBASE_SERVICE_ACCOUNT_KEY: key,
+        });
+        expect(error.issues.map((issue) => issue.variable)).toEqual([
+          "FIREBASE_SERVICE_ACCOUNT_KEY",
+        ]);
+        expect(error.message).not.toContain("not-a-real-key");
+        expect(error.message).not.toContain("garbage");
+      }
+    });
+
+    it("is not used with the emulators", () => {
+      expect(
+        parseServerEnv({ FIREBASE_USE_EMULATORS: "true" }).firebaseProject,
+      ).toBeUndefined();
+    });
   });
 
   it("reads the allowlist as trimmed, lower-case emails", () => {
