@@ -10,11 +10,12 @@ section 4).
 
 ## 1. Identity
 
-| Collection           | Document ID               | Fields                                              | Client reads (ADR-006)      |
-| -------------------- | ------------------------- | --------------------------------------------------- | --------------------------- |
-| `studentProfiles`    | Student's Auth UID        | `username`, `displayName`, `yearGroup`, `createdAt` | The student; linked parents |
-| `usernames`          | Lower-case username       | `studentId`                                         | Never (server only)         |
-| `parentStudentLinks` | `{parentUid}_{studentId}` | `parentUid`, `studentId`, `createdAt`               | The parent in the link      |
+| Collection           | Document ID               | Fields                                                              | Client reads (ADR-006)      |
+| -------------------- | ------------------------- | ------------------------------------------------------------------- | --------------------------- |
+| `studentProfiles`    | Student's Auth UID        | `username`, `displayName`, `yearGroup`, `createdAt`                 | The student; linked parents |
+| `usernames`          | Lower-case username       | `studentId`                                                         | Never (server only)         |
+| `parentStudentLinks` | `{parentUid}_{studentId}` | `parentUid`, `studentId`, `createdAt`                               | The parent in the link      |
+| `studentCredentials` | Student ID                | `pinHash`, `failedAttempts`, `lockedUntil`, `lockouts`, `updatedAt` | Never (server only)         |
 
 Rules:
 
@@ -26,8 +27,10 @@ Rules:
 - Timestamps are set by the server (`FieldValue.serverTimestamp()`).
 - Personal data is limited to a username and display name. No surname,
   date of birth, school or email is stored for students.
-- PIN hashes and sign-in throttling records will live in a separate,
-  server-only collection (task 13).
+- PIN hashes and sign-in throttling live in `studentCredentials`, which
+  no client can read or write (ADR-008). PINs are never stored.
+- Student Firebase Auth accounts use the student ID as UID and hold no
+  email, name or other personal data.
 
 ## 2. Validation
 

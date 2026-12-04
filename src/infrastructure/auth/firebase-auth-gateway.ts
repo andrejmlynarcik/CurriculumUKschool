@@ -2,6 +2,7 @@ import "server-only";
 import type { Auth } from "firebase-admin/auth";
 
 import {
+  AuthError,
   roleSchema,
   toSessionUser,
   type AuthGateway,
@@ -40,7 +41,38 @@ export function createFirebaseAuthGateway(auth: Auth): AuthGateway {
     },
 
     async revokeSessions(uid) {
-      await auth.revokeRefreshTokens(uid);
+      try {
+        await auth.revokeRefreshTokens(uid);
+      } catch (error) {
+        if (!isUserNotFound(error)) throw error;
+      }
+    },
+
+    async ensureRole(uid, role) {
+      let claims: Record<string, unknown> | undefined;
+      try {
+        claims = (await auth.getUser(uid)).customClaims;
+      } catch (error) {
+        if (!isUserNotFound(error)) throw error;
+        // Student accounts hold no personal data in Firebase Auth.
+        await auth.createUser({ uid });
+      }
+      if (claims?.role === role) return;
+      if (claims?.role !== undefined) throw new AuthError("role_conflict");
+      await auth.setCustomUserClaims(uid, { ...claims, role });
+    },
+
+    createCustomToken(uid) {
+      return auth.createCustomToken(uid);
     },
   };
+}
+
+function isUserNotFound(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    error.code === "auth/user-not-found"
+  );
 }

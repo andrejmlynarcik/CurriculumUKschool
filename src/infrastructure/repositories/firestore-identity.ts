@@ -8,6 +8,7 @@ import {
 import { z } from "zod";
 
 import { UsernameTakenError } from "@/modules/identity/errors";
+import { unthrottled, type ThrottleState } from "@/modules/identity/pin";
 import {
   displayName,
   entityId,
@@ -25,6 +26,7 @@ export const identityCollections = {
   studentProfiles: "studentProfiles",
   usernames: "usernames",
   parentStudentLinks: "parentStudentLinks",
+  studentCredentials: "studentCredentials",
 } as const;
 
 // Stored documents are validated on read rather than trusted.
@@ -45,6 +47,24 @@ const storedLink = z.object({
   createdAt: timestamp,
 });
 
+const storedCredential = z.object({
+  pinHash: z.string().min(1),
+  failedAttempts: z.number().int().min(0),
+  lockedUntil: timestamp.nullable(),
+  lockouts: z.number().int().min(0),
+});
+
+function throttleFields(state: ThrottleState) {
+  return {
+    failedAttempts: state.failedAttempts,
+    lockedUntil: state.lockedUntil
+      ? Timestamp.fromDate(state.lockedUntil)
+      : null,
+    lockouts: state.lockouts,
+    updatedAt: FieldValue.serverTimestamp(),
+  };
+}
+
 function toProfile(snapshot: DocumentSnapshot): StudentProfile | null {
   if (!snapshot.exists) return null;
   return { id: snapshot.id, ...storedProfile.parse(snapshot.data()) };
@@ -56,6 +76,11 @@ export function createFirestoreIdentityRepositories(
   const profiles = db.collection(identityCollections.studentProfiles);
   const usernames = db.collection(identityCollections.usernames);
   const links = db.collection(identityCollections.parentStudentLinks);
+  const credentials = db.collection(identityCollections.studentCredentials);
+
+  function credentialRef(studentId: string) {
+    return credentials.doc(entityId.parse(studentId));
+  }
 
   async function getById(studentId: string) {
     if (!entityId.safeParse(studentId).success) return null;
@@ -131,6 +156,33 @@ export function createFirestoreIdentityRepositories(
         return snapshot.docs
           .map((doc) => storedLink.parse(doc.data()))
           .sort((a, b) => a.studentId.localeCompare(b.studentId));
+      },
+    },
+
+    studentCredentials: {
+      async setPin(studentId, pinHash) {
+        await credentialRef(studentId).set({
+          pinHash,
+          ...throttleFields(unthrottled),
+        });
+      },
+
+      async reserveAttempt(studentId, decide) {
+        if (!entityId.safeParse(studentId).success) return null;
+        const ref = credentialRef(studentId);
+        return db.runTransaction(async (tx) => {
+          const snapshot = await tx.get(ref);
+          if (!snapshot.exists) return null;
+          const { pinHash, ...state } = storedCredential.parse(snapshot.data());
+          const decision = decide(state);
+          if (!decision.allowed) return decision;
+          tx.update(ref, throttleFields(decision.next));
+          return { allowed: true as const, pinHash };
+        });
+      },
+
+      async recordSuccess(studentId) {
+        await credentialRef(studentId).update(throttleFields(unthrottled));
       },
     },
   };

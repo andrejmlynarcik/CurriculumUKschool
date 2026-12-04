@@ -1,0 +1,171 @@
+import { z } from "zod";
+
+import { displayName, username, type StudentProfile } from "./model";
+import { decideAttempt, pinSchema, type PinHasher } from "./pin";
+import type { IdentityRepositories } from "./repositories";
+import {
+  canAccessStudent,
+  type AuthGateway,
+  type SessionUser,
+} from "./session";
+
+/**
+ * Student accounts with username and PIN (ADR-001, ADR-008).
+ * Parents create and manage them; students sign in with a custom token.
+ */
+
+export interface StudentAccountDeps {
+  repos: IdentityRepositories;
+  hasher: PinHasher;
+  gateway: AuthGateway;
+  now?: () => Date;
+}
+
+export type StudentAccountErrorCode =
+  | "invalid_input"
+  | "invalid_credentials"
+  | "locked"
+  | "forbidden"
+  | "not_found";
+
+export class StudentAccountError extends Error {
+  override readonly name = "StudentAccountError";
+
+  constructor(
+    readonly code: StudentAccountErrorCode,
+    readonly details: {
+      fields?: Record<string, string>;
+      lockedUntil?: Date;
+    } = {},
+  ) {
+    super(`Student account error: ${code}`);
+  }
+}
+
+function parseOrThrow<T>(schema: z.ZodType<T>, input: unknown): T {
+  const result = schema.safeParse(input);
+  if (result.success) return result.data;
+  const fields: Record<string, string> = {};
+  for (const issue of result.error.issues) {
+    const field = String(issue.path[0] ?? "input");
+    fields[field] ??= issue.message;
+  }
+  throw new StudentAccountError("invalid_input", { fields });
+}
+
+function requireParent(user: SessionUser | null) {
+  if (user?.role !== "parent") throw new StudentAccountError("forbidden");
+  return user;
+}
+
+const newStudentInput = z.object({ username, displayName, pin: pinSchema });
+
+/** A parent creates a student, linked to them, with a hashed PIN. */
+export async function createStudentAccount(
+  parent: SessionUser | null,
+  input: unknown,
+  { repos, hasher }: StudentAccountDeps,
+): Promise<StudentProfile> {
+  const { uid } = requireParent(parent);
+  const data = parseOrThrow(newStudentInput, input);
+  const pinHash = await hasher.hash(data.pin);
+  const profile = await repos.studentProfiles.create({
+    username: data.username,
+    displayName: data.displayName,
+    parentUid: uid,
+  });
+  await repos.studentCredentials.setPin(profile.id, pinHash);
+  return profile;
+}
+
+/** A linked parent sets a new PIN; the student is signed out everywhere. */
+export async function resetStudentPin(
+  parent: SessionUser | null,
+  studentId: string,
+  input: unknown,
+  { repos, hasher, gateway }: StudentAccountDeps,
+): Promise<void> {
+  const user = requireParent(parent);
+  const { pin } = parseOrThrow(z.object({ pin: pinSchema }), input);
+  // Unlinked and unknown students look the same: nothing is revealed.
+  if (!(await canAccessStudent(user, studentId, repos.parentStudentLinks))) {
+    throw new StudentAccountError("not_found");
+  }
+  await repos.studentCredentials.setPin(studentId, await hasher.hash(pin));
+  await gateway.revokeSessions(studentId);
+}
+
+/** Students linked to this parent, in display-name order. */
+export async function listParentStudents(
+  parent: SessionUser | null,
+  { repos }: Pick<StudentAccountDeps, "repos">,
+): Promise<StudentProfile[]> {
+  const { uid } = requireParent(parent);
+  const links = await repos.parentStudentLinks.listForParent(uid);
+  const profiles = await Promise.all(
+    links.map((link) => repos.studentProfiles.getById(link.studentId)),
+  );
+  return profiles
+    .filter((profile): profile is StudentProfile => profile !== null)
+    .sort((a, b) => a.displayName.localeCompare(b.displayName));
+}
+
+const signInInput = z.object({
+  username: z.string().max(64),
+  pin: z.string().max(16),
+});
+
+// A real hash to check against when the username is unknown.
+const dummyHashes = new WeakMap<PinHasher, Promise<string>>();
+function dummyHashFor(hasher: PinHasher) {
+  let hash = dummyHashes.get(hasher);
+  if (!hash) {
+    hash = hasher.hash("2749");
+    dummyHashes.set(hasher, hash);
+  }
+  return hash;
+}
+
+/**
+ * Checks a username and PIN. Every attempt is counted before the PIN is
+ * checked. Unknown usernames take as long as known ones and give the same
+ * error, so usernames cannot be discovered by timing.
+ * @returns a custom token for the browser to sign in with.
+ */
+export async function signInStudent(
+  input: unknown,
+  { repos, hasher, gateway, now = () => new Date() }: StudentAccountDeps,
+): Promise<{ customToken: string; studentId: string }> {
+  const parsed = signInInput.safeParse(input);
+  if (!parsed.success) throw new StudentAccountError("invalid_credentials");
+  const { pin } = parsed.data;
+
+  const profile = await repos.studentProfiles.getByUsername(
+    parsed.data.username,
+  );
+  const reservation = profile
+    ? await repos.studentCredentials.reserveAttempt(profile.id, (state) =>
+        decideAttempt(state, now()),
+      )
+    : null;
+
+  if (reservation && !reservation.allowed) {
+    throw new StudentAccountError("locked", {
+      lockedUntil: reservation.lockedUntil,
+    });
+  }
+  if (!profile || !reservation) {
+    await hasher.verify(pin, await dummyHashFor(hasher));
+    throw new StudentAccountError("invalid_credentials");
+  }
+  if (!(await hasher.verify(pin, reservation.pinHash))) {
+    throw new StudentAccountError("invalid_credentials");
+  }
+
+  await repos.studentCredentials.recordSuccess(profile.id);
+  await gateway.ensureRole(profile.id, "student");
+  return {
+    customToken: await gateway.createCustomToken(profile.id),
+    studentId: profile.id,
+  };
+}

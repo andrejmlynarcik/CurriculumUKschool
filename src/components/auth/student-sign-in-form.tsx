@@ -1,0 +1,111 @@
+"use client";
+
+import { signInWithCustomToken, signOut } from "firebase/auth";
+import { useRouter } from "next/navigation";
+import { useId, useState, type FormEvent } from "react";
+
+import { getClientAuth } from "@/infrastructure/firebase/client";
+import type { PublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
+
+import {
+  SessionRequestError,
+  sendJson,
+  startStudentSession,
+} from "./server-session";
+
+function messageFor(error: unknown): string {
+  if (error instanceof SessionRequestError) {
+    if (error.code === "invalid_credentials") {
+      return "That username and PIN don't match. Check them and try again.";
+    }
+    if (error.code === "locked") {
+      const minutes = Math.ceil((error.retryAfterSeconds ?? 900) / 60);
+      return `Too many tries. Wait ${minutes} minute${minutes === 1 ? "" : "s"}, or ask your parent to reset your PIN.`;
+    }
+    if (error.code === "network") {
+      return "We couldn't reach the server. Check your connection.";
+    }
+  }
+  return "Something went wrong. Please try again.";
+}
+
+export function StudentSignInForm({
+  config,
+}: {
+  config: PublicFirebaseConfig;
+}) {
+  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const errorId = useId();
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    setBusy(true);
+    setError(null);
+    const auth = getClientAuth(config);
+    try {
+      const result = (await sendJson("/api/v1/auth/student-sign-in", {
+        username: String(form.get("username") ?? ""),
+        pin: String(form.get("pin") ?? ""),
+      })) as { customToken: string };
+      const { user } = await signInWithCustomToken(auth, result.customToken);
+      await startStudentSession(user);
+      router.replace("/student");
+      router.refresh();
+    } catch (caught) {
+      setError(messageFor(caught));
+      await signOut(auth).catch(() => undefined);
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      aria-describedby={error ? errorId : undefined}
+      className="flex max-w-sm flex-col gap-4"
+    >
+      <label className="flex flex-col gap-1">
+        <span className="font-medium">Username</span>
+        <input
+          name="username"
+          autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
+          required
+          className="min-h-11 rounded-md border border-slate-400 px-3"
+        />
+      </label>
+
+      <label className="flex flex-col gap-1">
+        <span className="font-medium">PIN</span>
+        <input
+          name="pin"
+          type="password"
+          inputMode="numeric"
+          autoComplete="current-password"
+          maxLength={6}
+          required
+          className="min-h-11 rounded-md border border-slate-400 px-3 tracking-widest"
+        />
+      </label>
+
+      {error ? (
+        <p id={errorId} role="alert" className="font-medium text-red-700">
+          {error}
+        </p>
+      ) : null}
+
+      <button
+        type="submit"
+        disabled={busy}
+        className="min-h-11 rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 disabled:opacity-60"
+      >
+        {busy ? "Please wait…" : "Sign in"}
+      </button>
+    </form>
+  );
+}

@@ -1,4 +1,5 @@
 import { UsernameTakenError } from "./errors";
+import { unthrottled, type ThrottleState } from "./pin";
 import {
   entityId,
   newStudentProfileSchema,
@@ -22,6 +23,10 @@ export function createInMemoryIdentityRepositories({
   const profiles = new Map<string, StudentProfile>();
   const usernames = new Map<string, string>();
   const links = new Map<string, ParentStudentLink>();
+  const credentials = new Map<
+    string,
+    { pinHash: string; throttle: ThrottleState }
+  >();
   const copy = <T extends object>(value: T): T => structuredClone(value);
 
   return {
@@ -78,6 +83,26 @@ export function createInMemoryIdentityRepositories({
           .filter((link) => link.parentUid === parentUid)
           .sort((a, b) => a.studentId.localeCompare(b.studentId))
           .map(copy);
+      },
+    },
+
+    studentCredentials: {
+      async setPin(studentId, pinHash) {
+        credentials.set(studentId, { pinHash, throttle: unthrottled });
+      },
+
+      async reserveAttempt(studentId, decide) {
+        const credential = credentials.get(studentId);
+        if (!credential) return null;
+        const decision = decide(credential.throttle);
+        if (!decision.allowed) return decision;
+        credential.throttle = decision.next;
+        return { allowed: true, pinHash: credential.pinHash };
+      },
+
+      async recordSuccess(studentId) {
+        const credential = credentials.get(studentId);
+        if (credential) credential.throttle = unthrottled;
       },
     },
   };

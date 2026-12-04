@@ -1,0 +1,168 @@
+// @vitest-environment node
+import { NextRequest } from "next/server";
+import { beforeEach, describe, expect, it } from "vitest";
+
+import { InMemoryAuthGateway } from "@/modules/identity/in-memory-auth-gateway";
+import { createInMemoryIdentityRepositories } from "@/modules/identity/in-memory-repositories";
+import type { PinHasher } from "@/modules/identity/pin";
+
+import { sessionCookieName } from "./route-handlers";
+import { createStudentRoutes } from "./student-routes";
+
+const site = "https://learn.example";
+const now = new Date("2026-12-04T12:00:00Z");
+const hasher: PinHasher = {
+  hash: async (pin) => `hashed:${pin}`,
+  verify: async (pin, hash) => hash === `hashed:${pin}`,
+};
+
+function request(
+  method: string,
+  path: string,
+  body: unknown,
+  { cookie, origin = site }: { cookie?: string; origin?: string } = {},
+) {
+  const headers = new Headers({ "content-type": "application/json", origin });
+  if (cookie) headers.set("cookie", `${sessionCookieName}=${cookie}`);
+  return new NextRequest(`${site}${path}`, {
+    method,
+    headers,
+    body: JSON.stringify(body),
+  });
+}
+
+describe("student routes", () => {
+  let gateway: InMemoryAuthGateway;
+  let routes: ReturnType<typeof createStudentRoutes>;
+
+  beforeEach(() => {
+    gateway = new InMemoryAuthGateway();
+    gateway.addAccount("parent-1", {
+      role: "parent",
+      signInProvider: "password",
+      authTime: now,
+    });
+    const repos = createInMemoryIdentityRepositories();
+    routes = createStudentRoutes({
+      gateway: () => gateway,
+      repos: () => repos,
+      hasher: () => hasher,
+      now: () => now,
+    });
+  });
+
+  const create = (body: unknown, cookie = "session:parent-1") =>
+    routes.createStudent(
+      request("POST", "/api/v1/parent/students", body, { cookie }),
+    );
+  const signIn = (body: unknown) =>
+    routes.signIn(request("POST", "/api/v1/auth/student-sign-in", body));
+
+  it("lets a signed-in parent create a student", async () => {
+    const response = await create({
+      username: "alex_8",
+      displayName: "Alex",
+      pin: "2749",
+    });
+
+    expect(response.status).toBe(201);
+    expect(await response.json()).toEqual({
+      student: {
+        id: expect.any(String) as unknown,
+        username: "alex_8",
+        displayName: "Alex",
+      },
+    });
+  });
+
+  it("requires a parent session to create students", async () => {
+    const body = { username: "alex_8", displayName: "Alex", pin: "2749" };
+
+    expect((await create(body, "")).status).toBe(401);
+    gateway.addAccount("s1", {
+      role: "student",
+      signInProvider: "custom",
+      authTime: now,
+    });
+    expect((await create(body, "session:s1")).status).toBe(403);
+  });
+
+  it("returns field errors and 409 for a taken username", async () => {
+    const invalid = await create({
+      username: "alex_8",
+      displayName: "Alex",
+      pin: "1111",
+    });
+    expect(invalid.status).toBe(400);
+    expect(await invalid.json()).toEqual({
+      error: "invalid_input",
+      fields: { pin: "is too easy to guess" },
+    });
+
+    const body = { username: "alex_8", displayName: "Alex", pin: "2749" };
+    await create(body);
+    const taken = await create(body);
+    expect(taken.status).toBe(409);
+    expect(await taken.json()).toEqual({ error: "username_taken" });
+  });
+
+  it("signs a student in and locks out with Retry-After", async () => {
+    await create({ username: "alex_8", displayName: "Alex", pin: "2749" });
+
+    const ok = await signIn({ username: "alex_8", pin: "2749" });
+    expect(ok.status).toBe(200);
+    expect(await ok.json()).toEqual({
+      customToken: expect.stringMatching(/^custom:/) as unknown,
+    });
+
+    for (let i = 0; i < 5; i++) {
+      const wrong = await signIn({ username: "alex_8", pin: "9999" });
+      expect(wrong.status).toBe(401);
+      expect(await wrong.json()).toEqual({ error: "invalid_credentials" });
+    }
+    const locked = await signIn({ username: "alex_8", pin: "2749" });
+    expect(locked.status).toBe(429);
+    expect(locked.headers.get("retry-after")).toBe("900");
+  });
+
+  it("refuses cross-site student sign-in", async () => {
+    const response = await routes.signIn(
+      request(
+        "POST",
+        "/api/v1/auth/student-sign-in",
+        { username: "alex_8", pin: "2749" },
+        { origin: "https://evil.example" },
+      ),
+    );
+
+    expect(response.status).toBe(403);
+  });
+
+  it("resets a PIN only for a linked student", async () => {
+    const created = (await (
+      await create({ username: "alex_8", displayName: "Alex", pin: "2749" })
+    ).json()) as { student: { id: string } };
+    const id = created.student.id;
+    gateway.addAccount("parent-2", {
+      role: "parent",
+      signInProvider: "password",
+      authTime: now,
+    });
+    const reset = (cookie: string) =>
+      routes.resetPin(
+        request(
+          "PUT",
+          `/api/v1/parent/students/${id}/pin`,
+          { pin: "5081" },
+          { cookie },
+        ),
+        id,
+      );
+
+    expect((await reset("session:parent-2")).status).toBe(404);
+    expect((await reset("session:parent-1")).status).toBe(204);
+    expect((await signIn({ username: "alex_8", pin: "5081" })).status).toBe(
+      200,
+    );
+  });
+});

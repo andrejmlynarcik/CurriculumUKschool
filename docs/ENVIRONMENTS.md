@@ -87,7 +87,8 @@ Security rules live in `firestore.rules` and are tested in
 
 With the emulators running, parent sign-in works at
 http://localhost:3000/parent/sign-in: create an account with any email
-address (the Auth emulator sends no email). Without the emulators, the
+address (the Auth emulator sends no email), add a student in the parent
+area, then sign in as that student at http://localhost:3000/student/sign-in. Without the emulators, the
 sign-in page shows that sign-in is not available, which is what Vercel
 previews show until a non-production Firebase project is set up (task 15).
 

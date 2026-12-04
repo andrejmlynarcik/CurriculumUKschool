@@ -240,6 +240,23 @@ describe("Firestore rules: server-only and unknown data", () => {
     );
   });
 
+  it("keeps PIN hashes and sign-in throttling server-only", async () => {
+    await env.withSecurityRulesDisabled(async (context) => {
+      await context
+        .firestore()
+        .doc(`studentCredentials/${student}`)
+        .set({ pinHash: "scrypt$...", failedAttempts: 0 });
+    });
+
+    await assertFails(getDoc(doc(as(student), "studentCredentials", student)));
+    await assertFails(getDoc(doc(as(parent), "studentCredentials", student)));
+    await assertFails(
+      setDoc(doc(as(student), "studentCredentials", student), {
+        failedAttempts: 0,
+      }),
+    );
+  });
+
   it("denies collections without rules", async () => {
     await assertFails(getDoc(doc(as(student), "anything", "x")));
     await assertFails(setDoc(doc(as(student), "anything", "x"), { a: 1 }));

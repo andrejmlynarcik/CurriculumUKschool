@@ -1,8 +1,9 @@
-import type {
-  AuthGateway,
-  Role,
-  SessionUser,
-  VerifiedIdToken,
+import {
+  AuthError,
+  type AuthGateway,
+  type Role,
+  type SessionUser,
+  type VerifiedIdToken,
 } from "./session";
 
 interface FakeAccount {
@@ -50,6 +51,26 @@ export class InMemoryAuthGateway implements AuthGateway {
     const account = this.accounts.get(uid);
     if (!account || account.revoked || !account.role) return null;
     return { uid, role: account.role };
+  }
+
+  async ensureRole(uid: string, role: Role) {
+    const account = this.accounts.get(uid);
+    if (!account) {
+      this.accounts.set(uid, {
+        role,
+        signInProvider: "custom",
+        authTime: new Date(),
+      });
+      return;
+    }
+    if (account.role && account.role !== role) {
+      throw new AuthError("role_conflict");
+    }
+    account.role = role;
+  }
+
+  async createCustomToken(uid: string) {
+    return `custom:${uid}`;
   }
 
   async revokeSessions(uid: string) {

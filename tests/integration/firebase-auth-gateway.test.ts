@@ -1,13 +1,22 @@
 import { beforeAll, describe, expect, it } from "vitest";
 
 import { createFirebaseAuthGateway } from "@/infrastructure/auth/firebase-auth-gateway";
-import { getAdminAuth } from "@/infrastructure/firebase/admin";
+import { createScryptPinHasher } from "@/infrastructure/auth/scrypt-pin-hasher";
+import {
+  getAdminAuth,
+  getAdminFirestore,
+} from "@/infrastructure/firebase/admin";
+import { createFirestoreIdentityRepositories } from "@/infrastructure/repositories/firestore-identity";
 import {
   AuthError,
   registerParent,
   startSession,
   type AuthGateway,
 } from "@/modules/identity/session";
+import {
+  createStudentAccount,
+  signInStudent,
+} from "@/modules/identity/student-accounts";
 
 // Real Firebase Auth behaviour (custom claims, session cookies, revocation)
 // against the Auth emulator.
@@ -105,5 +114,39 @@ describe("Firebase auth gateway", () => {
     await gateway.revokeSessions(localId);
 
     expect(await gateway.verifySessionCookie(cookie)).toBeNull();
+  });
+
+  it("signs a student in with username and PIN", async () => {
+    const deps = {
+      gateway,
+      repos: createFirestoreIdentityRepositories(getAdminFirestore()),
+      hasher: createScryptPinHasher({ N: 2 ** 10, r: 8, p: 1 }),
+    };
+    const username = `kid_${crypto.randomUUID().slice(0, 8)}`;
+    const student = await createStudentAccount(
+      { uid: "parent-for-pin-test", role: "parent" },
+      { username, displayName: "Alex", pin: "2749" },
+      deps,
+    );
+
+    const { customToken } = await signInStudent(
+      { username, pin: "2749" },
+      deps,
+    );
+    const { idToken } = await emulatorCall("accounts:signInWithCustomToken", {
+      token: customToken,
+    });
+    const session = await startSession(gateway, idToken);
+
+    expect(session.user).toEqual({ uid: student.id, role: "student" });
+    expect(session.maxAgeSeconds).toBe(12 * 60 * 60);
+    // The Auth account holds no personal data.
+    const account = await getAdminAuth().getUser(student.id);
+    expect(account.email).toBeUndefined();
+    expect(account.displayName).toBeUndefined();
+    // And a student can never become a parent.
+    await expect(registerParent(gateway, idToken)).rejects.toMatchObject({
+      code: "role_conflict",
+    });
   });
 });
