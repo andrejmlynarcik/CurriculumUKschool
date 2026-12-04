@@ -47,9 +47,10 @@ curriculum/    Curriculum content (format: docs/CURRICULUM_FORMAT.md)
 src/app/       Next.js routes (student, parent, API)
 src/components UI components
 src/modules/   Domain modules – no Firebase or AI SDK imports allowed
-src/infrastructure/  Firebase and AI provider adapters
+src/infrastructure/  Firebase and AI provider adapters, Firestore repositories
+                     (data model: docs/DATA_MODEL.md)
 src/shared/    Shared types, validation and utilities
-tests/         Test setup, architecture tests, later end-to-end tests
+tests/         Architecture, curriculum, contract and emulator integration tests
 ```
 
 The boundary rule is enforced by ESLint and covered by

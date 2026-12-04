@@ -1,0 +1,84 @@
+import { UsernameTakenError } from "./errors";
+import {
+  entityId,
+  newStudentProfileSchema,
+  parentStudentLinkId,
+  username as usernameSchema,
+  type ParentStudentLink,
+  type StudentProfile,
+} from "./model";
+import type { IdentityRepositories } from "./repositories";
+
+interface InMemoryOptions {
+  now?: () => Date;
+  newId?: () => string;
+}
+
+/** In-memory identity repositories for unit tests and local prototyping. */
+export function createInMemoryIdentityRepositories({
+  now = () => new Date(),
+  newId = () => crypto.randomUUID(),
+}: InMemoryOptions = {}): IdentityRepositories {
+  const profiles = new Map<string, StudentProfile>();
+  const usernames = new Map<string, string>();
+  const links = new Map<string, ParentStudentLink>();
+  const copy = <T extends object>(value: T): T => structuredClone(value);
+
+  return {
+    studentProfiles: {
+      async create(input) {
+        const data = newStudentProfileSchema.parse(input);
+        if (usernames.has(data.username)) throw new UsernameTakenError();
+
+        const createdAt = now();
+        const profile: StudentProfile = {
+          id: newId(),
+          username: data.username,
+          displayName: data.displayName,
+          yearGroup: data.yearGroup,
+          createdAt,
+        };
+        profiles.set(profile.id, profile);
+        usernames.set(profile.username, profile.id);
+        links.set(parentStudentLinkId(data.parentUid, profile.id), {
+          parentUid: data.parentUid,
+          studentId: profile.id,
+          createdAt,
+        });
+        return copy(profile);
+      },
+
+      async getById(studentId) {
+        const profile = profiles.get(studentId);
+        return profile ? copy(profile) : null;
+      },
+
+      async getByUsername(name) {
+        const parsed = usernameSchema.safeParse(name);
+        if (!parsed.success) return null;
+        const id = usernames.get(parsed.data);
+        const profile = id ? profiles.get(id) : undefined;
+        return profile ? copy(profile) : null;
+      },
+    },
+
+    parentStudentLinks: {
+      async isLinked(parentUid, studentId) {
+        if (
+          !entityId.safeParse(parentUid).success ||
+          !entityId.safeParse(studentId).success
+        ) {
+          return false;
+        }
+        return links.has(parentStudentLinkId(parentUid, studentId));
+      },
+
+      async listForParent(parentUid) {
+        return [...links.values()]
+          .filter((link) => link.parentUid === parentUid)
+          .sort((a, b) => a.studentId.localeCompare(b.studentId))
+          .map(copy);
+      },
+    },
+  };
+}
