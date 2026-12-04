@@ -39,7 +39,10 @@ export async function signUpParent(page: Page): Promise<void> {
   await page.getByLabel("Email").fill(`${uniqueUsername()}@example.test`);
   await page.getByLabel("Password").fill("correct-horse-42");
   await page.getByRole("button", { name: "Create account" }).click();
-  await expect(page).toHaveURL("/parent");
+  // Sign-up creates the account, registers the parent, sets role claims
+  // and starts a session. The first ones after the server starts run
+  // cold and have taken over 5 s in CI, so allow longer than the default.
+  await expect(page).toHaveURL("/parent", { timeout: 15_000 });
 }
 
 export async function newParentPage(browser: Browser): Promise<Page> {

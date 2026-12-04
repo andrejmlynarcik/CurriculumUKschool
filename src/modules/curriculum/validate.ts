@@ -41,6 +41,8 @@ export interface CurriculumReport {
     subjects: Subject[];
     topics: Topic[];
     lessons: Lesson[];
+    /** Lesson ID -> its Markdown file, relative to the curriculum root. */
+    lessonContentPaths: Record<string, string>;
   };
 }
 
@@ -291,6 +293,12 @@ export function validateCurriculum(
       subjects: subjects.map(({ item }) => item),
       topics: topics.map(({ item }) => item),
       lessons: lessons.map(({ item }) => item),
+      lessonContentPaths: Object.fromEntries(
+        lessons.map(({ path, item }) => [
+          item.id,
+          `${directoryOf(path)}${item.contentFile}`,
+        ]),
+      ),
     },
   };
 }

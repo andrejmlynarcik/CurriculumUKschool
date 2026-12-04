@@ -111,3 +111,26 @@ world") → lessons (`src/modules/curriculum/catalog.ts`).
   subject without any is hidden.
 - Until content is imported into Firestore, the app reads this folder at
   run time, validating it first: invalid content is never served.
+- Each lesson opens at `/student/learn/<subject>/<topic>/<lesson id>`,
+  showing its objective statements, then its Markdown body, then links
+  to the previous and next lesson.
+
+## 8. Lesson Markdown
+
+Lesson bodies use a small Markdown subset, rendered as plain React
+elements (`src/modules/curriculum/lesson-markdown.ts`). Lesson files can
+never inject HTML.
+
+| Allowed                          | Example                            |
+| -------------------------------- | ---------------------------------- |
+| A first `# Title` line (dropped) | `# Two-step equations`             |
+| Section headings                 | `## Watch out`, `### Tip`          |
+| Paragraphs                       | text separated by blank lines      |
+| Bulleted and numbered lists      | `- item`, `1. step`                |
+| Tables with a header row         | `\| a \| b \|` then `\|---\|---\|` |
+| Bold                             | `**variable**`                     |
+| Maths and code                   | `` `3x + 5 = 20` ``                |
+
+Not allowed: links, images, HTML, quotes, code blocks, italics, and
+`#` or `####`+ headings in the body. `npm test` reports any of these
+with a file and line number, and the app refuses to serve them.

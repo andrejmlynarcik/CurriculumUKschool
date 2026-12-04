@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import { describe, expect, it } from "vitest";
@@ -8,6 +9,7 @@ import {
   readCurriculumFiles,
 } from "@/infrastructure/curriculum/file-source";
 import { buildCatalog } from "@/modules/curriculum/catalog";
+import { parseLessonMarkdown } from "@/modules/curriculum/lesson-markdown";
 import {
   formatCurriculumErrors,
   validateCurriculum,
@@ -40,5 +42,20 @@ describe("curriculum content", () => {
       [...(algebra?.lessons.map((lesson) => lesson.id) ?? [])].sort(),
     );
     expect(algebra?.lessons.length).toBe(report.counts.lessons);
+  });
+
+  it("writes every lesson in the supported Markdown subset", () => {
+    const report = validateCurriculum(readCurriculumFiles(root), {
+      fileExists: curriculumFileExists(root),
+    });
+    const files = Object.values(report.content.lessonContentPaths);
+    const issues = files.flatMap((file) =>
+      parseLessonMarkdown(
+        readFileSync(path.join(root, file), "utf8"),
+      ).issues.map((issue) => `${file}: ${issue}`),
+    );
+
+    expect(files).toHaveLength(report.counts.lessons);
+    expect(issues).toEqual([]);
   });
 });
