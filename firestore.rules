@@ -1,0 +1,13 @@
+rules_version = '2';
+
+// Baseline: deny everything. Per-collection rules that let signed-in users
+// read only their own data are added in M1 task 11, with rules tests.
+// All writes go through the server (ADR-006), which uses the Admin SDK and
+// is not subject to these rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

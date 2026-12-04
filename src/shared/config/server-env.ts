@@ -48,6 +48,13 @@ export const serverEnvSchema = z.object({
     .enum(logLevels, { error: `must be one of: ${logLevels.join(", ")}` })
     .default("info"),
   FIREBASE_USE_EMULATORS: booleanFlag,
+  FIREBASE_PROJECT_ID: z
+    .string()
+    .regex(
+      /^[a-z][a-z0-9-]{4,28}[a-z0-9]$/,
+      "must be a valid Firebase project ID",
+    )
+    .optional(),
 });
 
 export interface ServerEnv {
@@ -56,7 +63,12 @@ export interface ServerEnv {
   logLevel: LogLevel;
   /** Connect to local Firebase Emulators instead of a real project. */
   firebaseUseEmulators: boolean;
+  /** Firebase project. Emulators always use a "demo-" project. */
+  firebaseProjectId: string | undefined;
 }
+
+/** Emulator project: the "demo-" prefix guarantees no real project is used. */
+export const emulatorProjectId = "demo-year8-learning";
 
 export interface EnvIssue {
   variable: string;
@@ -130,6 +142,17 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
     });
   }
 
+  if (
+    parsed.FIREBASE_USE_EMULATORS &&
+    parsed.FIREBASE_PROJECT_ID &&
+    !parsed.FIREBASE_PROJECT_ID.startsWith("demo-")
+  ) {
+    issues.push({
+      variable: "FIREBASE_PROJECT_ID",
+      problem: 'must start with "demo-" when FIREBASE_USE_EMULATORS is true',
+    });
+  }
+
   if (issues.length > 0) {
     throw new EnvValidationError(issues);
   }
@@ -138,5 +161,8 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
     appEnv,
     logLevel: parsed.LOG_LEVEL,
     firebaseUseEmulators: parsed.FIREBASE_USE_EMULATORS,
+    firebaseProjectId: parsed.FIREBASE_USE_EMULATORS
+      ? (parsed.FIREBASE_PROJECT_ID ?? emulatorProjectId)
+      : parsed.FIREBASE_PROJECT_ID,
   };
 }
