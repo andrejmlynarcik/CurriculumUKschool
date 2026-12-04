@@ -27,13 +27,14 @@ being configured as production.
 
 ## 3. Variables
 
-| Variable                 | Required | Default       | Values                                 | Notes                                                              |
-| ------------------------ | -------- | ------------- | -------------------------------------- | ------------------------------------------------------------------ |
-| `APP_ENV`                | No       | See section 2 | development, test, preview, production | Leave unset on Vercel                                              |
-| `LOG_LEVEL`              | No       | `info`        | debug, info, warn, error               |                                                                    |
-| `FIREBASE_USE_EMULATORS` | No       | `false`       | true, false                            | Refused when production                                            |
-| `FIREBASE_PROJECT_ID`    | No       | See notes     | Firebase project ID                    | `demo-year8-learning` with emulators; must start with `demo-` then |
-| `VERCEL_ENV`             | No       | (Vercel)      | development, preview, production       | Set by Vercel; do not set manually                                 |
+| Variable                 | Required            | Default       | Values                                 | Notes                                                                        |
+| ------------------------ | ------------------- | ------------- | -------------------------------------- | ---------------------------------------------------------------------------- |
+| `APP_ENV`                | No                  | See section 2 | development, test, preview, production | Leave unset on Vercel                                                        |
+| `LOG_LEVEL`              | No                  | `info`        | debug, info, warn, error               |                                                                              |
+| `FIREBASE_USE_EMULATORS` | No                  | `false`       | true, false                            | Refused when production                                                      |
+| `FIREBASE_PROJECT_ID`    | No                  | See notes     | Firebase project ID                    | `demo-year8-learning` with emulators; must start with `demo-` then           |
+| `VERCEL_ENV`             | No                  | (Vercel)      | development, preview, production       | Set by Vercel; do not set manually                                           |
+| `PIN_PEPPER`             | With a real project | None          | Random secret, 32+ characters          | Secret. Mixed into PIN hashes and rate-limit keys; different per environment |
 
 Real Firebase project settings and credentials are added in M1 task 15.
 Each new variable must be added to the schema, `.env.example`
@@ -64,6 +65,14 @@ Client Component fails the build.
   contains no `NEXT_PUBLIC_` variables.
 - Firebase Admin credentials are server-only and differ per
   environment.
+- `PIN_PEPPER` must never change once real PINs exist: every PIN
+  hashed with the old value would stop working. Generate it with
+  `openssl rand -base64 48` and keep a copy in a password manager.
+
+Rate limiting (`src/modules/identity/rate-limit.ts`) keys clients by
+the IP address Vercel puts in `x-real-ip` and `x-forwarded-for`. Those
+headers are only trustworthy because Vercel overwrites them; hosting
+elsewhere needs a different source.
 
 ## 6. Firebase Emulators
 

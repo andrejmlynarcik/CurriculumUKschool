@@ -1,5 +1,5 @@
 import "server-only";
-import { randomBytes, scrypt, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 
 import type { PinHasher } from "@/modules/identity/pin";
 
@@ -25,19 +25,42 @@ function derive(pin: string, salt: Buffer, { N, r, p }: ScryptParams) {
   });
 }
 
+export interface ScryptPinHasherOptions {
+  params?: ScryptParams;
+  /**
+   * Server-only secret mixed into every new hash, so a leaked database
+   * alone is not enough to guess PINs offline. Required with a real
+   * Firebase project (PIN_PEPPER); absent with the emulators.
+   */
+  pepper?: string;
+}
+
+const plainScheme = "scrypt";
+const pepperedScheme = "scrypt-hmac";
+
 /**
- * Salted scrypt hashes in the form `scrypt$N$r$p$salt$hash` (base64), so
- * the cost can be raised later without breaking stored hashes.
+ * Salted scrypt hashes in the form `scheme$N$r$p$salt$hash` (base64), so
+ * the cost can be raised later without breaking stored hashes. With a
+ * pepper the scheme is `scrypt-hmac` and scrypt hashes
+ * HMAC-SHA256(pepper, pin) instead of the PIN itself.
  */
-export function createScryptPinHasher(
-  params: ScryptParams = defaultScryptParams,
-): PinHasher {
+export function createScryptPinHasher({
+  params = defaultScryptParams,
+  pepper,
+}: ScryptPinHasherOptions = {}): PinHasher {
+  const peppered = (pin: string, key: string) =>
+    createHmac("sha256", key).update(pin).digest("base64");
+
   return {
     async hash(pin) {
       const salt = randomBytes(16);
-      const key = await derive(pin, salt, params);
+      const key = await derive(
+        pepper ? peppered(pin, pepper) : pin,
+        salt,
+        params,
+      );
       return [
-        "scrypt",
+        pepper ? pepperedScheme : plainScheme,
         params.N,
         params.r,
         params.p,
@@ -48,9 +71,14 @@ export function createScryptPinHasher(
 
     async verify(pin, stored) {
       const [scheme, N, r, p, salt, hash] = stored.split("$");
-      if (scheme !== "scrypt" || !salt || !hash) return false;
+      if (!salt || !hash) return false;
+      let input: string;
+      if (scheme === plainScheme) input = pin;
+      else if (scheme === pepperedScheme && pepper)
+        input = peppered(pin, pepper);
+      else return false;
       const expected = Buffer.from(hash, "base64");
-      const actual = await derive(pin, Buffer.from(salt, "base64"), {
+      const actual = await derive(input, Buffer.from(salt, "base64"), {
         N: Number(N),
         r: Number(r),
         p: Number(p),

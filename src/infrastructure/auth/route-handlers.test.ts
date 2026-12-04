@@ -3,8 +3,13 @@ import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { InMemoryAuthGateway } from "@/modules/identity/in-memory-auth-gateway";
+import { InMemoryRateLimiter, rateLimits } from "@/modules/identity/rate-limit";
 
-import { createSessionRoutes, sessionCookieName } from "./route-handlers";
+import {
+  clientKey,
+  createSessionRoutes,
+  sessionCookieName,
+} from "./route-handlers";
 
 const site = "https://learn.example";
 const now = new Date("2026-12-04T12:00:00Z");
@@ -38,8 +43,10 @@ function request(
 describe("session routes", () => {
   let gateway: InMemoryAuthGateway;
   let routes: ReturnType<typeof createSessionRoutes>;
+  let limiter: InMemoryRateLimiter;
 
   beforeEach(() => {
+    limiter = new InMemoryRateLimiter();
     gateway = new InMemoryAuthGateway();
     gateway.addAccount("p1", {
       role: "parent",
@@ -47,6 +54,7 @@ describe("session routes", () => {
       authTime: now,
     });
     routes = createSessionRoutes({
+      rateLimiter: () => limiter,
       gateway: () => gateway,
       secureCookies: true,
       now: () => now,
@@ -111,6 +119,7 @@ describe("session routes", () => {
 
   it("returns 503 when authentication is not configured", async () => {
     const unavailable = createSessionRoutes({
+      rateLimiter: () => limiter,
       gateway: () => null,
       secureCookies: true,
     });
@@ -133,6 +142,28 @@ describe("session routes", () => {
     expect(gateway.accounts.get("new")?.role).toBe("parent");
   });
 
+  it("limits parent registrations per client", async () => {
+    for (let i = 0; i < rateLimits.parentRegistration.limit; i++) {
+      gateway.addAccount(`new-${i}`, {
+        signInProvider: "password",
+        authTime: now,
+      });
+      const response = await routes.registerParent(
+        request("POST", "/api/v1/auth/parents", {
+          body: { idToken: `new-${i}` },
+        }),
+      );
+      expect(response.status).toBe(200);
+    }
+
+    const limited = await routes.registerParent(
+      request("POST", "/api/v1/auth/parents", { body: { idToken: "new-0" } }),
+    );
+    expect(limited.status).toBe(429);
+    expect(await limited.json()).toEqual({ error: "rate_limited" });
+    expect(limited.headers.get("retry-after")).toBe("3600");
+  });
+
   it("signs out everywhere and clears the cookie", async () => {
     const response = await routes.deleteSession(
       request("DELETE", "/api/v1/auth/session", { cookie: "session:p1" }),
@@ -153,5 +184,30 @@ describe("session routes", () => {
 
     expect(response.status).toBe(403);
     expect(gateway.accounts.get("p1")?.revoked).toBeUndefined();
+  });
+});
+
+describe("clientKey", () => {
+  const from = (headers: Record<string, string>) =>
+    new NextRequest(`${site}/api/v1/auth/student-sign-in`, { headers });
+
+  it("never contains the IP address and is stable per client", () => {
+    const key = clientKey(from({ "x-real-ip": "203.0.113.7" }));
+
+    expect(key).toMatch(/^[0-9a-f]{32}$/);
+    expect(key).toBe(clientKey(from({ "x-real-ip": "203.0.113.7" })));
+    expect(key).not.toBe(clientKey(from({ "x-real-ip": "203.0.113.8" })));
+  });
+
+  it("uses the first forwarded address when x-real-ip is absent", () => {
+    expect(
+      clientKey(from({ "x-forwarded-for": "203.0.113.7, 10.0.0.1" })),
+    ).toBe(clientKey(from({ "x-real-ip": "203.0.113.7" })));
+  });
+
+  it("keys with an HMAC when a secret is configured", () => {
+    const request = from({ "x-real-ip": "203.0.113.7" });
+
+    expect(clientKey(request, "s".repeat(32))).not.toBe(clientKey(request));
   });
 });

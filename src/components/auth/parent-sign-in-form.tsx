@@ -25,6 +25,7 @@ const messages: Record<string, string> = {
   role_conflict: "This account can't be used as a parent account.",
   provider_not_allowed: "This account can't be used as a parent account.",
   auth_unavailable: "Sign-in isn't available right now.",
+  rate_limited: "Too many new accounts from this device. Try again later.",
   network: "We couldn't reach the server. Check your connection.",
 };
 

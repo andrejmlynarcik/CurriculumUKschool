@@ -55,6 +55,10 @@ export const serverEnvSchema = z.object({
       "must be a valid Firebase project ID",
     )
     .optional(),
+  PIN_PEPPER: z
+    .string()
+    .min(32, "must be at least 32 characters (use a random secret)")
+    .optional(),
 });
 
 export interface ServerEnv {
@@ -65,6 +69,8 @@ export interface ServerEnv {
   firebaseUseEmulators: boolean;
   /** Firebase project. Emulators always use a "demo-" project. */
   firebaseProjectId: string | undefined;
+  /** Secret mixed into PIN hashes. Never log or expose it. */
+  pinPepper: string | undefined;
 }
 
 /** Emulator project: the "demo-" prefix guarantees no real project is used. */
@@ -153,6 +159,18 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
     });
   }
 
+  // A real Firebase project stores real PIN hashes: they must be peppered.
+  if (
+    !parsed.FIREBASE_USE_EMULATORS &&
+    parsed.FIREBASE_PROJECT_ID &&
+    !parsed.PIN_PEPPER
+  ) {
+    issues.push({
+      variable: "PIN_PEPPER",
+      problem: "is required when FIREBASE_PROJECT_ID names a real project",
+    });
+  }
+
   if (issues.length > 0) {
     throw new EnvValidationError(issues);
   }
@@ -164,5 +182,6 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
     firebaseProjectId: parsed.FIREBASE_USE_EMULATORS
       ? (parsed.FIREBASE_PROJECT_ID ?? emulatorProjectId)
       : parsed.FIREBASE_PROJECT_ID,
+    pinPepper: parsed.PIN_PEPPER,
   };
 }

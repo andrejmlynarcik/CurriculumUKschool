@@ -24,6 +24,7 @@ describe("parseServerEnv", () => {
       logLevel: "info",
       firebaseUseEmulators: false,
       firebaseProjectId: undefined,
+      pinPepper: undefined,
     });
   });
 
@@ -85,6 +86,25 @@ describe("parseServerEnv", () => {
     });
 
     expect(error.issues[0]?.variable).toBe("FIREBASE_PROJECT_ID");
+  });
+
+  it("requires a PIN pepper with a real Firebase project", () => {
+    const error = captureError({ FIREBASE_PROJECT_ID: "year8-preview" });
+
+    expect(error.issues.map((issue) => issue.variable)).toEqual(["PIN_PEPPER"]);
+    expect(
+      parseServerEnv({
+        FIREBASE_PROJECT_ID: "year8-preview",
+        PIN_PEPPER: "x".repeat(32),
+      }).pinPepper,
+    ).toBe("x".repeat(32));
+  });
+
+  it("refuses a short PIN pepper and never shows it", () => {
+    const error = captureError({ PIN_PEPPER: "too-short-pepper" });
+
+    expect(error.issues[0]?.variable).toBe("PIN_PEPPER");
+    expect(error.message).not.toContain("too-short-pepper");
   });
 
   it("reports every invalid variable at once", () => {

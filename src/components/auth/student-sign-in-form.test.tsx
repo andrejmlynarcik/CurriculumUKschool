@@ -70,4 +70,23 @@ describe("StudentSignInForm", () => {
       "Too many tries. Wait 15 minutes, or ask your parent to reset your PIN.",
     );
   });
+
+  it("explains when this device has made too many attempts", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ error: "rate_limited" }), {
+            status: 429,
+            headers: { "retry-after": "60" },
+          }),
+      ),
+    );
+
+    await submit();
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Too many sign-in attempts from this device. Try again in 1 minute.",
+    );
+  });
 });

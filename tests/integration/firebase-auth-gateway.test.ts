@@ -120,7 +120,7 @@ describe("Firebase auth gateway", () => {
     const deps = {
       gateway,
       repos: createFirestoreIdentityRepositories(getAdminFirestore()),
-      hasher: createScryptPinHasher({ N: 2 ** 10, r: 8, p: 1 }),
+      hasher: createScryptPinHasher({ params: { N: 2 ** 10, r: 8, p: 1 } }),
     };
     const username = `kid_${crypto.randomUUID().slice(0, 8)}`;
     const student = await createStudentAccount(
