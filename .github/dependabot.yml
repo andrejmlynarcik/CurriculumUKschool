@@ -18,3 +18,9 @@ updates:
       # ERESOLVE, PR #2). Remove once Next.js supports it, then upgrade.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
+      # @firebase/rules-unit-testing 5 (the last line supporting Node 22)
+      # needs the firebase client SDK 12. Raise both with the Node major.
+      - dependency-name: "firebase"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@firebase/rules-unit-testing"
+        update-types: ["version-update:semver-major"]

@@ -82,5 +82,5 @@ Requirements: Java 21 or later (the Firestore emulator runs on Java).
 To develop against the emulators, set `FIREBASE_USE_EMULATORS=true` in
 `.env.local` and run `npm run emulators` alongside `npm run dev`.
 
-Security rules live in `firestore.rules`. They deny everything until
-per-collection rules and their tests are added (task 11).
+Security rules live in `firestore.rules` and are tested in
+`tests/integration/firestore-rules.test.ts` (docs/DATA_MODEL.md section 3).

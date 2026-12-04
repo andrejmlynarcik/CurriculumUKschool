@@ -10,11 +10,11 @@ section 4).
 
 ## 1. Identity
 
-| Collection           | Document ID               | Fields                                              | Client reads (ADR-006)                |
-| -------------------- | ------------------------- | --------------------------------------------------- | ------------------------------------- |
-| `studentProfiles`    | Student's Auth UID        | `username`, `displayName`, `yearGroup`, `createdAt` | The student; linked parents (task 11) |
-| `usernames`          | Lower-case username       | `studentId`                                         | Never (server only)                   |
-| `parentStudentLinks` | `{parentUid}_{studentId}` | `parentUid`, `studentId`, `createdAt`               | The parent in the link (task 11)      |
+| Collection           | Document ID               | Fields                                              | Client reads (ADR-006)      |
+| -------------------- | ------------------------- | --------------------------------------------------- | --------------------------- |
+| `studentProfiles`    | Student's Auth UID        | `username`, `displayName`, `yearGroup`, `createdAt` | The student; linked parents |
+| `usernames`          | Lower-case username       | `studentId`                                         | Never (server only)         |
+| `parentStudentLinks` | `{parentUid}_{studentId}` | `parentUid`, `studentId`, `createdAt`               | The parent in the link      |
 
 Rules:
 
@@ -36,13 +36,25 @@ Input is validated with Zod in the domain model
 validated again before use; a malformed document raises an error instead
 of being trusted.
 
-## 3. Testing
+## 3. Security Rules
+
+`firestore.rules` enforces the "Client reads" column above. Every client
+write is denied; the server writes with the Admin SDK. A parent's access
+requires a link document whose ID and fields both name that parent and
+student. Listing student profiles is never allowed, and link queries must
+filter on the signed-in parent's UID.
+
+Rules tests (`tests/integration/firestore-rules.test.ts`) sign in as
+students, parents and signed-out users and run with
+`npm run test:emulators`. A failing rules test blocks release.
+
+## 4. Testing
 
 `tests/contracts/` holds behaviour tests every implementation of an
 interface must pass. They run against the in-memory implementation in
 `npm test` and against Firestore in `npm run test:emulators`.
 
-## 4. Still to come
+## 5. Still to come
 
 - Curriculum collections with versioning (ADR-002): curriculum import task.
 - Assessment attempts, mastery records and progress: first vertical slice.
