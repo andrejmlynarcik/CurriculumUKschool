@@ -1,0 +1,103 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+
+import { Breadcrumbs, DraftBadge } from "@/components/learn/breadcrumbs";
+import { LessonBody } from "@/components/learn/lesson-body";
+import { requireRole } from "@/infrastructure/auth/access";
+import { getCurriculumCatalog } from "@/infrastructure/curriculum/catalog";
+
+type Params =
+  PageProps<"/student/learn/[subjectId]/[topicId]/[lessonId]">["params"];
+
+export default function LessonPage(
+  props: PageProps<"/student/learn/[subjectId]/[topicId]/[lessonId]">,
+) {
+  return (
+    <Suspense fallback={<p role="status">Loading…</p>}>
+      <Lesson params={props.params} />
+    </Suspense>
+  );
+}
+
+async function Lesson({ params }: { params: Params }) {
+  await requireRole("student");
+  const { subjectId, topicId, lessonId } = await params;
+  const catalog = getCurriculumCatalog();
+  const [subject, topic] = await Promise.all([
+    catalog.getSubject(subjectId),
+    catalog.getTopic(subjectId, topicId),
+  ]);
+  const index = topic?.lessons.findIndex((l) => l.id === lessonId) ?? -1;
+  const lesson = topic?.lessons[index];
+  const body = lesson ? await catalog.getLessonBody(lesson.id) : null;
+  if (!subject || !topic || !lesson || !body) notFound();
+
+  const topicHref = `/student/learn/${subject.id}/${topic.id}`;
+  const previous = topic.lessons[index - 1];
+  const next = topic.lessons[index + 1];
+
+  return (
+    <>
+      <title>{lesson.title}</title>
+      <Breadcrumbs
+        items={[
+          { label: "Dashboard", href: "/student" },
+          { label: "Learn", href: "/student/learn" },
+          { label: subject.name, href: `/student/learn/${subject.id}` },
+          { label: topic.name, href: topicHref },
+          { label: lesson.title },
+        ]}
+      />
+      <article className="flex flex-col gap-6">
+        <header className="flex flex-col gap-2">
+          <p className="text-slate-700">
+            Lesson {index + 1} of {topic.lessons.length} · About{" "}
+            {lesson.estimatedMinutes} minutes
+          </p>
+          <h1 className="text-3xl font-bold">{lesson.title}</h1>
+          {lesson.unreviewed ? (
+            <p>
+              <DraftBadge />
+            </p>
+          ) : null}
+        </header>
+        <section
+          aria-labelledby="objectives"
+          className="rounded-lg border border-indigo-200 bg-indigo-50 p-4"
+        >
+          <h2 id="objectives" className="text-lg font-semibold">
+            By the end you will be able to
+          </h2>
+          <ul className="mt-2 list-disc pl-6">
+            {lesson.objectives.map((objective) => (
+              <li key={objective.id}>{objective.statement}</li>
+            ))}
+          </ul>
+        </section>
+        <LessonBody blocks={body} />
+      </article>
+      <nav
+        aria-label="Lessons in this topic"
+        className="flex flex-wrap justify-between gap-3 border-t border-slate-300 pt-4"
+      >
+        {previous ? (
+          <Link
+            href={`${topicHref}/${previous.id}`}
+            className="inline-flex min-h-11 items-center underline underline-offset-4"
+          >
+            ← Previous: {previous.title}
+          </Link>
+        ) : (
+          <span />
+        )}
+        <Link
+          href={next ? `${topicHref}/${next.id}` : topicHref}
+          className="inline-flex min-h-11 items-center rounded-lg bg-indigo-700 px-4 font-semibold text-white"
+        >
+          {next ? `Next: ${next.title} →` : `Back to ${topic.name}`}
+        </Link>
+      </nav>
+    </>
+  );
+}

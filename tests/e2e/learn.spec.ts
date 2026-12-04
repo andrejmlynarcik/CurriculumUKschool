@@ -38,7 +38,38 @@ test("a student finds the algebra lessons from their dashboard", async ({
   // Content is still waiting for review, and says so.
   await expect(lessons.first()).toContainText("Draft: not reviewed yet");
 
+  // Open the first lesson and move on to the next one.
+  await lessons.first().getByRole("link").click();
+  await expect(page).toHaveURL(
+    "/student/learn/mathematics/algebra/ALG-001-L01",
+  );
+  // Earlier pages stay mounted but hidden, so look inside the lesson.
+  const article = page.getByRole("article");
+  await expect(
+    article.getByRole("heading", {
+      level: 1,
+      name: "Letters, variables and expressions",
+    }),
+  ).toBeVisible();
+  await expect(article.getByText("Lesson 1 of 6")).toBeVisible();
+  await expect(
+    article.getByRole("heading", { name: "By the end you will be able to" }),
+  ).toBeVisible();
+  await expect(article.getByText("Draft: not reviewed yet")).toBeVisible();
+  await page.getByRole("link", { name: /^Next:/ }).click();
+  await expect(page).toHaveURL(
+    "/student/learn/mathematics/algebra/ALG-002-L01",
+  );
+  await expect(
+    page.getByRole("article").getByText("Lesson 2 of 6"),
+  ).toBeVisible();
+
   // Breadcrumbs lead back.
+  await page
+    .getByRole("navigation", { name: "Breadcrumb" })
+    .getByRole("link", { name: "Algebra" })
+    .click();
+  await expect(page).toHaveURL("/student/learn/mathematics/algebra");
   await page
     .getByRole("navigation", { name: "Breadcrumb" })
     .getByRole("link", { name: "Mathematics" })
@@ -51,7 +82,10 @@ test("learning pages are for signed-in students only", async ({ page }) => {
   await expect(page).toHaveURL("/student/sign-in");
 });
 
-test("unknown subjects and topics are not found", async ({ browser, page }) => {
+test("unknown subjects, topics and lessons are not found", async ({
+  browser,
+  page,
+}) => {
   const parent = await newParentPage(browser);
   const username = uniqueUsername();
   await addStudent(parent, { username, displayName: "Sky", pin: "2749" });
@@ -63,6 +97,7 @@ test("unknown subjects and topics are not found", async ({ browser, page }) => {
   for (const path of [
     "/student/learn/history",
     "/student/learn/mathematics/geometry",
+    "/student/learn/mathematics/algebra/ALG-999-L01",
   ]) {
     await page.goto(path);
     await expect(

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
@@ -50,14 +51,16 @@ async function Topic({ params }: { params: Params }) {
           >
             <h2 className="text-lg font-semibold">
               <span className="text-slate-600">Lesson {index + 1}: </span>
-              {lesson.title}
+              <Link
+                href={`/student/learn/${subject.id}/${topic.id}/${lesson.id}`}
+                className="underline underline-offset-4"
+              >
+                {lesson.title}
+              </Link>
             </h2>
             <p className="flex flex-wrap items-center gap-2 text-slate-700">
               <span>About {lesson.estimatedMinutes} minutes</span>
               {lesson.unreviewed ? <DraftBadge /> : null}
-            </p>
-            <p className="text-sm font-medium text-indigo-800">
-              Lessons open soon
             </p>
           </li>
         ))}

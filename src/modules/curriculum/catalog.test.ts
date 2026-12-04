@@ -116,3 +116,35 @@ describe("staticCatalog", () => {
     expect(await catalog.getTopic("science", "algebra")).toBeNull();
   });
 });
+
+describe("lesson details", () => {
+  it("gives each lesson its objective statements", () => {
+    const [maths] = buildCatalog(content, { includeUnreviewed: true });
+
+    expect(maths?.topics[0]?.lessons[0]?.objectives).toEqual([
+      { id: "ALG-001", statement: "A measurable learning outcome." },
+    ]);
+  });
+
+  it("serves bodies only for lessons the catalog lists", async () => {
+    const body = [{ type: "paragraph" as const, content: [] }];
+    const bodies = new Map([
+      ["ALG-001-L01", body],
+      ["ALG-002-L01", body],
+    ]);
+    const withDrafts = staticCatalog(
+      buildCatalog(content, { includeUnreviewed: true }),
+      bodies,
+    );
+    const reviewedOnly = staticCatalog(
+      buildCatalog(content, { includeUnreviewed: false }),
+      bodies,
+    );
+
+    expect(await withDrafts.getLessonBody("ALG-001-L01")).toBe(body);
+    // A draft lesson stays unreachable when drafts are hidden.
+    expect(await reviewedOnly.getLessonBody("ALG-001-L01")).toBeNull();
+    expect(await reviewedOnly.getLessonBody("ALG-002-L01")).toBe(body);
+    expect(await withDrafts.getLessonBody("ALG-009-L01")).toBeNull();
+  });
+});
