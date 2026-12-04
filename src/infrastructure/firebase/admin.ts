@@ -23,6 +23,8 @@ export function getFirebaseAdminApp(): App {
     for (const [name, host] of Object.entries(emulatorHosts)) {
       process.env[name] ??= host;
     }
+    // No Google Cloud credentials exist locally: skip the metadata lookup.
+    process.env.METADATA_SERVER_DETECTION ??= "none";
     return initializeApp({ projectId: env.firebaseProjectId });
   }
 

@@ -57,6 +57,22 @@ describe("startParentSession", () => {
     });
   });
 
+  it("registers a brand-new account before starting its session", async () => {
+    const fetchMock = vi.fn<(path: string) => Promise<Response>>(async () =>
+      respond(200, { user: {} }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const { user, getIdToken } = fakeUser();
+
+    await startParentSession(user, true);
+
+    expect(fetchMock.mock.calls.map(([path]) => path)).toEqual([
+      "/api/v1/auth/parents",
+      "/api/v1/auth/session",
+    ]);
+    expect(getIdToken).toHaveBeenLastCalledWith(true);
+  });
+
   it("reports other errors by code without retrying", async () => {
     const fetchMock = vi.fn(async () =>
       respond(403, { error: "role_conflict" }),

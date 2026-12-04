@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
 
-import { MainNav } from "./main-nav";
+import { MainNav, NavLinks } from "./main-nav";
 import { mainNavItems } from "./navigation";
 
 export function SiteHeader() {
@@ -13,7 +14,10 @@ export function SiteHeader() {
         >
           Year 8 Learning Adventure
         </Link>
-        <MainNav items={mainNavItems} />
+        {/* The current URL is request data; the links show at once. */}
+        <Suspense fallback={<NavLinks items={mainNavItems} pathname={null} />}>
+          <MainNav items={mainNavItems} />
+        </Suspense>
       </div>
     </header>
   );

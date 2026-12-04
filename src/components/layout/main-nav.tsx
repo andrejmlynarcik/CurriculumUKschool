@@ -9,14 +9,21 @@ interface MainNavProps {
   items: readonly NavItem[];
 }
 
+/** Highlights the current section. Reads the URL: render inside Suspense. */
 export function MainNav({ items }: MainNavProps) {
-  const pathname = usePathname();
+  return <NavLinks items={items} pathname={usePathname()} />;
+}
 
+/** The links alone; with no pathname nothing is highlighted. */
+export function NavLinks({
+  items,
+  pathname,
+}: MainNavProps & { pathname: string | null }) {
   return (
     <nav aria-label="Main">
       <ul className="-mx-3 flex flex-wrap gap-1 sm:mx-0 sm:gap-2">
         {items.map((item) => {
-          const active = isActivePath(item.href, pathname);
+          const active = pathname !== null && isActivePath(item.href, pathname);
           return (
             <li key={item.href}>
               <Link

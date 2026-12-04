@@ -48,19 +48,29 @@ async function postIdToken(path: string, idToken: string) {
 
 /**
  * Exchanges the Firebase sign-in for a server session cookie (ADR-007).
- * A new parent account is registered for the parent role first.
+ * New accounts are registered for the parent role first; an existing
+ * account without a role (sign-up interrupted earlier) is registered on
+ * its first sign-in.
  */
-export async function startParentSession(user: User) {
+export async function startParentSession(user: User, isNewAccount = false) {
+  if (isNewAccount) {
+    await registerAndStart(user);
+    return;
+  }
   try {
     await postIdToken("/api/v1/auth/session", await user.getIdToken());
   } catch (error) {
     if (!(error instanceof SessionRequestError) || error.code !== "no_role") {
       throw error;
     }
-    await postIdToken("/api/v1/auth/parents", await user.getIdToken());
-    // Refresh so the new token carries the role claim.
-    await postIdToken("/api/v1/auth/session", await user.getIdToken(true));
+    await registerAndStart(user);
   }
+}
+
+async function registerAndStart(user: User) {
+  await postIdToken("/api/v1/auth/parents", await user.getIdToken());
+  // Refresh so the new token carries the role claim.
+  await postIdToken("/api/v1/auth/session", await user.getIdToken(true));
 }
 
 /** Exchanges a server-issued custom token for a student session. */

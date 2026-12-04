@@ -63,7 +63,7 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
       const { user } = creating
         ? await createUserWithEmailAndPassword(auth, email, password)
         : await signInWithEmailAndPassword(auth, email, password);
-      await startParentSession(user);
+      await startParentSession(user, creating);
       router.replace("/parent");
       router.refresh();
     } catch (caught) {

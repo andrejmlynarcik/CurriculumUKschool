@@ -1,33 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import {
+  DashboardCard,
+  DashboardGrid,
+} from "@/components/dashboard/dashboard-card";
 import { AddStudentForm } from "@/components/parent/add-student-form";
-import { ResetPinForm } from "@/components/parent/reset-pin-form";
-import { getCurrentUser } from "@/infrastructure/auth";
+import { requireRole } from "@/infrastructure/auth/access";
 import { getPublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
 import { getIdentityRepositories } from "@/infrastructure/repositories";
 import { listParentStudents } from "@/modules/identity/student-accounts";
 
-export const metadata: Metadata = { title: "Parent area" };
+export const metadata: Metadata = { title: "Parent dashboard" };
 
-export default function ParentAreaPage() {
+export default function ParentDashboardPage() {
   return (
     <>
-      <h1 className="text-3xl font-bold">Parent area</h1>
+      <h1 className="text-3xl font-bold">Parent dashboard</h1>
       <Suspense fallback={<p role="status">Checking your sign-in…</p>}>
-        <ParentHome />
+        <ParentDashboard />
       </Suspense>
     </>
   );
 }
 
-async function ParentHome() {
-  const user = await getCurrentUser();
-  if (user?.role !== "parent") redirect("/parent/sign-in");
-
+async function ParentDashboard() {
+  const user = await requireRole("parent");
   const students = await listParentStudents(user, {
     repos: getIdentityRepositories(),
   });
@@ -35,7 +35,7 @@ async function ParentHome() {
   return (
     <>
       <p className="max-w-prose text-lg">
-        You&apos;re signed in. Students sign in at{" "}
+        Students sign in at{" "}
         <Link href="/student/sign-in" className="underline">
           Student sign-in
         </Link>{" "}
@@ -52,25 +52,18 @@ async function ParentHome() {
         {students.length === 0 ? (
           <p>No students yet. Add one below.</p>
         ) : (
-          <ul className="flex flex-col gap-4">
+          <DashboardGrid label="Your students">
             {students.map((student) => (
-              <li
+              <DashboardCard
                 key={student.id}
-                className="flex flex-col gap-2 rounded-md border border-slate-300 p-4"
+                title={student.displayName}
+                href={`/parent/students/${student.id}`}
               >
-                <p>
-                  <span className="font-semibold">{student.displayName}</span>{" "}
-                  <span className="text-slate-700">
-                    (username: {student.username})
-                  </span>
-                </p>
-                <ResetPinForm
-                  studentId={student.id}
-                  displayName={student.displayName}
-                />
-              </li>
+                Username: {student.username}. View progress and manage their
+                PIN.
+              </DashboardCard>
             ))}
-          </ul>
+          </DashboardGrid>
         )}
         <AddStudentForm />
       </section>

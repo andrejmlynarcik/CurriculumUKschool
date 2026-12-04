@@ -1,0 +1,87 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+
+import {
+  DashboardCard,
+  DashboardGrid,
+} from "@/components/dashboard/dashboard-card";
+import { ResetPinForm } from "@/components/parent/reset-pin-form";
+import {
+  requireRole,
+  requireStudentAccess,
+} from "@/infrastructure/auth/access";
+
+export const metadata: Metadata = { title: "Student details" };
+
+export default function ParentStudentPage({
+  params,
+}: PageProps<"/parent/students/[studentId]">) {
+  return (
+    <>
+      <Link href="/parent" className="self-start underline">
+        ← All students
+      </Link>
+      <Suspense
+        fallback={
+          <>
+            <h1 className="text-3xl font-bold">Student details</h1>
+            <p role="status">Loading…</p>
+          </>
+        }
+      >
+        <StudentDetails params={params} />
+      </Suspense>
+    </>
+  );
+}
+
+async function StudentDetails({
+  params,
+}: {
+  params: PageProps<"/parent/students/[studentId]">["params"];
+}) {
+  await requireRole("parent");
+  const { studentId } = await params;
+  const { student } = await requireStudentAccess(studentId, "parent");
+
+  return (
+    <>
+      <h1 className="text-3xl font-bold">{student.displayName}</h1>
+      <p className="text-slate-700">
+        Username: {student.username} · Year {student.yearGroup}
+      </p>
+
+      <section
+        aria-labelledby="progress-heading"
+        className="flex flex-col gap-4"
+      >
+        <h2 id="progress-heading" className="text-2xl font-semibold">
+          Progress
+        </h2>
+        <DashboardGrid label="Progress">
+          <DashboardCard title="Topics and mastery">
+            What {student.displayName} has mastered, with the evidence behind
+            it.
+          </DashboardCard>
+          <DashboardCard title="Revision due">
+            Topics to revisit, scheduled from recent results.
+          </DashboardCard>
+        </DashboardGrid>
+      </section>
+
+      <section
+        aria-labelledby="account-heading"
+        className="flex flex-col gap-4"
+      >
+        <h2 id="account-heading" className="text-2xl font-semibold">
+          Account
+        </h2>
+        <ResetPinForm
+          studentId={student.id}
+          displayName={student.displayName}
+        />
+      </section>
+    </>
+  );
+}

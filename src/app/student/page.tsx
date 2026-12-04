@@ -1,40 +1,61 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { SignOutButton } from "@/components/auth/sign-out-button";
-import { getCurrentUser } from "@/infrastructure/auth";
+import {
+  DashboardCard,
+  DashboardGrid,
+} from "@/components/dashboard/dashboard-card";
+import {
+  requireRole,
+  requireStudentAccess,
+} from "@/infrastructure/auth/access";
 import { getPublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
-import { getIdentityRepositories } from "@/infrastructure/repositories";
 
-export const metadata: Metadata = { title: "Student area" };
+export const metadata: Metadata = { title: "Student dashboard" };
 
-export default function StudentAreaPage() {
+export default function StudentDashboardPage() {
   return (
     <>
-      <h1 className="text-3xl font-bold">Student area</h1>
+      <h1 className="text-3xl font-bold">Your dashboard</h1>
       <Suspense fallback={<p role="status">Checking your sign-in…</p>}>
-        <StudentHome />
+        <StudentDashboard />
       </Suspense>
     </>
   );
 }
 
-async function StudentHome() {
-  const user = await getCurrentUser();
-  if (user?.role !== "student") redirect("/student/sign-in");
-  // The ID comes from the verified session, never from the request.
-  const profile = await getIdentityRepositories().studentProfiles.getById(
-    user.uid,
-  );
-  if (!profile) redirect("/student/sign-in");
+async function StudentDashboard() {
+  const user = await requireRole("student");
+  const { student } = await requireStudentAccess(user.uid, "student");
 
   return (
     <>
-      <h2 className="text-2xl font-semibold">Hi, {profile.displayName}!</h2>
-      <p className="max-w-prose text-lg">
-        Your lessons and quizzes arrive in the first learning slice.
-      </p>
+      <p className="text-xl">Hi, {student.displayName}!</p>
+
+      <section
+        aria-labelledby="learning-heading"
+        className="flex flex-col gap-4"
+      >
+        <h2 id="learning-heading" className="text-2xl font-semibold">
+          Your learning
+        </h2>
+        <DashboardGrid label="Your learning">
+          <DashboardCard title="Learn">
+            Start with Mathematics: Solving linear equations.
+          </DashboardCard>
+          <DashboardCard title="Practise">
+            Quizzes that check what you have learned, with feedback.
+          </DashboardCard>
+          <DashboardCard title="Your progress">
+            See which topics you have mastered and what to revise next.
+          </DashboardCard>
+          <DashboardCard title="Achievements">
+            Earn XP and badges as you learn.
+          </DashboardCard>
+        </DashboardGrid>
+      </section>
+
       <SignOutButton
         config={getPublicFirebaseConfig()}
         redirectTo="/student/sign-in"
