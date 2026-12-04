@@ -291,3 +291,52 @@ Andrej Mlynarcik (product owner)
 
 Date:
 2026-12-04
+
+### ADR-007: Server Sessions and Role Claims
+
+Status:
+Approved
+
+Context:
+ADR-006 left open how the server recognises the signed-in user
+for server-rendered pages and APIs, and whether accounts carry
+an explicit role.
+
+Options:
+HttpOnly session cookie created from a Firebase ID token;
+ID token sent with every request. Role custom claims, or
+inferring the role from stored data.
+
+Decision:
+After Firebase sign-in in the browser, the client posts its ID
+token once to POST /api/v1/auth/session. The server verifies it
+(including revocation and a sign-in no older than 5 minutes) and
+sets a Firebase session cookie: HttpOnly, SameSite=Strict, Secure
+outside local development. Sessions last 5 days for parents and
+12 hours for students. Sign-out revokes the user's sessions on
+every device. State-changing auth endpoints require a same-site
+Origin and a JSON body.
+
+Every account carries a `role` custom claim (`parent` or
+`student`) set only by the server. Email/password accounts become
+parents through POST /api/v1/auth/parents; custom-token (student)
+accounts can never become parents. Server checks and Firestore
+rules check the role as well as IDs.
+
+Rationale:
+Works with server-rendered pages, supports immediate revocation,
+keeps tokens away from page scripts, and gives defence in depth
+against a student account reaching parent features.
+
+Consequences:
+Session cookies are verified with Firebase on every request
+(not cached). The browser stays signed in to Firebase for direct
+reads (ADR-006). Parent sign-up is open to anyone with an email
+address; this exposes no child data, but a sign-up allowlist or
+email verification should be considered before production.
+
+Approval:
+Andrej Mlynarcik (product owner)
+
+Date:
+2026-12-04

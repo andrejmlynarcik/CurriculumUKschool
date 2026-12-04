@@ -1,0 +1,83 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+
+const firebaseAuth = vi.hoisted(() => ({
+  signInWithEmailAndPassword: vi.fn(),
+  createUserWithEmailAndPassword: vi.fn(),
+  signOut: vi.fn(async () => undefined),
+}));
+
+vi.mock("firebase/auth", () => firebaseAuth);
+vi.mock("@/infrastructure/firebase/client", () => ({
+  getClientAuth: () => ({}),
+}));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ replace: vi.fn(), refresh: vi.fn() }),
+}));
+
+import { ParentSignInForm } from "./parent-sign-in-form";
+
+const config = { apiKey: "k", projectId: "demo-x", authDomain: "d" };
+
+describe("ParentSignInForm", () => {
+  it("has labelled email and password fields", () => {
+    render(<ParentSignInForm config={config} />);
+
+    expect(screen.getByLabelText("Email")).toHaveAttribute("type", "email");
+    expect(screen.getByLabelText("Password")).toHaveAttribute(
+      "autocomplete",
+      "current-password",
+    );
+  });
+
+  it("switches to creating an account", async () => {
+    render(<ParentSignInForm config={config} />);
+
+    await userEvent.click(
+      screen.getByRole("button", { name: /create a parent account/i }),
+    );
+
+    expect(
+      screen.getByRole("heading", { name: "Create a parent account" }),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Password")).toHaveAttribute(
+      "autocomplete",
+      "new-password",
+    );
+  });
+
+  it("shows a friendly error when sign-in fails", async () => {
+    firebaseAuth.signInWithEmailAndPassword.mockRejectedValueOnce({
+      code: "auth/invalid-credential",
+    });
+    render(<ParentSignInForm config={config} />);
+
+    await userEvent.type(screen.getByLabelText("Email"), "a@example.test");
+    await userEvent.type(screen.getByLabelText("Password"), "wrong-password");
+    await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "That email and password don't match.",
+    );
+    expect(firebaseAuth.signOut).toHaveBeenCalled();
+  });
+
+  it("asks for an 8-character password when creating an account", async () => {
+    render(<ParentSignInForm config={config} />);
+    await userEvent.click(
+      screen.getByRole("button", { name: /create a parent account/i }),
+    );
+
+    await userEvent.type(screen.getByLabelText("Email"), "a@example.test");
+    await userEvent.type(screen.getByLabelText("Password"), "short");
+    await userEvent.click(
+      screen.getByRole("button", { name: "Create account" }),
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "at least 8 characters",
+    );
+    expect(firebaseAuth.createUserWithEmailAndPassword).not.toHaveBeenCalled();
+  });
+});

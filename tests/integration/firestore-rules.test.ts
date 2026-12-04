@@ -33,9 +33,22 @@ const otherParent = "parent-2";
 
 let env: RulesTestEnvironment;
 
-function as(uid: string | null): Firestore {
+type Role = "parent" | "student";
+
+const roleOf: Record<string, Role> = {
+  [student]: "student",
+  [otherStudent]: "student",
+  [parent]: "parent",
+  [otherParent]: "parent",
+};
+
+/** Client Firestore signed in as `uid`, with its role claim by default. */
+function as(
+  uid: string | null,
+  role: Role | null = uid ? (roleOf[uid] ?? null) : null,
+): Firestore {
   const context = uid
-    ? env.authenticatedContext(uid)
+    ? env.authenticatedContext(uid, role ? { role } : {})
     : env.unauthenticatedContext();
   return context.firestore() as unknown as Firestore;
 }
@@ -138,6 +151,34 @@ describe("Firestore rules: student profiles", () => {
       setDoc(doc(as("new-student"), "studentProfiles", "new-student"), {
         username: "new",
       }),
+    );
+  });
+});
+
+describe("Firestore rules: roles", () => {
+  it("requires the student role for a student's own profile", async () => {
+    await assertFails(
+      getDoc(doc(as(student, null), "studentProfiles", student)),
+    );
+    await assertFails(
+      getDoc(doc(as(student, "parent"), "studentProfiles", student)),
+    );
+  });
+
+  it("requires the parent role for linked access", async () => {
+    await assertFails(
+      getDoc(doc(as(parent, null), "studentProfiles", student)),
+    );
+    await assertFails(
+      getDoc(doc(as(parent, "student"), "studentProfiles", student)),
+    );
+    await assertFails(
+      getDocs(
+        query(
+          collection(as(parent, "student"), "parentStudentLinks"),
+          where("parentUid", "==", parent),
+        ),
+      ),
     );
   });
 });

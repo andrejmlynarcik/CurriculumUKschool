@@ -1,0 +1,59 @@
+import type {
+  AuthGateway,
+  Role,
+  SessionUser,
+  VerifiedIdToken,
+} from "./session";
+
+interface FakeAccount {
+  role?: Role;
+  signInProvider: string;
+  authTime: Date;
+  revoked?: boolean;
+}
+
+/**
+ * In-memory AuthGateway for unit tests. ID tokens are the account UID;
+ * session cookies are "session:<uid>".
+ */
+export class InMemoryAuthGateway implements AuthGateway {
+  readonly accounts = new Map<string, FakeAccount>();
+
+  addAccount(uid: string, account: FakeAccount) {
+    this.accounts.set(uid, account);
+  }
+
+  async verifyIdToken(idToken: string): Promise<VerifiedIdToken> {
+    const account = this.accounts.get(idToken);
+    if (!account || account.revoked) throw new Error("invalid token");
+    return {
+      uid: idToken,
+      role: account.role,
+      signInProvider: account.signInProvider,
+      authTime: account.authTime,
+    };
+  }
+
+  async setRole(uid: string, role: Role) {
+    const account = this.accounts.get(uid);
+    if (!account) throw new Error("no such user");
+    account.role = role;
+  }
+
+  async createSessionCookie(idToken: string) {
+    await this.verifyIdToken(idToken);
+    return `session:${idToken}`;
+  }
+
+  async verifySessionCookie(cookie: string): Promise<SessionUser | null> {
+    const uid = cookie.startsWith("session:") ? cookie.slice(8) : "";
+    const account = this.accounts.get(uid);
+    if (!account || account.revoked || !account.role) return null;
+    return { uid, role: account.role };
+  }
+
+  async revokeSessions(uid: string) {
+    const account = this.accounts.get(uid);
+    if (account) account.revoked = true;
+  }
+}
