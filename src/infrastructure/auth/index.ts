@@ -11,7 +11,12 @@ import {
 import { createFirestoreRateLimiter } from "@/infrastructure/rate-limit/firestore-rate-limiter";
 import type { PinHasher } from "@/modules/identity/pin";
 import type { RateLimiter } from "@/modules/identity/rate-limit";
-import type { AuthGateway, SessionUser } from "@/modules/identity/session";
+import {
+  parentAllowlist,
+  type AuthGateway,
+  type ParentSignUpPolicy,
+  type SessionUser,
+} from "@/modules/identity/session";
 
 import { getIdentityRepositories } from "@/infrastructure/repositories";
 
@@ -40,11 +45,20 @@ function rateLimitOptions() {
   };
 }
 
+/** Anyone may sign up only with the emulators (enforced by server-env). */
+export function getParentSignUpPolicy(): ParentSignUpPolicy {
+  const { parentSignUpAllowlist } = getServerEnv();
+  return parentSignUpAllowlist
+    ? parentAllowlist(parentSignUpAllowlist)
+    : { kind: "anyone" };
+}
+
 export function getSessionRoutes() {
   const { appEnv } = getServerEnv();
   return createSessionRoutes({
     ...rateLimitOptions(),
     gateway: getAuthGateway,
+    parentSignUp: getParentSignUpPolicy,
     secureCookies: appEnv !== "development" && appEnv !== "test",
   });
 }

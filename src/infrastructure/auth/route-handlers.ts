@@ -7,6 +7,7 @@ import {
   AuthError,
   registerParent,
   startSession,
+  type ParentSignUpPolicy,
   type AuthErrorCode,
   type AuthGateway,
   type SessionUser,
@@ -35,6 +36,7 @@ export interface RateLimitOptions {
 
 export interface SessionRouteOptions extends RateLimitOptions {
   gateway: () => AuthGateway | null;
+  parentSignUp: () => ParentSignUpPolicy;
   secureCookies: boolean;
   now?: () => Date;
 }
@@ -78,6 +80,7 @@ const statusFor: Record<AuthErrorCode, number> = {
   no_role: 403,
   role_conflict: 403,
   provider_not_allowed: 403,
+  not_invited: 403,
 };
 
 const studentStatusFor: Record<StudentAccountErrorCode, number> = {
@@ -226,7 +229,11 @@ export function createSessionRoutes(options: SessionRouteOptions) {
     registerParent: (request: NextRequest) =>
       guarded(request, options, true, async (gateway) => {
         await limitClient(request, options, rateLimits.parentRegistration);
-        const user = await registerParent(gateway, await readIdToken(request));
+        const user = await registerParent(
+          gateway,
+          await readIdToken(request),
+          options.parentSignUp(),
+        );
         return NextResponse.json({ user });
       }),
   };

@@ -4,6 +4,10 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { InMemoryAuthGateway } from "@/modules/identity/in-memory-auth-gateway";
 import { InMemoryRateLimiter, rateLimits } from "@/modules/identity/rate-limit";
+import {
+  parentAllowlist,
+  type ParentSignUpPolicy,
+} from "@/modules/identity/session";
 
 import {
   clientKey,
@@ -44,9 +48,11 @@ describe("session routes", () => {
   let gateway: InMemoryAuthGateway;
   let routes: ReturnType<typeof createSessionRoutes>;
   let limiter: InMemoryRateLimiter;
+  let signUpPolicy: ParentSignUpPolicy;
 
   beforeEach(() => {
     limiter = new InMemoryRateLimiter();
+    signUpPolicy = { kind: "anyone" };
     gateway = new InMemoryAuthGateway();
     gateway.addAccount("p1", {
       role: "parent",
@@ -55,6 +61,7 @@ describe("session routes", () => {
     });
     routes = createSessionRoutes({
       rateLimiter: () => limiter,
+      parentSignUp: () => signUpPolicy,
       gateway: () => gateway,
       secureCookies: true,
       now: () => now,
@@ -120,6 +127,7 @@ describe("session routes", () => {
   it("returns 503 when authentication is not configured", async () => {
     const unavailable = createSessionRoutes({
       rateLimiter: () => limiter,
+      parentSignUp: () => signUpPolicy,
       gateway: () => null,
       secureCookies: true,
     });
@@ -140,6 +148,24 @@ describe("session routes", () => {
 
     expect(response.status).toBe(200);
     expect(gateway.accounts.get("new")?.role).toBe("parent");
+  });
+
+  it("refuses parents whose email was not invited", async () => {
+    signUpPolicy = parentAllowlist(["invited@example.test"]);
+    gateway.addAccount("stranger", {
+      signInProvider: "password",
+      authTime: now,
+      email: "stranger@example.test",
+    });
+
+    const response = await routes.registerParent(
+      request("POST", "/api/v1/auth/parents", {
+        body: { idToken: "stranger" },
+      }),
+    );
+
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ error: "not_invited" });
   });
 
   it("limits parent registrations per client", async () => {

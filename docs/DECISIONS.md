@@ -388,3 +388,51 @@ Andrej Mlynarcik (product owner)
 
 Date:
 2026-12-04
+
+---
+
+### ADR-009: Sign-in Hardening Before Real Data
+
+Status:
+Approved
+
+Context:
+ADR-008 left per-client limits and a PIN pepper for task 15. Before a
+real Firebase project exists, anyone who finds the site could also
+create a parent account.
+
+Options:
+Open parent sign-up, email verification, or an invitation list;
+per-account limits only, or per-client limits as well; plain or
+peppered PIN hashes.
+
+Decision:
+
+- Parent accounts can only be created by email addresses listed in
+  the server-only `PARENT_SIGN_UP_ALLOWLIST`. Existing parents keep
+  their access if removed from it. Open sign-up is allowed only with
+  the local emulators.
+- Per-client limits on unauthenticated endpoints: 30 student sign-in
+  attempts per 15 minutes and 20 parent registrations per hour, keyed
+  by an HMAC of the IP address, in the server-only `rateLimits`
+  collection.
+- PIN hashes are peppered with the server-only `PIN_PEPPER`
+  (`scrypt-hmac`). Older unpeppered hashes still verify.
+- A real Firebase project cannot be configured without both secrets.
+
+Rationale:
+Keeps the app private to the family while it is being built, and makes
+both online PIN guessing and offline attacks on a leaked database much
+harder.
+
+Consequences:
+Email addresses are not verified yet, so someone who knows an invited
+address could register it first. Email verification should be added
+before the list grows beyond the family. Losing or changing
+`PIN_PEPPER` makes every PIN unusable; parents would need to reset them.
+
+Approval:
+Andrej Mlynarcik (product owner)
+
+Date:
+2026-12-04

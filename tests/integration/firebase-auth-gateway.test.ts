@@ -9,6 +9,7 @@ import {
 import { createFirestoreIdentityRepositories } from "@/infrastructure/repositories/firestore-identity";
 import {
   AuthError,
+  parentAllowlist,
   registerParent,
   startSession,
   type AuthGateway,
@@ -48,6 +49,7 @@ const signIn = (email: string) =>
     password: "correct-horse-42",
   });
 
+const anyone = { kind: "anyone" } as const;
 const unique = () => `parent-${crypto.randomUUID()}@example.test`;
 
 describe("Firebase auth gateway", () => {
@@ -66,7 +68,7 @@ describe("Firebase auth gateway", () => {
     await expect(startSession(gateway, idToken)).rejects.toMatchObject({
       code: "no_role",
     });
-    await registerParent(gateway, idToken);
+    await registerParent(gateway, idToken, anyone);
 
     // The role appears in tokens issued after it was set.
     const fresh = await signIn(email);
@@ -79,6 +81,20 @@ describe("Firebase auth gateway", () => {
     });
   });
 
+  it("checks the verified email against the sign-up allowlist", async () => {
+    const invitedEmail = unique();
+    const invited = parentAllowlist([invitedEmail.toUpperCase()]);
+    const stranger = await signUp(unique());
+    const guest = await signUp(invitedEmail);
+
+    await expect(
+      registerParent(gateway, stranger.idToken, invited),
+    ).rejects.toMatchObject({ code: "not_invited" });
+    await expect(
+      registerParent(gateway, guest.idToken, invited),
+    ).resolves.toEqual({ uid: guest.localId, role: "parent" });
+  });
+
   it("refuses to make a custom-token (student) account a parent", async () => {
     const uid = `student-${crypto.randomUUID()}`;
     const customToken = await getAdminAuth().createCustomToken(uid);
@@ -86,7 +102,7 @@ describe("Firebase auth gateway", () => {
       token: customToken,
     });
 
-    const attempt = registerParent(gateway, idToken);
+    const attempt = registerParent(gateway, idToken, anyone);
 
     await expect(attempt).rejects.toBeInstanceOf(AuthError);
     await expect(attempt).rejects.toMatchObject({
@@ -103,7 +119,7 @@ describe("Firebase auth gateway", () => {
   it("signs out everywhere: revoked session cookies stop working", async () => {
     const email = unique();
     const { idToken, localId } = await signUp(email);
-    await registerParent(gateway, idToken);
+    await registerParent(gateway, idToken, anyone);
     const { cookie } = await startSession(
       gateway,
       (await signIn(email)).idToken,
@@ -145,7 +161,9 @@ describe("Firebase auth gateway", () => {
     expect(account.email).toBeUndefined();
     expect(account.displayName).toBeUndefined();
     // And a student can never become a parent.
-    await expect(registerParent(gateway, idToken)).rejects.toMatchObject({
+    await expect(
+      registerParent(gateway, idToken, anyone),
+    ).rejects.toMatchObject({
       code: "role_conflict",
     });
   });
