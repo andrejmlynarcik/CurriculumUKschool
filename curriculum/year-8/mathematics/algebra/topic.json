@@ -1,0 +1,62 @@
+{
+  "kind": "topic",
+  "id": "algebra",
+  "subjectId": "mathematics",
+  "name": "Algebra: Solving Linear Equations",
+  "order": 1,
+  "objectives": [
+    {
+      "id": "ALG-001",
+      "statement": "Understand variables and expressions: use letters to represent unknown numbers, write expressions from words and substitute values.",
+      "masteryCriteria": "Writes an expression from a description and evaluates expressions by substitution, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ALG-002",
+      "statement": "Simplify algebraic expressions by collecting like terms.",
+      "prerequisiteIds": ["ALG-001"],
+      "masteryCriteria": "Collects like terms in expressions with up to two variables, including subtraction, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ALG-003",
+      "statement": "Solve one-step linear equations using inverse operations.",
+      "prerequisiteIds": ["ALG-001"],
+      "masteryCriteria": "Solves one-step equations involving each of the four operations and checks the answer by substitution.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ALG-004",
+      "statement": "Solve two-step linear equations using inverse operations in the correct order.",
+      "prerequisiteIds": ["ALG-003"],
+      "masteryCriteria": "Solves two-step equations of the forms ax + b = c and x/a + b = c independently.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ALG-005",
+      "statement": "Solve linear equations involving negative numbers in coefficients, constants or solutions.",
+      "prerequisiteIds": ["ALG-004"],
+      "masteryCriteria": "Solves one- and two-step equations with negative values and negative solutions independently.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ALG-006",
+      "statement": "Form and solve linear equations from word problems and interpret the solution in context.",
+      "prerequisiteIds": ["ALG-001", "ALG-004"],
+      "masteryCriteria": "Forms a correct equation from a described situation, solves it and states the answer with units.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

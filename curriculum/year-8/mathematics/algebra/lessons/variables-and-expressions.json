@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ALG-001-L01",
+  "title": "Letters, variables and expressions",
+  "objectiveIds": ["ALG-001"],
+  "contentFile": "variables-and-expressions.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
