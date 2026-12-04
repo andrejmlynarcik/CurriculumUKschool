@@ -15,7 +15,8 @@
     "test:watch": "vitest",
     "curriculum:validate": "vitest run tests/curriculum",
     "emulators": "firebase emulators:start --project demo-year8-learning",
-    "test:emulators": "firebase emulators:exec --only auth,firestore --project demo-year8-learning \"vitest run --config vitest.integration.config.mts\""
+    "test:emulators": "firebase emulators:exec --only auth,firestore --project demo-year8-learning \"vitest run --config vitest.integration.config.mts\"",
+    "test:e2e": "firebase emulators:exec --only auth,firestore --project demo-year8-learning \"playwright test\""
   },
   "dependencies": {
     "firebase": "^12.19.0",
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^5.0.2",
+    "@playwright/test": "1.63.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",

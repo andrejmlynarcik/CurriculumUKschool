@@ -47,3 +47,8 @@ firebase-debug.log
 firestore-debug.log
 ui-debug.log
 firebase-export-*/
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/

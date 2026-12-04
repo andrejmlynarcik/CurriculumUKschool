@@ -10,7 +10,7 @@ Current milestone: **M1 – Project Foundation**. See `docs/DEVELOPMENT_PLAN.md`
 
 - Node.js 22 (see `.nvmrc`)
 - npm (ships with Node.js)
-- Java 21+ for the Firebase Emulators (only for `npm run emulators` and `npm run test:emulators`)
+- Java 21+ for the Firebase Emulators (only for `npm run emulators`, `npm run test:emulators` and `npm run test:e2e`)
 
 ## Getting started
 
@@ -25,19 +25,20 @@ Configuration is validated at build and start-up. See
 
 ## Scripts
 
-| Command                       | What it does                                                   |
-| ----------------------------- | -------------------------------------------------------------- |
-| `npm run dev`                 | Start the development server                                   |
-| `npm run build`               | Production build                                               |
-| `npm run typecheck`           | Generate route types and run `tsc --noEmit`                    |
-| `npm run lint`                | ESLint, including architecture boundary rules                  |
-| `npm run format:check`        | Check formatting with Prettier                                 |
-| `npm run test`                | Run unit and component tests once (Vitest)                     |
-| `npm run test:watch`          | Run tests in watch mode                                        |
-| `npm run curriculum:validate` | Validate curriculum content only                               |
-| `npm run emulators`           | Start local Firebase Emulators (Auth, Firestore)               |
-| `npm run test:emulators`      | Run integration and security rules tests against the emulators |
-| `npm run check`               | Typecheck, lint, format check and tests                        |
+| Command                       | What it does                                                           |
+| ----------------------------- | ---------------------------------------------------------------------- |
+| `npm run dev`                 | Start the development server                                           |
+| `npm run build`               | Production build                                                       |
+| `npm run typecheck`           | Generate route types and run `tsc --noEmit`                            |
+| `npm run lint`                | ESLint, including architecture boundary rules                          |
+| `npm run format:check`        | Check formatting with Prettier                                         |
+| `npm run test`                | Run unit and component tests once (Vitest)                             |
+| `npm run test:watch`          | Run tests in watch mode                                                |
+| `npm run curriculum:validate` | Validate curriculum content only                                       |
+| `npm run emulators`           | Start local Firebase Emulators (Auth, Firestore)                       |
+| `npm run test:emulators`      | Run integration and security rules tests against the emulators         |
+| `npm run test:e2e`            | Build the app and run browser tests (Playwright) against the emulators |
+| `npm run check`               | Typecheck, lint, format check and tests                                |
 
 ## Project layout
 
