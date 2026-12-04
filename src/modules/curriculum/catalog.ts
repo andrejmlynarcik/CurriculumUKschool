@@ -3,6 +3,7 @@ import {
   verifiedStatuses,
   type ContentStatus,
   type Lesson,
+  type Question,
   type Subject,
   type Topic,
 } from "./schema";
@@ -42,6 +43,14 @@ export interface CurriculumCatalog {
   getTopic(subjectId: string, topicId: string): Promise<CatalogTopic | null>;
   /** A catalogued lesson's body, or null when the lesson is not listed. */
   getLessonBody(lessonId: string): Promise<readonly LessonBlock[] | null>;
+  /**
+   * Practice questions for a catalogued lesson's objectives, in teaching
+   * order; empty when the lesson is not listed. Includes answers: for
+   * server-side use only.
+   */
+  getLessonQuestions(lessonId: string): Promise<readonly Question[]>;
+  /** A question that belongs to a catalogued lesson, or null. */
+  getQuestion(questionId: string): Promise<Question | null>;
 }
 
 export interface CatalogOptions {
@@ -116,6 +125,27 @@ export function buildCatalog(
     .filter((subject) => subject.topics.length > 0);
 }
 
+const difficultyOrder: Record<Question["difficulty"], number> = {
+  core: 0,
+  apply: 1,
+  challenge: 2,
+};
+
+/**
+ * The questions students may practise: never retired ones, and in
+ * production only reviewed ones (the same rule as lessons).
+ */
+export function listQuestions(
+  questions: readonly Question[],
+  { includeUnreviewed }: CatalogOptions,
+): Question[] {
+  return questions.filter(
+    (question) =>
+      question.status !== "retired" &&
+      (includeUnreviewed || isVerified(question.status)),
+  );
+}
+
 /**
  * A catalog over already-built subjects, e.g. for tests. A body is only
  * served for a lesson the catalog lists, so unreviewed lessons left out
@@ -124,13 +154,35 @@ export function buildCatalog(
 export function staticCatalog(
   subjects: readonly CatalogSubject[],
   bodies: ReadonlyMap<string, readonly LessonBlock[]> = new Map(),
+  questions: readonly Question[] = [],
 ): CurriculumCatalog {
-  const listed = new Set(
+  const lessons = new Map(
     subjects.flatMap((subject) =>
-      subject.topics.flatMap((topic) => topic.lessons.map((l) => l.id)),
+      subject.topics.flatMap((topic) => topic.lessons.map((l) => [l.id, l])),
+    ),
+  );
+  const listed = new Set(lessons.keys());
+  const questionsFor = (lesson: CatalogLesson) =>
+    questions
+      .filter((question) => lesson.objectiveIds.includes(question.objectiveId))
+      .sort(
+        (a, b) =>
+          lesson.objectiveIds.indexOf(a.objectiveId) -
+            lesson.objectiveIds.indexOf(b.objectiveId) ||
+          difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty] ||
+          a.id.localeCompare(b.id),
+      );
+  const practised = new Map(
+    [...lessons.values()].flatMap((lesson) =>
+      questionsFor(lesson).map((question) => [question.id, question]),
     ),
   );
   return {
+    getLessonQuestions: async (lessonId) => {
+      const lesson = lessons.get(lessonId);
+      return lesson ? questionsFor(lesson) : [];
+    },
+    getQuestion: async (questionId) => practised.get(questionId) ?? null,
     getLessonBody: async (lessonId) =>
       listed.has(lessonId) ? (bodies.get(lessonId) ?? null) : null,
     listSubjects: async () => subjects,

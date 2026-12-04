@@ -5,6 +5,7 @@ import path from "node:path";
 import { getServerEnv } from "@/infrastructure/config/server-env";
 import {
   buildCatalog,
+  listQuestions,
   staticCatalog,
   type CurriculumCatalog,
 } from "@/modules/curriculum/catalog";
@@ -38,9 +39,10 @@ export function getCurriculumCatalog(): CurriculumCatalog {
       `Curriculum content is invalid:\n${formatCurriculumErrors(report.errors)}`,
     );
   }
-  const subjects = buildCatalog(report.content, {
+  const options = {
     includeUnreviewed: getServerEnv().appEnv !== "production",
-  });
+  };
+  const subjects = buildCatalog(report.content, options);
   const bodies = new Map<string, readonly LessonBlock[]>();
   const problems: string[] = [];
   for (const topic of subjects.flatMap((subject) => subject.topics)) {
@@ -56,6 +58,10 @@ export function getCurriculumCatalog(): CurriculumCatalog {
   if (problems.length > 0) {
     throw new Error(`Lesson content is invalid:\n${problems.join("\n")}`);
   }
-  catalog = staticCatalog(subjects, bodies);
+  catalog = staticCatalog(
+    subjects,
+    bodies,
+    listQuestions(report.content.questions, options),
+  );
   return catalog;
 }

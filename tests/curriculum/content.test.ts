@@ -8,6 +8,7 @@ import {
   curriculumFileExists,
   readCurriculumFiles,
 } from "@/infrastructure/curriculum/file-source";
+import { describeAnswer, markAnswer } from "@/modules/assessment/marking";
 import { buildCatalog } from "@/modules/curriculum/catalog";
 import { parseLessonMarkdown } from "@/modules/curriculum/lesson-markdown";
 import {
@@ -57,5 +58,22 @@ describe("curriculum content", () => {
 
     expect(files).toHaveLength(report.counts.lessons);
     expect(issues).toEqual([]);
+  });
+
+  it("marks each question's own answer as correct, typed as shown", () => {
+    const report = validateCurriculum(readCurriculumFiles(root), {
+      fileExists: curriculumFileExists(root),
+    });
+    const wrong = report.content.questions
+      .filter(({ answer }) => answer.type !== "multiple_choice")
+      .filter(
+        ({ answer }) =>
+          markAnswer(answer, { type: "text", text: describeAnswer(answer) })
+            .status !== "correct",
+      )
+      .map((question) => question.id);
+
+    expect(report.content.questions.length).toBe(report.counts.questions);
+    expect(wrong).toEqual([]);
   });
 });

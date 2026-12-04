@@ -30,7 +30,12 @@ async function Lesson({ params }: { params: Params }) {
   ]);
   const index = topic?.lessons.findIndex((l) => l.id === lessonId) ?? -1;
   const lesson = topic?.lessons[index];
-  const body = lesson ? await catalog.getLessonBody(lesson.id) : null;
+  const [body, questions] = lesson
+    ? await Promise.all([
+        catalog.getLessonBody(lesson.id),
+        catalog.getLessonQuestions(lesson.id),
+      ])
+    : [null, []];
   if (!subject || !topic || !lesson || !body) notFound();
 
   const topicHref = `/student/learn/${subject.id}/${topic.id}`;
@@ -77,6 +82,27 @@ async function Lesson({ params }: { params: Params }) {
         </section>
         <LessonBody blocks={body} />
       </article>
+      {questions.length > 0 ? (
+        <section
+          aria-labelledby="practise"
+          className="flex flex-col items-start gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-4"
+        >
+          <h2 id="practise" className="text-xl font-semibold">
+            Ready to practise?
+          </h2>
+          <p>
+            {questions.length}{" "}
+            {questions.length === 1 ? "question" : "questions"} on this lesson,
+            with hints if you need them.
+          </p>
+          <Link
+            href={`${topicHref}/${lesson.id}/practice`}
+            className="inline-flex min-h-11 items-center rounded-lg bg-emerald-700 px-4 font-semibold text-white"
+          >
+            Practise this lesson
+          </Link>
+        </section>
+      ) : null}
       <nav
         aria-label="Lessons in this topic"
         className="flex flex-wrap justify-between gap-3 border-t border-slate-300 pt-4"

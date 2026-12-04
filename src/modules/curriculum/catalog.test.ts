@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { buildCatalog, staticCatalog } from "./catalog";
-import type { Lesson, Subject, Topic } from "./schema";
+import { buildCatalog, listQuestions, staticCatalog } from "./catalog";
+import type { Lesson, Question, Subject, Topic } from "./schema";
 
 const subject = (id: string, name: string): Subject => ({
   kind: "subject",
@@ -146,5 +146,70 @@ describe("lesson details", () => {
     expect(await reviewedOnly.getLessonBody("ALG-001-L01")).toBeNull();
     expect(await reviewedOnly.getLessonBody("ALG-002-L01")).toBe(body);
     expect(await withDrafts.getLessonBody("ALG-009-L01")).toBeNull();
+  });
+});
+
+describe("practice questions", () => {
+  const question = (
+    id: string,
+    difficulty: Question["difficulty"],
+    status: Question["status"] = "draft",
+  ): Question => ({
+    id,
+    objectiveId: id.slice(0, 7),
+    difficulty,
+    prompt: "Solve x + 1 = 2.",
+    answer: { type: "equation_solution", variable: "x", value: 1 },
+    explanation: "Subtract 1 from both sides.",
+    hints: [],
+    misconceptions: [],
+    version: 1,
+    status,
+    origin: "human",
+    ...(status === "approved" || status === "published"
+      ? { review: { reviewedBy: "Reviewer", reviewedOn: "2026-12-04" } }
+      : {}),
+  });
+  const questions = [
+    question("ALG-001-Q002", "challenge"),
+    question("ALG-001-Q001", "apply"),
+    question("ALG-001-Q003", "core"),
+    question("ALG-001-Q004", "core", "retired"),
+    question("ALG-002-Q001", "core", "approved"),
+    question("BIO-001-Q001", "core"),
+  ];
+
+  it("lists a lesson's questions from core to challenge", async () => {
+    const catalog = staticCatalog(
+      buildCatalog(content, { includeUnreviewed: true }),
+      new Map(),
+      listQuestions(questions, { includeUnreviewed: true }),
+    );
+
+    expect(
+      (await catalog.getLessonQuestions("ALG-001-L01")).map((q) => q.id),
+    ).toEqual(["ALG-001-Q003", "ALG-001-Q001", "ALG-001-Q002"]);
+    expect(await catalog.getLessonQuestions("ALG-009-L01")).toEqual([]);
+    expect((await catalog.getQuestion("ALG-001-Q001"))?.id).toBe(
+      "ALG-001-Q001",
+    );
+    expect(await catalog.getQuestion("ALG-001-Q004")).toBeNull();
+  });
+
+  it("serves only reviewed questions of listed lessons when drafts are hidden", async () => {
+    const options = { includeUnreviewed: false };
+    const catalog = staticCatalog(
+      buildCatalog(content, options),
+      new Map(),
+      listQuestions(questions, options),
+    );
+
+    expect(await catalog.getLessonQuestions("ALG-001-L01")).toEqual([]);
+    expect(await catalog.getQuestion("ALG-001-Q001")).toBeNull();
+    // The biology lesson is in review, so its question is unreachable.
+    expect(await catalog.getQuestion("BIO-001-Q001")).toBeNull();
+    expect((await catalog.getQuestion("ALG-002-Q001"))?.id).toBe(
+      "ALG-002-Q001",
+    );
   });
 });
