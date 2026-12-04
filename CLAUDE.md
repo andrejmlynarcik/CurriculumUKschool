@@ -47,6 +47,7 @@ Before implementing a task, read the relevant sections of:
 - docs/CURRICULUM_STRATEGY.md
 - docs/ENVIRONMENTS.md
 - docs/CURRICULUM_FORMAT.md
+- docs/DATA_MODEL.md
 
 Do not assume that undocumented features are approved.
 
