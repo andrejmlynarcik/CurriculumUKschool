@@ -5,12 +5,14 @@ import { createInMemoryIdentityRepositories } from "./in-memory-repositories";
 import {
   AuthError,
   canAccessStudent,
+  parentAllowlist,
   registerParent,
   startSession,
   toSessionUser,
 } from "./session";
 
 const now = new Date("2026-12-04T12:00:00Z");
+const anyone = { kind: "anyone" } as const;
 const minutesAgo = (m: number) => new Date(now.getTime() - m * 60_000);
 
 async function expectAuthError(promise: Promise<unknown>, code: string) {
@@ -27,7 +29,7 @@ describe("registerParent", () => {
   it("gives a new email/password account the parent role", async () => {
     gateway.addAccount("p1", { signInProvider: "password", authTime: now });
 
-    expect(await registerParent(gateway, "p1")).toEqual({
+    expect(await registerParent(gateway, "p1", anyone)).toEqual({
       uid: "p1",
       role: "parent",
     });
@@ -41,7 +43,7 @@ describe("registerParent", () => {
       authTime: now,
     });
 
-    await expect(registerParent(gateway, "p1")).resolves.toMatchObject({
+    await expect(registerParent(gateway, "p1", anyone)).resolves.toMatchObject({
       role: "parent",
     });
   });
@@ -53,16 +55,22 @@ describe("registerParent", () => {
       authTime: now,
     });
 
-    await expectAuthError(registerParent(gateway, "s1"), "role_conflict");
+    await expectAuthError(
+      registerParent(gateway, "s1", anyone),
+      "role_conflict",
+    );
   });
 
   it("refuses accounts from other sign-in methods", async () => {
     gateway.addAccount("x", { signInProvider: "custom", authTime: now });
     gateway.addAccount("anon", { signInProvider: "anonymous", authTime: now });
 
-    await expectAuthError(registerParent(gateway, "x"), "provider_not_allowed");
     await expectAuthError(
-      registerParent(gateway, "anon"),
+      registerParent(gateway, "x", anyone),
+      "provider_not_allowed",
+    );
+    await expectAuthError(
+      registerParent(gateway, "anon", anyone),
       "provider_not_allowed",
     );
     expect(gateway.accounts.get("x")?.role).toBeUndefined();
@@ -71,9 +79,66 @@ describe("registerParent", () => {
   it.each([undefined, "", 42, "unknown-token"])(
     "rejects invalid token %j",
     async (token) => {
-      await expectAuthError(registerParent(gateway, token), "invalid_token");
+      await expectAuthError(
+        registerParent(gateway, token, anyone),
+        "invalid_token",
+      );
     },
   );
+});
+
+describe("registerParent with an allowlist", () => {
+  const invited = parentAllowlist([" Parent@Example.test "]);
+  let gateway: InMemoryAuthGateway;
+  beforeEach(() => {
+    gateway = new InMemoryAuthGateway();
+  });
+
+  it("accepts an invited email in any letter case", async () => {
+    gateway.addAccount("p1", {
+      signInProvider: "password",
+      authTime: now,
+      email: "PARENT@example.TEST",
+    });
+
+    await expect(registerParent(gateway, "p1", invited)).resolves.toEqual({
+      uid: "p1",
+      role: "parent",
+    });
+  });
+
+  it("refuses emails that were not invited, and accounts with none", async () => {
+    gateway.addAccount("p2", {
+      signInProvider: "password",
+      authTime: now,
+      email: "someone@example.test",
+    });
+    gateway.addAccount("p3", { signInProvider: "password", authTime: now });
+
+    await expectAuthError(
+      registerParent(gateway, "p2", invited),
+      "not_invited",
+    );
+    await expectAuthError(
+      registerParent(gateway, "p3", invited),
+      "not_invited",
+    );
+    expect(gateway.accounts.get("p2")?.role).toBeUndefined();
+  });
+
+  it("still lets existing parents through", async () => {
+    gateway.addAccount("p4", {
+      role: "parent",
+      signInProvider: "password",
+      authTime: now,
+      email: "removed@example.test",
+    });
+
+    await expect(registerParent(gateway, "p4", invited)).resolves.toEqual({
+      uid: "p4",
+      role: "parent",
+    });
+  });
 });
 
 describe("startSession", () => {

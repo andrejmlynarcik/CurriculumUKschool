@@ -16,15 +16,24 @@ export interface PublicFirebaseConfig {
   firestoreEmulatorHost?: string;
 }
 
-/** Null until a real Firebase project is configured (M1 task 15). */
+/** Null when no Firebase backend is configured. */
 export function getPublicFirebaseConfig(): PublicFirebaseConfig | null {
   const env = getServerEnv();
-  if (!env.firebaseUseEmulators || !env.firebaseProjectId) return null;
+  if (env.firebaseUseEmulators && env.firebaseProjectId) {
+    return {
+      apiKey: "demo-api-key",
+      projectId: env.firebaseProjectId,
+      authDomain: `${env.firebaseProjectId}.firebaseapp.com`,
+      authEmulatorUrl: "http://127.0.0.1:9099",
+      firestoreEmulatorHost: "127.0.0.1:8080",
+    };
+  }
+  const project = env.firebaseProject;
+  if (!project) return null;
+  // Only identifiers: never the service account.
   return {
-    apiKey: "demo-api-key",
-    projectId: env.firebaseProjectId,
-    authDomain: `${env.firebaseProjectId}.firebaseapp.com`,
-    authEmulatorUrl: "http://127.0.0.1:9099",
-    firestoreEmulatorHost: "127.0.0.1:8080",
+    apiKey: project.webApiKey,
+    projectId: project.projectId,
+    authDomain: project.authDomain,
   };
 }

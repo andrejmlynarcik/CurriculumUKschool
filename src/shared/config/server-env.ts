@@ -55,6 +55,31 @@ export const serverEnvSchema = z.object({
       "must be a valid Firebase project ID",
     )
     .optional(),
+  /** Firebase web API key: an identifier, not a secret. */
+  FIREBASE_WEB_API_KEY: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{20,100}$/, "must be a Firebase web API key")
+    .optional(),
+  FIREBASE_AUTH_DOMAIN: z
+    .string()
+    .regex(/^[a-z0-9.-]+$/, "must be a host name, such as x.firebaseapp.com")
+    .optional(),
+  /** Service account key JSON, raw or base64-encoded. Secret. */
+  FIREBASE_SERVICE_ACCOUNT_KEY: z.string().min(1).optional(),
+  PARENT_SIGN_UP_ALLOWLIST: z
+    .string()
+    .transform((value) =>
+      value
+        .split(",")
+        .map((email) => email.trim().toLowerCase())
+        .filter(Boolean),
+    )
+    .pipe(
+      z
+        .array(z.email({ error: "must list valid email addresses" }))
+        .min(1, "must list at least one email address"),
+    )
+    .optional(),
   PIN_PEPPER: z
     .string()
     .min(32, "must be at least 32 characters (use a random secret)")
@@ -71,6 +96,41 @@ export interface ServerEnv {
   firebaseProjectId: string | undefined;
   /** Secret mixed into PIN hashes. Never log or expose it. */
   pinPepper: string | undefined;
+  /**
+   * Emails that may create parent accounts. Undefined means anyone,
+   * which is only allowed with the emulators.
+   */
+  parentSignUpAllowlist: readonly string[] | undefined;
+  /** Set only when a real (non-production) Firebase project is configured. */
+  firebaseProject: FirebaseProjectConfig | undefined;
+}
+
+export interface FirebaseProjectConfig {
+  projectId: string;
+  webApiKey: string;
+  authDomain: string;
+  /** Secret: server-only. */
+  serviceAccount: { clientEmail: string; privateKey: string };
+}
+
+const serviceAccountSchema = z.object({
+  type: z.literal("service_account"),
+  project_id: z.string(),
+  client_email: z.email(),
+  private_key: z.string().startsWith("-----BEGIN PRIVATE KEY-----"),
+});
+
+/** Reads a service account key given as JSON or base64-encoded JSON. */
+function parseServiceAccount(value: string) {
+  const json = value.trim().startsWith("{")
+    ? value
+    : Buffer.from(value, "base64").toString("utf8");
+  try {
+    const parsed = serviceAccountSchema.safeParse(JSON.parse(json));
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Emulator project: the "demo-" prefix guarantees no real project is used. */
@@ -118,7 +178,8 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
   if (!result.success) {
     throw new EnvValidationError(
       result.error.issues.map((issue) => ({
-        variable: issue.path.join(".") || "(root)",
+        // The variable name only: never an index into its (secret) value.
+        variable: String(issue.path[0] ?? "(root)"),
         problem: issue.message,
       })),
     );
@@ -159,16 +220,65 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
     });
   }
 
-  // A real Firebase project stores real PIN hashes: they must be peppered.
-  if (
-    !parsed.FIREBASE_USE_EMULATORS &&
-    parsed.FIREBASE_PROJECT_ID &&
-    !parsed.PIN_PEPPER
-  ) {
-    issues.push({
-      variable: "PIN_PEPPER",
-      problem: "is required when FIREBASE_PROJECT_ID names a real project",
-    });
+  const realProjectId = parsed.FIREBASE_USE_EMULATORS
+    ? undefined
+    : parsed.FIREBASE_PROJECT_ID;
+  let firebaseProject: FirebaseProjectConfig | undefined;
+
+  if (realProjectId) {
+    const required = (variable: string, present: unknown) => {
+      if (!present) {
+        issues.push({
+          variable,
+          problem: "is required when FIREBASE_PROJECT_ID names a real project",
+        });
+      }
+    };
+    // Real PIN hashes must be peppered (ADR-009).
+    required("PIN_PEPPER", parsed.PIN_PEPPER);
+    required("PARENT_SIGN_UP_ALLOWLIST", parsed.PARENT_SIGN_UP_ALLOWLIST);
+    required("FIREBASE_WEB_API_KEY", parsed.FIREBASE_WEB_API_KEY);
+    required(
+      "FIREBASE_SERVICE_ACCOUNT_KEY",
+      parsed.FIREBASE_SERVICE_ACCOUNT_KEY,
+    );
+
+    // Automated tests never touch a real project; production Firebase
+    // is not approved yet (CLAUDE.md: production deploys need approval).
+    if (appEnv === "test" || appEnv === "production") {
+      issues.push({
+        variable: "FIREBASE_PROJECT_ID",
+        problem: `a real Firebase project is not allowed in ${appEnv}`,
+      });
+    }
+
+    const account = parsed.FIREBASE_SERVICE_ACCOUNT_KEY
+      ? parseServiceAccount(parsed.FIREBASE_SERVICE_ACCOUNT_KEY)
+      : null;
+    if (parsed.FIREBASE_SERVICE_ACCOUNT_KEY && !account) {
+      issues.push({
+        variable: "FIREBASE_SERVICE_ACCOUNT_KEY",
+        problem: "must be a service account key (JSON or base64 JSON)",
+      });
+    } else if (account && account.project_id !== realProjectId) {
+      issues.push({
+        variable: "FIREBASE_SERVICE_ACCOUNT_KEY",
+        problem: "belongs to a different project than FIREBASE_PROJECT_ID",
+      });
+    }
+
+    if (account && parsed.FIREBASE_WEB_API_KEY) {
+      firebaseProject = {
+        projectId: realProjectId,
+        webApiKey: parsed.FIREBASE_WEB_API_KEY,
+        authDomain:
+          parsed.FIREBASE_AUTH_DOMAIN ?? `${realProjectId}.firebaseapp.com`,
+        serviceAccount: {
+          clientEmail: account.client_email,
+          privateKey: account.private_key,
+        },
+      };
+    }
   }
 
   if (issues.length > 0) {
@@ -183,5 +293,7 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
       ? (parsed.FIREBASE_PROJECT_ID ?? emulatorProjectId)
       : parsed.FIREBASE_PROJECT_ID,
     pinPepper: parsed.PIN_PEPPER,
+    parentSignUpAllowlist: parsed.PARENT_SIGN_UP_ALLOWLIST,
+    firebaseProject,
   };
 }

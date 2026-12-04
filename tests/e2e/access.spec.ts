@@ -1,9 +1,9 @@
-import { expect, test } from "@playwright/test";
-
 import {
   addStudent,
+  expect,
   newParentPage,
   signInStudent,
+  test,
   uniqueUsername,
 } from "./helpers";
 

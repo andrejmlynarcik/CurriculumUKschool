@@ -5,12 +5,12 @@ Status: M1-04 baseline
 
 ## 1. Environments
 
-| Environment | Runs on                        | Firebase                                  | Data                     |
-| ----------- | ------------------------------ | ----------------------------------------- | ------------------------ |
-| development | Local `npm run dev`            | Firebase Emulators (from M1 task 9)       | Local test data only     |
-| test        | Vitest and CI                  | None or emulators                         | Generated test data only |
-| preview     | Vercel Preview (pull requests) | Separate non-production project (task 15) | Test data only           |
-| production  | Vercel Production (`main`)     | Production project, `europe-west2`        | Real student data        |
+| Environment | Runs on                        | Firebase                            | Data                     |
+| ----------- | ------------------------------ | ----------------------------------- | ------------------------ |
+| development | Local `npm run dev`            | Firebase Emulators (from M1 task 9) | Local test data only     |
+| test        | Vitest and CI                  | None or emulators                   | Generated test data only |
+| preview     | Vercel Preview (pull requests) | Separate test project (section 7)   | Test data only           |
+| production  | Vercel Production (`main`)     | Production project, `europe-west2`  | Real student data        |
 
 Production student data must never be copied into development,
 test or preview environments.
@@ -27,16 +27,20 @@ being configured as production.
 
 ## 3. Variables
 
-| Variable                 | Required            | Default       | Values                                 | Notes                                                                        |
-| ------------------------ | ------------------- | ------------- | -------------------------------------- | ---------------------------------------------------------------------------- |
-| `APP_ENV`                | No                  | See section 2 | development, test, preview, production | Leave unset on Vercel                                                        |
-| `LOG_LEVEL`              | No                  | `info`        | debug, info, warn, error               |                                                                              |
-| `FIREBASE_USE_EMULATORS` | No                  | `false`       | true, false                            | Refused when production                                                      |
-| `FIREBASE_PROJECT_ID`    | No                  | See notes     | Firebase project ID                    | `demo-year8-learning` with emulators; must start with `demo-` then           |
-| `VERCEL_ENV`             | No                  | (Vercel)      | development, preview, production       | Set by Vercel; do not set manually                                           |
-| `PIN_PEPPER`             | With a real project | None          | Random secret, 32+ characters          | Secret. Mixed into PIN hashes and rate-limit keys; different per environment |
+| Variable                       | Required            | Default                       | Values                                   | Notes                                                                        |
+| ------------------------------ | ------------------- | ----------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
+| `APP_ENV`                      | No                  | See section 2                 | development, test, preview, production   | Leave unset on Vercel                                                        |
+| `LOG_LEVEL`                    | No                  | `info`                        | debug, info, warn, error                 |                                                                              |
+| `FIREBASE_USE_EMULATORS`       | No                  | `false`                       | true, false                              | Refused when production                                                      |
+| `FIREBASE_PROJECT_ID`          | No                  | See notes                     | Firebase project ID                      | `demo-year8-learning` with emulators; must start with `demo-` then           |
+| `VERCEL_ENV`                   | No                  | (Vercel)                      | development, preview, production         | Set by Vercel; do not set manually                                           |
+| `FIREBASE_WEB_API_KEY`         | With a real project | None                          | Firebase web API key                     | An identifier, not a secret (section 7)                                      |
+| `FIREBASE_AUTH_DOMAIN`         | No                  | `{projectId}.firebaseapp.com` | Host name                                |                                                                              |
+| `FIREBASE_SERVICE_ACCOUNT_KEY` | With a real project | None                          | Service account key, JSON or base64 JSON | Secret. Must belong to `FIREBASE_PROJECT_ID`                                 |
+| `PIN_PEPPER`                   | With a real project | None                          | Random secret, 32+ characters            | Secret. Mixed into PIN hashes and rate-limit keys; different per environment |
+| `PARENT_SIGN_UP_ALLOWLIST`     | With a real project | None (anyone, emulators only) | Comma-separated email addresses          | Who may create a parent account (ADR-009)                                    |
 
-Real Firebase project settings and credentials are added in M1 task 15.
+Settings for the test Firebase project are described in section 7.
 Each new variable must be added to the schema, `.env.example`
 and this table in the same change.
 
@@ -100,8 +104,60 @@ http://localhost:3000/parent/sign-in: create an account with any email
 address (the Auth emulator sends no email), add a student in the parent
 area, then sign in as that student at http://localhost:3000/student/sign-in. Without the emulators, the
 sign-in page shows that sign-in is not available, which is what Vercel
-previews show until a non-production Firebase project is set up (task 15).
+previews show until the test Firebase project is set up (section 7).
 
 The browser receives Firebase settings as props from the server, so no
 `NEXT_PUBLIC_` variables are needed. These settings are identifiers, not
 secrets.
+
+## 7. Test Firebase project (Vercel Preview)
+
+Preview deployments use a separate Firebase project that only ever holds
+test data. The app refuses a real Firebase project in `production` (not
+approved yet) and in `test` (automated tests use the emulators), and
+refuses to start without every setting below.
+
+One-time setup, done by the product owner:
+
+1. In the [Firebase console](https://console.firebase.google.com), add a
+   project, for example `year8-learning-test`. Turn Google Analytics off.
+   Keep the free Spark plan: do not add billing.
+2. **Authentication** → Get started → enable **Email/Password**.
+3. **Firestore Database** → Create database → location
+   **europe-west2 (London)**, production mode.
+4. **Project settings → General** → add a **Web app**. Copy its `apiKey`
+   (`FIREBASE_WEB_API_KEY`).
+5. **Project settings → Service accounts** → Generate new private key.
+   Encode the downloaded file (`base64 -w0 key.json`, or
+   `base64 -i key.json` on macOS) for `FIREBASE_SERVICE_ACCOUNT_KEY`,
+   then delete the file.
+6. Generate `PIN_PEPPER` with `openssl rand -base64 48`.
+7. In Vercel → Project → Settings → Environment Variables, add these for
+   **Preview only** (untick Production and Development), marking the two
+   secrets as Sensitive:
+
+   | Variable                       | Value                                   |
+   | ------------------------------ | --------------------------------------- |
+   | `FIREBASE_PROJECT_ID`          | The project ID from step 1              |
+   | `FIREBASE_WEB_API_KEY`         | From step 4                             |
+   | `FIREBASE_SERVICE_ACCOUNT_KEY` | From step 5 (Sensitive)                 |
+   | `PIN_PEPPER`                   | From step 6 (Sensitive)                 |
+   | `PARENT_SIGN_UP_ALLOWLIST`     | Parent email addresses, comma-separated |
+
+8. Deploy the security rules (rules are never deployed automatically):
+
+   ```sh
+   npx firebase login
+   npx firebase deploy --only firestore:rules,firestore:indexes --project year8-learning-test
+   ```
+
+9. Optional: Firestore → **TTL policies** → collection group
+   `rateLimits`, field `expiresAt`, so old rate-limit counters are
+   deleted. If the console doesn't offer it on the free plan, skip
+   it: the counters are tiny.
+
+Then redeploy a preview. Sign-in should work, and the Firestore data
+should appear in the console.
+
+Keep the service account key out of chat, email and Git. If it leaks,
+delete it under Service accounts → Manage keys and generate a new one.
