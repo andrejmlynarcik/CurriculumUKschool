@@ -10,6 +10,7 @@ interface FakeAccount {
   role?: Role;
   signInProvider: string;
   authTime: Date;
+  email?: string;
   revoked?: boolean;
 }
 
@@ -32,6 +33,7 @@ export class InMemoryAuthGateway implements AuthGateway {
       role: account.role,
       signInProvider: account.signInProvider,
       authTime: account.authTime,
+      ...(account.email ? { email: account.email } : {}),
     };
   }
 

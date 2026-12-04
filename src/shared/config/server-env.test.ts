@@ -25,6 +25,7 @@ describe("parseServerEnv", () => {
       firebaseUseEmulators: false,
       firebaseProjectId: undefined,
       pinPepper: undefined,
+      parentSignUpAllowlist: undefined,
     });
   });
 
@@ -89,16 +90,50 @@ describe("parseServerEnv", () => {
   });
 
   it("requires a PIN pepper with a real Firebase project", () => {
-    const error = captureError({ FIREBASE_PROJECT_ID: "year8-preview" });
+    const error = captureError({
+      FIREBASE_PROJECT_ID: "year8-preview",
+      PARENT_SIGN_UP_ALLOWLIST: "parent@example.test",
+    });
 
     expect(error.issues.map((issue) => issue.variable)).toEqual(["PIN_PEPPER"]);
     expect(
       parseServerEnv({
         FIREBASE_PROJECT_ID: "year8-preview",
         PIN_PEPPER: "x".repeat(32),
+        PARENT_SIGN_UP_ALLOWLIST: "parent@example.test",
       }).pinPepper,
     ).toBe("x".repeat(32));
   });
+
+  it("requires a parent sign-up allowlist with a real Firebase project", () => {
+    const error = captureError({
+      FIREBASE_PROJECT_ID: "year8-preview",
+      PIN_PEPPER: "x".repeat(32),
+    });
+
+    expect(error.issues.map((issue) => issue.variable)).toEqual([
+      "PARENT_SIGN_UP_ALLOWLIST",
+    ]);
+  });
+
+  it("reads the allowlist as trimmed, lower-case emails", () => {
+    expect(
+      parseServerEnv({
+        PARENT_SIGN_UP_ALLOWLIST: " Parent@Example.test, second@example.test,",
+      }).parentSignUpAllowlist,
+    ).toEqual(["parent@example.test", "second@example.test"]);
+  });
+
+  it.each(["", " , ", "not-an-email"])(
+    "refuses an allowlist of %j",
+    (value) => {
+      const error = captureError({ PARENT_SIGN_UP_ALLOWLIST: value });
+      expect(error.issues[0]?.variable).toBe("PARENT_SIGN_UP_ALLOWLIST");
+      if (value === "not-an-email") {
+        expect(error.message).not.toContain(value);
+      }
+    },
+  );
 
   it("refuses a short PIN pepper and never shows it", () => {
     const error = captureError({ PIN_PEPPER: "too-short-pepper" });

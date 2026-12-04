@@ -2,8 +2,10 @@
 
 import {
   createUserWithEmailAndPassword,
+  deleteUser,
   signInWithEmailAndPassword,
   signOut,
+  type User,
 } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
@@ -26,6 +28,8 @@ const messages: Record<string, string> = {
   provider_not_allowed: "This account can't be used as a parent account.",
   auth_unavailable: "Sign-in isn't available right now.",
   rate_limited: "Too many new accounts from this device. Try again later.",
+  not_invited:
+    "This email address hasn't been invited to create a parent account.",
   network: "We couldn't reach the server. Check your connection.",
 };
 
@@ -60,15 +64,25 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
     setBusy(true);
     setError(null);
     const auth = getClientAuth(config);
+    let newUser: User | null = null;
     try {
       const { user } = creating
         ? await createUserWithEmailAndPassword(auth, email, password)
         : await signInWithEmailAndPassword(auth, email, password);
+      if (creating) newUser = user;
       await startParentSession(user, creating);
       router.replace("/parent");
       router.refresh();
     } catch (caught) {
       setError(messageFor(caught));
+      // Don't leave behind an account that can never be used.
+      if (
+        newUser &&
+        caught instanceof SessionRequestError &&
+        caught.code === "not_invited"
+      ) {
+        await deleteUser(newUser).catch(() => undefined);
+      }
       await signOut(auth).catch(() => undefined);
       setBusy(false);
     }

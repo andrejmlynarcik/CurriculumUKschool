@@ -55,6 +55,20 @@ export const serverEnvSchema = z.object({
       "must be a valid Firebase project ID",
     )
     .optional(),
+  PARENT_SIGN_UP_ALLOWLIST: z
+    .string()
+    .transform((value) =>
+      value
+        .split(",")
+        .map((email) => email.trim().toLowerCase())
+        .filter(Boolean),
+    )
+    .pipe(
+      z
+        .array(z.email({ error: "must list valid email addresses" }))
+        .min(1, "must list at least one email address"),
+    )
+    .optional(),
   PIN_PEPPER: z
     .string()
     .min(32, "must be at least 32 characters (use a random secret)")
@@ -71,6 +85,11 @@ export interface ServerEnv {
   firebaseProjectId: string | undefined;
   /** Secret mixed into PIN hashes. Never log or expose it. */
   pinPepper: string | undefined;
+  /**
+   * Emails that may create parent accounts. Undefined means anyone,
+   * which is only allowed with the emulators.
+   */
+  parentSignUpAllowlist: readonly string[] | undefined;
 }
 
 /** Emulator project: the "demo-" prefix guarantees no real project is used. */
@@ -118,7 +137,8 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
   if (!result.success) {
     throw new EnvValidationError(
       result.error.issues.map((issue) => ({
-        variable: issue.path.join(".") || "(root)",
+        // The variable name only: never an index into its (secret) value.
+        variable: String(issue.path[0] ?? "(root)"),
         problem: issue.message,
       })),
     );
@@ -171,6 +191,17 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
     });
   }
 
+  if (
+    !parsed.FIREBASE_USE_EMULATORS &&
+    parsed.FIREBASE_PROJECT_ID &&
+    !parsed.PARENT_SIGN_UP_ALLOWLIST
+  ) {
+    issues.push({
+      variable: "PARENT_SIGN_UP_ALLOWLIST",
+      problem: "is required when FIREBASE_PROJECT_ID names a real project",
+    });
+  }
+
   if (issues.length > 0) {
     throw new EnvValidationError(issues);
   }
@@ -183,5 +214,6 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
       ? (parsed.FIREBASE_PROJECT_ID ?? emulatorProjectId)
       : parsed.FIREBASE_PROJECT_ID,
     pinPepper: parsed.PIN_PEPPER,
+    parentSignUpAllowlist: parsed.PARENT_SIGN_UP_ALLOWLIST,
   };
 }

@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 const firebaseAuth = vi.hoisted(() => ({
   signInWithEmailAndPassword: vi.fn(),
   createUserWithEmailAndPassword: vi.fn(),
+  deleteUser: vi.fn(async () => undefined),
   signOut: vi.fn(async () => undefined),
 }));
 
@@ -79,5 +80,35 @@ describe("ParentSignInForm", () => {
       "at least 8 characters",
     );
     expect(firebaseAuth.createUserWithEmailAndPassword).not.toHaveBeenCalled();
+  });
+
+  it("removes a new account whose email wasn't invited", async () => {
+    const user = { getIdToken: vi.fn(async () => "token") };
+    firebaseAuth.createUserWithEmailAndPassword.mockResolvedValueOnce({ user });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ error: "not_invited" }), {
+            status: 403,
+          }),
+      ),
+    );
+    render(<ParentSignInForm config={config} />);
+    await userEvent.click(
+      screen.getByRole("button", { name: /create a parent account/i }),
+    );
+
+    await userEvent.type(screen.getByLabelText("Email"), "a@example.test");
+    await userEvent.type(screen.getByLabelText("Password"), "long-password");
+    await userEvent.click(
+      screen.getByRole("button", { name: "Create account" }),
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "hasn't been invited",
+    );
+    expect(firebaseAuth.deleteUser).toHaveBeenCalledWith(user);
+    expect(firebaseAuth.signOut).toHaveBeenCalled();
   });
 });

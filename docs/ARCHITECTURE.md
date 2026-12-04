@@ -215,6 +215,8 @@ archived, never overwritten.
 Use Firebase Authentication.
 
 Initial onboarding is parent-managed.
+Parent accounts are invitation-only: an email
+allowlist (ADR-009).
 
 Students sign in with a username and PIN
 (see ADR-001). The server verifies the PIN

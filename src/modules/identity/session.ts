@@ -38,6 +38,27 @@ export interface VerifiedIdToken {
   role: Role | undefined;
   signInProvider: string;
   authTime: Date;
+  /** The account's email address, if it has one. */
+  email?: string;
+}
+
+/**
+ * Who may create a parent account: a fixed list of email addresses
+ * (compared case-insensitively), or anyone (local emulators only).
+ */
+export type ParentSignUpPolicy =
+  { kind: "allowlist"; emails: ReadonlySet<string> } | { kind: "anyone" };
+
+export function parentAllowlist(emails: Iterable<string>): ParentSignUpPolicy {
+  return {
+    kind: "allowlist",
+    emails: new Set([...emails].map((email) => email.trim().toLowerCase())),
+  };
+}
+
+function mayRegisterAsParent(policy: ParentSignUpPolicy, email?: string) {
+  if (policy.kind === "anyone") return true;
+  return !!email && policy.emails.has(email.trim().toLowerCase());
 }
 
 /** Firebase Authentication, as the identity module needs it. */
@@ -64,7 +85,8 @@ export type AuthErrorCode =
   | "no_role"
   | "stale_sign_in"
   | "role_conflict"
-  | "provider_not_allowed";
+  | "provider_not_allowed"
+  | "not_invited";
 
 export class AuthError extends Error {
   override readonly name = "AuthError";
@@ -92,11 +114,12 @@ async function verify(gateway: AuthGateway, idToken: unknown) {
 /**
  * Gives a newly signed-up parent account the parent role. Idempotent for
  * parents. Student accounts (signed in with a custom token) can never
- * become parents.
+ * become parents, and only invited email addresses can sign up.
  */
 export async function registerParent(
   gateway: AuthGateway,
   idToken: unknown,
+  policy: ParentSignUpPolicy,
 ): Promise<SessionUser> {
   const { verified } = await verify(gateway, idToken);
   if (verified.role === "parent") return { uid: verified.uid, role: "parent" };
@@ -107,6 +130,9 @@ export async function registerParent(
     )
   ) {
     throw new AuthError("provider_not_allowed");
+  }
+  if (!mayRegisterAsParent(policy, verified.email)) {
+    throw new AuthError("not_invited");
   }
   await gateway.setRole(verified.uid, "parent");
   return { uid: verified.uid, role: "parent" };

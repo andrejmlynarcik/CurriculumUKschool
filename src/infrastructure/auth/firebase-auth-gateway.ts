@@ -20,6 +20,7 @@ export function createFirebaseAuthGateway(auth: Auth): AuthGateway {
         role: role.success ? role.data : undefined,
         signInProvider: decoded.firebase.sign_in_provider,
         authTime: new Date(decoded.auth_time * 1000),
+        ...(decoded.email ? { email: decoded.email } : {}),
       };
     },
 
