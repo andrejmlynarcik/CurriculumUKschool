@@ -257,6 +257,13 @@ describe("Firestore rules: server-only and unknown data", () => {
     );
   });
 
+  it("keeps per-client rate limit counters server-only", async () => {
+    await assertFails(getDoc(doc(as(student), "rateLimits", "any")));
+    await assertFails(
+      setDoc(doc(as(parent), "rateLimits", "any"), { count: 0 }),
+    );
+  });
+
   it("denies collections without rules", async () => {
     await assertFails(getDoc(doc(as(student), "anything", "x")));
     await assertFails(setDoc(doc(as(student), "anything", "x"), { a: 1 }));

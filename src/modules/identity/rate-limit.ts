@@ -1,0 +1,99 @@
+/**
+ * Per-client request limits for unauthenticated endpoints, on top of the
+ * per-account PIN lockout (ADR-008). Fixed windows: simple, and enough to
+ * stop one client from guessing PINs across many usernames.
+ */
+export interface RateLimitRule {
+  /** Names the endpoint; part of the storage key. */
+  bucket: string;
+  limit: number;
+  windowMs: number;
+}
+
+export const rateLimits = {
+  studentSignIn: {
+    bucket: "student-sign-in",
+    limit: 30,
+    windowMs: 15 * 60_000,
+  },
+  parentRegistration: {
+    bucket: "parent-registration",
+    limit: 20,
+    windowMs: 60 * 60_000,
+  },
+} as const satisfies Record<string, RateLimitRule>;
+
+export interface RateLimitWindow {
+  windowStart: Date;
+  count: number;
+}
+
+export type RateLimitDecision =
+  | { allowed: true; next: RateLimitWindow }
+  | { allowed: false; retryAfterMs: number };
+
+/** Counts one request against the client's current window. */
+export function decideRequest(
+  current: RateLimitWindow | null,
+  rule: RateLimitRule,
+  now: Date,
+): RateLimitDecision {
+  const windowEnds = current
+    ? current.windowStart.getTime() + rule.windowMs
+    : 0;
+  if (!current || now.getTime() >= windowEnds) {
+    return { allowed: true, next: { windowStart: now, count: 1 } };
+  }
+  if (current.count >= rule.limit) {
+    return { allowed: false, retryAfterMs: windowEnds - now.getTime() };
+  }
+  return {
+    allowed: true,
+    next: { windowStart: current.windowStart, count: current.count + 1 },
+  };
+}
+
+export interface RateLimiter {
+  /**
+   * Counts a request from `clientKey` (an opaque, already-hashed client
+   * identifier) and says whether it may go ahead.
+   */
+  consume(
+    clientKey: string,
+    rule: RateLimitRule,
+    now: Date,
+  ): Promise<{ allowed: true } | { allowed: false; retryAfterMs: number }>;
+}
+
+export class RateLimitedError extends Error {
+  constructor(readonly retryAfterMs: number) {
+    super("Too many requests from this client");
+    this.name = "RateLimitedError";
+  }
+}
+
+/** Throws RateLimitedError when the client is over the limit. */
+export async function enforceRateLimit(
+  limiter: RateLimiter,
+  clientKey: string,
+  rule: RateLimitRule,
+  now: Date,
+): Promise<void> {
+  const result = await limiter.consume(clientKey, rule, now);
+  if (!result.allowed) throw new RateLimitedError(result.retryAfterMs);
+}
+
+/** For unit tests and local tools. Not shared between server instances. */
+export class InMemoryRateLimiter implements RateLimiter {
+  private readonly windows = new Map<string, RateLimitWindow>();
+
+  async consume(clientKey: string, rule: RateLimitRule, now: Date) {
+    const key = `${rule.bucket}:${clientKey}`;
+    const decision = decideRequest(this.windows.get(key) ?? null, rule, now);
+    if (!decision.allowed) {
+      return { allowed: false as const, retryAfterMs: decision.retryAfterMs };
+    }
+    this.windows.set(key, decision.next);
+    return { allowed: true as const };
+  }
+}

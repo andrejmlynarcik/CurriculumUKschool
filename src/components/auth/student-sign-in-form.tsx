@@ -22,6 +22,10 @@ function messageFor(error: unknown): string {
       const minutes = Math.ceil((error.retryAfterSeconds ?? 900) / 60);
       return `Too many tries. Wait ${minutes} minute${minutes === 1 ? "" : "s"}, or ask your parent to reset your PIN.`;
     }
+    if (error.code === "rate_limited") {
+      const minutes = Math.ceil((error.retryAfterSeconds ?? 900) / 60);
+      return `Too many sign-in attempts from this device. Try again in ${minutes} minute${minutes === 1 ? "" : "s"}.`;
+    }
     if (error.code === "network") {
       return "We couldn't reach the server. Check your connection.";
     }

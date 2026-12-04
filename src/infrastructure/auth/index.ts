@@ -4,7 +4,13 @@ import { cookies } from "next/headers";
 import { cache } from "react";
 
 import { getServerEnv } from "@/infrastructure/config/server-env";
-import { getAdminAuth } from "@/infrastructure/firebase/admin";
+import {
+  getAdminAuth,
+  getAdminFirestore,
+} from "@/infrastructure/firebase/admin";
+import { createFirestoreRateLimiter } from "@/infrastructure/rate-limit/firestore-rate-limiter";
+import type { PinHasher } from "@/modules/identity/pin";
+import type { RateLimiter } from "@/modules/identity/rate-limit";
 import type { AuthGateway, SessionUser } from "@/modules/identity/session";
 
 import { getIdentityRepositories } from "@/infrastructure/repositories";
@@ -20,22 +26,39 @@ export function getAuthGateway(): AuthGateway | null {
   return createFirebaseAuthGateway(getAdminAuth());
 }
 
+let rateLimiter: RateLimiter | undefined;
+
+export function getRateLimiter(): RateLimiter {
+  rateLimiter ??= createFirestoreRateLimiter(getAdminFirestore());
+  return rateLimiter;
+}
+
+function rateLimitOptions() {
+  return {
+    rateLimiter: getRateLimiter,
+    clientKeySecret: getServerEnv().pinPepper,
+  };
+}
+
 export function getSessionRoutes() {
   const { appEnv } = getServerEnv();
   return createSessionRoutes({
+    ...rateLimitOptions(),
     gateway: getAuthGateway,
     secureCookies: appEnv !== "development" && appEnv !== "test",
   });
 }
 
-const pinHasher = createScryptPinHasher();
+let pinHasher: PinHasher | undefined;
 
-export function getPinHasher() {
+export function getPinHasher(): PinHasher {
+  pinHasher ??= createScryptPinHasher({ pepper: getServerEnv().pinPepper });
   return pinHasher;
 }
 
 export function getStudentRoutes() {
   return createStudentRoutes({
+    ...rateLimitOptions(),
     gateway: getAuthGateway,
     repos: getIdentityRepositories,
     hasher: getPinHasher,

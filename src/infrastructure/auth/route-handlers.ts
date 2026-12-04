@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash, createHmac } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { UsernameTakenError } from "@/modules/identity/errors";
@@ -11,6 +12,13 @@ import {
   type SessionUser,
 } from "@/modules/identity/session";
 import {
+  RateLimitedError,
+  enforceRateLimit,
+  rateLimits,
+  type RateLimitRule,
+  type RateLimiter,
+} from "@/modules/identity/rate-limit";
+import {
   StudentAccountError,
   type StudentAccountErrorCode,
 } from "@/modules/identity/student-accounts";
@@ -18,10 +26,50 @@ import {
 /** HttpOnly session cookie (ADR-007). */
 export const sessionCookieName = "__session";
 
-export interface SessionRouteOptions {
+/** Per-client limits for unauthenticated endpoints. */
+export interface RateLimitOptions {
+  rateLimiter: () => RateLimiter;
+  /** Keys stored client identifiers with an HMAC instead of a plain hash. */
+  clientKeySecret?: string;
+}
+
+export interface SessionRouteOptions extends RateLimitOptions {
   gateway: () => AuthGateway | null;
   secureCookies: boolean;
   now?: () => Date;
+}
+
+/**
+ * The client's IP address as an opaque key: never stored in the clear.
+ * Vercel sets x-real-ip and x-forwarded-for itself, so clients cannot
+ * forge them there (the app is only hosted on Vercel; docs/ENVIRONMENTS.md).
+ */
+export function clientKey(request: NextRequest, secret?: string): string {
+  const ip =
+    request.headers.get("x-real-ip")?.trim() ||
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    "unknown";
+  const digest = secret
+    ? createHmac("sha256", secret).update(`rate-limit:${ip}`)
+    : createHash("sha256").update(`rate-limit:${ip}`);
+  return digest.digest("hex").slice(0, 32);
+}
+
+export function limitClient(
+  request: NextRequest,
+  options: RateLimitOptions & { now?: () => Date },
+  rule: RateLimitRule,
+): Promise<void> {
+  return enforceRateLimit(
+    options.rateLimiter(),
+    clientKey(request, options.clientKeySecret),
+    rule,
+    options.now?.() ?? new Date(),
+  );
+}
+
+function retryAfterSeconds(ms: number) {
+  return String(Math.max(1, Math.ceil(ms / 1000)));
 }
 
 const statusFor: Record<AuthErrorCode, number> = {
@@ -49,6 +97,11 @@ function errorResponse(caught: unknown, now: Date): NextResponse | null {
   if (caught instanceof AuthError) {
     return error(statusFor[caught.code], caught.code);
   }
+  if (caught instanceof RateLimitedError) {
+    const response = error(429, "rate_limited");
+    response.headers.set("retry-after", retryAfterSeconds(caught.retryAfterMs));
+    return response;
+  }
   if (caught instanceof UsernameTakenError) {
     return error(409, "username_taken");
   }
@@ -58,11 +111,10 @@ function errorResponse(caught: unknown, now: Date): NextResponse | null {
       ...(fields ? { fields } : {}),
     });
     if (lockedUntil) {
-      const seconds = Math.max(
-        1,
-        Math.ceil((lockedUntil.getTime() - now.getTime()) / 1000),
+      response.headers.set(
+        "retry-after",
+        retryAfterSeconds(lockedUntil.getTime() - now.getTime()),
       );
-      response.headers.set("retry-after", String(seconds));
     }
     return response;
   }
@@ -173,6 +225,7 @@ export function createSessionRoutes(options: SessionRouteOptions) {
     /** POST /api/v1/auth/parents — { idToken } → parent role. */
     registerParent: (request: NextRequest) =>
       guarded(request, options, true, async (gateway) => {
+        await limitClient(request, options, rateLimits.parentRegistration);
         const user = await registerParent(gateway, await readIdToken(request));
         return NextResponse.json({ user });
       }),

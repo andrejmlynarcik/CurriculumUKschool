@@ -16,6 +16,7 @@ section 4).
 | `usernames`          | Lower-case username       | `studentId`                                                         | Never (server only)         |
 | `parentStudentLinks` | `{parentUid}_{studentId}` | `parentUid`, `studentId`, `createdAt`                               | The parent in the link      |
 | `studentCredentials` | Student ID                | `pinHash`, `failedAttempts`, `lockedUntil`, `lockouts`, `updatedAt` | Never (server only)         |
+| `rateLimits`         | `{bucket}_{clientKey}`    | `windowStart`, `count`, `expiresAt`                                 | Never (server only)         |
 
 Rules:
 
@@ -29,6 +30,13 @@ Rules:
   date of birth, school or email is stored for students.
 - PIN hashes and sign-in throttling live in `studentCredentials`, which
   no client can read or write (ADR-008). PINs are never stored.
+- PIN hashes are peppered with the server-only `PIN_PEPPER` secret
+  (`scrypt-hmac$...`). Hashes made without a pepper (`scrypt$...`, the
+  emulators) still verify.
+- `rateLimits` counts requests per client to student sign-in and parent
+  registration. The client key is an HMAC of the IP address, never the
+  address itself. `expiresAt` is for a Firestore TTL policy that deletes
+  old windows (set up with the real project).
 - Student Firebase Auth accounts use the student ID as UID and hold no
   email, name or other personal data.
 

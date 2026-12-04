@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { InMemoryAuthGateway } from "@/modules/identity/in-memory-auth-gateway";
 import { createInMemoryIdentityRepositories } from "@/modules/identity/in-memory-repositories";
 import type { PinHasher } from "@/modules/identity/pin";
+import { InMemoryRateLimiter, rateLimits } from "@/modules/identity/rate-limit";
 
 import { sessionCookieName } from "./route-handlers";
 import { createStudentRoutes } from "./student-routes";
@@ -43,7 +44,9 @@ describe("student routes", () => {
       authTime: now,
     });
     const repos = createInMemoryIdentityRepositories();
+    const limiter = new InMemoryRateLimiter();
     routes = createStudentRoutes({
+      rateLimiter: () => limiter,
       gateway: () => gateway,
       repos: () => repos,
       hasher: () => hasher,
@@ -55,8 +58,11 @@ describe("student routes", () => {
     routes.createStudent(
       request("POST", "/api/v1/parent/students", body, { cookie }),
     );
-  const signIn = (body: unknown) =>
-    routes.signIn(request("POST", "/api/v1/auth/student-sign-in", body));
+  const signIn = (body: unknown, ip?: string) => {
+    const signInRequest = request("POST", "/api/v1/auth/student-sign-in", body);
+    if (ip) signInRequest.headers.set("x-real-ip", ip);
+    return routes.signIn(signInRequest);
+  };
 
   it("lets a signed-in parent create a student", async () => {
     const response = await create({
@@ -123,6 +129,31 @@ describe("student routes", () => {
     const locked = await signIn({ username: "alex_8", pin: "2749" });
     expect(locked.status).toBe(429);
     expect(locked.headers.get("retry-after")).toBe("900");
+  });
+
+  it("limits sign-in attempts from one client across usernames", async () => {
+    const { limit, windowMs } = rateLimits.studentSignIn;
+    for (let i = 0; i < limit; i++) {
+      const attempt = await signIn(
+        { username: `guess_${i}`, pin: "2749" },
+        "203.0.113.7",
+      );
+      expect(attempt.status).toBe(401);
+    }
+
+    const limited = await signIn(
+      { username: "guess_x", pin: "2749" },
+      "203.0.113.7",
+    );
+    expect(limited.status).toBe(429);
+    expect(await limited.json()).toEqual({ error: "rate_limited" });
+    expect(limited.headers.get("retry-after")).toBe(String(windowMs / 1000));
+
+    const otherClient = await signIn(
+      { username: "guess_x", pin: "2749" },
+      "198.51.100.4",
+    );
+    expect(otherClient.status).toBe(401);
   });
 
   it("refuses cross-site student sign-in", async () => {

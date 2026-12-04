@@ -10,9 +10,18 @@ import {
   signInStudent,
 } from "@/modules/identity/student-accounts";
 
-import { error, guarded, readJson, sessionUserFrom } from "./route-handlers";
+import { rateLimits } from "@/modules/identity/rate-limit";
 
-export interface StudentRouteOptions {
+import {
+  error,
+  guarded,
+  limitClient,
+  readJson,
+  sessionUserFrom,
+  type RateLimitOptions,
+} from "./route-handlers";
+
+export interface StudentRouteOptions extends RateLimitOptions {
   gateway: () => AuthGateway | null;
   repos: () => IdentityRepositories;
   hasher: () => PinHasher;
@@ -32,6 +41,7 @@ export function createStudentRoutes(options: StudentRouteOptions) {
     /** POST /api/v1/auth/student-sign-in — { username, pin } → custom token. */
     signIn: (request: NextRequest) =>
       guarded(request, options, true, async (gateway) => {
+        await limitClient(request, options, rateLimits.studentSignIn);
         const { customToken } = await signInStudent(
           await readJson(request),
           deps(gateway),
