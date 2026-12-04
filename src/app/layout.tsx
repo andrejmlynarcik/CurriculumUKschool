@@ -1,15 +1,43 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SkipLink, mainContentId } from "@/components/layout/skip-link";
+
+import { brandColour } from "./manifest";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Year 8 Learning Adventure",
+  title: {
+    default: "Year 8 Learning Adventure",
+    template: "%s | Year 8 Learning Adventure",
+  },
   description: "Curriculum-aligned learning for Year 8 students in England.",
+  applicationName: "Year 8 Learning Adventure",
+  appleWebApp: { capable: true, title: "Learning Adventure" },
+};
+
+export const viewport: Viewport = {
+  themeColor: brandColour,
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-GB" className="h-full antialiased">
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <SkipLink />
+        <SiteHeader />
+        <main
+          id={mainContentId}
+          tabIndex={-1}
+          className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 px-4 py-8 focus:outline-none"
+        >
+          {children}
+        </main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }

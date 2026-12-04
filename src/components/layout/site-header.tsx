@@ -1,0 +1,20 @@
+import Link from "next/link";
+
+import { MainNav } from "./main-nav";
+import { mainNavItems } from "./navigation";
+
+export function SiteHeader() {
+  return (
+    <header className="bg-indigo-700 text-white">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <Link
+          href="/"
+          className="inline-flex min-h-11 items-center rounded-lg text-lg font-bold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+        >
+          Year 8 Learning Adventure
+        </Link>
+        <MainNav items={mainNavItems} />
+      </div>
+    </header>
+  );
+}

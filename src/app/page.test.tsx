@@ -4,20 +4,11 @@ import { describe, expect, it } from "vitest";
 import HomePage from "./page";
 
 describe("HomePage", () => {
-  it("shows the product name as the main heading", () => {
+  it("shows the product name as the only main heading", () => {
     render(<HomePage />);
 
     expect(
-      screen.getByRole("heading", {
-        level: 1,
-        name: "Year 8 Learning Adventure",
-      }),
-    ).toBeInTheDocument();
-  });
-
-  it("renders its content inside a main landmark", () => {
-    render(<HomePage />);
-
-    expect(screen.getByRole("main")).toBeInTheDocument();
+      screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent),
+    ).toEqual(["Year 8 Learning Adventure"]);
   });
 });
