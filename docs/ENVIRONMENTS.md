@@ -84,3 +84,13 @@ To develop against the emulators, set `FIREBASE_USE_EMULATORS=true` in
 
 Security rules live in `firestore.rules` and are tested in
 `tests/integration/firestore-rules.test.ts` (docs/DATA_MODEL.md section 3).
+
+With the emulators running, parent sign-in works at
+http://localhost:3000/parent/sign-in: create an account with any email
+address (the Auth emulator sends no email). Without the emulators, the
+sign-in page shows that sign-in is not available, which is what Vercel
+previews show until a non-production Firebase project is set up (task 15).
+
+The browser receives Firebase settings as props from the server, so no
+`NEXT_PUBLIC_` variables are needed. These settings are identifiers, not
+secrets.

@@ -16,6 +16,11 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    // Role custom claim, set only by the server (ADR-007).
+    function hasRole(role) {
+      return signedIn() && request.auth.token.role == role;
+    }
+
     function linkPath(parentUid, studentId) {
       return /databases/$(database)/documents/parentStudentLinks/$(parentUid + '_' + studentId);
     }
@@ -24,7 +29,7 @@ service cloud.firestore {
     // fields must agree with its ID, as in the server-side repository.
     function isLinkedParentOf(studentId) {
       let path = linkPath(request.auth.uid, studentId);
-      return signedIn()
+      return hasRole('parent')
         && exists(path)
         && get(path).data.parentUid == request.auth.uid
         && get(path).data.studentId == studentId;
@@ -33,14 +38,14 @@ service cloud.firestore {
     // Student profiles: the student themself, or a linked parent.
     // Single-document reads only; listing profiles is never allowed.
     match /studentProfiles/{studentId} {
-      allow get: if signedIn()
-        && (request.auth.uid == studentId || isLinkedParentOf(studentId));
+      allow get: if (hasRole('student') && request.auth.uid == studentId)
+        || isLinkedParentOf(studentId);
     }
 
     // Parent-student links: only the parent in the link may read it.
     // Queries must filter on parentUid == the signed-in user.
     match /parentStudentLinks/{linkId} {
-      allow read: if signedIn()
+      allow read: if hasRole('parent')
         && resource.data.parentUid == request.auth.uid;
     }
 

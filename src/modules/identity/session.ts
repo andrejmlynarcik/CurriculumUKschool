@@ -1,0 +1,157 @@
+import { z } from "zod";
+
+import { entityId } from "./model";
+import type { ParentStudentLinkRepository } from "./repositories";
+
+/**
+ * Sessions and roles (ADR-007).
+ *
+ * Every account carries a `role` custom claim set only by the server.
+ * The server keeps the signed-in user in an HttpOnly session cookie
+ * created from a fresh Firebase ID token.
+ */
+
+export const roles = ["parent", "student"] as const;
+export type Role = (typeof roles)[number];
+export const roleSchema = z.enum(roles);
+
+/** The only identity the rest of the app may trust. */
+export interface SessionUser {
+  uid: string;
+  role: Role;
+}
+
+/** How long a session lasts before the user must sign in again. */
+export const sessionLifetimeMs: Record<Role, number> = {
+  parent: 5 * 24 * 60 * 60 * 1000,
+  student: 12 * 60 * 60 * 1000,
+};
+
+/** A session may only be started from a sign-in this recent. */
+export const maxSignInAgeMs = 5 * 60 * 1000;
+
+/** Sign-in methods a parent may use (ADR-001: Google may be added later). */
+export const parentSignInProviders = ["password"] as const;
+
+export interface VerifiedIdToken {
+  uid: string;
+  role: Role | undefined;
+  signInProvider: string;
+  authTime: Date;
+}
+
+/** Firebase Authentication, as the identity module needs it. */
+export interface AuthGateway {
+  /** Rejects invalid, expired or revoked tokens. */
+  verifyIdToken(idToken: string): Promise<VerifiedIdToken>;
+  setRole(uid: string, role: Role): Promise<void>;
+  createSessionCookie(idToken: string, expiresInMs: number): Promise<string>;
+  /** Returns null for invalid, expired or revoked cookies. */
+  verifySessionCookie(cookie: string): Promise<SessionUser | null>;
+  /** Signs the user out everywhere. */
+  revokeSessions(uid: string): Promise<void>;
+}
+
+export type AuthErrorCode =
+  | "invalid_token"
+  | "no_role"
+  | "stale_sign_in"
+  | "role_conflict"
+  | "provider_not_allowed";
+
+export class AuthError extends Error {
+  override readonly name = "AuthError";
+
+  constructor(readonly code: AuthErrorCode) {
+    super(`Authentication failed: ${code}`);
+  }
+}
+
+const idTokenSchema = z.string().min(1).max(8192);
+
+async function verify(gateway: AuthGateway, idToken: unknown) {
+  const parsed = idTokenSchema.safeParse(idToken);
+  if (!parsed.success) throw new AuthError("invalid_token");
+  try {
+    return {
+      token: parsed.data,
+      verified: await gateway.verifyIdToken(parsed.data),
+    };
+  } catch {
+    throw new AuthError("invalid_token");
+  }
+}
+
+/**
+ * Gives a newly signed-up parent account the parent role. Idempotent for
+ * parents. Student accounts (signed in with a custom token) can never
+ * become parents.
+ */
+export async function registerParent(
+  gateway: AuthGateway,
+  idToken: unknown,
+): Promise<SessionUser> {
+  const { verified } = await verify(gateway, idToken);
+  if (verified.role === "parent") return { uid: verified.uid, role: "parent" };
+  if (verified.role) throw new AuthError("role_conflict");
+  if (
+    !(parentSignInProviders as readonly string[]).includes(
+      verified.signInProvider,
+    )
+  ) {
+    throw new AuthError("provider_not_allowed");
+  }
+  await gateway.setRole(verified.uid, "parent");
+  return { uid: verified.uid, role: "parent" };
+}
+
+export interface StartedSession {
+  user: SessionUser;
+  cookie: string;
+  maxAgeSeconds: number;
+}
+
+/** Exchanges a fresh ID token for a session cookie. */
+export async function startSession(
+  gateway: AuthGateway,
+  idToken: unknown,
+  now: Date = new Date(),
+): Promise<StartedSession> {
+  const { token, verified } = await verify(gateway, idToken);
+  if (!verified.role) throw new AuthError("no_role");
+  if (now.getTime() - verified.authTime.getTime() > maxSignInAgeMs) {
+    throw new AuthError("stale_sign_in");
+  }
+  const lifetime = sessionLifetimeMs[verified.role];
+  return {
+    user: { uid: verified.uid, role: verified.role },
+    cookie: await gateway.createSessionCookie(token, lifetime),
+    maxAgeSeconds: lifetime / 1000,
+  };
+}
+
+/** Parses the claims of a verified token or cookie into a session user. */
+export function toSessionUser(claims: {
+  uid: unknown;
+  role?: unknown;
+}): SessionUser | null {
+  const uid = entityId.safeParse(claims.uid);
+  const role = roleSchema.safeParse(claims.role);
+  return uid.success && role.success
+    ? { uid: uid.data, role: role.data }
+    : null;
+}
+
+/**
+ * May this user see this student's data? Students: only their own.
+ * Parents: only students linked to them. The student ID comes from the
+ * request and is never trusted on its own.
+ */
+export async function canAccessStudent(
+  user: SessionUser,
+  studentId: string,
+  links: ParentStudentLinkRepository,
+): Promise<boolean> {
+  if (user.role === "student") return user.uid === studentId;
+  return links.isLinked(user.uid, studentId);
+}

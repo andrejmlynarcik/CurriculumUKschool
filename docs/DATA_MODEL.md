@@ -38,6 +38,10 @@ of being trusted.
 
 ## 3. Security Rules
 
+Every account carries a `role` custom claim (`parent` or `student`) set
+only by the server (ADR-007). The rules require the matching role as well
+as matching IDs.
+
 `firestore.rules` enforces the "Client reads" column above. Every client
 write is denied; the server writes with the Admin SDK. A parent's access
 requires a link document whose ID and fields both name that parent and

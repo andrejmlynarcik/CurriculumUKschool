@@ -240,8 +240,10 @@ Data access (ADR-006): the browser may read
 the signed-in user's own data directly from
 Firestore under security rules; all writes
 go through server APIs using the Admin SDK.
-Session handling for server-rendered pages
-is decided with authentication (task 12).
+Sessions (ADR-007): an HttpOnly session
+cookie created from a fresh Firebase ID
+token, and a server-set `role` claim
+(`parent` or `student`) on every account.
 
 ## 9. AI Architecture
 
