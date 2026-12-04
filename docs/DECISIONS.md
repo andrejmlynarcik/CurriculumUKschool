@@ -252,3 +252,42 @@ Andrej Mlynarcik (product owner)
 
 Date:
 2026-12-04
+
+### ADR-006: Client Data Access
+
+Status:
+Approved
+
+Context:
+The architecture needed a decision on whether the browser
+reads Firestore directly or only through server APIs.
+
+Options:
+Server APIs only; direct client reads under security rules
+with server-only writes.
+
+Decision:
+The browser may read a signed-in user's own data directly
+from Firestore, enforced by Firestore security rules.
+All writes go through authenticated server APIs using the
+Firebase Admin SDK. Client writes are denied by the rules.
+
+Rationale:
+Direct reads give faster, real-time screens and lower server
+load. Keeping writes on the server keeps assessment, mastery
+and progress authoritative and validated (ARCHITECTURE.md
+section 4).
+
+Consequences:
+Firestore security rules become a critical security boundary.
+Every collection readable by clients needs rules tests for
+own-data access, cross-student denial and parent-link checks
+before release. Rules start as deny-all and open one collection
+at a time. Session handling for server-rendered pages (ID token
+or session cookie) is decided with authentication (task 12).
+
+Approval:
+Andrej Mlynarcik (product owner)
+
+Date:
+2026-12-04

@@ -236,9 +236,12 @@ Administrator access must be explicit.
 
 Authorisation must be enforced server-side.
 
-The server-side session model is not yet
-decided and must be recorded before
-authentication is implemented.
+Data access (ADR-006): the browser may read
+the signed-in user's own data directly from
+Firestore under security rules; all writes
+go through server APIs using the Admin SDK.
+Session handling for server-rendered pages
+is decided with authentication (task 12).
 
 ## 9. AI Architecture
 

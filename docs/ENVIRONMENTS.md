@@ -27,14 +27,15 @@ being configured as production.
 
 ## 3. Variables
 
-| Variable                 | Required | Default       | Values                                 | Notes                              |
-| ------------------------ | -------- | ------------- | -------------------------------------- | ---------------------------------- |
-| `APP_ENV`                | No       | See section 2 | development, test, preview, production | Leave unset on Vercel              |
-| `LOG_LEVEL`              | No       | `info`        | debug, info, warn, error               |                                    |
-| `FIREBASE_USE_EMULATORS` | No       | `false`       | true, false                            | Refused when production            |
-| `VERCEL_ENV`             | No       | (Vercel)      | development, preview, production       | Set by Vercel; do not set manually |
+| Variable                 | Required | Default       | Values                                 | Notes                                                              |
+| ------------------------ | -------- | ------------- | -------------------------------------- | ------------------------------------------------------------------ |
+| `APP_ENV`                | No       | See section 2 | development, test, preview, production | Leave unset on Vercel                                              |
+| `LOG_LEVEL`              | No       | `info`        | debug, info, warn, error               |                                                                    |
+| `FIREBASE_USE_EMULATORS` | No       | `false`       | true, false                            | Refused when production                                            |
+| `FIREBASE_PROJECT_ID`    | No       | See notes     | Firebase project ID                    | `demo-year8-learning` with emulators; must start with `demo-` then |
+| `VERCEL_ENV`             | No       | (Vercel)      | development, preview, production       | Set by Vercel; do not set manually                                 |
 
-Firebase project settings and credentials are added in M1 tasks 9–12.
+Real Firebase project settings and credentials are added in M1 task 15.
 Each new variable must be added to the schema, `.env.example`
 and this table in the same change.
 
@@ -63,3 +64,23 @@ Client Component fails the build.
   contains no `NEXT_PUBLIC_` variables.
 - Firebase Admin credentials are server-only and differ per
   environment.
+
+## 6. Firebase Emulators
+
+Local development and integration tests use the Firebase Emulator Suite
+(Auth and Firestore) with the project `demo-year8-learning`. Projects
+starting with `demo-` cannot reach real Firebase services, so no account
+or credentials are needed.
+
+Requirements: Java 21 or later (the Firestore emulator runs on Java).
+
+| Command                  | What it does                                            |
+| ------------------------ | ------------------------------------------------------- |
+| `npm run emulators`      | Start the emulators; UI at http://127.0.0.1:4000        |
+| `npm run test:emulators` | Start the emulators, run `tests/integration`, stop them |
+
+To develop against the emulators, set `FIREBASE_USE_EMULATORS=true` in
+`.env.local` and run `npm run emulators` alongside `npm run dev`.
+
+Security rules live in `firestore.rules`. They deny everything until
+per-collection rules and their tests are added (task 11).

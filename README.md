@@ -10,6 +10,7 @@ Current milestone: **M1 – Project Foundation**. See `docs/DEVELOPMENT_PLAN.md`
 
 - Node.js 22 (see `.nvmrc`)
 - npm (ships with Node.js)
+- Java 21+ for the Firebase Emulators (only for `npm run emulators` and `npm run test:emulators`)
 
 ## Getting started
 
@@ -24,17 +25,19 @@ Configuration is validated at build and start-up. See
 
 ## Scripts
 
-| Command                       | What it does                                  |
-| ----------------------------- | --------------------------------------------- |
-| `npm run dev`                 | Start the development server                  |
-| `npm run build`               | Production build                              |
-| `npm run typecheck`           | Generate route types and run `tsc --noEmit`   |
-| `npm run lint`                | ESLint, including architecture boundary rules |
-| `npm run format:check`        | Check formatting with Prettier                |
-| `npm run test`                | Run unit and component tests once (Vitest)    |
-| `npm run test:watch`          | Run tests in watch mode                       |
-| `npm run curriculum:validate` | Validate curriculum content only              |
-| `npm run check`               | Typecheck, lint, format check and tests       |
+| Command                       | What it does                                     |
+| ----------------------------- | ------------------------------------------------ |
+| `npm run dev`                 | Start the development server                     |
+| `npm run build`               | Production build                                 |
+| `npm run typecheck`           | Generate route types and run `tsc --noEmit`      |
+| `npm run lint`                | ESLint, including architecture boundary rules    |
+| `npm run format:check`        | Check formatting with Prettier                   |
+| `npm run test`                | Run unit and component tests once (Vitest)       |
+| `npm run test:watch`          | Run tests in watch mode                          |
+| `npm run curriculum:validate` | Validate curriculum content only                 |
+| `npm run emulators`           | Start local Firebase Emulators (Auth, Firestore) |
+| `npm run test:emulators`      | Run integration tests against the emulators      |
+| `npm run check`               | Typecheck, lint, format check and tests          |
 
 ## Project layout
 
@@ -55,7 +58,7 @@ The boundary rule is enforced by ESLint and covered by
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs `npm ci`, `npm run check` and `npm run build`
+`.github/workflows/ci.yml` runs `npm ci`, a runtime dependency audit, `npm run check`, `npm run build` and the Firebase emulator tests
 on every pull request and on pushes to `main`. To block merging when it fails,
 turn on branch protection for `main` in the GitHub repository settings and
 require the **Typecheck, lint, format, test and build** check.

@@ -23,6 +23,7 @@ describe("parseServerEnv", () => {
       appEnv: "development",
       logLevel: "info",
       firebaseUseEmulators: false,
+      firebaseProjectId: undefined,
     });
   });
 
@@ -69,6 +70,21 @@ describe("parseServerEnv", () => {
     });
 
     expect(error.issues[0]?.variable).toBe("FIREBASE_USE_EMULATORS");
+  });
+
+  it("uses the demo project when emulators are on", () => {
+    expect(
+      parseServerEnv({ FIREBASE_USE_EMULATORS: "true" }).firebaseProjectId,
+    ).toBe("demo-year8-learning");
+  });
+
+  it("refuses a real project ID together with emulators", () => {
+    const error = captureError({
+      FIREBASE_USE_EMULATORS: "true",
+      FIREBASE_PROJECT_ID: "year8-production",
+    });
+
+    expect(error.issues[0]?.variable).toBe("FIREBASE_PROJECT_ID");
   });
 
   it("reports every invalid variable at once", () => {
