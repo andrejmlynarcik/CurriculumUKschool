@@ -245,6 +245,15 @@ cookie created from a fresh Firebase ID
 token, and a server-set `role` claim
 (`parent` or `student`) on every account.
 
+Protected pages (`src/infrastructure/auth/access.ts`):
+every dashboard page calls `requireRole` and,
+for a student's data, `requireStudentAccess`.
+Both read the verified session cookie, never
+an ID from the client. A missing or wrong role
+redirects to that role's sign-in page; a student
+the user may not access returns "not found", so
+the page does not reveal whether it exists.
+
 ## 9. AI Architecture
 
 ```
