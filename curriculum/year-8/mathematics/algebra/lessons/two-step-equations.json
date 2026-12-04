@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ALG-004-L01",
+  "title": "Solving two-step equations",
+  "objectiveIds": ["ALG-004"],
+  "contentFile": "two-step-equations.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

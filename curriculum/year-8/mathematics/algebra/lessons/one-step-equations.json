@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ALG-003-L01",
+  "title": "Solving one-step equations",
+  "objectiveIds": ["ALG-003"],
+  "contentFile": "one-step-equations.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

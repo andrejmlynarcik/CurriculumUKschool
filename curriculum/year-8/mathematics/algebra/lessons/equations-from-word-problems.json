@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ALG-006-L01",
+  "title": "Forming equations from word problems",
+  "objectiveIds": ["ALG-006"],
+  "contentFile": "equations-from-word-problems.md",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
