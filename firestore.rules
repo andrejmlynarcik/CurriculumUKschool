@@ -1,11 +1,50 @@
 rules_version = '2';
 
-// Baseline: deny everything. Per-collection rules that let signed-in users
-// read only their own data are added in M1 task 11, with rules tests.
-// All writes go through the server (ADR-006), which uses the Admin SDK and
-// is not subject to these rules.
+// Firestore security rules (ADR-006, docs/DATA_MODEL.md).
+//
+// - The browser may only read the signed-in user's own data.
+// - All writes go through the server, which uses the Admin SDK and is not
+//   subject to these rules. Every client write is denied.
+// - Anything not matched below is denied.
+//
+// Tested in tests/integration/firestore-rules.test.ts. A failing rules
+// test blocks release.
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function linkPath(parentUid, studentId) {
+      return /databases/$(database)/documents/parentStudentLinks/$(parentUid + '_' + studentId);
+    }
+
+    // A verified parent-student link written by the server. The link's
+    // fields must agree with its ID, as in the server-side repository.
+    function isLinkedParentOf(studentId) {
+      let path = linkPath(request.auth.uid, studentId);
+      return signedIn()
+        && exists(path)
+        && get(path).data.parentUid == request.auth.uid
+        && get(path).data.studentId == studentId;
+    }
+
+    // Student profiles: the student themself, or a linked parent.
+    // Single-document reads only; listing profiles is never allowed.
+    match /studentProfiles/{studentId} {
+      allow get: if signedIn()
+        && (request.auth.uid == studentId || isLinkedParentOf(studentId));
+    }
+
+    // Parent-student links: only the parent in the link may read it.
+    // Queries must filter on parentUid == the signed-in user.
+    match /parentStudentLinks/{linkId} {
+      allow read: if signedIn()
+        && resource.data.parentUid == request.auth.uid;
+    }
+
+    // usernames and everything else: server only.
     match /{document=**} {
       allow read, write: if false;
     }
