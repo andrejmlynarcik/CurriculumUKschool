@@ -1,0 +1,105 @@
+// @vitest-environment node
+import { describe, expect, it } from "vitest";
+
+import {
+  EnvValidationError,
+  parseServerEnv,
+  serverEnvSchema,
+} from "./server-env";
+
+function captureError(source: Record<string, string | undefined>) {
+  try {
+    parseServerEnv(source);
+  } catch (error) {
+    if (error instanceof EnvValidationError) return error;
+    throw error;
+  }
+  throw new Error("Expected parseServerEnv to throw");
+}
+
+describe("parseServerEnv", () => {
+  it("defaults to development with safe settings when nothing is set", () => {
+    expect(parseServerEnv({})).toEqual({
+      appEnv: "development",
+      logLevel: "info",
+      firebaseUseEmulators: false,
+    });
+  });
+
+  it("uses the test environment under the test runner", () => {
+    expect(parseServerEnv({ NODE_ENV: "test" }).appEnv).toBe("test");
+  });
+
+  it.each([
+    ["production", "production"],
+    ["preview", "preview"],
+    ["development", "development"],
+  ] as const)("takes VERCEL_ENV=%s as the app environment", (vercel, app) => {
+    expect(parseServerEnv({ VERCEL_ENV: vercel }).appEnv).toBe(app);
+  });
+
+  it("prefers an explicit APP_ENV when Vercel is not involved", () => {
+    expect(parseServerEnv({ APP_ENV: "preview" }).appEnv).toBe("preview");
+  });
+
+  it("parses LOG_LEVEL and FIREBASE_USE_EMULATORS", () => {
+    expect(
+      parseServerEnv({ LOG_LEVEL: "debug", FIREBASE_USE_EMULATORS: "true" }),
+    ).toMatchObject({ logLevel: "debug", firebaseUseEmulators: true });
+  });
+
+  it("rejects a preview deployment that claims to be production", () => {
+    const error = captureError({
+      APP_ENV: "production",
+      VERCEL_ENV: "preview",
+    });
+
+    expect(error.issues).toEqual([
+      {
+        variable: "APP_ENV",
+        problem: "does not match the Vercel environment (preview)",
+      },
+    ]);
+  });
+
+  it("refuses Firebase Emulators in production", () => {
+    const error = captureError({
+      VERCEL_ENV: "production",
+      FIREBASE_USE_EMULATORS: "true",
+    });
+
+    expect(error.issues[0]?.variable).toBe("FIREBASE_USE_EMULATORS");
+  });
+
+  it("reports every invalid variable at once", () => {
+    const error = captureError({
+      APP_ENV: "staging",
+      LOG_LEVEL: "verbose",
+      FIREBASE_USE_EMULATORS: "yes",
+    });
+
+    expect(error.issues.map((issue) => issue.variable).sort()).toEqual([
+      "APP_ENV",
+      "FIREBASE_USE_EMULATORS",
+      "LOG_LEVEL",
+    ]);
+  });
+
+  it("never includes variable values in the error message", () => {
+    const secretLookingValue = "sk-should-never-be-logged";
+    const error = captureError({ LOG_LEVEL: secretLookingValue });
+
+    expect(error.message).toContain("LOG_LEVEL");
+    expect(error.message).not.toContain(secretLookingValue);
+  });
+});
+
+describe("serverEnvSchema", () => {
+  it("contains no NEXT_PUBLIC_ variables, which would reach the browser", () => {
+    const publicKeys = Object.keys(serverEnvSchema.shape).filter((key) =>
+      key.startsWith("NEXT_PUBLIC_"),
+    );
+
+    expect(publicKeys).toEqual([]);
+  });
+});

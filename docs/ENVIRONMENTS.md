@@ -1,0 +1,65 @@
+# Environments and Configuration
+
+Version: 1.0
+Status: M1-04 baseline
+
+## 1. Environments
+
+| Environment | Runs on                        | Firebase                                  | Data                     |
+| ----------- | ------------------------------ | ----------------------------------------- | ------------------------ |
+| development | Local `npm run dev`            | Firebase Emulators (from M1 task 9)       | Local test data only     |
+| test        | Vitest and CI                  | None or emulators                         | Generated test data only |
+| preview     | Vercel Preview (pull requests) | Separate non-production project (task 15) | Test data only           |
+| production  | Vercel Production (`main`)     | Production project, `europe-west2`        | Real student data        |
+
+Production student data must never be copied into development,
+test or preview environments.
+
+## 2. How the environment is chosen
+
+1. `APP_ENV`, if set.
+2. Otherwise `VERCEL_ENV`, which Vercel sets automatically.
+3. Otherwise `test` under the test runner, else `development`.
+
+On Vercel, leave `APP_ENV` unset. If it is set and differs from
+`VERCEL_ENV`, the build fails. This stops a preview deployment
+being configured as production.
+
+## 3. Variables
+
+| Variable                 | Required | Default       | Values                                 | Notes                              |
+| ------------------------ | -------- | ------------- | -------------------------------------- | ---------------------------------- |
+| `APP_ENV`                | No       | See section 2 | development, test, preview, production | Leave unset on Vercel              |
+| `LOG_LEVEL`              | No       | `info`        | debug, info, warn, error               |                                    |
+| `FIREBASE_USE_EMULATORS` | No       | `false`       | true, false                            | Refused when production            |
+| `VERCEL_ENV`             | No       | (Vercel)      | development, preview, production       | Set by Vercel; do not set manually |
+
+Firebase project settings and credentials are added in M1 tasks 9–12.
+Each new variable must be added to the schema, `.env.example`
+and this table in the same change.
+
+## 4. Validation
+
+`src/shared/config/server-env.ts` validates the environment with Zod:
+
+- at build time, from `next.config.ts` (locally, in CI and on Vercel),
+- at server start, from `src/instrumentation.ts`.
+
+Invalid configuration stops the build or the server. Error messages
+name the variable and the problem, never the value.
+
+Server code reads configuration only through
+`getServerEnv()` in `src/infrastructure/config/server-env.ts`.
+That module imports `server-only`, so importing it from a
+Client Component fails the build.
+
+## 5. Secrets
+
+- Never commit `.env*` files other than `.env.example`.
+- Store secrets in Vercel project settings, scoped per environment
+  (Preview and Production use different values).
+- Only variables prefixed `NEXT_PUBLIC_` reach the browser. Never
+  give a secret that prefix. A test checks that the server schema
+  contains no `NEXT_PUBLIC_` variables.
+- Firebase Admin credentials are server-only and differ per
+  environment.

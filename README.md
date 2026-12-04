@@ -15,8 +15,12 @@ Current milestone: **M1 – Project Foundation**. See `docs/DEVELOPMENT_PLAN.md`
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev      # http://localhost:3000
 ```
+
+Configuration is validated at build and start-up. See
+`docs/ENVIRONMENTS.md` for environments and variables.
 
 ## Scripts
 

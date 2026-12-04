@@ -45,6 +45,7 @@ Before implementing a task, read the relevant sections of:
 - docs/DECISIONS.md
 - docs/AI_STRATEGY.md
 - docs/CURRICULUM_STRATEGY.md
+- docs/ENVIRONMENTS.md
 
 Do not assume that undocumented features are approved.
 
