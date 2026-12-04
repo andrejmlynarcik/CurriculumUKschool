@@ -1,4 +1,32 @@
-import { expect, type Browser, type Page } from "@playwright/test";
+import {
+  test as base,
+  expect,
+  type Browser,
+  type BrowserContext,
+  type Page,
+} from "@playwright/test";
+
+/**
+ * A unique made-up client address, so each browser context has its own
+ * rate-limit counters, as separate devices would. Only the local server
+ * trusts this header; on Vercel it is overwritten.
+ */
+function newClientContext(browser: Browser): Promise<BrowserContext> {
+  return browser.newContext({
+    extraHTTPHeaders: { "x-real-ip": `e2e-${crypto.randomUUID()}` },
+  });
+}
+
+/** Playwright's `test`, with each test's page acting as its own device. */
+export const test = base.extend({
+  context: async ({ browser }, provide) => {
+    const context = await newClientContext(browser);
+    await provide(context);
+    await context.close();
+  },
+});
+
+export { expect };
 
 /** A username no earlier test has used (the emulators keep data per run). */
 export function uniqueUsername(): string {
@@ -15,7 +43,7 @@ export async function signUpParent(page: Page): Promise<void> {
 }
 
 export async function newParentPage(browser: Browser): Promise<Page> {
-  const page = await (await browser.newContext()).newPage();
+  const page = await (await newClientContext(browser)).newPage();
   await signUpParent(page);
   return page;
 }
