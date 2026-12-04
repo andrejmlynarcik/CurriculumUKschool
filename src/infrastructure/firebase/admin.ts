@@ -1,6 +1,6 @@
 import "server-only";
 
-import { getApps, initializeApp, type App } from "firebase-admin/app";
+import { cert, getApps, initializeApp, type App } from "firebase-admin/app";
 import { getAuth, type Auth } from "firebase-admin/auth";
 import { getFirestore, type Firestore } from "firebase-admin/firestore";
 
@@ -28,10 +28,30 @@ export function getFirebaseAdminApp(): App {
     return initializeApp({ projectId: env.firebaseProjectId });
   }
 
+  const project = env.firebaseProject;
+  if (project) {
+    // A non-production project (ADR-009, M1 task 15). The service
+    // account also signs student custom tokens.
+    return initializeApp({
+      projectId: project.projectId,
+      credential: cert({
+        projectId: project.projectId,
+        clientEmail: project.serviceAccount.clientEmail,
+        privateKey: project.serviceAccount.privateKey,
+      }),
+    });
+  }
+
   throw new Error(
-    "Firebase is only configured for the local emulators so far. " +
-      "Set FIREBASE_USE_EMULATORS=true. Real projects are configured in M1 task 15.",
+    "Firebase is not configured. Set FIREBASE_USE_EMULATORS=true, or " +
+      "configure a test project (docs/ENVIRONMENTS.md).",
   );
+}
+
+/** Whether a Firebase backend (emulators or a test project) is set up. */
+export function isFirebaseConfigured(): boolean {
+  const env = getServerEnv();
+  return env.firebaseUseEmulators || env.firebaseProject !== undefined;
 }
 
 export function getAdminFirestore(): Firestore {
