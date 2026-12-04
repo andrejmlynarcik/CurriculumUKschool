@@ -87,10 +87,11 @@ or credentials are needed.
 
 Requirements: Java 21 or later (the Firestore emulator runs on Java).
 
-| Command                  | What it does                                            |
-| ------------------------ | ------------------------------------------------------- |
-| `npm run emulators`      | Start the emulators; UI at http://127.0.0.1:4000        |
-| `npm run test:emulators` | Start the emulators, run `tests/integration`, stop them |
+| Command                  | What it does                                                                                        |
+| ------------------------ | --------------------------------------------------------------------------------------------------- |
+| `npm run emulators`      | Start the emulators; UI at http://127.0.0.1:4000                                                    |
+| `npm run test:emulators` | Start the emulators, run `tests/integration`, stop them                                             |
+| `npm run test:e2e`       | Start the emulators, build and start the app, run the browser tests in `tests/e2e`, stop everything |
 
 To develop against the emulators, set `FIREBASE_USE_EMULATORS=true` in
 `.env.local` and run `npm run emulators` alongside `npm run dev`.
