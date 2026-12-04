@@ -7,6 +7,7 @@ import {
   curriculumFileExists,
   readCurriculumFiles,
 } from "@/infrastructure/curriculum/file-source";
+import { buildCatalog } from "@/modules/curriculum/catalog";
 import {
   formatCurriculumErrors,
   validateCurriculum,
@@ -25,5 +26,19 @@ describe("curriculum content", () => {
       report.errors,
       `Curriculum validation failed:\n${formatCurriculumErrors(report.errors)}`,
     ).toEqual([]);
+  });
+
+  it("gives students the algebra lessons in teaching order", () => {
+    const report = validateCurriculum(readCurriculumFiles(root), {
+      fileExists: curriculumFileExists(root),
+    });
+    const [maths] = buildCatalog(report.content, { includeUnreviewed: true });
+    const algebra = maths?.topics.find((topic) => topic.id === "algebra");
+
+    expect(maths?.id).toBe("mathematics");
+    expect(algebra?.lessons.map((lesson) => lesson.id)).toEqual(
+      [...(algebra?.lessons.map((lesson) => lesson.id) ?? [])].sort(),
+    );
+    expect(algebra?.lessons.length).toBe(report.counts.lessons);
   });
 });

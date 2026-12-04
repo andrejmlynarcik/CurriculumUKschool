@@ -96,3 +96,18 @@ question) without failing, because content is added gradually.
 - Import into Firestore with version archiving (after the Firebase
   Emulators are set up, M1 task 9).
 - School-specific sequencing beyond the default topic `order`.
+
+## 7. Where content appears
+
+Students browse content at `/student/learn` → subject → topic ("learning
+world") → lessons (`src/modules/curriculum/catalog.ts`).
+
+- Lessons are listed in objective order (`ALG-001-L01`, `ALG-002-L01`, …)
+  under the topic of their first objective.
+- Retired lessons never appear.
+- Outside production, draft and in-review lessons appear with a
+  "Draft: not reviewed yet" label so they can be tried out. In
+  production only approved and published lessons appear; a topic or
+  subject without any is hidden.
+- Until content is imported into Firestore, the app reads this folder at
+  run time, validating it first: invalid content is never served.

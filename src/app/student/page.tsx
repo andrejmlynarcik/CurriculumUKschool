@@ -41,7 +41,7 @@ async function StudentDashboard() {
           Your learning
         </h2>
         <DashboardGrid label="Your learning">
-          <DashboardCard title="Learn">
+          <DashboardCard title="Learn" href="/student/learn">
             Start with Mathematics: Solving linear equations.
           </DashboardCard>
           <DashboardCard title="Practise">
