@@ -1,10 +1,10 @@
-import { expect, test } from "@playwright/test";
-
 import {
   addStudent,
+  expect,
   formAlert,
   newParentPage,
   signInStudent,
+  test,
   uniqueUsername,
 } from "./helpers";
 
@@ -42,6 +42,8 @@ test("a parent adds a student, who signs in to their dashboard", async ({
   expect(hoursLeft).toBeLessThanOrEqual(12);
 
   await page.getByRole("button", { name: "Sign out" }).click();
+  // Wait for sign-out to finish before checking the session is gone.
+  await expect(page).toHaveURL("/student/sign-in");
   await page.goto("/student");
   await expect(page).toHaveURL("/student/sign-in");
 });
