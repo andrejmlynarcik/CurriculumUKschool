@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { UsernameTakenError } from "@/modules/identity/errors";
+import { decideAttempt, maxFailedAttempts } from "@/modules/identity/pin";
 import type { IdentityRepositories } from "@/modules/identity/repositories";
 
 /**
@@ -136,6 +137,79 @@ export function describeIdentityRepositoryContract(
       expect(linked.map((link) => link.studentId).sort()).toEqual(
         [first.id, second.id].sort(),
       );
+    });
+
+    describe("student credentials", () => {
+      const now = new Date("2026-12-04T12:00:00Z");
+      const decide = (state: Parameters<typeof decideAttempt>[0]) =>
+        decideAttempt(state, now);
+
+      it("has no credential until a PIN is set", async () => {
+        expect(
+          await repos.studentCredentials.reserveAttempt("student-x", decide),
+        ).toBeNull();
+      });
+
+      it("returns the hash while attempts remain", async () => {
+        await repos.studentCredentials.setPin("student-x", "hash-1");
+
+        expect(
+          await repos.studentCredentials.reserveAttempt("student-x", decide),
+        ).toEqual({ allowed: true, pinHash: "hash-1" });
+      });
+
+      it("locks after repeated attempts and unlocks on a new PIN", async () => {
+        await repos.studentCredentials.setPin("student-x", "hash-1");
+        for (let i = 0; i < maxFailedAttempts; i++) {
+          await repos.studentCredentials.reserveAttempt("student-x", decide);
+        }
+
+        expect(
+          await repos.studentCredentials.reserveAttempt("student-x", decide),
+        ).toEqual({
+          allowed: false,
+          lockedUntil: new Date(now.getTime() + 15 * 60_000),
+        });
+
+        await repos.studentCredentials.setPin("student-x", "hash-2");
+        expect(
+          await repos.studentCredentials.reserveAttempt("student-x", decide),
+        ).toEqual({ allowed: true, pinHash: "hash-2" });
+      });
+
+      // Firestore retries contending transactions; the emulator is slow at it.
+      it(
+        "counts simultaneous attempts exactly",
+        { timeout: 60_000 },
+        async () => {
+          await repos.studentCredentials.setPin("student-x", "hash-1");
+
+          const results = await Promise.all(
+            Array.from({ length: 8 }, () =>
+              repos.studentCredentials.reserveAttempt("student-x", decide),
+            ),
+          );
+
+          expect(results.filter((r) => r?.allowed)).toHaveLength(
+            maxFailedAttempts,
+          );
+        },
+      );
+
+      it("clears failures after a success", async () => {
+        await repos.studentCredentials.setPin("student-x", "hash-1");
+        for (let i = 0; i < maxFailedAttempts - 1; i++) {
+          await repos.studentCredentials.reserveAttempt("student-x", decide);
+        }
+        await repos.studentCredentials.recordSuccess("student-x");
+
+        for (let i = 0; i < maxFailedAttempts - 1; i++) {
+          expect(
+            (await repos.studentCredentials.reserveAttempt("student-x", decide))
+              ?.allowed,
+          ).toBe(true);
+        }
+      });
     });
   });
 }

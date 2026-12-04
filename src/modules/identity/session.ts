@@ -48,8 +48,15 @@ export interface AuthGateway {
   createSessionCookie(idToken: string, expiresInMs: number): Promise<string>;
   /** Returns null for invalid, expired or revoked cookies. */
   verifySessionCookie(cookie: string): Promise<SessionUser | null>;
-  /** Signs the user out everywhere. */
+  /** Signs the user out everywhere. Ignores unknown users. */
   revokeSessions(uid: string): Promise<void>;
+  /**
+   * Creates the account if needed and gives it `role`.
+   * @throws AuthError("role_conflict") if it already has another role.
+   */
+  ensureRole(uid: string, role: Role): Promise<void>;
+  /** Short-lived token the browser exchanges for a Firebase sign-in. */
+  createCustomToken(uid: string): Promise<string>;
 }
 
 export type AuthErrorCode =

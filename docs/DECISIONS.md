@@ -340,3 +340,51 @@ Andrej Mlynarcik (product owner)
 
 Date:
 2026-12-04
+
+### ADR-008: Student PIN Sign-in
+
+Status:
+Approved
+
+Context:
+ADR-001 chose username and PIN sign-in for students. A short PIN
+needs strict storage and attempt limits to be safe.
+
+Options:
+PIN length and rules, hashing method, throttling policy, and who
+may create student accounts.
+
+Decision:
+
+- PINs are 4 to 6 digits. Same-digit, sequential and repeated-pair
+  PINs (0000, 1234, 9876, 1212) are refused.
+- PINs are stored only as salted scrypt hashes (N=2^17, r=8, p=1)
+  in the server-only `studentCredentials` collection.
+- Every attempt is counted before the PIN is checked. After 5
+  failures the account is locked for 15 minutes; each further
+  lockout doubles, up to 24 hours. A correct PIN or a parent's
+  PIN reset clears the count.
+- Only a signed-in parent creates students, who are linked to that
+  parent. Only a linked parent may reset a PIN; a reset signs the
+  student out everywhere.
+- Sign-in returns a Firebase custom token for an account with the
+  `student` role and no personal data; the browser exchanges it for
+  a session (ADR-007, 12-hour student sessions).
+- Wrong PINs and unknown usernames give the same error and take the
+  same time.
+
+Rationale:
+Keeps sign-in simple for a child while making guessing slow and
+stored PINs useless to read.
+
+Consequences:
+A locked-out student can be helped immediately by a parent. Repeated
+lockouts reveal that a username exists. Per-device or per-IP limits
+and a secret pepper for PIN hashes should be considered before
+production (task 15).
+
+Approval:
+Andrej Mlynarcik (product owner)
+
+Date:
+2026-12-04

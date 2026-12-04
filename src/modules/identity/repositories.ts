@@ -1,3 +1,4 @@
+import type { ThrottleState } from "./pin";
 import type {
   NewStudentProfile,
   ParentStudentLink,
@@ -30,7 +31,36 @@ export interface ParentStudentLinkRepository {
   listForParent(parentUid: string): Promise<ParentStudentLink[]>;
 }
 
+export type AttemptReservation =
+  { allowed: true; pinHash: string } | { allowed: false; lockedUntil: Date };
+
+/**
+ * PIN hashes and sign-in throttling. Server-only: never readable by any
+ * client (Firestore rules deny the collection).
+ */
+export interface StudentCredentialRepository {
+  /** Sets a new PIN hash and clears any lockout. */
+  setPin(studentId: string, pinHash: string): Promise<void>;
+
+  /**
+   * Atomically applies `decide` (the throttling policy) to the stored
+   * state. Returns null when the student has no PIN.
+   */
+  reserveAttempt(
+    studentId: string,
+    decide: (
+      state: ThrottleState,
+    ) =>
+      | { allowed: true; next: ThrottleState }
+      | { allowed: false; lockedUntil: Date },
+  ): Promise<AttemptReservation | null>;
+
+  /** Clears failed attempts and lockouts after a correct PIN. */
+  recordSuccess(studentId: string): Promise<void>;
+}
+
 export interface IdentityRepositories {
   studentProfiles: StudentProfileRepository;
   parentStudentLinks: ParentStudentLinkRepository;
+  studentCredentials: StudentCredentialRepository;
 }

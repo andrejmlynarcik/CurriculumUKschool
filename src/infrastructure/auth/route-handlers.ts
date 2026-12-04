@@ -1,13 +1,19 @@
 import "server-only";
 import { NextResponse, type NextRequest } from "next/server";
 
+import { UsernameTakenError } from "@/modules/identity/errors";
 import {
   AuthError,
   registerParent,
   startSession,
   type AuthErrorCode,
   type AuthGateway,
+  type SessionUser,
 } from "@/modules/identity/session";
+import {
+  StudentAccountError,
+  type StudentAccountErrorCode,
+} from "@/modules/identity/student-accounts";
 
 /** HttpOnly session cookie (ADR-007). */
 export const sessionCookieName = "__session";
@@ -26,8 +32,41 @@ const statusFor: Record<AuthErrorCode, number> = {
   provider_not_allowed: 403,
 };
 
-function error(status: number, code: string) {
-  return NextResponse.json({ error: code }, { status });
+const studentStatusFor: Record<StudentAccountErrorCode, number> = {
+  invalid_input: 400,
+  invalid_credentials: 401,
+  forbidden: 403,
+  not_found: 404,
+  locked: 429,
+};
+
+export function error(status: number, code: string, extra: object = {}) {
+  return NextResponse.json({ error: code, ...extra }, { status });
+}
+
+/** Maps domain errors to HTTP responses; never echoes request data. */
+function errorResponse(caught: unknown, now: Date): NextResponse | null {
+  if (caught instanceof AuthError) {
+    return error(statusFor[caught.code], caught.code);
+  }
+  if (caught instanceof UsernameTakenError) {
+    return error(409, "username_taken");
+  }
+  if (caught instanceof StudentAccountError) {
+    const { fields, lockedUntil } = caught.details;
+    const response = error(studentStatusFor[caught.code], caught.code, {
+      ...(fields ? { fields } : {}),
+    });
+    if (lockedUntil) {
+      const seconds = Math.max(
+        1,
+        Math.ceil((lockedUntil.getTime() - now.getTime()) / 1000),
+      );
+      response.headers.set("retry-after", String(seconds));
+    }
+    return response;
+  }
+  return null;
 }
 
 /**
@@ -43,20 +82,37 @@ export function isSameOriginJson(request: NextRequest, needsBody: boolean) {
   return type.split(";")[0]?.trim().toLowerCase() === "application/json";
 }
 
-async function readIdToken(request: NextRequest): Promise<unknown> {
+export async function readJson(request: NextRequest): Promise<unknown> {
   try {
-    const body: unknown = await request.json();
-    return typeof body === "object" && body !== null && "idToken" in body
-      ? body.idToken
-      : undefined;
+    return (await request.json()) as unknown;
   } catch {
     return undefined;
   }
 }
 
-async function guarded(
+async function readIdToken(request: NextRequest): Promise<unknown> {
+  const body = await readJson(request);
+  return typeof body === "object" && body !== null && "idToken" in body
+    ? body.idToken
+    : undefined;
+}
+
+/** The verified user behind the request's session cookie, if any. */
+export async function sessionUserFrom(
   request: NextRequest,
-  options: SessionRouteOptions,
+  gateway: AuthGateway,
+): Promise<SessionUser | null> {
+  const cookie = request.cookies.get(sessionCookieName)?.value;
+  return cookie ? gateway.verifySessionCookie(cookie) : null;
+}
+
+/**
+ * Runs a cookie-authenticated endpoint: cross-site check, auth
+ * availability, and mapping of domain errors to responses.
+ */
+export async function guarded(
+  request: NextRequest,
+  options: Pick<SessionRouteOptions, "gateway" | "now">,
   needsBody: boolean,
   handle: (gateway: AuthGateway) => Promise<NextResponse>,
 ) {
@@ -68,9 +124,8 @@ async function guarded(
   try {
     return await handle(gateway);
   } catch (caught) {
-    if (caught instanceof AuthError) {
-      return error(statusFor[caught.code], caught.code);
-    }
+    const response = errorResponse(caught, options.now?.() ?? new Date());
+    if (response) return response;
     throw caught;
   }
 }
@@ -105,8 +160,7 @@ export function createSessionRoutes(options: SessionRouteOptions) {
     /** DELETE /api/v1/auth/session — sign out on every device. */
     deleteSession: (request: NextRequest) =>
       guarded(request, options, false, async (gateway) => {
-        const cookie = request.cookies.get(sessionCookieName)?.value;
-        const user = cookie ? await gateway.verifySessionCookie(cookie) : null;
+        const user = await sessionUserFrom(request, gateway);
         if (user) await gateway.revokeSessions(user.uid);
         const response = new NextResponse(null, { status: 204 });
         response.cookies.set(sessionCookieName, "", {

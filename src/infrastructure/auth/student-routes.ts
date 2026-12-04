@@ -1,0 +1,78 @@
+import "server-only";
+import { NextResponse, type NextRequest } from "next/server";
+
+import type { PinHasher } from "@/modules/identity/pin";
+import type { IdentityRepositories } from "@/modules/identity/repositories";
+import type { AuthGateway } from "@/modules/identity/session";
+import {
+  createStudentAccount,
+  resetStudentPin,
+  signInStudent,
+} from "@/modules/identity/student-accounts";
+
+import { error, guarded, readJson, sessionUserFrom } from "./route-handlers";
+
+export interface StudentRouteOptions {
+  gateway: () => AuthGateway | null;
+  repos: () => IdentityRepositories;
+  hasher: () => PinHasher;
+  now?: () => Date;
+}
+
+/** Route handlers for student sign-in and parent-managed students. */
+export function createStudentRoutes(options: StudentRouteOptions) {
+  const deps = (gateway: AuthGateway) => ({
+    gateway,
+    repos: options.repos(),
+    hasher: options.hasher(),
+    now: options.now,
+  });
+
+  return {
+    /** POST /api/v1/auth/student-sign-in — { username, pin } → custom token. */
+    signIn: (request: NextRequest) =>
+      guarded(request, options, true, async (gateway) => {
+        const { customToken } = await signInStudent(
+          await readJson(request),
+          deps(gateway),
+        );
+        return NextResponse.json({ customToken });
+      }),
+
+    /** POST /api/v1/parent/students — { username, displayName, pin }. */
+    createStudent: (request: NextRequest) =>
+      guarded(request, options, true, async (gateway) => {
+        const parent = await sessionUserFrom(request, gateway);
+        if (!parent) return error(401, "signed_out");
+        const student = await createStudentAccount(
+          parent,
+          await readJson(request),
+          deps(gateway),
+        );
+        return NextResponse.json(
+          {
+            student: {
+              id: student.id,
+              username: student.username,
+              displayName: student.displayName,
+            },
+          },
+          { status: 201 },
+        );
+      }),
+
+    /** PUT /api/v1/parent/students/{studentId}/pin — { pin }. */
+    resetPin: (request: NextRequest, studentId: string) =>
+      guarded(request, options, true, async (gateway) => {
+        const parent = await sessionUserFrom(request, gateway);
+        if (!parent) return error(401, "signed_out");
+        await resetStudentPin(
+          parent,
+          studentId,
+          await readJson(request),
+          deps(gateway),
+        );
+        return new NextResponse(null, { status: 204 });
+      }),
+  };
+}

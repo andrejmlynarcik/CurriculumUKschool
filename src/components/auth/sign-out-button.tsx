@@ -30,7 +30,7 @@ export function SignOutButton({
         router.replace(redirectTo);
         router.refresh();
       }}
-      className="min-h-11 rounded-md border border-slate-400 px-4 font-semibold hover:bg-slate-100 disabled:opacity-60"
+      className="min-h-11 self-start rounded-md border border-slate-400 px-4 font-semibold hover:bg-slate-100 disabled:opacity-60"
     >
       {busy ? "Signing out…" : "Sign out"}
     </button>

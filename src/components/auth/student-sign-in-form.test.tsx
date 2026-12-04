@@ -1,0 +1,73 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("firebase/auth", () => ({
+  signInWithCustomToken: vi.fn(),
+  signOut: vi.fn(async () => undefined),
+}));
+vi.mock("@/infrastructure/firebase/client", () => ({
+  getClientAuth: () => ({}),
+}));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ replace: vi.fn(), refresh: vi.fn() }),
+}));
+
+import { StudentSignInForm } from "./student-sign-in-form";
+
+const config = { apiKey: "k", projectId: "demo-x", authDomain: "d" };
+
+async function submit() {
+  render(<StudentSignInForm config={config} />);
+  await userEvent.type(screen.getByLabelText("Username"), "alex_8");
+  await userEvent.type(screen.getByLabelText("PIN"), "9999");
+  await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
+}
+
+describe("StudentSignInForm", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("uses a numeric, hidden PIN field", () => {
+    render(<StudentSignInForm config={config} />);
+
+    const pin = screen.getByLabelText("PIN");
+    expect(pin).toHaveAttribute("type", "password");
+    expect(pin).toHaveAttribute("inputmode", "numeric");
+  });
+
+  it("explains a wrong username or PIN without saying which", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        Response.json({ error: "invalid_credentials" }, { status: 401 }),
+      ),
+    );
+
+    await submit();
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "That username and PIN don't match.",
+    );
+  });
+
+  it("tells a locked-out student how long to wait", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ error: "locked" }), {
+            status: 429,
+            headers: { "retry-after": "900" },
+          }),
+      ),
+    );
+
+    await submit();
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Too many tries. Wait 15 minutes, or ask your parent to reset your PIN.",
+    );
+  });
+});
