@@ -36,6 +36,12 @@ export interface CurriculumReport {
     "subjects" | "topics" | "objectives" | "lessons" | "questions",
     number
   >;
+  /** The content that passed schema validation. Use only without errors. */
+  content: {
+    subjects: Subject[];
+    topics: Topic[];
+    lessons: Lesson[];
+  };
 }
 
 export interface ValidateOptions {
@@ -280,6 +286,11 @@ export function validateCurriculum(
       objectives: objectives.length,
       lessons: lessons.length,
       questions: questions.length,
+    },
+    content: {
+      subjects: subjects.map(({ item }) => item),
+      topics: topics.map(({ item }) => item),
+      lessons: lessons.map(({ item }) => item),
     },
   };
 }

@@ -8,6 +8,11 @@ parseServerEnv(process.env);
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // Curriculum content is read at run time from the Git copy (ADR-002)
+  // until it is imported into Firestore; ship it with student pages.
+  outputFileTracingIncludes: {
+    "/student/**": ["./curriculum/**/*"],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
