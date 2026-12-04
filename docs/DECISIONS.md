@@ -227,7 +227,7 @@ Date:
 ### ADR-005: Runtime Validation Library
 
 Status:
-Proposed
+Approved
 
 Context:
 CLAUDE.md requires runtime validation of input, API
@@ -248,7 +248,7 @@ Adds the `zod` dependency. Shared and domain code may
 import it.
 
 Approval:
-Pending
+Andrej Mlynarcik (product owner)
 
 Date:
 2026-12-04
