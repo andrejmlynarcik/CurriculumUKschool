@@ -9,3 +9,8 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # Type definitions must match the Node.js major in .nvmrc (22).
+      # Raise this together with .nvmrc and the engines field.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]

@@ -223,3 +223,32 @@ Andrej Mlynarcik (product owner)
 
 Date:
 2026-12-03
+
+### ADR-005: Runtime Validation Library
+
+Status:
+Approved
+
+Context:
+CLAUDE.md requires runtime validation of input, API
+requests and responses, and configuration.
+
+Options:
+Zod; Valibot; hand-written checks.
+
+Decision:
+Use Zod for runtime validation and inferred TypeScript types.
+
+Rationale:
+Widely used with Next.js and TypeScript, no runtime
+dependencies, one schema gives both validation and types.
+
+Consequences:
+Adds the `zod` dependency. Shared and domain code may
+import it.
+
+Approval:
+Andrej Mlynarcik (product owner)
+
+Date:
+2026-12-04
