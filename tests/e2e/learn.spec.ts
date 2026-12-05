@@ -27,6 +27,10 @@ test("a student finds the algebra lessons from their dashboard", async ({
 
   await page.getByRole("link", { name: "Mathematics" }).click();
   await expect(page).toHaveURL("/student/learn/mathematics");
+  // The header keeps up with client-side page changes.
+  await expect(page.getByRole("banner")).toContainText(
+    "Signed in as a student",
+  );
   await page.getByRole("link", { name: /Algebra/ }).click();
   await expect(page).toHaveURL("/student/learn/mathematics/algebra");
 

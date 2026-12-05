@@ -1,22 +1,46 @@
-import Link from "next/link";
+"use client";
 
-import { getCurrentUser } from "@/infrastructure/auth";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+
+type Status = { role: "parent" | "student" } | null | "unknown";
 
 /**
- * Who is signed in, in the header. Reads the session cookie: render it
- * inside a <Suspense> boundary.
+ * Who is signed in, in the header. The header belongs to the root
+ * layout, which Next.js keeps across page changes, so the status is
+ * fetched again on every page change instead of being rendered once.
  */
-export async function AccountStatus() {
-  const user = await getCurrentUser();
-  if (!user) {
+export function AccountStatus() {
+  const pathname = usePathname();
+  const [status, setStatus] = useState<Status>("unknown");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/v1/auth/session", {
+      cache: "no-store",
+      signal: controller.signal,
+    })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body: { user?: { role?: unknown } | null } | null) => {
+        const role = body?.user?.role;
+        setStatus(role === "parent" || role === "student" ? { role } : null);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setStatus("unknown");
+      });
+    return () => controller.abort();
+  }, [pathname]);
+
+  if (status === "unknown") return null;
+  if (status === null) {
     return <p className="text-sm text-indigo-100">Not signed in</p>;
   }
-  const home = user.role === "parent" ? "/parent" : "/student";
   return (
     <p className="flex items-center gap-2 text-sm">
-      <span>Signed in as a {user.role}</span>
+      <span>Signed in as a {status.role}</span>
       <Link
-        href={home}
+        href={status.role === "parent" ? "/parent" : "/student"}
         className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
       >
         My dashboard

@@ -176,3 +176,11 @@ that with `jose` 6. Every server request on Vercel failed with
 - The browser tests start the server with
   `NODE_OPTIONS=--no-experimental-require-module`, like Vercel, so a
   dependency that needs this fails in CI, not on a deployment.
+
+## 9. Server region
+
+`vercel.json` runs the app's server functions in London (`lhr1`), next
+to the Firebase project (`europe-west2`). Each sign-in and page makes
+several calls to Firebase, so a server in another region (Vercel's
+default is Washington, D.C.) makes every one of them cross the Atlantic.
+Choosing a region costs nothing.

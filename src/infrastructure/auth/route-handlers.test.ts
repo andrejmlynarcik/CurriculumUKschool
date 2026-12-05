@@ -190,6 +190,21 @@ describe("session routes", () => {
     expect(limited.headers.get("retry-after")).toBe("3600");
   });
 
+  it("tells the header who is signed in, without the uid", async () => {
+    const signedIn = await routes.getSession(
+      request("GET", "/api/v1/auth/session", { cookie: "session:p1" }),
+    );
+    expect(await signedIn.json()).toEqual({ user: { role: "parent" } });
+    expect(signedIn.headers.get("cache-control")).toBe("private, no-store");
+
+    for (const cookie of [undefined, "session:unknown"]) {
+      const signedOut = await routes.getSession(
+        request("GET", "/api/v1/auth/session", { cookie }),
+      );
+      expect(await signedOut.json()).toEqual({ user: null });
+    }
+  });
+
   it("signs out everywhere and clears the cookie", async () => {
     const response = await routes.deleteSession(
       request("DELETE", "/api/v1/auth/session", { cookie: "session:p1" }),
