@@ -97,7 +97,7 @@ To develop against the emulators, set `FIREBASE_USE_EMULATORS=true` in
 `.env.local` and run `npm run emulators` alongside `npm run dev`.
 
 Security rules live in `firestore.rules` and are tested in
-`tests/integration/firestore-rules.test.ts` (docs/DATA_MODEL.md section 3).
+`tests/integration/firestore-rules.test.ts` (docs/DATA_MODEL.md section 4).
 
 With the emulators running, parent sign-in works at
 http://localhost:3000/parent/sign-in: create an account with any email

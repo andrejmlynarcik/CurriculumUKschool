@@ -10,6 +10,8 @@ import {
   requireRole,
   requireStudentAccess,
 } from "@/infrastructure/auth/access";
+import { ProgressList } from "@/components/progress/progress-list";
+import { getProgressOverview } from "@/infrastructure/assessment/progress-overview";
 import { getPublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
 
 export const metadata: Metadata = { title: "Student dashboard" };
@@ -28,6 +30,7 @@ export default function StudentDashboardPage() {
 async function StudentDashboard() {
   const user = await requireRole("student");
   const { student } = await requireStudentAccess(user.uid, "student");
+  const progress = await getProgressOverview(student.id);
 
   return (
     <>
@@ -47,13 +50,24 @@ async function StudentDashboard() {
           <DashboardCard title="Practise">
             Quizzes that check what you have learned, with feedback.
           </DashboardCard>
-          <DashboardCard title="Your progress">
-            See which topics you have mastered and what to revise next.
-          </DashboardCard>
           <DashboardCard title="Achievements">
             Earn XP and badges as you learn.
           </DashboardCard>
         </DashboardGrid>
+      </section>
+
+      <section
+        aria-labelledby="progress-heading"
+        className="flex flex-col gap-4"
+      >
+        <h2 id="progress-heading" className="text-2xl font-semibold">
+          Your progress
+        </h2>
+        <ProgressList
+          rows={progress}
+          linkLessons
+          emptyText="Practise a lesson and your progress will show here."
+        />
       </section>
 
       <SignOutButton

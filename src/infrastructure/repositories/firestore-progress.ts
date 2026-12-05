@@ -1,0 +1,96 @@
+import "server-only";
+import { Timestamp, type Firestore } from "firebase-admin/firestore";
+import { z } from "zod";
+
+import { supportLevels } from "@/modules/assessment/practice";
+import {
+  applyAttempt,
+  applySolutionViewed,
+  type PracticeProgressRepository,
+  type QuestionProgress,
+} from "@/modules/assessment/progress";
+
+/**
+ * Firestore collections (docs/DATA_MODEL.md section 2). Server only:
+ * the security rules deny every client read and write.
+ */
+export const progressCollections = {
+  practiceAttempts: "practiceAttempts",
+  questionProgress: "questionProgress",
+} as const;
+
+const timestamp = z.instanceof(Timestamp).transform((t) => t.toDate());
+
+// Stored documents are validated on read rather than trusted.
+const storedProgress = z.object({
+  studentId: z.string().min(1),
+  questionId: z.string().min(1),
+  objectiveId: z.string().min(1),
+  attempts: z.number().int().min(0),
+  bestCorrectSupport: z.enum(supportLevels).nullable(),
+  solutionViewed: z.boolean(),
+  lastPractisedAt: timestamp,
+});
+
+function parse(data: unknown): QuestionProgress {
+  return storedProgress.parse(data);
+}
+
+function toDocument(record: QuestionProgress) {
+  return {
+    ...record,
+    lastPractisedAt: Timestamp.fromDate(record.lastPractisedAt),
+  };
+}
+
+export function createFirestorePracticeProgress(
+  db: Firestore,
+): PracticeProgressRepository {
+  const progress = db.collection(progressCollections.questionProgress);
+  const attempts = db.collection(progressCollections.practiceAttempts);
+  const ref = (studentId: string, questionId: string) =>
+    progress.doc(`${studentId}_${questionId}`);
+
+  return {
+    async recordAttempt(attempt) {
+      const summaryRef = ref(attempt.studentId, attempt.questionId);
+      return db.runTransaction(async (transaction) => {
+        const snapshot = await transaction.get(summaryRef);
+        const next = applyAttempt(
+          snapshot.exists ? parse(snapshot.data()) : null,
+          attempt,
+        );
+        transaction.create(attempts.doc(), {
+          ...attempt,
+          at: Timestamp.fromDate(attempt.at),
+        });
+        transaction.set(summaryRef, toDocument(next));
+        return next;
+      });
+    },
+
+    async recordSolutionViewed(question, at) {
+      const summaryRef = ref(question.studentId, question.questionId);
+      return db.runTransaction(async (transaction) => {
+        const snapshot = await transaction.get(summaryRef);
+        const next = applySolutionViewed(
+          snapshot.exists ? parse(snapshot.data()) : null,
+          question,
+          at,
+        );
+        transaction.set(summaryRef, toDocument(next));
+        return next;
+      });
+    },
+
+    async get(studentId, questionId) {
+      const snapshot = await ref(studentId, questionId).get();
+      return snapshot.exists ? parse(snapshot.data()) : null;
+    },
+
+    async listForStudent(studentId) {
+      const snapshot = await progress.where("studentId", "==", studentId).get();
+      return snapshot.docs.map((doc) => parse(doc.data()));
+    },
+  };
+}

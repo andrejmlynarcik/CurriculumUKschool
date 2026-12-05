@@ -1,0 +1,146 @@
+import type { SupportLevel } from "./practice";
+
+/**
+ * Practice evidence (ARCHITECTURE.md sections 6 and 7). Every marked
+ * answer is kept as an attempt, with the version of the question it
+ * answered. A per-question summary makes dashboards cheap to read.
+ *
+ * This is evidence, not mastery: mastery decisions (M4) are made from
+ * attempts later, and XP is kept elsewhere.
+ */
+export interface PracticeAttempt {
+  studentId: string;
+  questionId: string;
+  /** Curriculum version references (ARCHITECTURE.md section 7). */
+  questionVersion: number;
+  objectiveId: string;
+  result: "correct" | "incorrect";
+  support: SupportLevel;
+  at: Date;
+}
+
+/** One student's record for one question. */
+export interface QuestionProgress {
+  studentId: string;
+  questionId: string;
+  objectiveId: string;
+  attempts: number;
+  /** The least help used in a correct answer; null until one. */
+  bestCorrectSupport: SupportLevel | null;
+  /**
+   * Set by the server when the student asks to see the solution. Every
+   * later correct answer to the question counts as after a worked
+   * example, whatever the browser reports.
+   */
+  solutionViewed: boolean;
+  lastPractisedAt: Date;
+}
+
+export interface QuestionRef {
+  studentId: string;
+  questionId: string;
+  objectiveId: string;
+}
+
+const supportRank: Record<SupportLevel, number> = {
+  independent: 0,
+  with_hints: 1,
+  after_worked_example: 2,
+};
+
+/** The level showing less help, e.g. independent over with_hints. */
+export function lessHelp(
+  a: SupportLevel | null,
+  b: SupportLevel | null,
+): SupportLevel | null {
+  if (a === null) return b;
+  if (b === null) return a;
+  return supportRank[a] <= supportRank[b] ? a : b;
+}
+
+function empty(ref: QuestionRef, at: Date): QuestionProgress {
+  return {
+    studentId: ref.studentId,
+    questionId: ref.questionId,
+    objectiveId: ref.objectiveId,
+    attempts: 0,
+    bestCorrectSupport: null,
+    solutionViewed: false,
+    lastPractisedAt: at,
+  };
+}
+
+export function applyAttempt(
+  current: QuestionProgress | null,
+  attempt: PracticeAttempt,
+): QuestionProgress {
+  const base = current ?? empty(attempt, attempt.at);
+  return {
+    ...base,
+    objectiveId: attempt.objectiveId,
+    attempts: base.attempts + 1,
+    bestCorrectSupport:
+      attempt.result === "correct"
+        ? lessHelp(base.bestCorrectSupport, attempt.support)
+        : base.bestCorrectSupport,
+    lastPractisedAt: attempt.at,
+  };
+}
+
+export function applySolutionViewed(
+  current: QuestionProgress | null,
+  ref: QuestionRef,
+  at: Date,
+): QuestionProgress {
+  const base = current ?? empty(ref, at);
+  return { ...base, solutionViewed: true, lastPractisedAt: at };
+}
+
+/**
+ * Persistence port. Implementations: in memory (unit tests) and
+ * Firestore (server). Both pass tests/contracts/practice-progress.
+ */
+export interface PracticeProgressRepository {
+  /** Stores the attempt and updates the question's summary together. */
+  recordAttempt(attempt: PracticeAttempt): Promise<QuestionProgress>;
+
+  recordSolutionViewed(ref: QuestionRef, at: Date): Promise<QuestionProgress>;
+
+  get(studentId: string, questionId: string): Promise<QuestionProgress | null>;
+
+  listForStudent(studentId: string): Promise<QuestionProgress[]>;
+}
+
+/** How far a student has got with one lesson's practice questions. */
+export interface LessonProgress {
+  questionCount: number;
+  /** Questions answered correctly at least once. */
+  correct: number;
+  /** Questions answered correctly without hints or a worked example. */
+  independent: number;
+  lastPractisedAt: Date | null;
+}
+
+export function summariseLesson(
+  questionIds: readonly string[],
+  progress: ReadonlyMap<string, QuestionProgress>,
+): LessonProgress {
+  let correct = 0;
+  let independent = 0;
+  let lastPractisedAt: Date | null = null;
+  for (const id of questionIds) {
+    const record = progress.get(id);
+    if (!record) continue;
+    if (record.bestCorrectSupport !== null) correct++;
+    if (record.bestCorrectSupport === "independent") independent++;
+    if (!lastPractisedAt || record.lastPractisedAt > lastPractisedAt) {
+      lastPractisedAt = record.lastPractisedAt;
+    }
+  }
+  return {
+    questionCount: questionIds.length,
+    correct,
+    independent,
+    lastPractisedAt,
+  };
+}

@@ -40,14 +40,44 @@ Rules:
 - Student Firebase Auth accounts use the student ID as UID and hold no
   email, name or other personal data.
 
-## 2. Validation
+## 2. Practice evidence
+
+| Collection         | Document ID                | Fields                                                                                                          | Client reads        |
+| ------------------ | -------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------- |
+| `practiceAttempts` | Generated                  | `studentId`, `questionId`, `questionVersion`, `objectiveId`, `result`, `support`, `at`                          | Never (server only) |
+| `questionProgress` | `{studentId}_{questionId}` | `studentId`, `questionId`, `objectiveId`, `attempts`, `bestCorrectSupport`, `solutionViewed`, `lastPractisedAt` | Never (server only) |
+
+Rules:
+
+- Written only by the practice API (`/api/v1/practice/...`) for the
+  signed-in student. The student ID comes from the session, never the
+  request.
+- Every marked answer is an attempt; unreadable answers ("five") are not
+  recorded. Attempts keep the question's version (ARCHITECTURE.md
+  section 7) and how much help was used (`independent`, `with_hints`,
+  `after_worked_example`). The answer itself is not stored.
+- `questionProgress` is a per-question summary, updated in the same
+  transaction as the attempt, so dashboards read one small document per
+  question practised.
+- `solutionViewed` is set by the server when the student asks to see the
+  solution. Later correct answers to that question then count as after a
+  worked example, whatever the browser reports. The number of hints is
+  still reported by the browser (hints are sent with the question), so a
+  student could under-report hints; this must change before attempts
+  feed formal mastery (M4).
+- Students and linked parents see progress through server-rendered
+  dashboards, after `requireStudentAccess`. There is no client read
+  access, so the security rules did not change.
+- This is evidence, not mastery or XP: neither is calculated yet.
+
+## 3. Validation
 
 Input is validated with Zod in the domain model
 (`src/modules/identity/model.ts`). Documents read from Firestore are
 validated again before use; a malformed document raises an error instead
 of being trusted.
 
-## 3. Security Rules
+## 4. Security Rules
 
 Every account carries a `role` custom claim (`parent` or `student`) set
 only by the server (ADR-007). The rules require the matching role as well
@@ -63,13 +93,15 @@ Rules tests (`tests/integration/firestore-rules.test.ts`) sign in as
 students, parents and signed-out users and run with
 `npm run test:emulators`. A failing rules test blocks release.
 
-## 4. Testing
+## 5. Testing
 
 `tests/contracts/` holds behaviour tests every implementation of an
 interface must pass. They run against the in-memory implementation in
 `npm test` and against Firestore in `npm run test:emulators`.
 
-## 5. Still to come
+## 6. Still to come
 
 - Curriculum collections with versioning (ADR-002): curriculum import task.
-- Assessment attempts, mastery records and progress: first vertical slice.
+- Mastery records, revision scheduling and XP (M4).
+- Deleting a student's practice evidence when their account is deleted
+  (account deletion is not built yet).

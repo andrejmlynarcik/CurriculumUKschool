@@ -5,6 +5,7 @@ import {
   attemptRequestSchema,
   supportLevel,
 } from "@/modules/assessment/practice";
+import type { PracticeProgressRepository } from "@/modules/assessment/progress";
 import type { CurriculumCatalog } from "@/modules/curriculum/catalog";
 import type { Question } from "@/modules/curriculum/schema";
 import type { AuthGateway } from "@/modules/identity/session";
@@ -19,10 +20,13 @@ import {
 export interface PracticeRouteOptions {
   gateway: () => AuthGateway | null;
   catalog: () => CurriculumCatalog;
+  progress: () => PracticeProgressRepository;
+  now?: () => Date;
 }
 
 type Handler = (
   question: Question,
+  studentId: string,
   request: NextRequest,
 ) => Promise<NextResponse>;
 
@@ -39,16 +43,19 @@ export function createPracticeRoutes(options: PracticeRouteOptions) {
         if (user.role !== "student") return error(403, "forbidden");
         const question = await options.catalog().getQuestion(questionId);
         if (!question) return error(404, "not_found");
-        return handle(question, request);
+        return handle(question, user.uid, request);
       });
+
+  const now = () => options.now?.() ?? new Date();
 
   return {
     /**
      * POST /api/v1/practice/questions/{id}/attempts —
      * { response, hintsUsed, sawWorkedExample } → the mark. The worked
-     * explanation is only included once the answer is correct.
+     * explanation is only included once the answer is correct. Every
+     * marked answer is recorded as evidence; unreadable answers are not.
      */
-    attempt: forStudent(async (question, request) => {
+    attempt: forStudent(async (question, studentId, request) => {
       const parsed = attemptRequestSchema.safeParse(await readJson(request));
       if (!parsed.success) return error(400, "invalid_input");
       const { response, hintsUsed, sawWorkedExample } = parsed.data;
@@ -56,12 +63,26 @@ export function createPracticeRoutes(options: PracticeRouteOptions) {
       if (mark.status === "invalid") {
         return NextResponse.json({ result: "invalid", reason: mark.reason });
       }
+      const progress = options.progress();
+      const record = await progress.get(studentId, question.id);
+      const support = supportLevel({
+        hintsUsed: Math.min(hintsUsed, question.hints.length),
+        // The server's own record wins: a student who has seen the
+        // solution cannot later count as answering without it.
+        sawWorkedExample: sawWorkedExample || (record?.solutionViewed ?? false),
+      });
+      await progress.recordAttempt({
+        studentId,
+        questionId: question.id,
+        questionVersion: question.version,
+        objectiveId: question.objectiveId,
+        result: mark.status,
+        support,
+        at: now(),
+      });
       return NextResponse.json({
         result: mark.status,
-        support: supportLevel({
-          hintsUsed: Math.min(hintsUsed, question.hints.length),
-          sawWorkedExample,
-        }),
+        support,
         ...(mark.status === "correct"
           ? { explanation: question.explanation }
           : {}),
@@ -69,11 +90,19 @@ export function createPracticeRoutes(options: PracticeRouteOptions) {
     }),
 
     /** POST /api/v1/practice/questions/{id}/solution — show me how. */
-    solution: forStudent(async (question) =>
-      NextResponse.json({
+    solution: forStudent(async (question, studentId) => {
+      await options.progress().recordSolutionViewed(
+        {
+          studentId,
+          questionId: question.id,
+          objectiveId: question.objectiveId,
+        },
+        now(),
+      );
+      return NextResponse.json({
         answer: describeAnswer(question.answer),
         explanation: question.explanation,
-      }),
-    ),
+      });
+    }),
   };
 }

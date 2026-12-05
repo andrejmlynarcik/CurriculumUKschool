@@ -7,6 +7,8 @@ import {
   DashboardGrid,
 } from "@/components/dashboard/dashboard-card";
 import { ResetPinForm } from "@/components/parent/reset-pin-form";
+import { ProgressList } from "@/components/progress/progress-list";
+import { getProgressOverview } from "@/infrastructure/assessment/progress-overview";
 import {
   requireRole,
   requireStudentAccess,
@@ -43,7 +45,9 @@ async function StudentDetails({
 }) {
   await requireRole("parent");
   const { studentId } = await params;
+  // Access is proved before any progress is read.
   const { student } = await requireStudentAccess(studentId, "parent");
+  const progress = await getProgressOverview(student.id);
 
   return (
     <>
@@ -59,7 +63,16 @@ async function StudentDetails({
         <h2 id="progress-heading" className="text-2xl font-semibold">
           Progress
         </h2>
-        <DashboardGrid label="Progress">
+        <p className="text-slate-700">
+          Practice questions answered correctly, and how many{" "}
+          {student.displayName} answered without hints or a worked example.
+        </p>
+        <ProgressList
+          rows={progress}
+          linkLessons={false}
+          emptyText={`${student.displayName} has not practised any lessons yet.`}
+        />
+        <DashboardGrid label="Coming later">
           <DashboardCard title="Topics and mastery">
             What {student.displayName} has mastered, with the evidence behind
             it.
