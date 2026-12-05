@@ -2,7 +2,11 @@ import "server-only";
 
 import { cert, getApps, initializeApp, type App } from "firebase-admin/app";
 import { getAuth, type Auth } from "firebase-admin/auth";
-import { getFirestore, type Firestore } from "firebase-admin/firestore";
+import {
+  getFirestore,
+  initializeFirestore,
+  type Firestore,
+} from "firebase-admin/firestore";
 
 import { getServerEnv } from "@/infrastructure/config/server-env";
 
@@ -54,8 +58,19 @@ export function isFirebaseConfigured(): boolean {
   return env.firebaseUseEmulators || env.firebaseProject !== undefined;
 }
 
+let firestore: Firestore | undefined;
+
 export function getAdminFirestore(): Firestore {
-  return getFirestore(getFirebaseAdminApp());
+  if (firestore) return firestore;
+  const app = getFirebaseAdminApp();
+  const created = getServerEnv().firebaseUseEmulators
+    ? getFirestore(app)
+    : // REST instead of gRPC for a real project: a much faster first
+      // request on a server that has just started (Vercel functions).
+      // The emulators only speak gRPC to the Admin SDK.
+      initializeFirestore(app, { preferRest: true });
+  firestore = created;
+  return created;
 }
 
 export function getAdminAuth(): Auth {
