@@ -70,14 +70,32 @@ Rules:
   access, so the security rules did not change.
 - This is evidence, not mastery or XP: neither is calculated yet.
 
-## 3. Validation
+## 3. Curriculum
+
+| Collection                  | Document ID    | Fields                                                                          | Client reads        |
+| --------------------------- | -------------- | ------------------------------------------------------------------------------- | ------------------- |
+| `curriculum`                | `{kind}_{id}`  | `kind`, `id`, `version`, `data`, `body`, `topicId`, `contentHash`, `importedAt` | Never (server only) |
+| `curriculum/{key}/versions` | Version number | The same fields, for every version ever imported                                | Never (server only) |
+
+Rules:
+
+- Written only by `npm run curriculum:import` (docs/CURRICULUM_FORMAT.md
+  section 6). Kinds: `subject`, `topic`, `objective`, `lesson`,
+  `question`.
+- An archived version is created with `create()`, which fails if it
+  already exists: earlier versions are never overwritten.
+- `data` is the validated JSON as authored. Stored content is validated
+  again when the app reads it, exactly like the Git copy.
+- Practice attempts record the question's `version` (section 2).
+
+## 4. Validation
 
 Input is validated with Zod in the domain model
 (`src/modules/identity/model.ts`). Documents read from Firestore are
 validated again before use; a malformed document raises an error instead
 of being trusted.
 
-## 4. Security Rules
+## 5. Security Rules
 
 Every account carries a `role` custom claim (`parent` or `student`) set
 only by the server (ADR-007). The rules require the matching role as well
@@ -93,15 +111,14 @@ Rules tests (`tests/integration/firestore-rules.test.ts`) sign in as
 students, parents and signed-out users and run with
 `npm run test:emulators`. A failing rules test blocks release.
 
-## 5. Testing
+## 6. Testing
 
 `tests/contracts/` holds behaviour tests every implementation of an
 interface must pass. They run against the in-memory implementation in
 `npm test` and against Firestore in `npm run test:emulators`.
 
-## 6. Still to come
+## 7. Still to come
 
-- Curriculum collections with versioning (ADR-002): curriculum import task.
 - Mastery records, revision scheduling and XP (M4).
 - Deleting a student's practice evidence when their account is deleted
   (account deletion is not built yet).

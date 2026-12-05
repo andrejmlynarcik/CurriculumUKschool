@@ -22,14 +22,17 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    // Vercel's runtime cannot require() ES modules, so the test server
-    // must not either: a dependency that needs it fails here, not live.
-    command: `npm run build && NODE_OPTIONS=--no-experimental-require-module npm run start -- -p ${port}`,
+    // The app serves the curriculum imported into the Firestore emulator,
+    // as a deployment does (ADR-002). Vercel's runtime cannot require()
+    // ES modules, so the test server must not either: a dependency that
+    // needs it fails here, not live.
+    command: `npm run curriculum:import && npm run build && NODE_OPTIONS=--no-experimental-require-module npm run start -- -p ${port}`,
     url: baseURL,
     timeout: 240_000,
     reuseExistingServer: false,
     env: {
       FIREBASE_USE_EMULATORS: "true",
+      CURRICULUM_SOURCE: "firestore",
       NEXT_TELEMETRY_DISABLED: "1",
     },
   },

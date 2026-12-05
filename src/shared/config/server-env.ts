@@ -20,6 +20,10 @@ export type AppEnvironment = (typeof appEnvironments)[number];
 export const logLevels = ["debug", "info", "warn", "error"] as const;
 export type LogLevel = (typeof logLevels)[number];
 
+/** Where the app reads curriculum content from (ADR-002). */
+export const curriculumSources = ["files", "firestore"] as const;
+export type CurriculumSource = (typeof curriculumSources)[number];
+
 const booleanFlag = z
   .enum(["true", "false"], {
     error: 'must be "true" or "false"',
@@ -80,6 +84,11 @@ export const serverEnvSchema = z.object({
         .min(1, "must list at least one email address"),
     )
     .optional(),
+  CURRICULUM_SOURCE: z
+    .enum(curriculumSources, {
+      error: `must be one of: ${curriculumSources.join(", ")}`,
+    })
+    .default("files"),
   PIN_PEPPER: z
     .string()
     .min(32, "must be at least 32 characters (use a random secret)")
@@ -101,6 +110,11 @@ export interface ServerEnv {
    * which is only allowed with the emulators.
    */
   parentSignUpAllowlist: readonly string[] | undefined;
+  /**
+   * "firestore": the imported, versioned copy (authoritative, ADR-002).
+   * "files": the Git authoring copy, until content has been imported.
+   */
+  curriculumSource: CurriculumSource;
   /** Set only when a real (non-production) Firebase project is configured. */
   firebaseProject: FirebaseProjectConfig | undefined;
 }
@@ -209,6 +223,14 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
     });
   }
 
+  // Production serves only the imported, versioned curriculum (ADR-002).
+  if (appEnv === "production" && parsed.CURRICULUM_SOURCE !== "firestore") {
+    issues.push({
+      variable: "CURRICULUM_SOURCE",
+      problem: 'must be "firestore" in production (ADR-002)',
+    });
+  }
+
   if (
     parsed.FIREBASE_USE_EMULATORS &&
     parsed.FIREBASE_PROJECT_ID &&
@@ -293,6 +315,7 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
       ? (parsed.FIREBASE_PROJECT_ID ?? emulatorProjectId)
       : parsed.FIREBASE_PROJECT_ID,
     pinPepper: parsed.PIN_PEPPER,
+    curriculumSource: parsed.CURRICULUM_SOURCE,
     parentSignUpAllowlist: parsed.PARENT_SIGN_UP_ALLOWLIST,
     firebaseProject,
   };

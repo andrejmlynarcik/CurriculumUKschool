@@ -284,6 +284,26 @@ describe("Firestore rules: server-only and unknown data", () => {
     }
   });
 
+  it("keeps imported curriculum and its archive server-only", async () => {
+    await env.withSecurityRulesDisabled(async (context) => {
+      await context
+        .firestore()
+        .doc("curriculum/lesson_ALG-004-L01/versions/1")
+        .set({ version: 1 });
+    });
+    await assertFails(
+      getDoc(doc(as(student), "curriculum", "lesson_ALG-004-L01")),
+    );
+    await assertFails(
+      getDoc(doc(as(parent), "curriculum/lesson_ALG-004-L01/versions", "1")),
+    );
+    await assertFails(
+      setDoc(doc(as(parent), "curriculum", "lesson_ALG-004-L01"), {
+        version: 99,
+      }),
+    );
+  });
+
   it("denies collections without rules", async () => {
     await assertFails(getDoc(doc(as(student), "anything", "x")));
     await assertFails(setDoc(doc(as(student), "anything", "x"), { a: 1 }));
