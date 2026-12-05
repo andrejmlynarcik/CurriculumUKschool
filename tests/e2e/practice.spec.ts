@@ -67,6 +67,24 @@ test("a student practises a lesson and gets feedback", async ({
   await expect(page).toHaveURL(
     "/student/learn/mathematics/algebra/ALG-005-L01",
   );
+
+  // The server kept the evidence: both correct, neither without help.
+  const summary = "2 of 2 questions correct, 0 without help";
+  await page.goto("/student");
+  const progress = page.getByRole("region", { name: "Your progress" });
+  await expect(
+    progress.getByRole("listitem").filter({ hasText: "Solving two-step" }),
+  ).toContainText(summary);
+
+  // The parent sees the same.
+  await parent.reload();
+  await parent.getByRole("link", { name: /^Jo\b/ }).click();
+  await expect(
+    parent
+      .getByRole("region", { name: "Progress" })
+      .getByRole("listitem")
+      .filter({ hasText: "Solving two-step" }),
+  ).toContainText(summary);
 });
 
 test("practice answers need a student session", async ({ page, request }) => {

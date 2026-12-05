@@ -264,6 +264,26 @@ describe("Firestore rules: server-only and unknown data", () => {
     );
   });
 
+  it("keeps practice evidence server-only, even from the student", async () => {
+    for (const name of ["practiceAttempts", "questionProgress"]) {
+      const id = `${student}_ALG-004-Q001`;
+      await env.withSecurityRulesDisabled(async (context) => {
+        await context
+          .firestore()
+          .doc(`${name}/${id}`)
+          .set({ studentId: student, attempts: 1 });
+      });
+      await assertFails(getDoc(doc(as(student), name, id)));
+      await assertFails(getDoc(doc(as(parent), name, id)));
+      await assertFails(
+        setDoc(doc(as(student), name, id), {
+          studentId: student,
+          attempts: 99,
+        }),
+      );
+    }
+  });
+
   it("denies collections without rules", async () => {
     await assertFails(getDoc(doc(as(student), "anything", "x")));
     await assertFails(setDoc(doc(as(student), "anything", "x"), { a: 1 }));

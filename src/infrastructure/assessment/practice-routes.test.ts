@@ -2,6 +2,7 @@
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it } from "vitest";
 
+import { createInMemoryPracticeProgress } from "@/modules/assessment/in-memory-progress";
 import { buildCatalog, staticCatalog } from "@/modules/curriculum/catalog";
 import type { Lesson, Question, Topic } from "@/modules/curriculum/schema";
 import { InMemoryAuthGateway } from "@/modules/identity/in-memory-auth-gateway";
@@ -70,6 +71,7 @@ function request(
 
 describe("practice routes", () => {
   let routes: ReturnType<typeof createPracticeRoutes>;
+  let progress: ReturnType<typeof createInMemoryPracticeProgress>;
 
   beforeEach(() => {
     const gateway = new InMemoryAuthGateway();
@@ -104,9 +106,12 @@ describe("practice routes", () => {
       // No lesson covers ALG-005 yet, so its questions are not served.
       question("ALG-005-Q001", "ALG-005"),
     ]);
+    progress = createInMemoryPracticeProgress();
     routes = createPracticeRoutes({
       gateway: () => gateway,
       catalog: () => catalog,
+      progress: () => progress,
+      now: () => now,
     });
   });
 
@@ -158,6 +163,57 @@ describe("practice routes", () => {
     });
   });
 
+  it("records marked answers, with the question's version, for the signed-in student", async () => {
+    await attempt(answer("15"));
+    await attempt(answer("x = 5", 1));
+    await attempt(answer("five"));
+
+    expect(progress.attempts).toEqual([
+      {
+        studentId: "student-1",
+        questionId: "ALG-004-Q001",
+        questionVersion: 1,
+        objectiveId: "ALG-004",
+        result: "incorrect",
+        support: "independent",
+        at: now,
+      },
+      {
+        studentId: "student-1",
+        questionId: "ALG-004-Q001",
+        questionVersion: 1,
+        objectiveId: "ALG-004",
+        result: "correct",
+        support: "with_hints",
+        at: now,
+      },
+    ]);
+    expect(await progress.get("student-1", "ALG-004-Q001")).toMatchObject({
+      attempts: 2,
+      bestCorrectSupport: "with_hints",
+    });
+  });
+
+  it("counts answers after viewing the solution as assisted, whatever the browser says", async () => {
+    await routes.solution(
+      request(
+        "/api/v1/practice/questions/ALG-004-Q001/solution",
+        {},
+        { cookie: "session:student-1" },
+      ),
+      "ALG-004-Q001",
+    );
+
+    expect(await (await attempt(answer("x = 5"))).json()).toMatchObject({
+      result: "correct",
+      support: "after_worked_example",
+    });
+    expect(await progress.get("student-1", "ALG-004-Q001")).toMatchObject({
+      solutionViewed: true,
+      bestCorrectSupport: "after_worked_example",
+    });
+  });
+
   it("asks again for unreadable answers", async () => {
     expect(await (await attempt(answer("five"))).json()).toEqual({
       result: "invalid",
@@ -187,6 +243,12 @@ describe("practice routes", () => {
       answer: "x = 5",
       explanation: "Subtract 5, then divide by 3: x = 5.",
     });
+  });
+
+  it("records nothing for refused requests", async () => {
+    await attempt(answer("5"), { cookie: "session:parent-1" });
+    await attempt(answer("5"), { id: "ALG-005-Q001" });
+    expect(progress.attempts).toEqual([]);
   });
 
   it("is for signed-in students only", async () => {

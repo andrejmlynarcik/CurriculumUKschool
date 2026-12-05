@@ -40,8 +40,13 @@ export function toPracticeQuestion(question: Question): PracticeQuestion {
  * How much help the student had (CLAUDE.md section 12). Independent
  * answers are kept apart from assisted ones in all evidence.
  */
-export type SupportLevel =
-  "independent" | "with_hints" | "after_worked_example";
+export const supportLevels = [
+  "independent",
+  "with_hints",
+  "after_worked_example",
+] as const;
+
+export type SupportLevel = (typeof supportLevels)[number];
 
 export function supportLevel(support: {
   hintsUsed: number;
