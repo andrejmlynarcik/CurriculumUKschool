@@ -26,6 +26,7 @@ describe("parseServerEnv", () => {
       firebaseProjectId: undefined,
       pinPepper: undefined,
       parentSignUpAllowlist: undefined,
+      curriculumSource: "files",
       firebaseProject: undefined,
     });
   });
@@ -39,7 +40,10 @@ describe("parseServerEnv", () => {
     ["preview", "preview"],
     ["development", "development"],
   ] as const)("takes VERCEL_ENV=%s as the app environment", (vercel, app) => {
-    expect(parseServerEnv({ VERCEL_ENV: vercel }).appEnv).toBe(app);
+    expect(
+      parseServerEnv({ VERCEL_ENV: vercel, CURRICULUM_SOURCE: "firestore" })
+        .appEnv,
+    ).toBe(app);
   });
 
   it("prefers an explicit APP_ENV when Vercel is not involved", () => {
@@ -56,6 +60,7 @@ describe("parseServerEnv", () => {
     const error = captureError({
       APP_ENV: "production",
       VERCEL_ENV: "preview",
+      CURRICULUM_SOURCE: "firestore",
     });
 
     expect(error.issues).toEqual([
@@ -73,6 +78,21 @@ describe("parseServerEnv", () => {
     });
 
     expect(error.issues[0]?.variable).toBe("FIREBASE_USE_EMULATORS");
+  });
+
+  it("reads the curriculum source, and requires Firestore in production", () => {
+    expect(parseServerEnv({ CURRICULUM_SOURCE: "firestore" })).toMatchObject({
+      curriculumSource: "firestore",
+    });
+    expect(captureError({ APP_ENV: "production" }).issues).toEqual([
+      {
+        variable: "CURRICULUM_SOURCE",
+        problem: 'must be "firestore" in production (ADR-002)',
+      },
+    ]);
+    expect(captureError({ CURRICULUM_SOURCE: "git" }).issues[0]?.variable).toBe(
+      "CURRICULUM_SOURCE",
+    );
   });
 
   it("uses the demo project when emulators are on", () => {
@@ -149,6 +169,7 @@ describe("parseServerEnv", () => {
       const error = captureError({
         ...without("VERCEL_ENV"),
         APP_ENV: appEnv,
+        CURRICULUM_SOURCE: "firestore",
       });
       expect(error.issues.map((issue) => issue.variable)).toEqual([
         "FIREBASE_PROJECT_ID",

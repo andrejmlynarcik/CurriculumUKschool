@@ -91,11 +91,30 @@ It fails on:
 It also reports coverage gaps (objectives without an approved lesson or
 question) without failing, because content is added gradually.
 
-## 6. Not yet implemented
+## 6. Import into Firestore (ADR-002)
 
-- Import into Firestore with version archiving (after the Firebase
-  Emulators are set up, M1 task 9).
-- School-specific sequencing beyond the default topic `order`.
+`npm run curriculum:import` validates this folder and stores each item
+in Firestore (`src/modules/curriculum/import.ts`):
+
+- Objectives, lessons (with their Markdown body) and questions keep
+  their authored `version`. Changing anything in one, including a
+  lesson's Markdown, needs a higher `version`; otherwise the import is
+  refused.
+- Subjects and topics have no `version` field: the import numbers them
+  1, 2, 3… each time their content changes. A topic's version changes
+  when objectives are added, removed or reordered, not when an
+  objective's own content changes.
+- Every imported version is archived and never overwritten.
+- All or nothing: invalid content, an older version, or changed content
+  without a new version stops the import before anything is written.
+- Items removed from this folder stay in Firestore. To withdraw one,
+  set its `status` to `retired` and increase its version.
+- `--dry-run` shows what would be imported.
+
+How to import into the test project: docs/ENVIRONMENTS.md section 11.
+
+Not yet implemented: school-specific sequencing beyond the default topic
+`order`.
 
 ## 7. Where content appears
 
@@ -109,8 +128,9 @@ world") → lessons (`src/modules/curriculum/catalog.ts`).
   "Draft: not reviewed yet" label so they can be tried out. In
   production only approved and published lessons appear; a topic or
   subject without any is hidden.
-- Until content is imported into Firestore, the app reads this folder at
-  run time, validating it first: invalid content is never served.
+- With `CURRICULUM_SOURCE=firestore` the app serves the imported copy,
+  otherwise this folder. Either way the content is validated first:
+  invalid content is never served.
 - Each lesson opens at `/student/learn/<subject>/<topic>/<lesson id>`,
   showing its objective statements, then its Markdown body, then links
   to the previous and next lesson.
