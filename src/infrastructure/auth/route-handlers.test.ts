@@ -197,6 +197,14 @@ describe("session routes", () => {
     expect(await signedIn.json()).toEqual({ user: { role: "parent" } });
     expect(signedIn.headers.get("cache-control")).toBe("private, no-store");
 
+    // Display only: no revocation lookup. Pages still refuse the session.
+    gateway.accounts.get("p1")!.revoked = true;
+    const revoked = await routes.getSession(
+      request("GET", "/api/v1/auth/session", { cookie: "session:p1" }),
+    );
+    expect(await revoked.json()).toEqual({ user: { role: "parent" } });
+    expect(await gateway.verifySessionCookie("session:p1")).toBeNull();
+
     for (const cookie of [undefined, "session:unknown"]) {
       const signedOut = await routes.getSession(
         request("GET", "/api/v1/auth/session", { cookie }),

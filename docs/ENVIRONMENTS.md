@@ -184,3 +184,15 @@ to the Firebase project (`europe-west2`). Each sign-in and page makes
 several calls to Firebase, so a server in another region (Vercel's
 default is Washington, D.C.) makes every one of them cross the Atlantic.
 Choosing a region costs nothing.
+
+## 10. Firebase connection speed
+
+- Against a real Firebase project the server talks to Firestore over
+  REST (`preferRest`), which starts much faster on a freshly started
+  Vercel function than gRPC. The emulators keep the default connection,
+  because they only accept gRPC from the Admin SDK.
+- The header's sign-in status (`GET /api/v1/auth/session`) verifies the
+  session cookie without the revocation lookup, which saves a round trip
+  to Firebase on every page change. It only chooses what the header
+  shows. Every page and API that reads or changes data still checks
+  revocation.

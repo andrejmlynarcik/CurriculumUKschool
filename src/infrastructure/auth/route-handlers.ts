@@ -219,7 +219,13 @@ export function createSessionRoutes(options: SessionRouteOptions) {
      */
     getSession: async (request: NextRequest) => {
       const gateway = options.gateway();
-      const user = gateway ? await sessionUserFrom(request, gateway) : null;
+      const cookie = request.cookies.get(sessionCookieName)?.value;
+      // Display only: skip the revocation lookup (a Firebase round trip).
+      // Every page and API still checks revocation before serving data.
+      const user =
+        gateway && cookie
+          ? await gateway.verifySessionCookie(cookie, { checkRevoked: false })
+          : null;
       return NextResponse.json(
         { user: user ? { role: user.role } : null },
         { headers: { "cache-control": "private, no-store" } },

@@ -32,9 +32,11 @@ export function createFirebaseAuthGateway(auth: Auth): AuthGateway {
       return auth.createSessionCookie(idToken, { expiresIn: expiresInMs });
     },
 
-    async verifySessionCookie(cookie) {
+    async verifySessionCookie(cookie, { checkRevoked = true } = {}) {
       try {
-        const decoded = await auth.verifySessionCookie(cookie, true);
+        // Without checkRevoked this is a local signature check: no call
+        // to Firebase once Google's public keys are cached.
+        const decoded = await auth.verifySessionCookie(cookie, checkRevoked);
         return toSessionUser({ uid: decoded.uid, role: decoded.role });
       } catch {
         return null;

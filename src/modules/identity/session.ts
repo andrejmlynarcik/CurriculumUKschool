@@ -68,7 +68,16 @@ export interface AuthGateway {
   setRole(uid: string, role: Role): Promise<void>;
   createSessionCookie(idToken: string, expiresInMs: number): Promise<string>;
   /** Returns null for invalid, expired or revoked cookies. */
-  verifySessionCookie(cookie: string): Promise<SessionUser | null>;
+  /**
+   * The user behind a session cookie, or null. Revocation (sign-out
+   * everywhere, PIN reset) is checked unless `checkRevoked` is false,
+   * which saves a Firebase call: use that only for display, never to
+   * authorise anything.
+   */
+  verifySessionCookie(
+    cookie: string,
+    options?: { checkRevoked?: boolean },
+  ): Promise<SessionUser | null>;
   /** Signs the user out everywhere. Ignores unknown users. */
   revokeSessions(uid: string): Promise<void>;
   /**

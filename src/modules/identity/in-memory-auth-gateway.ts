@@ -48,10 +48,14 @@ export class InMemoryAuthGateway implements AuthGateway {
     return `session:${idToken}`;
   }
 
-  async verifySessionCookie(cookie: string): Promise<SessionUser | null> {
+  async verifySessionCookie(
+    cookie: string,
+    { checkRevoked = true }: { checkRevoked?: boolean } = {},
+  ): Promise<SessionUser | null> {
     const uid = cookie.startsWith("session:") ? cookie.slice(8) : "";
     const account = this.accounts.get(uid);
-    if (!account || account.revoked || !account.role) return null;
+    if (!account || !account.role) return null;
+    if (checkRevoked && account.revoked) return null;
     return { uid, role: account.role };
   }
 
