@@ -9,7 +9,9 @@ import {
   type SessionUser,
 } from "@/modules/identity/session";
 
-import { getCurrentUser } from "./index";
+import { withTimeout } from "@/shared/utilities/with-timeout";
+
+import { backendTimeoutMs, getCurrentUser } from "./index";
 
 /**
  * The data access layer for protected pages. Every protected page calls one
@@ -41,10 +43,18 @@ export async function requireStudentAccess(
   const user = await getCurrentUser();
   if (!user) redirect(signInPath[signInAs]);
   const repos = getIdentityRepositories();
-  if (!(await canAccessStudent(user, studentId, repos.parentStudentLinks))) {
-    notFound();
-  }
-  const student = await repos.studentProfiles.getById(studentId);
+  // Check access before reading the profile.
+  const allowed = await withTimeout(
+    canAccessStudent(user, studentId, repos.parentStudentLinks),
+    backendTimeoutMs,
+    "Access check",
+  );
+  if (!allowed) notFound();
+  const student = await withTimeout(
+    repos.studentProfiles.getById(studentId),
+    backendTimeoutMs,
+    "Student lookup",
+  );
   if (!student) notFound();
   return { user, student };
 }

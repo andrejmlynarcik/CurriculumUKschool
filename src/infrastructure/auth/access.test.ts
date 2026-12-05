@@ -9,7 +9,10 @@ const state = vi.hoisted(() => ({
   repos: undefined as unknown,
 }));
 
-vi.mock("./index", () => ({ getCurrentUser: async () => state.user }));
+vi.mock("./index", () => ({
+  backendTimeoutMs: 1000,
+  getCurrentUser: async () => state.user,
+}));
 vi.mock("@/infrastructure/repositories", () => ({
   getIdentityRepositories: () => state.repos,
 }));

@@ -31,6 +31,9 @@ test("a parent adds a student, who signs in to their dashboard", async ({
   await signInStudent(page, username.toUpperCase(), "2749");
   await expect(page).toHaveURL("/student");
   await expect(page.getByText("Hi, Alex!")).toBeVisible();
+  await expect(page.getByRole("banner")).toContainText(
+    "Signed in as a student",
+  );
 
   const session = (await page.context().cookies()).find(
     (cookie) => cookie.name === "__session",
@@ -46,6 +49,7 @@ test("a parent adds a student, who signs in to their dashboard", async ({
   await expect(page).toHaveURL("/student/sign-in");
   await page.goto("/student");
   await expect(page).toHaveURL("/student/sign-in");
+  await expect(page.getByRole("banner")).toContainText("Not signed in");
 });
 
 test("repeated wrong PINs lock sign-in until a parent resets the PIN", async ({
