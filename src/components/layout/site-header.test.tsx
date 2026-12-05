@@ -11,6 +11,9 @@ vi.mock("next/navigation", () => ({
   usePathname: () => navigation.pathname,
 }));
 
+// A server component that reads the session; covered by the e2e tests.
+vi.mock("./account-status", () => ({ AccountStatus: () => null }));
+
 describe("SiteHeader", () => {
   beforeEach(() => {
     navigation.pathname = "/";

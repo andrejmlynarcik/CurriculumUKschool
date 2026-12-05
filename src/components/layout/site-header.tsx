@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { AccountStatus } from "./account-status";
 import { MainNav, NavLinks } from "./main-nav";
 import { mainNavItems } from "./navigation";
 
@@ -17,6 +18,9 @@ export function SiteHeader() {
         {/* The current URL is request data; the links show at once. */}
         <Suspense fallback={<NavLinks items={mainNavItems} pathname={null} />}>
           <MainNav items={mainNavItems} />
+        </Suspense>
+        <Suspense fallback={null}>
+          <AccountStatus />
         </Suspense>
       </div>
     </header>

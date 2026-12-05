@@ -21,6 +21,8 @@ import {
 
 import { getIdentityRepositories } from "@/infrastructure/repositories";
 
+import { withTimeout } from "@/shared/utilities/with-timeout";
+
 import { createFirebaseAuthGateway } from "./firebase-auth-gateway";
 import { createSessionRoutes, sessionCookieName } from "./route-handlers";
 import { createScryptPinHasher } from "./scrypt-pin-hasher";
@@ -80,6 +82,9 @@ export function getStudentRoutes() {
   });
 }
 
+/** How long a page waits for Firebase before showing an error. */
+export const backendTimeoutMs = 10_000;
+
 /**
  * The signed-in user, verified with Firebase on every request (not
  * cached), so sign-out and revocation take effect immediately.
@@ -91,5 +96,11 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
   // Verification reads the clock: do it at request time, not prerender.
   await io();
   const gateway = getAuthGateway();
-  return gateway ? gateway.verifySessionCookie(cookie) : null;
+  return gateway
+    ? withTimeout(
+        gateway.verifySessionCookie(cookie),
+        backendTimeoutMs,
+        "Session check",
+      )
+    : null;
 });
