@@ -1,0 +1,88 @@
+import {
+  addStudent,
+  expect,
+  newParentPage,
+  signInStudent,
+  test,
+  uniqueUsername,
+} from "./helpers";
+
+const lesson = "/student/learn/mathematics/algebra/ALG-004-L01";
+
+test("a student practises a lesson and gets feedback", async ({
+  browser,
+  page,
+}) => {
+  const parent = await newParentPage(browser);
+  const username = uniqueUsername();
+  await addStudent(parent, { username, displayName: "Jo", pin: "2749" });
+  await expect(parent.getByText("Jo can now sign in.")).toBeVisible();
+  await page.goto("/student/sign-in");
+  await signInStudent(page, username, "2749");
+  await expect(page).toHaveURL("/student");
+
+  await page.goto(lesson);
+  await page.getByRole("link", { name: "Practise this lesson" }).click();
+  await expect(page).toHaveURL(`${lesson}/practice`);
+
+  // The page never carries the answers. Reload first: the lesson page
+  // stays mounted (hidden) after client-side navigation.
+  await page.reload();
+  expect(await page.content()).not.toContain("Subtract 5 from both sides");
+
+  const answer = page.getByLabel("Your answer (x = …)");
+  const check = page.getByRole("button", { name: "Check answer" });
+
+  // Question 1: wrong, then a hint, then right.
+  await expect(
+    page.getByRole("heading", { name: "Solve 3x + 5 = 20." }),
+  ).toBeVisible();
+  await answer.fill("15");
+  await check.click();
+  await expect(page.getByText(/Not quite/)).toBeVisible();
+  await page.getByRole("button", { name: "Show a hint" }).click();
+  await answer.fill("x = 5");
+  await check.click();
+  await expect(page.getByText("Correct, with hints!")).toBeVisible();
+  await page.getByRole("button", { name: "Next question" }).click();
+
+  // Question 2: ask to be shown how, then answer.
+  await expect(
+    page.getByRole("heading", { name: "Solve x ÷ 2 - 3 = 4." }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Show me how" }).click();
+  await expect(
+    page.getByRole("region", { name: "How to solve it" }),
+  ).toContainText("x = 14");
+  await answer.fill("14");
+  await check.click();
+  await expect(page.getByText("Correct, after seeing how!")).toBeVisible();
+  await page.getByRole("button", { name: "Finish" }).click();
+
+  await expect(
+    page.getByRole("heading", { name: "Practice complete" }),
+  ).toBeVisible();
+  await expect(page.getByText(/0 were on your own/)).toBeVisible();
+  await page.getByRole("link", { name: /^Next lesson:/ }).click();
+  await expect(page).toHaveURL(
+    "/student/learn/mathematics/algebra/ALG-005-L01",
+  );
+});
+
+test("practice answers need a student session", async ({ page, request }) => {
+  await page.goto(`${lesson}/practice`);
+  await expect(page).toHaveURL("/student/sign-in");
+
+  const response = await request.post(
+    "/api/v1/practice/questions/ALG-004-Q001/attempts",
+    {
+      headers: { origin: new URL(page.url()).origin },
+      data: {
+        response: { type: "text", text: "5" },
+        hintsUsed: 0,
+        sawWorkedExample: false,
+      },
+    },
+  );
+  expect(response.status()).toBe(401);
+});

@@ -134,3 +134,34 @@ never inject HTML.
 Not allowed: links, images, HTML, quotes, code blocks, italics, and
 `#` or `####`+ headings in the body. `npm test` reports any of these
 with a file and line number, and the app refuses to serve them.
+
+## 9. Practice and marking
+
+Each lesson with questions ends with "Practise this lesson"
+(`/student/learn/<subject>/<topic>/<lesson id>/practice`). Students see
+a lesson's questions for its objectives, from core to challenge, one at a
+time. The rules for which questions appear are the same as for lessons:
+never retired ones, and in production only approved or published ones.
+
+Marking is deterministic and server-side (`src/modules/assessment`):
+
+| Answer type         | Accepted student answers                      |
+| ------------------- | --------------------------------------------- |
+| `multiple_choice`   | the chosen option                             |
+| `numeric`           | `14`, `-5`, `−5`, `2.5`, `5/2`, `£6`, `1,000` |
+| `equation_solution` | the same numbers, alone or as `x = -5`        |
+
+Empty or unreadable answers, and answers for a different letter, are not
+marked: the student is asked to try again.
+
+The browser never receives answers or explanations before marking
+(`POST /api/v1/practice/questions/{id}/attempts`). The explanation comes
+with a correct answer, or when the student asks "Show me how"
+(`POST /api/v1/practice/questions/{id}/solution`). Each correct answer is
+classed as independent, with hints, or after a worked example
+(CLAUDE.md section 12). Attempts are not stored yet: that comes with
+progress tracking.
+
+A content test checks that every typed answer marks as correct when
+entered as written in `describeAnswer` form, and the equation test checks
+each stored solution against its prompt.
