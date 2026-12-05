@@ -22,7 +22,9 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    command: `npm run build && npm run start -- -p ${port}`,
+    // Vercel's runtime cannot require() ES modules, so the test server
+    // must not either: a dependency that needs it fails here, not live.
+    command: `npm run build && NODE_OPTIONS=--no-experimental-require-module npm run start -- -p ${port}`,
     url: baseURL,
     timeout: 240_000,
     reuseExistingServer: false,

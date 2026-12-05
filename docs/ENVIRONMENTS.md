@@ -161,3 +161,18 @@ should appear in the console.
 
 Keep the service account key out of chat, email and Git. If it leaks,
 delete it under Service accounts → Manage keys and generate a new one.
+
+## 8. Known runtime constraint: no `require()` of ES modules
+
+Vercel's Node.js runtime cannot `require()` an ES module. Local Node.js
+22 can. `firebase-admin` 14 depends on `jwks-rsa` 4, which does exactly
+that with `jose` 6. Every server request on Vercel failed with
+`ERR_REQUIRE_ESM`, while all tests passed locally.
+
+- `package.json` `overrides` pins `jwks-rsa` to `^3.2.2`. It has the same
+  API and uses `jose` 4 (CommonJS). Remove the pin only when
+  `firebase-admin` no longer needs it, or when the runtime supports
+  `require()` of ES modules.
+- The browser tests start the server with
+  `NODE_OPTIONS=--no-experimental-require-module`, like Vercel, so a
+  dependency that needs this fails in CI, not on a deployment.
