@@ -213,6 +213,19 @@ export function createSessionRoutes(options: SessionRouteOptions) {
       }),
 
     /** DELETE /api/v1/auth/session — sign out on every device. */
+    /**
+     * GET /api/v1/auth/session — who is signed in, for the header. Only
+     * the role, never the uid; not cached anywhere.
+     */
+    getSession: async (request: NextRequest) => {
+      const gateway = options.gateway();
+      const user = gateway ? await sessionUserFrom(request, gateway) : null;
+      return NextResponse.json(
+        { user: user ? { role: user.role } : null },
+        { headers: { "cache-control": "private, no-store" } },
+      );
+    },
+
     deleteSession: (request: NextRequest) =>
       guarded(request, options, false, async (gateway) => {
         const user = await sessionUserFrom(request, gateway);

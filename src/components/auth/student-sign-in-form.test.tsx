@@ -3,15 +3,16 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("firebase/auth", () => ({
-  signInWithCustomToken: vi.fn(),
+  signInWithCustomToken: vi.fn(async () => ({
+    user: { getIdToken: async () => "id-token" },
+  })),
   signOut: vi.fn(async () => undefined),
 }));
 vi.mock("@/infrastructure/firebase/client", () => ({
   getClientAuth: () => ({}),
 }));
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ replace: vi.fn(), refresh: vi.fn() }),
-}));
+const navigation = vi.hoisted(() => ({ loadPage: vi.fn() }));
+vi.mock("./full-page-navigation", () => navigation);
 
 import { StudentSignInForm } from "./student-sign-in-form";
 
@@ -35,6 +36,22 @@ describe("StudentSignInForm", () => {
     const pin = screen.getByLabelText("PIN");
     expect(pin).toHaveAttribute("type", "password");
     expect(pin).toHaveAttribute("inputmode", "numeric");
+  });
+
+  it("loads the dashboard as a full page once signed in", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(Response.json({ customToken: "token" }))
+        .mockResolvedValueOnce(new Response(null, { status: 204 })),
+    );
+
+    await submit();
+
+    await vi.waitFor(() =>
+      expect(navigation.loadPage).toHaveBeenCalledWith("/student"),
+    );
   });
 
   it("explains a wrong username or PIN without saying which", async () => {
