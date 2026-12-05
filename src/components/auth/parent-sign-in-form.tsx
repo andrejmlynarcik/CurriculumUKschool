@@ -7,13 +7,13 @@ import {
   signOut,
   type User,
 } from "firebase/auth";
-import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 
 import { getClientAuth } from "@/infrastructure/firebase/client";
 import type { PublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
 
 import { SessionRequestError, startParentSession } from "./server-session";
+import { loadPage } from "./full-page-navigation";
 
 type Mode = "sign-in" | "create-account";
 
@@ -44,7 +44,6 @@ function messageFor(error: unknown): string {
 }
 
 export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
-  const router = useRouter();
   const [mode, setMode] = useState<Mode>("sign-in");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -71,8 +70,7 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
         : await signInWithEmailAndPassword(auth, email, password);
       if (creating) newUser = user;
       await startParentSession(user, creating);
-      router.replace("/parent");
-      router.refresh();
+      loadPage("/parent");
     } catch (caught) {
       setError(messageFor(caught));
       // Don't leave behind an account that can never be used.

@@ -1,7 +1,6 @@
 "use client";
 
 import { signInWithCustomToken, signOut } from "firebase/auth";
-import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 
 import { getClientAuth } from "@/infrastructure/firebase/client";
@@ -12,6 +11,7 @@ import {
   sendJson,
   startStudentSession,
 } from "./server-session";
+import { loadPage } from "./full-page-navigation";
 
 function messageFor(error: unknown): string {
   if (error instanceof SessionRequestError) {
@@ -38,7 +38,6 @@ export function StudentSignInForm({
 }: {
   config: PublicFirebaseConfig;
 }) {
-  const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const errorId = useId();
@@ -56,8 +55,7 @@ export function StudentSignInForm({
       })) as { customToken: string };
       const { user } = await signInWithCustomToken(auth, result.customToken);
       await startStudentSession(user);
-      router.replace("/student");
-      router.refresh();
+      loadPage("/student");
     } catch (caught) {
       setError(messageFor(caught));
       await signOut(auth).catch(() => undefined);

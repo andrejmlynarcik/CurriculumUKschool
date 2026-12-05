@@ -13,9 +13,8 @@ vi.mock("firebase/auth", () => firebaseAuth);
 vi.mock("@/infrastructure/firebase/client", () => ({
   getClientAuth: () => ({}),
 }));
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ replace: vi.fn(), refresh: vi.fn() }),
-}));
+const navigation = vi.hoisted(() => ({ loadPage: vi.fn() }));
+vi.mock("./full-page-navigation", () => navigation);
 
 import { ParentSignInForm } from "./parent-sign-in-form";
 
