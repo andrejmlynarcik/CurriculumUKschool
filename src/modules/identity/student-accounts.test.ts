@@ -7,6 +7,7 @@ import type { PinHasher } from "./pin";
 import {
   StudentAccountError,
   createStudentAccount,
+  deleteStudentAccount,
   listParentStudents,
   resetStudentPin,
   signInStudent,
@@ -225,5 +226,99 @@ describe("resetStudentPin", () => {
       resetStudentPin(parent, studentId, { pin: "0000" }, deps),
       "invalid_input",
     );
+  });
+});
+
+describe("deleteStudentAccount", () => {
+  let studentId: string;
+  let erased: string[];
+  beforeEach(async () => {
+    studentId = (await createStudentAccount(parent, newStudent, deps)).id;
+    await signInStudent({ username: "alex_8", pin: "2749" }, deps);
+    erased = [];
+    deps.eraseStudentData = [async (id) => void erased.push(id)];
+  });
+
+  it("deletes the account and all the student's data", async () => {
+    await deleteStudentAccount(
+      parent,
+      studentId,
+      { confirmUsername: " Alex_8 " },
+      deps,
+    );
+
+    expect(deps.gateway.accounts.has(studentId)).toBe(false);
+    expect(erased).toEqual([studentId]);
+    expect(await deps.repos.studentProfiles.getById(studentId)).toBeNull();
+    expect(await listParentStudents(parent, deps)).toEqual([]);
+    await expectCode(
+      signInStudent({ username: "alex_8", pin: "2749" }, deps),
+      "invalid_credentials",
+    );
+  });
+
+  it("needs the student's username typed to confirm", async () => {
+    await expectCode(
+      deleteStudentAccount(
+        parent,
+        studentId,
+        { confirmUsername: "alex" },
+        deps,
+      ),
+      "invalid_input",
+    );
+    expect(deps.gateway.accounts.has(studentId)).toBe(true);
+    expect(erased).toEqual([]);
+    expect(await deps.repos.studentProfiles.getById(studentId)).not.toBeNull();
+  });
+
+  it("is only for the student's own parent", async () => {
+    await expectCode(
+      deleteStudentAccount(
+        otherParent,
+        studentId,
+        { confirmUsername: "alex_8" },
+        deps,
+      ),
+      "not_found",
+    );
+    await expectCode(
+      deleteStudentAccount(
+        { uid: studentId, role: "student" },
+        studentId,
+        { confirmUsername: "alex_8" },
+        deps,
+      ),
+      "forbidden",
+    );
+    expect(await deps.repos.studentProfiles.getById(studentId)).not.toBeNull();
+  });
+
+  it("can be retried after a failure part-way", async () => {
+    deps.eraseStudentData = [
+      async () => {
+        throw new Error("Firestore unavailable");
+      },
+    ];
+    await expect(
+      deleteStudentAccount(
+        parent,
+        studentId,
+        { confirmUsername: "alex_8" },
+        deps,
+      ),
+    ).rejects.toThrow("Firestore unavailable");
+    // The link remains, so the parent can try again.
+    expect(await listParentStudents(parent, deps)).toHaveLength(1);
+
+    deps.eraseStudentData = [async (id) => void erased.push(id)];
+    await deleteStudentAccount(
+      parent,
+      studentId,
+      { confirmUsername: "alex_8" },
+      deps,
+    );
+    expect(erased).toEqual([studentId]);
+    expect(await listParentStudents(parent, deps)).toEqual([]);
   });
 });

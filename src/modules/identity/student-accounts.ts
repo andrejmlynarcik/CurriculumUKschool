@@ -19,6 +19,11 @@ export interface StudentAccountDeps {
   hasher: PinHasher;
   gateway: AuthGateway;
   now?: () => Date;
+  /**
+   * Erase a student's data held by other modules (e.g. practice
+   * evidence). Run when the student's account is deleted.
+   */
+  eraseStudentData?: readonly ((studentId: string) => Promise<void>)[];
 }
 
 export type StudentAccountErrorCode =
@@ -93,6 +98,41 @@ export async function resetStudentPin(
   }
   await repos.studentCredentials.setPin(studentId, await hasher.hash(pin));
   await gateway.revokeSessions(studentId);
+}
+
+const deleteStudentInput = z.object({
+  confirmUsername: z.string().max(64),
+});
+
+/**
+ * A linked parent deletes a student and all their data. The parent
+ * types the student's username to confirm. Steps run in an order that
+ * can be retried after a failure: the parent link, which proves the
+ * parent's right to do this, is deleted last.
+ */
+export async function deleteStudentAccount(
+  parent: SessionUser | null,
+  studentId: string,
+  input: unknown,
+  { repos, gateway, eraseStudentData = [] }: StudentAccountDeps,
+): Promise<void> {
+  const user = requireParent(parent);
+  const { confirmUsername } = parseOrThrow(deleteStudentInput, input);
+  if (!(await canAccessStudent(user, studentId, repos.parentStudentLinks))) {
+    throw new StudentAccountError("not_found");
+  }
+  const profile = await repos.studentProfiles.getById(studentId);
+  if (profile && profile.username !== confirmUsername.trim().toLowerCase()) {
+    throw new StudentAccountError("invalid_input", {
+      fields: { confirmUsername: "does not match the username" },
+    });
+  }
+  // 1. Sign-in stops at once: the account and its sessions are gone.
+  await gateway.deleteUser(studentId);
+  // 2. Learning data in other modules.
+  for (const erase of eraseStudentData) await erase(studentId);
+  // 3. Profile, username, PIN and finally the parent link.
+  await repos.studentProfiles.delete(studentId);
 }
 
 /** Students linked to this parent, in display-name order. */

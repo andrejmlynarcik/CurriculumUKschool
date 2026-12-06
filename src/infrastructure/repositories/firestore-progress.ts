@@ -88,6 +88,22 @@ export function createFirestorePracticeProgress(
       return snapshot.exists ? parse(snapshot.data()) : null;
     },
 
+    async deleteForStudent(studentId) {
+      for (const collection of [progress, attempts]) {
+        // A query per batch, until none are left (500 writes per batch).
+        for (;;) {
+          const page = await collection
+            .where("studentId", "==", studentId)
+            .limit(400)
+            .get();
+          if (page.empty) break;
+          const batch = db.batch();
+          for (const doc of page.docs) batch.delete(doc.ref);
+          await batch.commit();
+        }
+      }
+    },
+
     async listForStudent(studentId) {
       const snapshot = await progress.where("studentId", "==", studentId).get();
       return snapshot.docs.map((doc) => parse(doc.data()));

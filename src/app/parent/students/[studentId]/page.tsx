@@ -6,6 +6,7 @@ import {
   DashboardCard,
   DashboardGrid,
 } from "@/components/dashboard/dashboard-card";
+import { DeleteStudentForm } from "@/components/parent/delete-student-form";
 import { ResetPinForm } from "@/components/parent/reset-pin-form";
 import { ProgressList } from "@/components/progress/progress-list";
 import { getProgressOverview } from "@/infrastructure/assessment/progress-overview";
@@ -92,6 +93,11 @@ async function StudentDetails({
         </h2>
         <ResetPinForm
           studentId={student.id}
+          displayName={student.displayName}
+        />
+        <DeleteStudentForm
+          studentId={student.id}
+          username={student.username}
           displayName={student.displayName}
         />
       </section>

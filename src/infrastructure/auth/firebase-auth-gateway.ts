@@ -43,6 +43,14 @@ export function createFirebaseAuthGateway(auth: Auth): AuthGateway {
       }
     },
 
+    async deleteUser(uid) {
+      try {
+        await auth.deleteUser(uid);
+      } catch (error) {
+        if (!isUserNotFound(error)) throw error;
+      }
+    },
+
     async revokeSessions(uid) {
       try {
         await auth.revokeRefreshTokens(uid);

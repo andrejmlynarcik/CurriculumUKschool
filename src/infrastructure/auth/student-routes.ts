@@ -6,6 +6,7 @@ import type { IdentityRepositories } from "@/modules/identity/repositories";
 import type { AuthGateway } from "@/modules/identity/session";
 import {
   createStudentAccount,
+  deleteStudentAccount,
   resetStudentPin,
   signInStudent,
 } from "@/modules/identity/student-accounts";
@@ -26,6 +27,8 @@ export interface StudentRouteOptions extends RateLimitOptions {
   repos: () => IdentityRepositories;
   hasher: () => PinHasher;
   now?: () => Date;
+  /** Erasers for a student's data in other modules. */
+  eraseStudentData?: () => readonly ((studentId: string) => Promise<void>)[];
 }
 
 /** Route handlers for student sign-in and parent-managed students. */
@@ -35,6 +38,7 @@ export function createStudentRoutes(options: StudentRouteOptions) {
     repos: options.repos(),
     hasher: options.hasher(),
     now: options.now,
+    eraseStudentData: options.eraseStudentData?.() ?? [],
   });
 
   return {
@@ -77,6 +81,23 @@ export function createStudentRoutes(options: StudentRouteOptions) {
         const parent = await sessionUserFrom(request, gateway);
         if (!parent) return error(401, "signed_out");
         await resetStudentPin(
+          parent,
+          studentId,
+          await readJson(request),
+          deps(gateway),
+        );
+        return new NextResponse(null, { status: 204 });
+      }),
+
+    /**
+     * DELETE /api/v1/parent/students/{studentId} — { confirmUsername }.
+     * Deletes the student's account and all their data.
+     */
+    deleteStudent: (request: NextRequest, studentId: string) =>
+      guarded(request, options, true, async (gateway) => {
+        const parent = await sessionUserFrom(request, gateway);
+        if (!parent) return error(401, "signed_out");
+        await deleteStudentAccount(
           parent,
           studentId,
           await readJson(request),

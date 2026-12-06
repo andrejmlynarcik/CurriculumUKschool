@@ -100,6 +100,24 @@ export function describePracticeProgressContract(
       });
     });
 
+    it("deletes all of one student's evidence", async () => {
+      await repository.recordAttempt(attempt({ studentId: "student-1" }));
+      await repository.recordSolutionViewed(
+        {
+          studentId: "student-1",
+          questionId: "ALG-001-Q002",
+          objectiveId: "ALG-001",
+        },
+        start,
+      );
+      await repository.recordAttempt(attempt({ studentId: "student-2" }));
+
+      await repository.deleteForStudent("student-1");
+
+      expect(await repository.listForStudent("student-1")).toEqual([]);
+      expect(await repository.listForStudent("student-2")).toHaveLength(1);
+    });
+
     it("keeps students apart", async () => {
       await repository.recordAttempt(attempt({ studentId: "student-1" }));
       await repository.recordAttempt(
