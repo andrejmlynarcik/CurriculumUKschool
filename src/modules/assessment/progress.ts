@@ -28,6 +28,12 @@ export interface QuestionProgress {
   /** The least help used in a correct answer; null until one. */
   bestCorrectSupport: SupportLevel | null;
   /**
+   * How many of the question's hints the server has shown the student.
+   * Once one has been shown, every later correct answer to the question
+   * counts as with hints, whatever the browser reports.
+   */
+  hintsViewed: number;
+  /**
    * Set by the server when the student asks to see the solution. Every
    * later correct answer to the question counts as after a worked
    * example, whatever the browser reports.
@@ -65,6 +71,7 @@ function empty(ref: QuestionRef, at: Date): QuestionProgress {
     objectiveId: ref.objectiveId,
     attempts: 0,
     bestCorrectSupport: null,
+    hintsViewed: 0,
     solutionViewed: false,
     lastPractisedAt: at,
   };
@@ -96,6 +103,30 @@ export function applySolutionViewed(
   return { ...base, solutionViewed: true, lastPractisedAt: at };
 }
 
+/** Records that the student has now seen `count` hints (never fewer). */
+export function applyHintsViewed(
+  current: QuestionProgress | null,
+  ref: QuestionRef,
+  count: number,
+  at: Date,
+): QuestionProgress {
+  const base = current ?? empty(ref, at);
+  return {
+    ...base,
+    hintsViewed: Math.max(base.hintsViewed, count),
+    lastPractisedAt: at,
+  };
+}
+
+/**
+ * The help a student has had with a question so far, from the server's
+ * own record (CLAUDE.md section 12).
+ */
+export function supportSoFar(record: QuestionProgress | null): SupportLevel {
+  if (record?.solutionViewed) return "after_worked_example";
+  return (record?.hintsViewed ?? 0) > 0 ? "with_hints" : "independent";
+}
+
 /**
  * Persistence port. Implementations: in memory (unit tests) and
  * Firestore (server). Both pass tests/contracts/practice-progress.
@@ -105,6 +136,13 @@ export interface PracticeProgressRepository {
   recordAttempt(attempt: PracticeAttempt): Promise<QuestionProgress>;
 
   recordSolutionViewed(ref: QuestionRef, at: Date): Promise<QuestionProgress>;
+
+  /** Raises the count of hints the student has seen; never lowers it. */
+  recordHintsViewed(
+    ref: QuestionRef,
+    count: number,
+    at: Date,
+  ): Promise<QuestionProgress>;
 
   get(studentId: string, questionId: string): Promise<QuestionProgress | null>;
 

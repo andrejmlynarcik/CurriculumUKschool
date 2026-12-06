@@ -40,7 +40,7 @@ export function PracticeSession({
   finishLabel: string;
 }) {
   const [index, setIndex] = useState(0);
-  const [hintsShown, setHintsShown] = useState(0);
+  const [hints, setHints] = useState<string[]>([]);
   const [solution, setSolution] = useState<{
     answer: string;
     explanation: string;
@@ -96,8 +96,6 @@ export function PracticeSession({
     try {
       const result = (await sendJson(`${endpoint}/attempts`, {
         response,
-        hintsUsed: hintsShown,
-        sawWorkedExample: solution !== null,
       })) as {
         result: "correct" | "incorrect" | "invalid";
         reason?: string;
@@ -127,6 +125,20 @@ export function PracticeSession({
     }
   }
 
+  async function showHint() {
+    setBusy(true);
+    try {
+      const { hint } = (await sendJson(`${endpoint}/hints`, {
+        index: hints.length,
+      })) as { hint: string };
+      setHints((previous) => [...previous, hint]);
+    } catch {
+      setFeedback({ kind: "error" });
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function showHowTo() {
     setBusy(true);
     try {
@@ -146,7 +158,7 @@ export function PracticeSession({
 
   function next() {
     setIndex((value) => value + 1);
-    setHintsShown(0);
+    setHints([]);
     setSolution(null);
     setFeedback(null);
   }
@@ -219,13 +231,14 @@ export function PracticeSession({
             >
               Check answer
             </button>
-            {hintsShown < question.hints.length && solution === null ? (
+            {hints.length < question.hintCount && solution === null ? (
               <button
                 type="button"
-                onClick={() => setHintsShown((value) => value + 1)}
-                className="min-h-11 rounded-lg border border-slate-400 px-4 font-semibold"
+                onClick={showHint}
+                disabled={busy}
+                className="min-h-11 rounded-lg border border-slate-400 px-4 font-semibold disabled:opacity-60"
               >
-                {hintsShown === 0 ? "Show a hint" : "Another hint"}
+                {hints.length === 0 ? "Show a hint" : "Another hint"}
               </button>
             ) : null}
             {solution === null ? (
@@ -242,10 +255,10 @@ export function PracticeSession({
         ) : null}
       </form>
 
-      {hintsShown > 0 && solution === null ? (
+      {hints.length > 0 && solution === null ? (
         <section aria-label="Hints" className="rounded-md bg-amber-50 p-3">
           <ol className="flex list-decimal flex-col gap-1 pl-6">
-            {question.hints.slice(0, hintsShown).map((hint) => (
+            {hints.map((hint) => (
               <li key={hint}>{hint}</li>
             ))}
           </ol>
@@ -276,7 +289,7 @@ export function PracticeSession({
         ) : feedback?.kind === "incorrect" ? (
           <p className="rounded-md bg-rose-50 p-3 font-semibold text-rose-900">
             Not quite. Have another go
-            {question.hints.length > hintsShown ? ", or ask for a hint" : ""}.
+            {question.hintCount > hints.length ? ", or ask for a hint" : ""}.
           </p>
         ) : feedback?.kind === "invalid" ? (
           <p className="rounded-md bg-slate-100 p-3 font-semibold">

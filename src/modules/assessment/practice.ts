@@ -5,15 +5,17 @@ import type { Question } from "@/modules/curriculum/schema";
 import type { StudentResponse } from "./marking";
 
 /**
- * A question as the browser sees it: no answer and no explanation.
- * The explanation contains the answer, so it is only sent after the
- * question is answered correctly or the student asks to see how.
+ * A question as the browser sees it: no answer, no explanation and no
+ * hints. The explanation contains the answer, so it is only sent after
+ * the question is answered correctly or the student asks to see how.
+ * Hints are sent one at a time when asked for, so the server knows
+ * which answers had help.
  */
 export interface PracticeQuestion {
   id: string;
   prompt: string;
   difficulty: Question["difficulty"];
-  hints: readonly string[];
+  hintCount: number;
   input:
     | { type: "choice"; options: readonly string[] }
     | { type: "number" }
@@ -26,7 +28,7 @@ export function toPracticeQuestion(question: Question): PracticeQuestion {
     id: question.id,
     prompt: question.prompt,
     difficulty: question.difficulty,
-    hints: question.hints,
+    hintCount: question.hints.length,
     input:
       answer.type === "multiple_choice"
         ? { type: "choice", options: answer.options }
@@ -48,25 +50,16 @@ export const supportLevels = [
 
 export type SupportLevel = (typeof supportLevels)[number];
 
-export function supportLevel(support: {
-  hintsUsed: number;
-  sawWorkedExample: boolean;
-}): SupportLevel {
-  if (support.sawWorkedExample) return "after_worked_example";
-  return support.hintsUsed > 0 ? "with_hints" : "independent";
-}
-
 export const attemptRequestSchema = z.strictObject({
   response: z.discriminatedUnion("type", [
     z.strictObject({ type: z.literal("choice"), optionIndex: z.int().min(0) }),
     z.strictObject({ type: z.literal("text"), text: z.string().max(200) }),
   ]),
-  hintsUsed: z.int().min(0).max(3),
-  sawWorkedExample: z.boolean(),
-}) satisfies z.ZodType<{
-  response: StudentResponse;
-  hintsUsed: number;
-  sawWorkedExample: boolean;
-}>;
+}) satisfies z.ZodType<{ response: StudentResponse }>;
 
 export type AttemptRequest = z.infer<typeof attemptRequestSchema>;
+
+/** Which hint to show: 0 for the first. */
+export const hintRequestSchema = z.strictObject({
+  index: z.int().min(0).max(9),
+});

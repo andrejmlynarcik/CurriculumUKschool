@@ -12,6 +12,7 @@ const record = (
   objectiveId: "ALG-001",
   attempts: 1,
   bestCorrectSupport,
+  hintsViewed: 0,
   solutionViewed: false,
   lastPractisedAt: new Date(lastPractisedAt),
 });

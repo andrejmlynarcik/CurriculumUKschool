@@ -127,11 +127,16 @@ describe("practice routes", () => {
       id,
     );
 
-  const answer = (text: string, hintsUsed = 0, sawWorkedExample = false) => ({
-    response: { type: "text", text },
-    hintsUsed,
-    sawWorkedExample,
-  });
+  const answer = (text: string) => ({ response: { type: "text", text } });
+
+  const hint = (
+    body: unknown,
+    { cookie = "session:student-1", id = "ALG-004-Q001" } = {},
+  ) =>
+    routes.hint(
+      request(`/api/v1/practice/questions/${id}/hints`, body, { cookie }),
+      id,
+    );
 
   it("marks a correct answer and only then gives the explanation", async () => {
     const response = await attempt(answer("x = 5"));
@@ -153,19 +158,50 @@ describe("practice routes", () => {
     });
   });
 
-  it("records how much help the student had", async () => {
-    // Hints beyond those the question has do not count.
-    expect(await (await attempt(answer("5", 3))).json()).toMatchObject({
+  it("gives a hint on request and counts later answers as with hints", async () => {
+    const response = await hint({ index: 0 });
+
+    expect(await response.json()).toEqual({ hint: "Undo the + 5 first." });
+    expect(await progress.get("student-1", "ALG-004-Q001")).toMatchObject({
+      hintsViewed: 1,
+      attempts: 0,
+    });
+    expect(await (await attempt(answer("5"))).json()).toMatchObject({
       support: "with_hints",
     });
-    expect(await (await attempt(answer("5", 0, true))).json()).toMatchObject({
-      support: "after_worked_example",
+    // Seen once, a hint keeps counting for the question.
+    expect(await (await attempt(answer("5"))).json()).toMatchObject({
+      support: "with_hints",
     });
+  });
+
+  it("does not let the browser claim less help than the server gave", async () => {
+    await hint({ index: 0 });
+    const response = await attempt({
+      ...answer("5"),
+      hintsUsed: 0,
+      sawWorkedExample: false,
+    });
+    expect(response.status).toBe(400);
+    expect(progress.attempts).toEqual([]);
+  });
+
+  it("refuses hints the question does not have, and records nothing", async () => {
+    expect((await hint({ index: 1 })).status).toBe(404);
+    expect((await hint({ index: -1 })).status).toBe(400);
+    expect((await hint({})).status).toBe(400);
+    expect((await hint({ index: 0 }, { cookie: "" })).status).toBe(401);
+    expect(
+      (await hint({ index: 0 }, { cookie: "session:parent-1" })).status,
+    ).toBe(403);
+    expect((await hint({ index: 0 }, { id: "ALG-005-Q001" })).status).toBe(404);
+    expect(await progress.listForStudent("student-1")).toEqual([]);
   });
 
   it("records marked answers, with the question's version, for the signed-in student", async () => {
     await attempt(answer("15"));
-    await attempt(answer("x = 5", 1));
+    await hint({ index: 0 });
+    await attempt(answer("x = 5"));
     await attempt(answer("five"));
 
     expect(progress.attempts).toEqual([
@@ -194,7 +230,7 @@ describe("practice routes", () => {
     });
   });
 
-  it("counts answers after viewing the solution as assisted, whatever the browser says", async () => {
+  it("counts answers after viewing the solution as assisted", async () => {
     await routes.solution(
       request(
         "/api/v1/practice/questions/ALG-004-Q001/solution",

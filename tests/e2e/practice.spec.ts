@@ -97,10 +97,14 @@ test("practice answers need a student session", async ({ page, request }) => {
       headers: { origin: new URL(page.url()).origin },
       data: {
         response: { type: "text", text: "5" },
-        hintsUsed: 0,
-        sawWorkedExample: false,
       },
     },
   );
   expect(response.status()).toBe(401);
+
+  const hint = await request.post(
+    "/api/v1/practice/questions/ALG-004-Q001/hints",
+    { headers: { origin: new URL(page.url()).origin }, data: { index: 0 } },
+  );
+  expect(hint.status()).toBe(401);
 });

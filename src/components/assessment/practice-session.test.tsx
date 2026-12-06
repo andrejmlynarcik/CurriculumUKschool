@@ -11,14 +11,14 @@ const questions: PracticeQuestion[] = [
     id: "ALG-004-Q001",
     prompt: "Solve 3x + 5 = 20.",
     difficulty: "core",
-    hints: ["Undo the + 5 first.", "Then divide by 3."],
+    hintCount: 2,
     input: { type: "equation", variable: "x" },
   },
   {
     id: "ALG-001-Q001",
     prompt: "Which expression means 5 more than n?",
     difficulty: "core",
-    hints: [],
+    hintCount: 0,
     input: { type: "choice", options: ["5n", "n + 5"] },
   },
 ];
@@ -44,6 +44,7 @@ describe("PracticeSession", () => {
     const user = userEvent.setup();
     const fetchMock = respondWith(
       { result: "incorrect", support: "independent" },
+      { hint: "Undo the + 5 first." },
       {
         result: "correct",
         support: "with_hints",
@@ -65,28 +66,37 @@ describe("PracticeSession", () => {
     expect(await screen.findByText(/Not quite/)).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Show a hint" }));
-    expect(screen.getByText("Undo the + 5 first.")).toBeInTheDocument();
+    expect(await screen.findByText("Undo the + 5 first.")).toBeInTheDocument();
+    expect(fetchMock.mock.calls[1]?.[0]).toBe(
+      "/api/v1/practice/questions/ALG-004-Q001/hints",
+    );
+    expect(sentBody(fetchMock, 1)).toEqual({ index: 0 });
+    expect(
+      screen.getByRole("button", { name: "Another hint" }),
+    ).toBeInTheDocument();
     await user.clear(field);
     await user.type(field, "5");
     await user.click(screen.getByRole("button", { name: "Check answer" }));
 
     expect(await screen.findByText("Correct, with hints!")).toBeInTheDocument();
-    expect(fetchMock.mock.calls[1]?.[0]).toBe(
+    expect(fetchMock.mock.calls[2]?.[0]).toBe(
       "/api/v1/practice/questions/ALG-004-Q001/attempts",
     );
-    expect(sentBody(fetchMock, 1)).toEqual({
+    // The browser sends only the answer: the server knows the help given.
+    expect(sentBody(fetchMock, 2)).toEqual({
       response: { type: "text", text: "5" },
-      hintsUsed: 1,
-      sawWorkedExample: false,
     });
 
     await user.click(screen.getByRole("button", { name: "Next question" }));
     expect(screen.getByText("Question 2 of 2")).toBeInTheDocument();
     await user.click(screen.getByRole("radio", { name: "n + 5" }));
     await user.click(screen.getByRole("button", { name: "Check answer" }));
-    expect(sentBody(fetchMock, 2)).toMatchObject({
+    expect(sentBody(fetchMock, 3)).toEqual({
       response: { type: "choice", optionIndex: 1 },
     });
+    expect(
+      screen.queryByRole("button", { name: /hint/ }),
+    ).not.toBeInTheDocument();
     await user.click(await screen.findByRole("button", { name: "Finish" }));
 
     expect(
@@ -127,7 +137,9 @@ describe("PracticeSession", () => {
     await user.type(screen.getByLabelText("Your answer (x = …)"), "5");
     await user.click(screen.getByRole("button", { name: "Check answer" }));
 
-    expect(sentBody(fetchMock, 1)).toMatchObject({ sawWorkedExample: true });
+    expect(sentBody(fetchMock, 1)).toEqual({
+      response: { type: "text", text: "5" },
+    });
     expect(
       await screen.findByText("Correct, after seeing how!"),
     ).toBeInTheDocument();

@@ -57,6 +57,7 @@ export function describePracticeProgressContract(
         objectiveId: "ALG-001",
         attempts: 4,
         bestCorrectSupport: "independent",
+        hintsViewed: 0,
         solutionViewed: false,
         lastPractisedAt: at(3),
       };
@@ -97,6 +98,35 @@ export function describePracticeProgressContract(
         attempts: 1,
         solutionViewed: true,
         bestCorrectSupport: "after_worked_example",
+      });
+    });
+
+    it("counts the hints viewed and never lowers the count", async () => {
+      const ref = {
+        studentId: "student-1",
+        questionId: "ALG-001-Q003",
+        objectiveId: "ALG-001",
+      };
+      expect(await repository.recordHintsViewed(ref, 1, at(1))).toMatchObject({
+        ...ref,
+        attempts: 0,
+        hintsViewed: 1,
+        lastPractisedAt: at(1),
+      });
+      await repository.recordHintsViewed(ref, 2, at(2));
+      await repository.recordHintsViewed(ref, 1, at(3));
+      await repository.recordAttempt(
+        attempt({
+          questionId: "ALG-001-Q003",
+          support: "with_hints",
+          at: at(4),
+        }),
+      );
+      expect(await repository.get("student-1", "ALG-001-Q003")).toMatchObject({
+        attempts: 1,
+        hintsViewed: 2,
+        solutionViewed: false,
+        bestCorrectSupport: "with_hints",
       });
     });
 
