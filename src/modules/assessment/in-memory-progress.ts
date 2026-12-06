@@ -1,5 +1,6 @@
 import {
   applyAttempt,
+  applyHintsViewed,
   applySolutionViewed,
   type PracticeAttempt,
   type PracticeProgressRepository,
@@ -31,6 +32,12 @@ export function createInMemoryPracticeProgress(): PracticeProgressRepository & {
     async recordSolutionViewed(ref, at) {
       const id = key(ref.studentId, ref.questionId);
       const next = applySolutionViewed(records.get(id) ?? null, ref, at);
+      records.set(id, next);
+      return copy(next);
+    },
+    async recordHintsViewed(ref, count, at) {
+      const id = key(ref.studentId, ref.questionId);
+      const next = applyHintsViewed(records.get(id) ?? null, ref, count, at);
       records.set(id, next);
       return copy(next);
     },

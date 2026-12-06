@@ -42,10 +42,10 @@ Rules:
 
 ## 2. Practice evidence
 
-| Collection         | Document ID                | Fields                                                                                                          | Client reads        |
-| ------------------ | -------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------- |
-| `practiceAttempts` | Generated                  | `studentId`, `questionId`, `questionVersion`, `objectiveId`, `result`, `support`, `at`                          | Never (server only) |
-| `questionProgress` | `{studentId}_{questionId}` | `studentId`, `questionId`, `objectiveId`, `attempts`, `bestCorrectSupport`, `solutionViewed`, `lastPractisedAt` | Never (server only) |
+| Collection         | Document ID                | Fields                                                                                                                         | Client reads        |
+| ------------------ | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
+| `practiceAttempts` | Generated                  | `studentId`, `questionId`, `questionVersion`, `objectiveId`, `result`, `support`, `at`                                         | Never (server only) |
+| `questionProgress` | `{studentId}_{questionId}` | `studentId`, `questionId`, `objectiveId`, `attempts`, `bestCorrectSupport`, `hintsViewed`, `solutionViewed`, `lastPractisedAt` | Never (server only) |
 
 Rules:
 
@@ -59,12 +59,14 @@ Rules:
 - `questionProgress` is a per-question summary, updated in the same
   transaction as the attempt, so dashboards read one small document per
   question practised.
-- `solutionViewed` is set by the server when the student asks to see the
-  solution. Later correct answers to that question then count as after a
-  worked example, whatever the browser reports. The number of hints is
-  still reported by the browser (hints are sent with the question), so a
-  student could under-report hints; this must change before attempts
-  feed formal mastery (M4).
+- The help counted with an answer is decided by the server alone; the
+  browser sends only the answer. Questions reach the browser without
+  their hints, and each hint is sent by `POST .../hints` only after the
+  server has raised `hintsViewed`. `solutionViewed` is set when the
+  student asks to see the solution. Once either is set, every later
+  correct answer to that question counts as with hints, or after a
+  worked example. Summaries written before hints were tracked have no
+  `hintsViewed` and read as 0.
 - Students and linked parents see progress through server-rendered
   dashboards, after `requireStudentAccess`. There is no client read
   access, so the security rules did not change.

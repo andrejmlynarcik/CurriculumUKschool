@@ -5,6 +5,7 @@ import { z } from "zod";
 import { supportLevels } from "@/modules/assessment/practice";
 import {
   applyAttempt,
+  applyHintsViewed,
   applySolutionViewed,
   type PracticeProgressRepository,
   type QuestionProgress,
@@ -28,6 +29,8 @@ const storedProgress = z.object({
   objectiveId: z.string().min(1),
   attempts: z.number().int().min(0),
   bestCorrectSupport: z.enum(supportLevels).nullable(),
+  // Absent in summaries written before hints were tracked.
+  hintsViewed: z.number().int().min(0).default(0),
   solutionViewed: z.boolean(),
   lastPractisedAt: timestamp,
 });
@@ -76,6 +79,21 @@ export function createFirestorePracticeProgress(
         const next = applySolutionViewed(
           snapshot.exists ? parse(snapshot.data()) : null,
           question,
+          at,
+        );
+        transaction.set(summaryRef, toDocument(next));
+        return next;
+      });
+    },
+
+    async recordHintsViewed(question, count, at) {
+      const summaryRef = ref(question.studentId, question.questionId);
+      return db.runTransaction(async (transaction) => {
+        const snapshot = await transaction.get(summaryRef);
+        const next = applyHintsViewed(
+          snapshot.exists ? parse(snapshot.data()) : null,
+          question,
+          count,
           at,
         );
         transaction.set(summaryRef, toDocument(next));
