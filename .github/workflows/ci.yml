@@ -43,6 +43,13 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Vercel builds Production on every merge to main: that build must
+      # pass too, with Production's (empty) settings.
+      - name: Build as Vercel Production
+        run: npm run build
+        env:
+          VERCEL_ENV: production
+
   emulators:
     name: Firebase emulator tests
     runs-on: ubuntu-latest
