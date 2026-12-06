@@ -1,0 +1,32 @@
+name: Update preview branch
+
+# Keeps the "preview" branch at main, so Vercel always has the latest
+# merged version at one stable address (README.md, "Try the app").
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: preview-branch
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Move preview to main
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      # The preview branch only ever follows main, so this is always a
+      # fast-forward; --force-with-lease recovers if it was ever changed.
+      - name: Push main to preview
+        run: git push --force-with-lease=preview origin HEAD:refs/heads/preview

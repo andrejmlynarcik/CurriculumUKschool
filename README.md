@@ -6,6 +6,15 @@ view.
 
 Current milestone: **M1 – Project Foundation**. See `docs/DEVELOPMENT_PLAN.md`.
 
+## Try the app
+
+**https://curriculum-uk-school-git-preview-a-team-65b4.vercel.app**
+
+The latest version merged to `main`, with test data only (the test
+Firebase project). It updates a minute or two after every merge. Each pull
+request also has its own preview: open the pull request on GitHub and
+click **Visit Preview** in the Vercel comment.
+
 ## Requirements
 
 - Node.js 22 (see `.nvmrc`)
