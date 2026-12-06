@@ -1,0 +1,63 @@
+name: Import curriculum
+
+# Started by hand: Actions → Import curriculum → Run workflow.
+# Imports the curriculum folder on main into the test Firebase project
+# (ADR-002, docs/ENVIRONMENTS.md section 11).
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Firebase project ID to import into (must match the key)
+        required: true
+        type: string
+      dry_run:
+        description: Dry run (show what would change, write nothing)
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curriculum-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    name: Import curriculum into Firestore
+    # Only the reviewed content on main is ever imported.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Import
+        env:
+          FIREBASE_SERVICE_ACCOUNT_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KEY }}
+          # Inputs go through the environment, never into the script text.
+          PROJECT: ${{ inputs.project }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT_KEY" ]; then
+            echo "::error::The repository secret FIREBASE_SERVICE_ACCOUNT_KEY is missing (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            npm run curriculum:import -- --dry-run
+          else
+            npm run curriculum:import -- --project "$PROJECT"
+          fi
