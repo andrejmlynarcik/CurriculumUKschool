@@ -55,7 +55,7 @@ export function DeleteStudentForm({
     <form
       onSubmit={onSubmit}
       noValidate
-      className="flex flex-col gap-3 rounded-lg border border-red-300 bg-red-50 p-4"
+      className="flex flex-col gap-3 rounded-lg border border-red-300 bg-red-50 p-4 text-red-950"
     >
       <h3 className="text-lg font-semibold">
         Delete {displayName}&apos;s account
@@ -74,7 +74,7 @@ export function DeleteStudentForm({
           autoCapitalize="none"
           spellCheck={false}
           required
-          className="min-h-11 w-64 rounded-md border border-slate-400 bg-white px-3"
+          className="min-h-11 w-64 rounded-md border border-slate-500 bg-white px-3 text-slate-900"
         />
       </label>
       <button
