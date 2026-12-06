@@ -1,6 +1,12 @@
 @import "tailwindcss";
 
 :root {
+  /*
+   * One light theme. Components are styled for a light background, so
+   * following the device's dark mode made much of the text unreadable
+   * (tests/e2e/contrast.spec.ts). Native controls stay light too.
+   */
+  color-scheme: light;
   --background: #ffffff;
   --foreground: #171717;
 }
@@ -9,13 +15,6 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: ui-sans-serif, system-ui, sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
