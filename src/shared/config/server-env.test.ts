@@ -84,12 +84,19 @@ describe("parseServerEnv", () => {
     expect(parseServerEnv({ CURRICULUM_SOURCE: "firestore" })).toMatchObject({
       curriculumSource: "firestore",
     });
-    expect(captureError({ APP_ENV: "production" }).issues).toEqual([
-      {
-        variable: "CURRICULUM_SOURCE",
-        problem: 'must be "firestore" in production (ADR-002)',
-      },
-    ]);
+    // Vercel builds Production on every merge, with no Firebase there yet.
+    expect(parseServerEnv({ VERCEL_ENV: "production" })).toMatchObject({
+      appEnv: "production",
+      curriculumSource: "files",
+    });
+    const error = captureError({
+      VERCEL_ENV: "production",
+      FIREBASE_PROJECT_ID: "year8-learning",
+    });
+    expect(error.issues).toContainEqual({
+      variable: "CURRICULUM_SOURCE",
+      problem: 'must be "firestore" in production (ADR-002)',
+    });
     expect(captureError({ CURRICULUM_SOURCE: "git" }).issues[0]?.variable).toBe(
       "CURRICULUM_SOURCE",
     );

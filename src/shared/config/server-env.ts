@@ -223,8 +223,14 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
     });
   }
 
-  // Production serves only the imported, versioned curriculum (ADR-002).
-  if (appEnv === "production" && parsed.CURRICULUM_SOURCE !== "firestore") {
+  // A production site with Firebase serves only the imported, versioned
+  // curriculum (ADR-002). Without Firebase it can serve nobody, and Vercel
+  // still builds Production on every merge to main, so it must build.
+  if (
+    appEnv === "production" &&
+    parsed.FIREBASE_PROJECT_ID &&
+    parsed.CURRICULUM_SOURCE !== "firestore"
+  ) {
     issues.push({
       variable: "CURRICULUM_SOURCE",
       problem: 'must be "firestore" in production (ADR-002)',
