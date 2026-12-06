@@ -135,7 +135,7 @@ const serviceAccountSchema = z.object({
 });
 
 /** Reads a service account key given as JSON or base64-encoded JSON. */
-function parseServiceAccount(value: string) {
+export function parseServiceAccount(value: string) {
   const json = value.trim().startsWith("{")
     ? value
     : Buffer.from(value, "base64").toString("utf8");

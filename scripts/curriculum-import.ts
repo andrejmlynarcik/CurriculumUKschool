@@ -1,13 +1,13 @@
 import { existsSync } from "node:fs";
 
-import { getServerEnv } from "@/infrastructure/config/server-env";
+import { cert, initializeApp } from "firebase-admin/app";
+import { initializeFirestore, type Firestore } from "firebase-admin/firestore";
+
 import { fileCurriculumSource } from "@/infrastructure/curriculum/catalog";
 import { createFirestoreCurriculumStore } from "@/infrastructure/curriculum/firestore-store";
 import { getAdminFirestore } from "@/infrastructure/firebase/admin";
-import {
-  CurriculumImportError,
-  importCurriculum,
-} from "@/modules/curriculum/import";
+import { importCurriculum } from "@/modules/curriculum/import";
+import { parseServiceAccount } from "@/shared/config/server-env";
 
 const usage = `Usage: npm run curriculum:import -- [--dry-run] [--project <id>]
 
@@ -17,9 +17,50 @@ already-imported version.
 
   --dry-run       Show what would be imported; write nothing.
   --project <id>  Required to write to a real Firebase project: must match
-                  FIREBASE_PROJECT_ID. Not needed for the emulators.
+                  the project of FIREBASE_SERVICE_ACCOUNT_KEY.
 
-Settings come from the environment, or from .env.local if it exists.`;
+Settings (from the environment, or .env.local if it exists):
+  FIREBASE_USE_EMULATORS=true      import into the local emulators, or
+  FIREBASE_SERVICE_ACCOUNT_KEY=…   a service account key (JSON or base64)
+                                   for the real (test) project.`;
+
+interface Target {
+  name: string;
+  projectId?: string;
+  db: () => Firestore;
+}
+
+/** The emulators, or the project the service account key belongs to. */
+function chooseTarget(): Target | string {
+  if (process.env.FIREBASE_USE_EMULATORS === "true") {
+    return { name: "the Firebase Emulators", db: getAdminFirestore };
+  }
+  const key = process.env.FIREBASE_SERVICE_ACCOUNT_KEY;
+  if (!key) {
+    return "Set FIREBASE_SERVICE_ACCOUNT_KEY (or FIREBASE_USE_EMULATORS=true). See docs/ENVIRONMENTS.md section 11.";
+  }
+  const account = parseServiceAccount(key);
+  if (!account) {
+    return "FIREBASE_SERVICE_ACCOUNT_KEY is not a service account key (JSON or base64 JSON).";
+  }
+  const projectId = account.project_id;
+  return {
+    name: `Firebase project ${projectId}`,
+    projectId,
+    db: () =>
+      initializeFirestore(
+        initializeApp({
+          projectId,
+          credential: cert({
+            projectId,
+            clientEmail: account.client_email,
+            privateKey: account.private_key,
+          }),
+        }),
+        { preferRest: true },
+      ),
+  };
+}
 
 export async function main(args: readonly string[]): Promise<number> {
   if (args.includes("--help")) {
@@ -29,34 +70,28 @@ export async function main(args: readonly string[]): Promise<number> {
   const dryRun = args.includes("--dry-run");
   const projectIndex = args.indexOf("--project");
   const confirmedProject =
-    projectIndex === -1 ? undefined : args[projectIndex + 1];
+    projectIndex === -1 ? undefined : args[projectIndex + 1]?.trim();
 
   if (existsSync(".env.local")) process.loadEnvFile(".env.local");
-  const env = getServerEnv();
-  const target = env.firebaseUseEmulators
-    ? `the Firebase Emulators (${env.firebaseProjectId})`
-    : `Firebase project ${env.firebaseProjectId ?? "(none)"}`;
-
-  if (!env.firebaseUseEmulators && !dryRun) {
-    if (!env.firebaseProject) {
-      console.error("Firebase is not configured (docs/ENVIRONMENTS.md).");
-      return 1;
-    }
-    if (confirmedProject !== env.firebaseProject.projectId) {
-      console.error(
-        `Refusing to write to ${target} without --project ${env.firebaseProject.projectId}.`,
-      );
-      return 1;
-    }
+  const target = chooseTarget();
+  if (typeof target === "string") {
+    console.error(target);
+    return 1;
+  }
+  if (target.projectId && !dryRun && confirmedProject !== target.projectId) {
+    console.error(
+      `Refusing to write to ${target.name}: confirm with --project ${target.projectId}.`,
+    );
+    return 1;
   }
 
   console.log(
-    `Importing curriculum into ${target}${dryRun ? " (dry run)" : ""}…`,
+    `Importing curriculum into ${target.name}${dryRun ? " (dry run)" : ""}…`,
   );
   try {
     const plan = await importCurriculum(
       fileCurriculumSource(),
-      createFirestoreCurriculumStore(getAdminFirestore()),
+      createFirestoreCurriculumStore(target.db()),
       { dryRun, now: new Date() },
     );
     for (const item of plan.write) {
@@ -72,10 +107,8 @@ export async function main(args: readonly string[]): Promise<number> {
     );
     return 0;
   } catch (error) {
-    if (error instanceof CurriculumImportError || error instanceof Error) {
-      console.error(error.message);
-      return 1;
-    }
-    throw error;
+    // Messages name items and problems only, never the key.
+    console.error(error instanceof Error ? error.message : String(error));
+    return 1;
   }
 }

@@ -204,25 +204,46 @@ The app reads the curriculum from the Git copy until
 `CURRICULUM_SOURCE=firestore` is set. To switch a Preview to the
 imported, versioned copy (ADR-002):
 
-1. Generate a new service account key (section 7, step 5). Keep the
-   JSON file out of the repository folder.
-2. Create `.env.local` in the repository (Git ignores it) with the
-   Preview values: `FIREBASE_PROJECT_ID`, `FIREBASE_WEB_API_KEY`,
-   `PARENT_SIGN_UP_ALLOWLIST`, `FIREBASE_SERVICE_ACCOUNT_KEY` (the base64
-   key) and a `PIN_PEPPER`. The import never hashes PINs, so any new
-   random value (`openssl rand -base64 48`) will do.
-3. Check, then import:
+### One-time setup
 
-   ```sh
-   npm run curriculum:import -- --dry-run
-   npm run curriculum:import -- --project year8-learning-test
-   ```
+1. Firebase console → your test project → gear icon → **Project
+   settings** → **Service accounts** → **Generate new private key**. A
+   `.json` file downloads.
+2. GitHub → repository → **Settings** → **Secrets and variables** →
+   **Actions** → **New repository secret**. Name:
+   `FIREBASE_SERVICE_ACCOUNT_KEY`. Secret: the whole content of the
+   `.json` file, pasted as it is. Then delete the downloaded file.
+3. Vercel → Project → Settings → Environment Variables: add
+   `CURRICULUM_SOURCE` = `firestore` for **Preview only**, after the
+   first import below.
 
-4. Delete `.env.local`, and delete the key under Service accounts →
-   Manage keys.
-5. In Vercel, add `CURRICULUM_SOURCE` = `firestore` for **Preview only**,
-   then redeploy.
+### Importing (after every content change merged to main)
 
-Running servers read the imported curriculum again every five minutes.
-Import again after every content change. The import refuses a changed
-item whose version was not increased, and writes nothing in that case.
+1. GitHub → **Actions** → **Import curriculum** → **Run workflow**.
+2. Branch: `main`. Project: the test project ID (it must match the key,
+   as a confirmation). Tick **Dry run** to see the changes first.
+3. **Run workflow**, then open the run to read what was imported.
+
+The workflow only runs on `main` and imports the curriculum folder as
+committed there. It refuses a changed item whose version was not
+increased, and then writes nothing. Running servers read the imported
+curriculum again within five minutes; redeploying is only needed after
+changing `CURRICULUM_SOURCE`.
+
+### From your own computer instead
+
+Put `FIREBASE_SERVICE_ACCOUNT_KEY` (the key, base64-encoded on one
+line) in `.env.local`, which Git ignores, then run
+`npm run curriculum:import -- --dry-run` and
+`npm run curriculum:import -- --project <project id>`. Delete
+`.env.local` afterwards.
+
+### Keys
+
+The import reads the project ID from the key, so it needs no other
+settings. Vercel and GitHub each hold their own key for the same service
+account. To retire one (for example after it leaked): Project settings
+→ Service accounts → **Manage service account permissions** →
+`firebase-adminsdk-…` → **Keys**, and delete only the key whose ID
+matches that key file's `private_key_id`. Deleting the key Vercel uses
+stops sign-in on the Preview.
