@@ -22,6 +22,13 @@ export interface StudentProfileRepository {
 
   /** Case-insensitive. Returns null for unknown or invalid usernames. */
   getByUsername(username: string): Promise<StudentProfile | null>;
+
+  /**
+   * Deletes the profile, its username reservation, its PIN and sign-in
+   * throttling, and every parent link, all or nothing. No error if the
+   * student does not exist.
+   */
+  delete(studentId: string): Promise<void>;
 }
 
 export interface ParentStudentLinkRepository {

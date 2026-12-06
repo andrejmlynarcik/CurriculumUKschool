@@ -88,14 +88,32 @@ Rules:
   again when the app reads it, exactly like the Git copy.
 - Practice attempts record the question's `version` (section 2).
 
-## 4. Validation
+## 4. Deleting a student
+
+A linked parent deletes a student from the student's page, typing the
+student's username to confirm (`DELETE /api/v1/parent/students/{id}`,
+`deleteStudentAccount` in `src/modules/identity/student-accounts.ts`).
+Everything about the student is removed:
+
+1. The Firebase Auth account, so sign-in and open sessions stop at once.
+2. Practice evidence: `practiceAttempts` and `questionProgress`.
+3. In one transaction: `studentProfiles`, the `usernames` reservation
+   (the username can be used again), `studentCredentials`, and every
+   `parentStudentLinks` document for the student.
+
+The parent link is deleted last: if a step fails, the parent can simply
+try again. Nothing is kept or archived. Per-client rate-limit counters
+are keyed by an HMAC of the IP address, not by student, and expire on
+their own.
+
+## 5. Validation
 
 Input is validated with Zod in the domain model
 (`src/modules/identity/model.ts`). Documents read from Firestore are
 validated again before use; a malformed document raises an error instead
 of being trusted.
 
-## 5. Security Rules
+## 6. Security Rules
 
 Every account carries a `role` custom claim (`parent` or `student`) set
 only by the server (ADR-007). The rules require the matching role as well
@@ -111,14 +129,13 @@ Rules tests (`tests/integration/firestore-rules.test.ts`) sign in as
 students, parents and signed-out users and run with
 `npm run test:emulators`. A failing rules test blocks release.
 
-## 6. Testing
+## 7. Testing
 
 `tests/contracts/` holds behaviour tests every implementation of an
 interface must pass. They run against the in-memory implementation in
 `npm test` and against Firestore in `npm run test:emulators`.
 
-## 7. Still to come
+## 8. Still to come
 
 - Mastery records, revision scheduling and XP (M4).
-- Deleting a student's practice evidence when their account is deleted
-  (account deletion is not built yet).
+- Deleting a parent's own account (and, with it, their students).

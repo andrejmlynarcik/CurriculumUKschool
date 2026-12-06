@@ -131,6 +131,29 @@ export function createFirestoreIdentityRepositories(
         const { studentId } = storedUsername.parse(reservation.data());
         return getById(studentId);
       },
+
+      async delete(studentId) {
+        if (!entityId.safeParse(studentId).success) return;
+        const profileRef = profiles.doc(studentId);
+        await db.runTransaction(async (tx) => {
+          const profile = await tx.get(profileRef);
+          const studentLinks = await tx.get(
+            links.where("studentId", "==", studentId),
+          );
+          if (profile.exists) {
+            const { username: name } = storedProfile.parse(profile.data());
+            const usernameRef = usernames.doc(name);
+            const reservation = await tx.get(usernameRef);
+            // Only the student's own reservation is released.
+            if (reservation.get("studentId") === studentId) {
+              tx.delete(usernameRef);
+            }
+          }
+          tx.delete(profileRef);
+          tx.delete(credentialRef(studentId));
+          for (const link of studentLinks.docs) tx.delete(link.ref);
+        });
+      },
     },
 
     parentStudentLinks: {

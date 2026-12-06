@@ -132,6 +132,22 @@ describe("Firebase auth gateway", () => {
     expect(await gateway.verifySessionCookie(cookie)).toBeNull();
   });
 
+  it("deletes an account: its sessions stop working", async () => {
+    const email = unique();
+    const { idToken, localId } = await signUp(email);
+    await registerParent(gateway, idToken, anyone);
+    const { cookie } = await startSession(
+      gateway,
+      (await signIn(email)).idToken,
+    );
+
+    await gateway.deleteUser(localId);
+    await gateway.deleteUser(localId); // Already gone: not an error.
+
+    expect(await gateway.verifySessionCookie(cookie)).toBeNull();
+    await expect(getAdminAuth().getUser(localId)).rejects.toThrow();
+  });
+
   it("signs a student in with username and PIN", async () => {
     const deps = {
       gateway,

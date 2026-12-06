@@ -19,7 +19,10 @@ import {
   type SessionUser,
 } from "@/modules/identity/session";
 
-import { getIdentityRepositories } from "@/infrastructure/repositories";
+import {
+  getIdentityRepositories,
+  getPracticeProgress,
+} from "@/infrastructure/repositories";
 
 import { withTimeout } from "@/shared/utilities/with-timeout";
 
@@ -79,6 +82,9 @@ export function getStudentRoutes() {
     gateway: getAuthGateway,
     repos: getIdentityRepositories,
     hasher: getPinHasher,
+    eraseStudentData: () => [
+      (studentId) => getPracticeProgress().deleteForStudent(studentId),
+    ],
   });
 }
 

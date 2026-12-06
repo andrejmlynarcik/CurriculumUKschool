@@ -80,6 +80,8 @@ export interface AuthGateway {
   ): Promise<SessionUser | null>;
   /** Signs the user out everywhere. Ignores unknown users. */
   revokeSessions(uid: string): Promise<void>;
+  /** Deletes the account; its sessions stop working. No error if absent. */
+  deleteUser(uid: string): Promise<void>;
   /**
    * Creates the account if needed and gives it `role`.
    * @throws AuthError("role_conflict") if it already has another role.

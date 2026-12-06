@@ -38,6 +38,15 @@ export function createInMemoryPracticeProgress(): PracticeProgressRepository & {
       const record = records.get(key(studentId, questionId));
       return record ? copy(record) : null;
     },
+    async deleteForStudent(studentId) {
+      for (const [id, record] of records) {
+        if (record.studentId === studentId) records.delete(id);
+      }
+      for (let i = attempts.length - 1; i >= 0; i--) {
+        if (attempts[i]?.studentId === studentId) attempts.splice(i, 1);
+      }
+    },
+
     async listForStudent(studentId) {
       return [...records.values()]
         .filter((record) => record.studentId === studentId)

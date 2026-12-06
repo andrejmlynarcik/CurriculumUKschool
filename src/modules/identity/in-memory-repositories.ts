@@ -65,6 +65,18 @@ export function createInMemoryIdentityRepositories({
         const profile = id ? profiles.get(id) : undefined;
         return profile ? copy(profile) : null;
       },
+
+      async delete(studentId) {
+        const profile = profiles.get(studentId);
+        if (profile && usernames.get(profile.username) === studentId) {
+          usernames.delete(profile.username);
+        }
+        profiles.delete(studentId);
+        credentials.delete(studentId);
+        for (const [id, link] of links) {
+          if (link.studentId === studentId) links.delete(id);
+        }
+      },
     },
 
     parentStudentLinks: {

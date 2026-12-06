@@ -109,6 +109,9 @@ export interface PracticeProgressRepository {
   get(studentId: string, questionId: string): Promise<QuestionProgress | null>;
 
   listForStudent(studentId: string): Promise<QuestionProgress[]>;
+
+  /** Deletes every attempt and summary of the student. */
+  deleteForStudent(studentId: string): Promise<void>;
 }
 
 /** How far a student has got with one lesson's practice questions. */

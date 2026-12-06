@@ -196,4 +196,38 @@ describe("student routes", () => {
       200,
     );
   });
+
+  it("deletes a student for their parent, after confirmation", async () => {
+    const created = (await (
+      await create({ username: "alex_8", displayName: "Alex", pin: "2749" })
+    ).json()) as { student: { id: string } };
+    const id = created.student.id;
+    gateway.addAccount("parent-2", {
+      role: "parent",
+      signInProvider: "password",
+      authTime: now,
+    });
+    const remove = (confirmUsername: string, cookie: string) =>
+      routes.deleteStudent(
+        request(
+          "DELETE",
+          `/api/v1/parent/students/${id}`,
+          { confirmUsername },
+          { cookie },
+        ),
+        id,
+      );
+
+    expect((await remove("alex_8", "")).status).toBe(401);
+    expect((await remove("alex_8", "session:parent-2")).status).toBe(404);
+    const mismatch = await remove("alex", "session:parent-1");
+    expect(mismatch.status).toBe(400);
+    expect(await mismatch.json()).toMatchObject({
+      fields: { confirmUsername: "does not match the username" },
+    });
+    expect((await remove("alex_8", "session:parent-1")).status).toBe(204);
+    expect((await signIn({ username: "alex_8", pin: "2749" })).status).toBe(
+      401,
+    );
+  });
 });

@@ -139,6 +139,39 @@ export function describeIdentityRepositoryContract(
       );
     });
 
+    it("deletes a student's profile, username, PIN and links", async () => {
+      const profile = await repos.studentProfiles.create(newStudent);
+      const other = await repos.studentProfiles.create({
+        ...newStudent,
+        username: "science_star",
+      });
+      await repos.studentCredentials.setPin(profile.id, "hash");
+
+      await repos.studentProfiles.delete(profile.id);
+
+      expect(await repos.studentProfiles.getById(profile.id)).toBeNull();
+      expect(
+        await repos.studentProfiles.getByUsername(newStudent.username),
+      ).toBeNull();
+      expect(
+        await repos.parentStudentLinks.isLinked(parentUid, profile.id),
+      ).toBe(false);
+      expect(
+        await repos.studentCredentials.reserveAttempt(profile.id, () => ({
+          allowed: true,
+          next: { failedAttempts: 0, lockedUntil: null, lockouts: 0 },
+        })),
+      ).toBeNull();
+      // The username can be used again; other students are untouched.
+      await expect(
+        repos.studentProfiles.create(newStudent),
+      ).resolves.toBeDefined();
+      expect(await repos.studentProfiles.getById(other.id)).not.toBeNull();
+      // Deleting again, or an unknown student, is not an error.
+      await repos.studentProfiles.delete(profile.id);
+      await repos.studentProfiles.delete("unknown-student");
+    });
+
     describe("student credentials", () => {
       const now = new Date("2026-12-04T12:00:00Z");
       const decide = (state: Parameters<typeof decideAttempt>[0]) =>

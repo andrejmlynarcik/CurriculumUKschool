@@ -79,6 +79,10 @@ export class InMemoryAuthGateway implements AuthGateway {
     return `custom:${uid}`;
   }
 
+  async deleteUser(uid: string) {
+    this.accounts.delete(uid);
+  }
+
   async revokeSessions(uid: string) {
     const account = this.accounts.get(uid);
     if (account) account.revoked = true;

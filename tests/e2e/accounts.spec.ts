@@ -77,3 +77,51 @@ test("repeated wrong PINs lock sign-in until a parent resets the PIN", async ({
   await signInStudent(page, username, "5081");
   await expect(page).toHaveURL("/student");
 });
+
+test("a parent deletes a student's account and data", async ({
+  browser,
+  page,
+}) => {
+  const parent = await newParentPage(browser);
+  const username = uniqueUsername();
+  await addStudent(parent, { username, displayName: "Kim", pin: "2749" });
+  await expect(parent.getByText("Kim can now sign in.")).toBeVisible();
+
+  // Kim signs in and leaves some practice evidence.
+  await page.goto("/student/sign-in");
+  await signInStudent(page, username, "2749");
+  await expect(page).toHaveURL("/student");
+  const answered = await page.request.post(
+    "/api/v1/practice/questions/ALG-004-Q001/attempts",
+    {
+      headers: { origin: new URL(page.url()).origin },
+      data: {
+        response: { type: "text", text: "x = 5" },
+        hintsUsed: 0,
+        sawWorkedExample: false,
+      },
+    },
+  );
+  expect(answered.status()).toBe(200);
+
+  await parent.reload();
+  await parent.getByRole("link", { name: /^Kim\b/ }).click();
+  const confirm = parent.getByLabel(/Type the username/);
+  const remove = parent.getByRole("button", { name: "Delete account" });
+
+  // A wrong username deletes nothing.
+  await confirm.fill("kim");
+  await remove.click();
+  await expect(formAlert(parent)).toHaveText(/Nothing was deleted/);
+
+  await confirm.fill(username);
+  await remove.click();
+  await expect(parent).toHaveURL("/parent");
+  await expect(parent.getByText("No students yet.")).toBeVisible();
+
+  // Kim's open session and sign-in no longer work.
+  await page.goto("/student");
+  await expect(page).toHaveURL("/student/sign-in");
+  await signInStudent(page, username, "2749");
+  await expect(formAlert(page)).toHaveText(/username and PIN don't match/);
+});
