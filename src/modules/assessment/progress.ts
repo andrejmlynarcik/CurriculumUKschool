@@ -148,6 +148,9 @@ export interface PracticeProgressRepository {
 
   listForStudent(studentId: string): Promise<QuestionProgress[]>;
 
+  /** Every recorded attempt of the student, oldest first. */
+  listAttemptsForStudent(studentId: string): Promise<PracticeAttempt[]>;
+
   /** Deletes every attempt and summary of the student. */
   deleteForStudent(studentId: string): Promise<void>;
 }

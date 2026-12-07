@@ -8,8 +8,12 @@ import {
 } from "@/components/dashboard/dashboard-card";
 import { DeleteStudentForm } from "@/components/parent/delete-student-form";
 import { ResetPinForm } from "@/components/parent/reset-pin-form";
+import { MasteryList } from "@/components/progress/mastery-list";
 import { ProgressList } from "@/components/progress/progress-list";
-import { getProgressOverview } from "@/infrastructure/assessment/progress-overview";
+import {
+  getMasteryOverview,
+  getProgressOverview,
+} from "@/infrastructure/assessment/progress-overview";
 import {
   requireRole,
   requireStudentAccess,
@@ -48,7 +52,10 @@ async function StudentDetails({
   const { studentId } = await params;
   // Access is proved before any progress is read.
   const { student } = await requireStudentAccess(studentId, "parent");
-  const progress = await getProgressOverview(student.id);
+  const [progress, mastery] = await Promise.all([
+    getProgressOverview(student.id),
+    getMasteryOverview(student.id),
+  ]);
 
   return (
     <>
@@ -73,11 +80,21 @@ async function StudentDetails({
           linkLessons={false}
           emptyText={`${student.displayName} has not practised any lessons yet.`}
         />
+      </section>
+
+      <section
+        aria-labelledby="mastery-heading"
+        className="flex flex-col gap-4"
+      >
+        <h2 id="mastery-heading" className="text-2xl font-semibold">
+          Mastery
+        </h2>
+        <p className="text-slate-700">
+          How well {student.displayName} knows each learning objective, from
+          answers given without hints or a worked example.
+        </p>
+        <MasteryList rows={mastery} />
         <DashboardGrid label="Coming later">
-          <DashboardCard title="Topics and mastery">
-            What {student.displayName} has mastered, with the evidence behind
-            it.
-          </DashboardCard>
           <DashboardCard title="Revision due">
             Topics to revisit, scheduled from recent results.
           </DashboardCard>

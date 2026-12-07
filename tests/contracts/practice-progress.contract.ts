@@ -130,6 +130,26 @@ export function describePracticeProgressContract(
       });
     });
 
+    it("lists one student's attempts, oldest first", async () => {
+      await repository.recordAttempt(
+        attempt({ result: "correct", support: "independent", at: at(2) }),
+      );
+      await repository.recordAttempt(attempt({ studentId: "student-2" }));
+      await repository.recordAttempt(
+        attempt({ result: "incorrect", support: "with_hints", at: at(1) }),
+      );
+
+      const listed = await repository.listAttemptsForStudent("student-1");
+      expect(listed.map((entry) => [entry.result, entry.at])).toEqual([
+        ["incorrect", at(1)],
+        ["correct", at(2)],
+      ]);
+      expect(listed[0]).toEqual(
+        attempt({ result: "incorrect", support: "with_hints", at: at(1) }),
+      );
+      expect(await repository.listAttemptsForStudent("student-3")).toEqual([]);
+    });
+
     it("deletes all of one student's evidence", async () => {
       await repository.recordAttempt(attempt({ studentId: "student-1" }));
       await repository.recordSolutionViewed(
@@ -146,6 +166,10 @@ export function describePracticeProgressContract(
 
       expect(await repository.listForStudent("student-1")).toEqual([]);
       expect(await repository.listForStudent("student-2")).toHaveLength(1);
+      expect(await repository.listAttemptsForStudent("student-1")).toEqual([]);
+      expect(await repository.listAttemptsForStudent("student-2")).toHaveLength(
+        1,
+      );
     });
 
     it("keeps students apart", async () => {

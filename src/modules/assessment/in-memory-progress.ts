@@ -54,6 +54,13 @@ export function createInMemoryPracticeProgress(): PracticeProgressRepository & {
       }
     },
 
+    async listAttemptsForStudent(studentId) {
+      return attempts
+        .filter((attempt) => attempt.studentId === studentId)
+        .map((attempt) => ({ ...attempt, at: new Date(attempt.at) }))
+        .sort((a, b) => a.at.getTime() - b.at.getTime());
+    },
+
     async listForStudent(studentId) {
       return [...records.values()]
         .filter((record) => record.studentId === studentId)

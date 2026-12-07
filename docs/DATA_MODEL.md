@@ -70,7 +70,9 @@ Rules:
 - Students and linked parents see progress through server-rendered
   dashboards, after `requireStudentAccess`. There is no client read
   access, so the security rules did not change.
-- This is evidence, not mastery or XP: neither is calculated yet.
+- This is evidence, not mastery or XP. Mastery per objective is
+  computed from `practiceAttempts` when a dashboard is read (ADR-010);
+  it is not stored. XP is not calculated yet.
 
 ## 3. Curriculum
 

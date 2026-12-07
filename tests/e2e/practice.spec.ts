@@ -76,6 +76,16 @@ test("a student practises a lesson and gets feedback", async ({
     progress.getByRole("listitem").filter({ hasText: "Solving two-step" }),
   ).toContainText(summary);
 
+  // Mastery: answered, but never without help, so still Beginner; the
+  // questions are drafts, so it is only a practice estimate.
+  const objective = /Solve two-step linear equations/;
+  const mastery = page
+    .getByRole("region", { name: "What you know" })
+    .getByRole("listitem")
+    .filter({ hasText: objective });
+  await expect(mastery).toContainText("Beginner (practice estimate)");
+  await expect(mastery).toContainText("no question answered without help");
+
   // The parent sees the same.
   await parent.reload();
   await parent.getByRole("link", { name: /^Jo\b/ }).click();
@@ -85,6 +95,12 @@ test("a student practises a lesson and gets feedback", async ({
       .getByRole("listitem")
       .filter({ hasText: "Solving two-step" }),
   ).toContainText(summary);
+  await expect(
+    parent
+      .getByRole("region", { name: "Mastery" })
+      .getByRole("listitem")
+      .filter({ hasText: objective }),
+  ).toContainText("Beginner (practice estimate)");
 });
 
 test("practice answers need a student session", async ({ page, request }) => {

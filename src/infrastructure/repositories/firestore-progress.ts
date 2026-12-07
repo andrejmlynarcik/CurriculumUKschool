@@ -7,6 +7,7 @@ import {
   applyAttempt,
   applyHintsViewed,
   applySolutionViewed,
+  type PracticeAttempt,
   type PracticeProgressRepository,
   type QuestionProgress,
 } from "@/modules/assessment/progress";
@@ -33,6 +34,16 @@ const storedProgress = z.object({
   hintsViewed: z.number().int().min(0).default(0),
   solutionViewed: z.boolean(),
   lastPractisedAt: timestamp,
+});
+
+const storedAttempt = z.object({
+  studentId: z.string().min(1),
+  questionId: z.string().min(1),
+  questionVersion: z.number().int().min(1),
+  objectiveId: z.string().min(1),
+  result: z.enum(["correct", "incorrect"]),
+  support: z.enum(supportLevels),
+  at: timestamp,
 });
 
 function parse(data: unknown): QuestionProgress {
@@ -120,6 +131,14 @@ export function createFirestorePracticeProgress(
           await batch.commit();
         }
       }
+    },
+
+    async listAttemptsForStudent(studentId) {
+      // Equality only, so no composite index is needed; sorted here.
+      const snapshot = await attempts.where("studentId", "==", studentId).get();
+      return snapshot.docs
+        .map((doc): PracticeAttempt => storedAttempt.parse(doc.data()))
+        .sort((a, b) => a.at.getTime() - b.at.getTime());
     },
 
     async listForStudent(studentId) {
