@@ -3,6 +3,7 @@ import "server-only";
 import { getCurriculumCatalog } from "@/infrastructure/curriculum/catalog";
 import { getPracticeProgress } from "@/infrastructure/repositories";
 import { revisionPlan } from "@/modules/adaptive-learning/revision";
+import { assessAchievements } from "@/modules/gamification/achievements";
 import { loadMasteryOverview } from "@/modules/learning-analytics/mastery-overview";
 import { loadProgressOverview } from "@/modules/learning-analytics/progress-overview";
 
@@ -38,8 +39,27 @@ export function getMasteryOverview(studentId: string) {
   });
 }
 
-/** Mastery per objective, and when each practised one is due revision. */
-export async function getMasteryAndRevision(studentId: string) {
-  const mastery = await getMasteryOverview(studentId);
-  return { mastery, revision: revisionPlan(mastery, new Date()) };
+/**
+ * Mastery per objective, when each practised one is due revision, and
+ * XP and badges, all from one read of the student's attempts. Callers
+ * must first use requireStudentAccess.
+ */
+export async function getLearningOverview(studentId: string) {
+  const progress = getPracticeProgress();
+  const attempts = await progress.listAttemptsForStudent(studentId);
+  const mastery = await loadMasteryOverview(studentId, {
+    catalog: getCurriculumCatalog(),
+    progress,
+    attempts,
+  });
+  const now = new Date();
+  return {
+    mastery,
+    revision: revisionPlan(mastery, now),
+    achievements: assessAchievements(
+      attempts,
+      mastery.map((row) => row.level),
+      now,
+    ),
+  };
 }

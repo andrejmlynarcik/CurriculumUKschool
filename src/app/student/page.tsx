@@ -10,11 +10,12 @@ import {
   requireRole,
   requireStudentAccess,
 } from "@/infrastructure/auth/access";
+import { AchievementsPanel } from "@/components/gamification/achievements-panel";
 import { MasteryList } from "@/components/progress/mastery-list";
 import { RevisionList } from "@/components/progress/revision-list";
 import { ProgressList } from "@/components/progress/progress-list";
 import {
-  getMasteryAndRevision,
+  getLearningOverview,
   getProgressOverview,
 } from "@/infrastructure/assessment/progress-overview";
 import { getPublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
@@ -35,9 +36,9 @@ export default function StudentDashboardPage() {
 async function StudentDashboard() {
   const user = await requireRole("student");
   const { student } = await requireStudentAccess(user.uid, "student");
-  const [progress, { mastery, revision }] = await Promise.all([
+  const [progress, { mastery, revision, achievements }] = await Promise.all([
     getProgressOverview(student.id),
-    getMasteryAndRevision(student.id),
+    getLearningOverview(student.id),
   ]);
 
   return (
@@ -57,9 +58,6 @@ async function StudentDashboard() {
           </DashboardCard>
           <DashboardCard title="Practise">
             Quizzes that check what you have learned, with feedback.
-          </DashboardCard>
-          <DashboardCard title="Achievements">
-            Earn XP and badges as you learn.
           </DashboardCard>
         </DashboardGrid>
       </section>
@@ -99,6 +97,16 @@ async function StudentDashboard() {
           Revision due
         </h2>
         <RevisionList rows={revision} linkLessons />
+      </section>
+
+      <section
+        aria-labelledby="achievements-heading"
+        className="flex flex-col gap-4"
+      >
+        <h2 id="achievements-heading" className="text-2xl font-semibold">
+          Achievements
+        </h2>
+        <AchievementsPanel achievements={achievements} />
       </section>
 
       <SignOutButton

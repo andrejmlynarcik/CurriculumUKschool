@@ -2,7 +2,10 @@ import {
   assessObjective,
   type ObjectiveMastery,
 } from "@/modules/adaptive-learning/mastery";
-import type { PracticeProgressRepository } from "@/modules/assessment/progress";
+import type {
+  PracticeAttempt,
+  PracticeProgressRepository,
+} from "@/modules/assessment/progress";
 import type { CurriculumCatalog } from "@/modules/curriculum/catalog";
 import type { Question } from "@/modules/curriculum/schema";
 
@@ -25,12 +28,15 @@ export async function loadMasteryOverview(
   dependencies: {
     catalog: CurriculumCatalog;
     progress: PracticeProgressRepository;
+    /** The student's attempts, if already read. */
+    attempts?: readonly PracticeAttempt[];
   },
 ): Promise<ObjectiveMasteryRow[]> {
   const { catalog } = dependencies;
   const [subjects, attempts] = await Promise.all([
     catalog.listSubjects(),
-    dependencies.progress.listAttemptsForStudent(studentId),
+    dependencies.attempts ??
+      dependencies.progress.listAttemptsForStudent(studentId),
   ]);
 
   const rows: ObjectiveMasteryRow[] = [];
