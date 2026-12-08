@@ -16,19 +16,25 @@ export interface PracticeQuestion {
   prompt: string;
   difficulty: Question["difficulty"];
   hintCount: number;
+  /** Already answered correctly without help: practised again (ADR-013). */
+  review: boolean;
   input:
     | { type: "choice"; options: readonly string[] }
     | { type: "number" }
     | { type: "equation"; variable: string };
 }
 
-export function toPracticeQuestion(question: Question): PracticeQuestion {
+export function toPracticeQuestion(
+  question: Question,
+  review = false,
+): PracticeQuestion {
   const { answer } = question;
   return {
     id: question.id,
     prompt: question.prompt,
     difficulty: question.difficulty,
     hintCount: question.hints.length,
+    review,
     input:
       answer.type === "multiple_choice"
         ? { type: "choice", options: answer.options }

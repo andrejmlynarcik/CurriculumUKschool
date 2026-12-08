@@ -31,6 +31,7 @@ describe("toPracticeQuestion", () => {
       prompt: "Solve 3x + 5 = 20.",
       difficulty: "core",
       hintCount: 1,
+      review: false,
       input: { type: "equation", variable: "x" },
     });
     expect(JSON.stringify(view)).not.toContain("x = 5");

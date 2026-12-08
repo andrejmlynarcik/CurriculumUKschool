@@ -17,6 +17,19 @@ export function getProgressOverview(studentId: string) {
   });
 }
 
+/**
+ * The questions a student has answered correctly without help. Callers
+ * must first use requireStudentAccess.
+ */
+export async function getQuestionsAnsweredOnOwn(studentId: string) {
+  const records = await getPracticeProgress().listForStudent(studentId);
+  return new Set(
+    records
+      .filter((record) => record.bestCorrectSupport === "independent")
+      .map((record) => record.questionId),
+  );
+}
+
 /** Mastery per objective. Callers must first use requireStudentAccess. */
 export function getMasteryOverview(studentId: string) {
   return loadMasteryOverview(studentId, {

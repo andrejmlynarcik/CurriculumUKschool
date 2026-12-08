@@ -138,3 +138,48 @@ test("practice answers need a student session", async ({ page, request }) => {
   );
   expect(hint.status()).toBe(401);
 });
+
+test("practice starts with what the student has not shown yet", async ({
+  browser,
+  page,
+}) => {
+  const parent = await newParentPage(browser);
+  const username = uniqueUsername();
+  await addStudent(parent, { username, displayName: "Sam", pin: "2749" });
+  await expect(parent.getByText("Sam can now sign in.")).toBeVisible();
+  await page.goto("/student/sign-in");
+  await signInStudent(page, username, "2749");
+  await expect(page).toHaveURL("/student");
+
+  // Sam answers the first question on their own.
+  const answered = await page.request.post(
+    "/api/v1/practice/questions/ALG-004-Q001/attempts",
+    {
+      headers: { origin: new URL(page.url()).origin },
+      data: { response: { type: "text", text: "x = 5" } },
+    },
+  );
+  expect(await answered.json()).toMatchObject({
+    result: "correct",
+    support: "independent",
+  });
+
+  // So practice starts with the second question, and the first is review.
+  await page.goto(`${lesson}/practice`);
+  await expect(
+    page.getByText("The 1 you have come at the end, as review."),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Solve x ÷ 2 - 3 = 4." }),
+  ).toBeVisible();
+  await page.getByLabel("Your answer (x = …)").fill("14");
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await expect(page.getByText("Correct, on your own!")).toBeVisible();
+  await page.getByRole("button", { name: "Next question" }).click();
+  await expect(
+    page.getByText(/Question 2 of 2 · Review: you answered this on your own/),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Solve 3x + 5 = 20." }),
+  ).toBeVisible();
+});
