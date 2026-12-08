@@ -51,6 +51,10 @@ export interface ObjectiveMastery {
   questionCount: number;
   /** Why the level was given, in words a student and parent understand. */
   reason: string;
+  /** The latest answer to the objective's questions, if any. */
+  lastPractisedAt: Date | null;
+  /** The latest correct answer given without help, if any. */
+  lastOwnAnswerAt: Date | null;
 }
 
 interface Evidence {
@@ -158,9 +162,20 @@ export function assessObjective(
   // Unreviewed answers can raise the estimate, never formal mastery.
   const all = assess(relevant, byId);
   const formalLevel = assess(reviewed, byId).level;
+  const latest = (list: readonly PracticeAttempt[]) =>
+    list.length === 0
+      ? null
+      : new Date(Math.max(...list.map((attempt) => attempt.at.getTime())));
   return {
     objectiveId,
     ...all,
+    lastPractisedAt: latest(relevant),
+    lastOwnAnswerAt: latest(
+      relevant.filter(
+        (attempt) =>
+          attempt.result === "correct" && attempt.support === "independent",
+      ),
+    ),
     formalLevel,
     formal: all.level !== "not_started" && formalLevel === all.level,
     questionCount: byId.size,

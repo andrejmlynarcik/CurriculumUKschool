@@ -11,6 +11,8 @@ export interface ObjectiveMasteryRow extends ObjectiveMastery {
   topicId: string;
   topicName: string;
   statement: string;
+  /** The first lesson that teaches the objective. */
+  lessonId: string;
 }
 
 /**
@@ -49,6 +51,7 @@ export async function loadMasteryOverview(
             topicId: topic.id,
             topicName: topic.name,
             statement: objective.statement,
+            lessonId: lesson.id,
             ...assessObjective(objective.id, attempts, own),
           });
         }

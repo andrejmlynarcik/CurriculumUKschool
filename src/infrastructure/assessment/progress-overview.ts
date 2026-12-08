@@ -2,6 +2,7 @@ import "server-only";
 
 import { getCurriculumCatalog } from "@/infrastructure/curriculum/catalog";
 import { getPracticeProgress } from "@/infrastructure/repositories";
+import { revisionPlan } from "@/modules/adaptive-learning/revision";
 import { loadMasteryOverview } from "@/modules/learning-analytics/mastery-overview";
 import { loadProgressOverview } from "@/modules/learning-analytics/progress-overview";
 
@@ -22,4 +23,10 @@ export function getMasteryOverview(studentId: string) {
     catalog: getCurriculumCatalog(),
     progress: getPracticeProgress(),
   });
+}
+
+/** Mastery per objective, and when each practised one is due revision. */
+export async function getMasteryAndRevision(studentId: string) {
+  const mastery = await getMasteryOverview(studentId);
+  return { mastery, revision: revisionPlan(mastery, new Date()) };
 }

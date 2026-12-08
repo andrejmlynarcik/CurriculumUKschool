@@ -11,9 +11,10 @@ import {
   requireStudentAccess,
 } from "@/infrastructure/auth/access";
 import { MasteryList } from "@/components/progress/mastery-list";
+import { RevisionList } from "@/components/progress/revision-list";
 import { ProgressList } from "@/components/progress/progress-list";
 import {
-  getMasteryOverview,
+  getMasteryAndRevision,
   getProgressOverview,
 } from "@/infrastructure/assessment/progress-overview";
 import { getPublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
@@ -34,9 +35,9 @@ export default function StudentDashboardPage() {
 async function StudentDashboard() {
   const user = await requireRole("student");
   const { student } = await requireStudentAccess(user.uid, "student");
-  const [progress, mastery] = await Promise.all([
+  const [progress, { mastery, revision }] = await Promise.all([
     getProgressOverview(student.id),
-    getMasteryOverview(student.id),
+    getMasteryAndRevision(student.id),
   ]);
 
   return (
@@ -88,6 +89,16 @@ async function StudentDashboard() {
           Answer questions without hints to move up, from Beginner to Mastered.
         </p>
         <MasteryList rows={mastery} />
+      </section>
+
+      <section
+        aria-labelledby="revision-heading"
+        className="flex flex-col gap-4"
+      >
+        <h2 id="revision-heading" className="text-2xl font-semibold">
+          Revision due
+        </h2>
+        <RevisionList rows={revision} linkLessons />
       </section>
 
       <SignOutButton
