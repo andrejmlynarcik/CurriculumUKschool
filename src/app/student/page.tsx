@@ -10,8 +10,12 @@ import {
   requireRole,
   requireStudentAccess,
 } from "@/infrastructure/auth/access";
+import { MasteryList } from "@/components/progress/mastery-list";
 import { ProgressList } from "@/components/progress/progress-list";
-import { getProgressOverview } from "@/infrastructure/assessment/progress-overview";
+import {
+  getMasteryOverview,
+  getProgressOverview,
+} from "@/infrastructure/assessment/progress-overview";
 import { getPublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
 
 export const metadata: Metadata = { title: "Student dashboard" };
@@ -30,7 +34,10 @@ export default function StudentDashboardPage() {
 async function StudentDashboard() {
   const user = await requireRole("student");
   const { student } = await requireStudentAccess(user.uid, "student");
-  const progress = await getProgressOverview(student.id);
+  const [progress, mastery] = await Promise.all([
+    getProgressOverview(student.id),
+    getMasteryOverview(student.id),
+  ]);
 
   return (
     <>
@@ -68,6 +75,19 @@ async function StudentDashboard() {
           linkLessons
           emptyText="Practise a lesson and your progress will show here."
         />
+      </section>
+
+      <section
+        aria-labelledby="mastery-heading"
+        className="flex flex-col gap-4"
+      >
+        <h2 id="mastery-heading" className="text-2xl font-semibold">
+          What you know
+        </h2>
+        <p className="text-slate-700">
+          Answer questions without hints to move up, from Beginner to Mastered.
+        </p>
+        <MasteryList rows={mastery} />
       </section>
 
       <SignOutButton

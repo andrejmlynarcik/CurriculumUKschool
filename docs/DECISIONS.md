@@ -436,3 +436,60 @@ Andrej Mlynarcik (product owner)
 
 Date:
 2026-12-04
+
+### ADR-010: Mastery Rules
+
+Status:
+Proposed. It needs the product owner's review before mastery feeds
+recommendations or reports outside the app.
+
+Context:
+M4 needs a mastery record per learning objective. CLAUDE.md sections
+11 to 13 require mastery to rest on assessment evidence, use
+deterministic and explainable rules, keep independent answers apart
+from assisted ones, and never come from unvalidated AI-generated
+questions alone. CURRICULUM_STRATEGY.md section 10 names the levels.
+Each objective has only two or three questions so far.
+
+Options:
+Stored mastery records updated with each answer, or a level computed
+from the attempts each time it is read; a score or probability model,
+or fixed rules.
+
+Decision:
+
+- Levels per objective, from answers to that objective's catalogued
+  questions. Only correct answers given without hints or a worked
+  example ("own answers") count. Each level needs the ones before it:
+  - Not started: no answers.
+  - Beginner: answered, but no own answer yet.
+  - Developing: an own answer to one question.
+  - Confident: own answers to 2 different questions.
+  - Proficient: one of them is an `apply` or `challenge` question.
+  - Mastered: own answers at least 7 days apart (knowledge kept).
+- Formal mastery counts only questions that are `approved` or
+  `published` at the version answered. A level that needs unreviewed
+  questions is shown as a "practice estimate", together with the formal
+  level, and never as formal mastery.
+- The level is computed from `practiceAttempts` when read, not stored,
+  so a change to the rules (in `masteryRules`) applies to all evidence.
+- Every level comes with its reason, in plain words.
+
+Rationale:
+Fixed rules can be explained to a student and parent, and tested.
+Computing on read needs no new collection and no migration while the
+rules are still being tuned.
+
+Consequences:
+While all questions are drafts, every level is a practice estimate.
+Because help seen on a question sticks to it, a student who used a hint
+needs a different question to show an own answer; small question banks
+make this harder. Levels do not go down yet: forgetting will be handled
+by revision scheduling. Reading all of a student's attempts is cheap
+now but should become a stored record if the attempt count grows large.
+
+Approval:
+Not yet approved.
+
+Date:
+2026-12-07
