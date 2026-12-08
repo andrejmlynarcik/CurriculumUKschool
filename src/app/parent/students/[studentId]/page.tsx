@@ -2,16 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import {
-  DashboardCard,
-  DashboardGrid,
-} from "@/components/dashboard/dashboard-card";
 import { DeleteStudentForm } from "@/components/parent/delete-student-form";
 import { ResetPinForm } from "@/components/parent/reset-pin-form";
 import { MasteryList } from "@/components/progress/mastery-list";
+import { RevisionList } from "@/components/progress/revision-list";
 import { ProgressList } from "@/components/progress/progress-list";
 import {
-  getMasteryOverview,
+  getMasteryAndRevision,
   getProgressOverview,
 } from "@/infrastructure/assessment/progress-overview";
 import {
@@ -52,9 +49,9 @@ async function StudentDetails({
   const { studentId } = await params;
   // Access is proved before any progress is read.
   const { student } = await requireStudentAccess(studentId, "parent");
-  const [progress, mastery] = await Promise.all([
+  const [progress, { mastery, revision }] = await Promise.all([
     getProgressOverview(student.id),
-    getMasteryOverview(student.id),
+    getMasteryAndRevision(student.id),
   ]);
 
   return (
@@ -94,11 +91,20 @@ async function StudentDetails({
           answers given without hints or a worked example.
         </p>
         <MasteryList rows={mastery} />
-        <DashboardGrid label="Coming later">
-          <DashboardCard title="Revision due">
-            Topics to revisit, scheduled from recent results.
-          </DashboardCard>
-        </DashboardGrid>
+      </section>
+
+      <section
+        aria-labelledby="revision-heading"
+        className="flex flex-col gap-4"
+      >
+        <h2 id="revision-heading" className="text-2xl font-semibold">
+          Revision due
+        </h2>
+        <p className="text-slate-700">
+          Objectives to revisit, spaced further apart as {student.displayName}{" "}
+          improves.
+        </p>
+        <RevisionList rows={revision} linkLessons={false} />
       </section>
 
       <section

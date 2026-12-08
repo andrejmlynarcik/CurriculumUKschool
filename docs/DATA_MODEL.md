@@ -71,8 +71,9 @@ Rules:
   dashboards, after `requireStudentAccess`. There is no client read
   access, so the security rules did not change.
 - This is evidence, not mastery or XP. Mastery per objective is
-  computed from `practiceAttempts` when a dashboard is read (ADR-010);
-  it is not stored. XP is not calculated yet.
+  computed from `practiceAttempts` when a dashboard is read (ADR-010),
+  and so is each objective's revision date (ADR-011); neither is
+  stored. XP is not calculated yet.
 
 ## 3. Curriculum
 

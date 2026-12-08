@@ -493,3 +493,49 @@ Not yet approved.
 
 Date:
 2026-12-07
+
+### ADR-011: Revision Scheduling
+
+Status:
+Proposed. It needs the product owner's review, like ADR-010.
+
+Context:
+M4 needs revision scheduling from assessment evidence, with
+deterministic, explainable rules (CLAUDE.md section 13).
+
+Options:
+Fixed intervals per mastery level, a spaced-repetition algorithm such
+as SM-2 with per-item ease factors, or a learned model.
+
+Decision:
+
+- Each practised objective gets a revision date, counted from the last
+  correct answer given without help:
+  - Developing: 2 days
+  - Confident: 4 days
+  - Proficient: 7 days (the gap Mastered needs, ADR-010)
+  - Mastered: 21 days
+- An objective with no answer without help yet (Beginner) is due 1 day
+  after it was last practised.
+- Objectives never practised are not scheduled.
+- Due objectives are listed first, most overdue first, then the next
+  three coming up, each with the reason. Students get a link to the
+  lesson's practice.
+- Computed when the dashboard is read, like mastery; the gaps are in
+  `revisionRules`.
+
+Rationale:
+Gaps that grow with the level give spaced practice that a student and
+parent can follow, without per-question state.
+
+Consequences:
+Levels never go down, so a missed revision only stays due; it does not
+lower mastery. Revision practises the whole lesson's questions, and
+because help sticks to a question (ADR-010), re-answering a question
+first seen with help does not move the date on.
+
+Approval:
+Not yet approved.
+
+Date:
+2026-12-08

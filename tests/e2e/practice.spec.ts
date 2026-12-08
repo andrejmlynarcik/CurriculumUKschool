@@ -86,6 +86,15 @@ test("a student practises a lesson and gets feedback", async ({
   await expect(mastery).toContainText("Beginner (practice estimate)");
   await expect(mastery).toContainText("no question answered without help");
 
+  // Revision: Beginner, so due a day after practising, not now.
+  await expect(
+    page
+      .getByRole("region", { name: "Coming up" })
+      .getByRole("listitem")
+      .filter({ hasText: objective }),
+  ).toContainText("try again 1 day after practising");
+  await expect(page.getByText("Nothing is due now.")).toBeVisible();
+
   // The parent sees the same.
   await parent.reload();
   await parent.getByRole("link", { name: /^Jo\b/ }).click();
