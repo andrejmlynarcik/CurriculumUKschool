@@ -539,3 +539,45 @@ Not yet approved.
 
 Date:
 2026-12-08
+
+### ADR-012: Prerequisite Checks
+
+Status:
+Proposed. It needs the product owner's review, like ADR-010 and
+ADR-011.
+
+Context:
+M4 includes prerequisite checks. Objectives already list their
+`prerequisiteIds`. CLAUDE.md section 13 asks for deterministic,
+explainable rules.
+
+Options:
+Lock lessons until prerequisites are mastered, or advise only; the
+level that counts as ready.
+
+Decision:
+
+- Advice only: no lesson or practice is ever locked.
+- A prerequisite is ready when the student is at least Confident in it
+  (ADR-010), the level that means "solves standard questions".
+- A lesson page lists the prerequisites of its objectives that are not
+  ready, with the student's level and a link to the lesson that teaches
+  each, and says the student may carry on.
+- Prerequisites taught in the same lesson, or with no practice
+  questions to assess them, are not listed.
+
+Rationale:
+Students, and parents choosing what to work on, keep control, while
+being pointed to the likely cause of difficulty. Locks would frustrate
+a student who already knows the material from school.
+
+Consequences:
+Until a prerequisite has questions, it cannot be checked. Practice
+estimates (unreviewed questions) count, because this is only advice,
+not formal mastery.
+
+Approval:
+Not yet approved.
+
+Date:
+2026-12-08

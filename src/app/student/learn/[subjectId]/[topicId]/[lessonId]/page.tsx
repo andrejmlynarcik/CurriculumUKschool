@@ -4,7 +4,13 @@ import { Suspense } from "react";
 
 import { Breadcrumbs, DraftBadge } from "@/components/learn/breadcrumbs";
 import { LessonBody } from "@/components/learn/lesson-body";
-import { requireRole } from "@/infrastructure/auth/access";
+import { PrerequisiteAdvice } from "@/components/learn/prerequisite-advice";
+import { getMasteryOverview } from "@/infrastructure/assessment/progress-overview";
+import {
+  requireRole,
+  requireStudentAccess,
+} from "@/infrastructure/auth/access";
+import { prerequisitesToReview } from "@/modules/adaptive-learning/prerequisites";
 import { getCurriculumCatalog } from "@/infrastructure/curriculum/catalog";
 
 type Params =
@@ -21,7 +27,8 @@ export default function LessonPage(
 }
 
 async function Lesson({ params }: { params: Params }) {
-  await requireRole("student");
+  const user = await requireRole("student");
+  const { student } = await requireStudentAccess(user.uid, "student");
   const { subjectId, topicId, lessonId } = await params;
   const catalog = getCurriculumCatalog();
   const [subject, topic] = await Promise.all([
@@ -30,13 +37,18 @@ async function Lesson({ params }: { params: Params }) {
   ]);
   const index = topic?.lessons.findIndex((l) => l.id === lessonId) ?? -1;
   const lesson = topic?.lessons[index];
-  const [body, questions] = lesson
+  const [body, questions, mastery] = lesson
     ? await Promise.all([
         catalog.getLessonBody(lesson.id),
         catalog.getLessonQuestions(lesson.id),
+        getMasteryOverview(student.id),
       ])
-    : [null, []];
+    : [null, [], []];
   if (!subject || !topic || !lesson || !body) notFound();
+  const toReview = prerequisitesToReview(
+    lesson.objectives,
+    new Map(mastery.map((row) => [row.objectiveId, row])),
+  );
 
   const topicHref = `/student/learn/${subject.id}/${topic.id}`;
   const previous = topic.lessons[index - 1];
@@ -80,6 +92,7 @@ async function Lesson({ params }: { params: Params }) {
             ))}
           </ul>
         </section>
+        <PrerequisiteAdvice rows={toReview} />
         <LessonBody blocks={body} />
       </article>
       {questions.length > 0 ? (

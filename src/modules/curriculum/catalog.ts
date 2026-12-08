@@ -19,7 +19,12 @@ export interface CatalogLesson {
   estimatedMinutes: number;
   objectiveIds: readonly string[];
   /** What the student will be able to do, in objective order. */
-  objectives: readonly { id: string; statement: string }[];
+  objectives: readonly {
+    id: string;
+    statement: string;
+    /** Objectives to know first (CURRICULUM_FORMAT.md). */
+    prerequisiteIds: readonly string[];
+  }[];
   /** True until an educational reviewer approves the lesson. */
   unreviewed: boolean;
 }
@@ -74,10 +79,12 @@ export function buildCatalog(
 ): CatalogSubject[] {
   const topicOfObjective = new Map<string, string>();
   const statements = new Map<string, string>();
+  const prerequisites = new Map<string, readonly string[]>();
   for (const topic of content.topics) {
     for (const objective of topic.objectives) {
       topicOfObjective.set(objective.id, topic.id);
       statements.set(objective.id, objective.statement);
+      prerequisites.set(objective.id, objective.prerequisiteIds);
     }
   }
 
@@ -97,6 +104,7 @@ export function buildCatalog(
       objectives: lesson.objectiveIds.map((id) => ({
         id,
         statement: statements.get(id) ?? "",
+        prerequisiteIds: prerequisites.get(id) ?? [],
       })),
       unreviewed: !isVerified(lesson.status),
     });
