@@ -118,11 +118,15 @@ describe("staticCatalog", () => {
 });
 
 describe("lesson details", () => {
-  it("gives each lesson its objective statements", () => {
+  it("gives each lesson its objective statements and prerequisites", () => {
     const [maths] = buildCatalog(content, { includeUnreviewed: true });
 
     expect(maths?.topics[0]?.lessons[0]?.objectives).toEqual([
-      { id: "ALG-001", statement: "A measurable learning outcome." },
+      {
+        id: "ALG-001",
+        statement: "A measurable learning outcome.",
+        prerequisiteIds: [],
+      },
     ]);
   });
 

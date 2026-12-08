@@ -22,6 +22,11 @@ test("a student practises a lesson and gets feedback", async ({
   await expect(page).toHaveURL("/student");
 
   await page.goto(lesson);
+  // Two-step equations build on one-step ones, not practised yet: advice,
+  // never a lock.
+  const advice = page.getByRole("region", { name: "This lesson builds on" });
+  await expect(advice).toContainText("one-step linear equations");
+  await expect(advice).toContainText("(you are at Not started)");
   await page.getByRole("link", { name: "Practise this lesson" }).click();
   await expect(page).toHaveURL(`${lesson}/practice`);
 
