@@ -3,8 +3,13 @@ import { Suspense } from "react";
 
 import { PracticeSession } from "@/components/assessment/practice-session";
 import { Breadcrumbs, DraftBadge } from "@/components/learn/breadcrumbs";
-import { requireRole } from "@/infrastructure/auth/access";
+import { getQuestionsAnsweredOnOwn } from "@/infrastructure/assessment/progress-overview";
+import {
+  requireRole,
+  requireStudentAccess,
+} from "@/infrastructure/auth/access";
 import { getCurriculumCatalog } from "@/infrastructure/curriculum/catalog";
+import { orderForPractice } from "@/modules/adaptive-learning/practice-order";
 import { toPracticeQuestion } from "@/modules/assessment/practice";
 
 type Params =
@@ -21,7 +26,8 @@ export default function PracticePage(
 }
 
 async function Practice({ params }: { params: Params }) {
-  await requireRole("student");
+  const user = await requireRole("student");
+  const { student } = await requireStudentAccess(user.uid, "student");
   const { subjectId, topicId, lessonId } = await params;
   const catalog = getCurriculumCatalog();
   const [subject, topic] = await Promise.all([
@@ -30,12 +36,19 @@ async function Practice({ params }: { params: Params }) {
   ]);
   const index = topic?.lessons.findIndex((l) => l.id === lessonId) ?? -1;
   const lesson = topic?.lessons[index];
-  const questions = lesson ? await catalog.getLessonQuestions(lesson.id) : [];
+  const [questions, answeredOnOwn] = lesson
+    ? await Promise.all([
+        catalog.getLessonQuestions(lesson.id),
+        getQuestionsAnsweredOnOwn(student.id),
+      ])
+    : [[], new Set<string>()];
   if (!subject || !topic || !lesson || questions.length === 0) notFound();
 
   const topicHref = `/student/learn/${subject.id}/${topic.id}`;
   const lessonHref = `${topicHref}/${lesson.id}`;
   const next = topic.lessons[index + 1];
+  const ordered = orderForPractice(questions, answeredOnOwn);
+  const reviewCount = ordered.filter((entry) => entry.review).length;
   const unreviewed = questions.some(
     (question) =>
       question.status !== "approved" && question.status !== "published",
@@ -61,10 +74,22 @@ async function Practice({ params }: { params: Params }) {
             <DraftBadge />
           </p>
         ) : null}
+        {reviewCount > 0 && reviewCount < ordered.length ? (
+          <p className="text-slate-700">
+            Starting with the questions you have not answered on your own yet.
+            The {reviewCount} you have come at the end, as review.
+          </p>
+        ) : reviewCount > 0 ? (
+          <p className="text-slate-700">
+            You have answered all of these on your own before: a good review.
+          </p>
+        ) : null}
       </header>
       {/* Only the public view crosses to the browser: no answers. */}
       <PracticeSession
-        questions={questions.map(toPracticeQuestion)}
+        questions={ordered.map(({ question, review }) =>
+          toPracticeQuestion(question, review),
+        )}
         finishHref={next ? `${topicHref}/${next.id}` : topicHref}
         finishLabel={
           next ? `Next lesson: ${next.title}` : `Back to ${topic.name}`

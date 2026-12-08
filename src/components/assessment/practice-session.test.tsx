@@ -12,6 +12,7 @@ const questions: PracticeQuestion[] = [
     prompt: "Solve 3x + 5 = 20.",
     difficulty: "core",
     hintCount: 2,
+    review: false,
     input: { type: "equation", variable: "x" },
   },
   {
@@ -19,6 +20,7 @@ const questions: PracticeQuestion[] = [
     prompt: "Which expression means 5 more than n?",
     difficulty: "core",
     hintCount: 0,
+    review: true,
     input: { type: "choice", options: ["5n", "n + 5"] },
   },
 ];
@@ -88,7 +90,11 @@ describe("PracticeSession", () => {
     });
 
     await user.click(screen.getByRole("button", { name: "Next question" }));
-    expect(screen.getByText("Question 2 of 2")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Question 2 of 2 · Review: you answered this on your own before",
+      ),
+    ).toBeInTheDocument();
     await user.click(screen.getByRole("radio", { name: "n + 5" }));
     await user.click(screen.getByRole("button", { name: "Check answer" }));
     expect(sentBody(fetchMock, 3)).toEqual({

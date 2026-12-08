@@ -172,6 +172,9 @@ export function PracticeSession({
     >
       <p className="text-slate-700">
         Question {index + 1} of {questions.length}
+        {question.review
+          ? " · Review: you answered this on your own before"
+          : ""}
       </p>
       <h2 id="question" className="text-xl font-semibold">
         {question.prompt}

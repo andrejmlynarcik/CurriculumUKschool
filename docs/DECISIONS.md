@@ -581,3 +581,44 @@ Not yet approved.
 
 Date:
 2026-12-08
+
+### ADR-013: Practice Order
+
+Status:
+Proposed. It needs the product owner's review, like ADR-010 to ADR-012.
+
+Context:
+M4 includes difficulty progression. Each lesson has only a few
+questions, tagged `core`, `apply` or `challenge`, and a practice
+session shows all of them.
+
+Options:
+A fixed order; skip questions the student has already shown; pick a
+difficulty from the mastery level; an adaptive algorithm that picks
+each question from the last answer.
+
+Decision:
+
+- A session keeps teaching order: by objective, then core, apply,
+  challenge.
+- Questions the student has already answered correctly without help
+  move to the end, marked "Review", so practice starts where the
+  student is. Nothing is hidden: the student can still practise them.
+- The practice page says how many come at the end as review.
+- The order is worked out when the page loads, from the per-question
+  summaries; nothing new is stored.
+
+Rationale:
+With two or three questions per lesson, choosing questions one by one
+adds little. Reordering puts effort where it is needed, keeps every
+question available, and is easy to explain.
+
+Consequences:
+The order changes between sessions, not within one. When question banks
+grow, choosing a subset by level may be worth revisiting.
+
+Approval:
+Not yet approved.
+
+Date:
+2026-12-08
