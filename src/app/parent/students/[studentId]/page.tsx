@@ -4,11 +4,12 @@ import { Suspense } from "react";
 
 import { DeleteStudentForm } from "@/components/parent/delete-student-form";
 import { ResetPinForm } from "@/components/parent/reset-pin-form";
+import { AchievementsPanel } from "@/components/gamification/achievements-panel";
 import { MasteryList } from "@/components/progress/mastery-list";
 import { RevisionList } from "@/components/progress/revision-list";
 import { ProgressList } from "@/components/progress/progress-list";
 import {
-  getMasteryAndRevision,
+  getLearningOverview,
   getProgressOverview,
 } from "@/infrastructure/assessment/progress-overview";
 import {
@@ -49,9 +50,9 @@ async function StudentDetails({
   const { studentId } = await params;
   // Access is proved before any progress is read.
   const { student } = await requireStudentAccess(studentId, "parent");
-  const [progress, { mastery, revision }] = await Promise.all([
+  const [progress, { mastery, revision, achievements }] = await Promise.all([
     getProgressOverview(student.id),
-    getMasteryAndRevision(student.id),
+    getLearningOverview(student.id),
   ]);
 
   return (
@@ -105,6 +106,16 @@ async function StudentDetails({
           improves.
         </p>
         <RevisionList rows={revision} linkLessons={false} />
+      </section>
+
+      <section
+        aria-labelledby="achievements-heading"
+        className="flex flex-col gap-4"
+      >
+        <h2 id="achievements-heading" className="text-2xl font-semibold">
+          Achievements
+        </h2>
+        <AchievementsPanel achievements={achievements} />
       </section>
 
       <section

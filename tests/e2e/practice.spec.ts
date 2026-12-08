@@ -100,6 +100,13 @@ test("a student practises a lesson and gets feedback", async ({
   ).toContainText("try again 1 day after practising");
   await expect(page.getByText("Nothing is due now.")).toBeVisible();
 
+  // Achievements: two correct answers with help, 5 XP each.
+  const achievements = page.getByRole("region", { name: "Achievements" });
+  await expect(achievements).toContainText("XP10");
+  await expect(
+    achievements.getByRole("listitem").filter({ hasText: "First steps" }),
+  ).toContainText("(earned)");
+
   // The parent sees the same.
   await parent.reload();
   await parent.getByRole("link", { name: /^Jo\b/ }).click();

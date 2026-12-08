@@ -622,3 +622,50 @@ Not yet approved.
 
 Date:
 2026-12-08
+
+### ADR-014: XP and Badges
+
+Status:
+Proposed. It needs the product owner's review, like ADR-010 to ADR-013.
+
+Context:
+M4 includes XP and achievements. CLAUDE.md section 12 says XP must not
+be confused with mastery, and the mission puts learning before
+engagement.
+
+Options:
+XP for every answer, or only correct ones; unlimited repeats or a cap;
+stored totals or computed on read; badges for effort, streaks or levels.
+
+Decision:
+
+- XP: 10 for a correct answer given on the student's own, 5 for one
+  given with help, nothing for a wrong one. Each question earns XP once
+  a day (London time), at its best, so repeating a question does not
+  add up.
+- Badges: First steps (first practice), Three in a row (practice on 3
+  days in a row), Feeling confident (an objective at Confident) and
+  Mastered it (an objective at Mastered). Badges use the mastery level
+  shown, including practice estimates, because they are rewards, not
+  records.
+- The current streak counts days in a row with practice, and stays
+  alive until the end of the day after the last practice.
+- XP never feeds mastery, and the page says so. Everything is computed
+  from `practiceAttempts` when read; nothing is stored.
+- Students and their linked parents see the same achievements.
+
+Rationale:
+Rewards effort and doing it on your own, without rewarding grinding the
+same question or guessing. Computing on read keeps the rules easy to
+change.
+
+Consequences:
+There are no leaderboards and nothing to spend XP on. Changing the rules
+changes past XP totals, which is acceptable while there are no real
+students.
+
+Approval:
+Not yet approved.
+
+Date:
+2026-12-08
