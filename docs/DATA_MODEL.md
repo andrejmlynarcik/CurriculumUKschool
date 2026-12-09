@@ -72,8 +72,12 @@ Rules:
   access, so the security rules did not change.
 - This is evidence, not mastery or XP. Mastery per objective is
   computed from `practiceAttempts` when a dashboard is read (ADR-010),
-  and so is each objective's revision date (ADR-011); neither is
-  stored. XP is not calculated yet.
+  and so are each objective's revision date (ADR-011) and the
+  student's XP and badges (ADR-014); none of them is stored.
+- A linked parent's student page also lists the latest 30 answers from
+  `practiceAttempts`, newest first and grouped by London day, with
+  each question's current prompt and the help used (M5). Nothing new
+  is stored for it.
 
 ## 3. Curriculum
 
