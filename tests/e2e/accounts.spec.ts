@@ -96,7 +96,7 @@ test("a parent deletes a student's account and data", async ({
     {
       headers: { origin: new URL(page.url()).origin },
       data: {
-        response: { type: "text", text: "x = 5" },
+        response: { type: "text", text: "x = 6" },
       },
     },
   );
