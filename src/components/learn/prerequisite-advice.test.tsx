@@ -7,6 +7,7 @@ import { PrerequisiteAdvice } from "./prerequisite-advice";
 
 const row: ObjectiveMasteryRow = {
   subjectId: "mathematics",
+  subjectName: "Mathematics",
   topicId: "algebra",
   topicName: "Algebra",
   statement: "Solve one-step linear equations.",

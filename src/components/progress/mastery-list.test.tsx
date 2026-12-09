@@ -10,6 +10,7 @@ const row = (
   overrides: Partial<ObjectiveMasteryRow>,
 ): ObjectiveMasteryRow => ({
   subjectId: "mathematics",
+  subjectName: "Mathematics",
   topicId: "algebra",
   topicName: "Algebra",
   statement: `Objective ${objectiveId}`,

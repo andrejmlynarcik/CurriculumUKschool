@@ -11,6 +11,7 @@ import type { Question } from "@/modules/curriculum/schema";
 
 export interface ObjectiveMasteryRow extends ObjectiveMastery {
   subjectId: string;
+  subjectName: string;
   topicId: string;
   topicName: string;
   statement: string;
@@ -57,6 +58,7 @@ export async function loadMasteryOverview(
           seen.add(objective.id);
           rows.push({
             subjectId: subject.id,
+            subjectName: subject.name,
             topicId: topic.id,
             topicName: topic.name,
             statement: objective.statement,
