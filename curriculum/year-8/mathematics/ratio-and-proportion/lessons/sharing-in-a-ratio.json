@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "RAT-002-L01",
+  "title": "Sharing in a ratio",
+  "objectiveIds": ["RAT-002"],
+  "contentFile": "sharing-in-a-ratio.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
