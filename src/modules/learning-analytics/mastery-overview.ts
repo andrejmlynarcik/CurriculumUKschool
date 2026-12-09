@@ -16,6 +16,9 @@ export interface ObjectiveMasteryRow extends ObjectiveMastery {
   statement: string;
   /** The first lesson that teaches the objective. */
   lessonId: string;
+  lessonTitle: string;
+  /** Objectives this one builds on (ADR-012). */
+  prerequisiteIds: readonly string[];
 }
 
 /**
@@ -58,6 +61,8 @@ export async function loadMasteryOverview(
             topicName: topic.name,
             statement: objective.statement,
             lessonId: lesson.id,
+            lessonTitle: lesson.title,
+            prerequisiteIds: objective.prerequisiteIds,
             ...assessObjective(objective.id, attempts, own),
           });
         }

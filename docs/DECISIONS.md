@@ -669,3 +669,50 @@ Not yet approved.
 
 Date:
 2026-12-08
+
+### ADR-015: Knowledge Gaps and Next Steps
+
+Status:
+Proposed. It needs the product owner's review, like ADR-010 to ADR-014.
+
+Context:
+M5 asks for knowledge gap summaries and basic learning recommendations
+for parents (DEVELOPMENT_PLAN section 8, PRD section 11). CLAUDE.md
+section 13 asks for deterministic, explainable recommendations.
+
+Options:
+Rules over the recorded answers and mastery levels, or AI analysis of
+the answers. AI is left for later, for misconceptions (AI_STRATEGY.md),
+and would send student data to a provider.
+
+Decision:
+
+- A knowledge gap is a practised objective that is not secure yet:
+  - not yet on their own: answered, but never correctly without hints
+    or a worked example; or
+  - recent mistakes: answered on their own before, but at least 2 of
+    the latest 3 answers were wrong.
+- Up to 3 next steps, most important first: practise each gap again
+  (trying without hints first); revise each objective due revision
+  (ADR-011); start the first objective not started, in teaching order,
+  whose prerequisites are all at Confident or above (ADR-012).
+- Each gap and each step says why, in words. They are suggestions,
+  never locks, and are computed from `practiceAttempts` when read;
+  nothing is stored.
+- Shown to linked parents on the student's page. The thresholds live
+  in `gapRules` (`src/modules/adaptive-learning/recommendations.ts`).
+
+Rationale:
+Simple rules a parent can check against the answers shown on the same
+page. They reuse mastery, revision and prerequisite rules rather than
+adding new scores.
+
+Consequences:
+Gaps use practice estimates too, so draft questions count. A gap is
+not a diagnosis of a misconception; that needs the AI tutor later.
+
+Approval:
+Not yet approved.
+
+Date:
+2026-12-09

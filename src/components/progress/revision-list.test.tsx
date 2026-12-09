@@ -13,6 +13,8 @@ const row = (
   topicName: "Algebra",
   statement: `Objective ${objectiveId}`,
   lessonId: `${objectiveId}-L01`,
+  lessonTitle: "Lesson",
+  prerequisiteIds: [],
   objectiveId,
   level: "confident",
   formalLevel: "not_started",
