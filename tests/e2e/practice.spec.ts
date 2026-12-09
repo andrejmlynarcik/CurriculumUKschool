@@ -122,6 +122,20 @@ test("a student practises a lesson and gets feedback", async ({
       .getByRole("listitem")
       .filter({ hasText: objective }),
   ).toContainText("Beginner (practice estimate)");
+
+  // The parent also sees each answer, newest first, in words.
+  const history = parent.getByRole("region", { name: "Recent answers" });
+  await expect(history).toContainText(
+    "3 answers: 2 correct, 0 of them on their own.",
+  );
+  const answers = history.getByRole("listitem");
+  await expect(answers).toHaveCount(3);
+  await expect(answers.nth(0)).toContainText("Solve x ÷ 2 - 3 = 4.");
+  await expect(answers.nth(0)).toContainText(
+    "Correct, after seeing the worked solution",
+  );
+  await expect(answers.nth(1)).toContainText("Correct, with hints");
+  await expect(answers.nth(2)).toContainText("Not correct");
 });
 
 test("practice answers need a student session", async ({ page, request }) => {
