@@ -7,6 +7,10 @@ import { ResetPinForm } from "@/components/parent/reset-pin-form";
 import { AchievementsPanel } from "@/components/gamification/achievements-panel";
 import { AssessmentHistoryList } from "@/components/progress/assessment-history-list";
 import { MasteryList } from "@/components/progress/mastery-list";
+import {
+  KnowledgeGapList,
+  NextStepList,
+} from "@/components/progress/next-steps";
 import { RevisionList } from "@/components/progress/revision-list";
 import { ProgressList } from "@/components/progress/progress-list";
 import {
@@ -54,11 +58,13 @@ async function StudentDetails({
   const { studentId } = await params;
   // Access is proved before any progress is read.
   const { student } = await requireStudentAccess(studentId, "parent");
-  const [progress, { mastery, revision, achievements, history }] =
-    await Promise.all([
-      getProgressOverview(student.id),
-      getLearningOverview(student.id, { historyLimit: historyShown }),
-    ]);
+  const [
+    progress,
+    { mastery, revision, achievements, history, gaps, recommendations },
+  ] = await Promise.all([
+    getProgressOverview(student.id),
+    getLearningOverview(student.id, { historyLimit: historyShown }),
+  ]);
 
   return (
     <>
@@ -66,6 +72,30 @@ async function StudentDetails({
       <p className="text-slate-700">
         Username: {student.username} · Year {student.yearGroup}
       </p>
+
+      <section
+        aria-labelledby="next-steps-heading"
+        className="flex flex-col gap-4"
+      >
+        <h2 id="next-steps-heading" className="text-2xl font-semibold">
+          Suggested next steps
+        </h2>
+        <p className="text-slate-700">
+          Suggestions only, from {student.displayName}&apos;s answers so far.
+        </p>
+        <NextStepList steps={recommendations} />
+      </section>
+
+      <section aria-labelledby="gaps-heading" className="flex flex-col gap-4">
+        <h2 id="gaps-heading" className="text-2xl font-semibold">
+          Knowledge gaps
+        </h2>
+        <p className="text-slate-700">
+          Objectives {student.displayName} has practised but is not secure in
+          yet.
+        </p>
+        <KnowledgeGapList gaps={gaps} />
+      </section>
 
       <section
         aria-labelledby="progress-heading"

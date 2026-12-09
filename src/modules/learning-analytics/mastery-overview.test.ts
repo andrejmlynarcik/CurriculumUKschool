@@ -108,6 +108,8 @@ describe("loadMasteryOverview", () => {
         topicName: "Algebra",
         statement: "An outcome.",
         lessonId: "ALG-001-L01",
+        lessonTitle: "Lesson ALG-001-L01",
+        prerequisiteIds: [],
         objectiveId: "ALG-001",
         lastPractisedAt: new Date("2026-12-05T10:00:00Z"),
         lastOwnAnswerAt: new Date("2026-12-05T10:00:00Z"),

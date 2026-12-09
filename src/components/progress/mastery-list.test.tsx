@@ -14,6 +14,8 @@ const row = (
   topicName: "Algebra",
   statement: `Objective ${objectiveId}`,
   lessonId: "L1",
+  lessonTitle: "Lesson",
+  prerequisiteIds: [],
   lastPractisedAt: null,
   lastOwnAnswerAt: null,
   objectiveId,

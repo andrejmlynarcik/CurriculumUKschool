@@ -123,6 +123,25 @@ test("a student practises a lesson and gets feedback", async ({
       .filter({ hasText: objective }),
   ).toContainText("Beginner (practice estimate)");
 
+  // Two-step equations is a gap: answered, but never without help. So
+  // the first step is to practise it again; then the first lesson, which
+  // builds on nothing.
+  await expect(
+    parent.getByRole("region", { name: "Knowledge gaps" }),
+  ).toContainText(
+    "Not yet answered without help. 3 answers, 2 correct, but none correct without hints or a worked example yet.",
+  );
+  const steps = parent
+    .getByRole("region", { name: "Suggested next steps" })
+    .getByRole("listitem");
+  await expect(steps).toHaveCount(2);
+  await expect(steps.nth(0)).toContainText(
+    "Practise Solving two-step equations again, trying without hints first.",
+  );
+  await expect(steps.nth(1)).toContainText(
+    "Start Letters, variables and expressions.",
+  );
+
   // The parent also sees each answer, newest first, in words.
   const history = parent.getByRole("region", { name: "Recent answers" });
   await expect(history).toContainText(

@@ -11,6 +11,8 @@ const row: ObjectiveMasteryRow = {
   topicName: "Algebra",
   statement: "Solve one-step linear equations.",
   lessonId: "ALG-003-L01",
+  lessonTitle: "One-step equations",
+  prerequisiteIds: [],
   objectiveId: "ALG-003",
   level: "developing",
   formalLevel: "not_started",

@@ -73,7 +73,8 @@ Rules:
 - This is evidence, not mastery or XP. Mastery per objective is
   computed from `practiceAttempts` when a dashboard is read (ADR-010),
   and so are each objective's revision date (ADR-011) and the
-  student's XP and badges (ADR-014); none of them is stored.
+  student's XP and badges (ADR-014), knowledge gaps and suggested next
+  steps (ADR-015); none of them is stored.
 - A linked parent's student page also lists the latest 30 answers from
   `practiceAttempts`, newest first and grouped by London day, with
   each question's current prompt and the help used (M5). Nothing new
