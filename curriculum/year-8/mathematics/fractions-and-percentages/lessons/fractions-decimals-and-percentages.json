@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "FRP-003-L01",
+  "title": "Fractions, decimals and percentages",
+  "objectiveIds": ["FRP-003"],
+  "contentFile": "fractions-decimals-and-percentages.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
