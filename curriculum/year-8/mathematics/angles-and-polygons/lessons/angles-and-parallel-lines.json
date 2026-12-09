@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ANG-003-L01",
+  "title": "Angles and parallel lines",
+  "objectiveIds": ["ANG-003"],
+  "contentFile": "angles-and-parallel-lines.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

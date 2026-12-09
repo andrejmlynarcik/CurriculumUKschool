@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ANG-004-L01",
+  "title": "Angles in polygons",
+  "objectiveIds": ["ANG-004"],
+  "contentFile": "angles-in-polygons.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

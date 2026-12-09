@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ANG-005-L01",
+  "title": "Using algebra with angles",
+  "objectiveIds": ["ANG-005"],
+  "contentFile": "using-algebra-with-angles.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

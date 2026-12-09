@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ANG-002-L01",
+  "title": "Angles in triangles and quadrilaterals",
+  "objectiveIds": ["ANG-002"],
+  "contentFile": "angles-in-triangles-and-quadrilaterals.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

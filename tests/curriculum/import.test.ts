@@ -180,7 +180,9 @@ describe("curriculum import", () => {
     });
     const plan = await importCurriculum(
       edited((_, content) => {
-        if (content.kind === "topic") content.name = "Algebra Forest";
+        if (content.kind === "topic" && content.id === "algebra") {
+          content.name = "Algebra Forest";
+        }
       }),
       store,
       { dryRun: false, now },

@@ -31,18 +31,21 @@ describe("curriculum content", () => {
     ).toEqual([]);
   });
 
-  it("gives students the algebra lessons in teaching order", () => {
+  it("gives students every lesson, by topic, in teaching order", () => {
     const report = validateCurriculum(readCurriculumFiles(root), {
       fileExists: curriculumFileExists(root),
     });
     const [maths] = buildCatalog(report.content, { includeUnreviewed: true });
-    const algebra = maths?.topics.find((topic) => topic.id === "algebra");
 
     expect(maths?.id).toBe("mathematics");
-    expect(algebra?.lessons.map((lesson) => lesson.id)).toEqual(
-      [...(algebra?.lessons.map((lesson) => lesson.id) ?? [])].sort(),
-    );
-    expect(algebra?.lessons.length).toBe(report.counts.lessons);
+    expect(maths?.topics[0]?.id).toBe("algebra");
+    for (const topic of maths?.topics ?? []) {
+      const ids = topic.lessons.map((lesson) => lesson.id);
+      expect(ids).toEqual([...ids].sort());
+    }
+    expect(
+      maths?.topics.reduce((sum, topic) => sum + topic.lessons.length, 0),
+    ).toBe(report.counts.lessons);
   });
 
   it("writes every lesson in the supported Markdown subset", () => {
