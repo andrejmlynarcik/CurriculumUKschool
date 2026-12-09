@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "SEQ-003-L01",
+  "title": "Finding the nth term",
+  "objectiveIds": ["SEQ-003"],
+  "contentFile": "finding-the-nth-term.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

@@ -1,0 +1,328 @@
+{
+  "kind": "question-bank",
+  "topicId": "sequences",
+  "questions": [
+    {
+      "id": "SEQ-001-Q001",
+      "objectiveId": "SEQ-001",
+      "difficulty": "core",
+      "prompt": "What is the next term of the sequence 7, 13, 19, 25, …?",
+      "answer": {
+        "type": "numeric",
+        "value": 31
+      },
+      "explanation": "The rule is add 6: 7, 13, 19, 25. The next term is 25 + 6 = 31.",
+      "hints": [
+        "What do you add to get from one term to the next?",
+        "The rule is add 6."
+      ],
+      "misconceptions": [
+        "Uses the difference between the first and last terms"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SEQ-001-Q002",
+      "objectiveId": "SEQ-001",
+      "difficulty": "core",
+      "prompt": "What is the term-to-term rule for 2, 6, 18, 54, …?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Multiply by 3", "Add 4", "Add 12", "Multiply by 4"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "2 × 3 = 6, 6 × 3 = 18 and 18 × 3 = 54. The rule is multiply by 3.",
+      "hints": [
+        "Check whether the differences stay the same.",
+        "What do you multiply 2 by to get 6? Does it work for 6 to 18?"
+      ],
+      "misconceptions": ["Checks only the first pair of terms"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SEQ-001-Q003",
+      "objectiveId": "SEQ-001",
+      "difficulty": "apply",
+      "prompt": "A sequence starts at 50 and the rule is subtract 8. What is the 5th term?",
+      "answer": {
+        "type": "numeric",
+        "value": 18
+      },
+      "explanation": "The terms are 50, 42, 34, 26, 18. The 5th term is 18.",
+      "hints": [
+        "The 1st term is 50.",
+        "Subtract 8 four times to reach the 5th term."
+      ],
+      "misconceptions": ["Subtracts 8 five times instead of four"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SEQ-002-Q001",
+      "objectiveId": "SEQ-002",
+      "difficulty": "core",
+      "prompt": "The nth term of a sequence is 4n + 1. What is the 6th term?",
+      "answer": {
+        "type": "numeric",
+        "value": 25
+      },
+      "explanation": "Put n = 6 into 4n + 1: 4 × 6 + 1 = 25.",
+      "hints": ["Replace n with 6.", "Work out 4 × 6 + 1."],
+      "misconceptions": ["Reads 4n as 4 + n"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SEQ-002-Q002",
+      "objectiveId": "SEQ-002",
+      "difficulty": "apply",
+      "prompt": "Which sequence has the nth term 5n - 3?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "2, 7, 12, 17, …",
+          "-3, 2, 7, 12, …",
+          "5, 10, 15, 20, …",
+          "8, 13, 18, 23, …"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "n = 1: 5 - 3 = 2. n = 2: 10 - 3 = 7. n = 3: 15 - 3 = 12. So the sequence is 2, 7, 12, 17, …",
+      "hints": [
+        "Find the 1st term by putting n = 1.",
+        "Then find the 2nd term with n = 2."
+      ],
+      "misconceptions": ["Starts with n = 0", "Ignores the - 3"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SEQ-002-Q003",
+      "objectiveId": "SEQ-002",
+      "difficulty": "challenge",
+      "prompt": "The nth term of a sequence is 30 - 2n. What is the 12th term?",
+      "answer": {
+        "type": "numeric",
+        "value": 6
+      },
+      "explanation": "Put n = 12 into 30 - 2n: 30 - 2 × 12 = 30 - 24 = 6.",
+      "hints": [
+        "Replace n with 12.",
+        "Work out 2 × 12 first, then subtract from 30."
+      ],
+      "misconceptions": ["Works out 30 - 2 first, then multiplies by 12"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SEQ-003-Q001",
+      "objectiveId": "SEQ-003",
+      "difficulty": "core",
+      "prompt": "Find the nth term of 5, 9, 13, 17, …",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["4n + 1", "n + 4", "4n + 5", "5n + 4"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "The difference is 4, so start with 4n: 4, 8, 12, 16. Each term is 1 more, so the nth term is 4n + 1. Check: 4 × 1 + 1 = 5.",
+      "hints": [
+        "What is the common difference?",
+        "Compare the sequence with 4n: 4, 8, 12, 16."
+      ],
+      "misconceptions": [
+        "Uses the first term as the number in front of n",
+        "Adds the first term instead of the adjustment"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SEQ-003-Q002",
+      "objectiveId": "SEQ-003",
+      "difficulty": "apply",
+      "prompt": "Find the nth term of 2, 8, 14, 20, …",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["6n - 4", "6n + 2", "2n + 6", "6n - 2"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "The difference is 6, so start with 6n: 6, 12, 18, 24. Each term is 4 less, so the nth term is 6n - 4. Check: 6 × 1 - 4 = 2.",
+      "hints": [
+        "The common difference is 6.",
+        "Compare the sequence with 6n: 6, 12, 18, 24."
+      ],
+      "misconceptions": [
+        "Adds the first term instead of the adjustment",
+        "Swaps the difference and the first term"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SEQ-003-Q003",
+      "objectiveId": "SEQ-003",
+      "difficulty": "challenge",
+      "prompt": "Find the nth term of 25, 21, 17, 13, …",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["29 - 4n", "4n + 21", "25 - 4n", "21 - 4n"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "The difference is -4, so start with -4n: -4, -8, -12, -16. Each term is 29 more, so the nth term is -4n + 29, or 29 - 4n. Check: 29 - 4 = 25.",
+      "hints": [
+        "The sequence goes down by 4 each time, so the difference is -4.",
+        "Compare with -4n: -4, -8, -12, -16."
+      ],
+      "misconceptions": [
+        "Uses a positive difference for a decreasing sequence",
+        "Uses the first term as the number added"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SEQ-004-Q001",
+      "objectiveId": "SEQ-004",
+      "difficulty": "apply",
+      "prompt": "The nth term of a sequence is 5n + 3. Which term is equal to 78? Give the position n.",
+      "answer": {
+        "type": "numeric",
+        "value": 15
+      },
+      "explanation": "Solve 5n + 3 = 78. Subtract 3: 5n = 75. Divide by 5: n = 15. So 78 is the 15th term.",
+      "hints": ["Write 5n + 3 = 78.", "Solve the equation for n."],
+      "misconceptions": ["Substitutes 78 for n instead of solving"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SEQ-004-Q002",
+      "objectiveId": "SEQ-004",
+      "difficulty": "apply",
+      "prompt": "Is 100 a term in the sequence with nth term 3n + 4?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Yes, it is the 32nd term",
+          "No, because 100 is not a multiple of 3",
+          "Yes, it is the 100th term",
+          "No, because 100 is even"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Solve 3n + 4 = 100: 3n = 96, so n = 32. 32 is a whole number, so 100 is the 32nd term.",
+      "hints": [
+        "Set 3n + 4 equal to 100.",
+        "Is the value of n a whole number?"
+      ],
+      "misconceptions": [
+        "Checks whether the number divides by 3 without subtracting 4 first",
+        "Confuses the term with its position"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SEQ-004-Q003",
+      "objectiveId": "SEQ-004",
+      "difficulty": "challenge",
+      "prompt": "Is 75 a term in the sequence 6, 13, 20, 27, …?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "No, because 7n - 1 = 75 gives n = 76/7, not a whole number",
+          "Yes, it is the 11th term",
+          "Yes, because 75 is odd",
+          "No, because 75 is not a multiple of 6"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "The difference is 7 and each term is 1 less than 7n, so the nth term is 7n - 1. Solve 7n - 1 = 75: 7n = 76 and n = 76/7 ≈ 10.86. That is not a whole number, so 75 is not in the sequence. (The 11th term is 76.)",
+      "hints": [
+        "Find the nth term first.",
+        "The nth term is 7n - 1. Now solve 7n - 1 = 75."
+      ],
+      "misconceptions": [
+        "Checks only whether the number is odd or even",
+        "Uses the first term instead of the nth term"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SEQ-005-Q001",
+      "objectiveId": "SEQ-005",
+      "difficulty": "core",
+      "prompt": "What is the 7th square number?",
+      "answer": {
+        "type": "numeric",
+        "value": 49
+      },
+      "explanation": "The 7th square number is 7 × 7 = 49.",
+      "hints": [
+        "The square numbers are 1 × 1, 2 × 2, 3 × 3, …",
+        "Work out 7 × 7."
+      ],
+      "misconceptions": ["Works out 7 × 2 instead of 7 × 7"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SEQ-005-Q002",
+      "objectiveId": "SEQ-005",
+      "difficulty": "apply",
+      "prompt": "What is the next term of 1, 3, 6, 10, 15, 21, …?",
+      "answer": {
+        "type": "numeric",
+        "value": 28
+      },
+      "explanation": "These are the triangular numbers. The differences are 2, 3, 4, 5, 6, so the next difference is 7: 21 + 7 = 28.",
+      "hints": [
+        "Look at the differences between the terms.",
+        "The differences go up by 1 each time."
+      ],
+      "misconceptions": [
+        "Adds the last difference again instead of the next one"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SEQ-005-Q003",
+      "objectiveId": "SEQ-005",
+      "difficulty": "challenge",
+      "prompt": "In a Fibonacci-type sequence, each term is the sum of the two terms before it. The sequence starts 4, 7, … What is the 6th term?",
+      "answer": {
+        "type": "numeric",
+        "value": 47
+      },
+      "explanation": "4, 7, then 4 + 7 = 11, 7 + 11 = 18, 11 + 18 = 29, 18 + 29 = 47. The 6th term is 47.",
+      "hints": [
+        "The 3rd term is 4 + 7.",
+        "Keep adding the two terms before: 4, 7, 11, 18, …"
+      ],
+      "misconceptions": [
+        "Adds a constant difference instead of the two previous terms"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

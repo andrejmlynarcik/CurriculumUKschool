@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "SEQ-002-L01",
+  "title": "Using the nth term",
+  "objectiveIds": ["SEQ-002"],
+  "contentFile": "using-the-nth-term.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

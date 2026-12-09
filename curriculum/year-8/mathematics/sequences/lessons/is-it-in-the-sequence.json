@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "SEQ-004-L01",
+  "title": "Is it in the sequence?",
+  "objectiveIds": ["SEQ-004"],
+  "contentFile": "is-it-in-the-sequence.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
