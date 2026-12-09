@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "RAT-003-L01",
+  "title": "Using a ratio to find amounts",
+  "objectiveIds": ["RAT-003"],
+  "contentFile": "using-a-ratio-to-find-amounts.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

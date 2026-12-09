@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "RAT-004-L01",
+  "title": "Direct proportion",
+  "objectiveIds": ["RAT-004"],
+  "contentFile": "direct-proportion.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
