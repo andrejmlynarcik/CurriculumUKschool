@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { DeleteStudentForm } from "@/components/parent/delete-student-form";
 import { ResetPinForm } from "@/components/parent/reset-pin-form";
 import { AchievementsPanel } from "@/components/gamification/achievements-panel";
+import { AssessmentHistoryList } from "@/components/progress/assessment-history-list";
 import { MasteryList } from "@/components/progress/mastery-list";
 import { RevisionList } from "@/components/progress/revision-list";
 import { ProgressList } from "@/components/progress/progress-list";
@@ -18,6 +19,9 @@ import {
 } from "@/infrastructure/auth/access";
 
 export const metadata: Metadata = { title: "Student details" };
+
+/** How many recent answers the history shows. */
+const historyShown = 30;
 
 export default function ParentStudentPage({
   params,
@@ -50,10 +54,11 @@ async function StudentDetails({
   const { studentId } = await params;
   // Access is proved before any progress is read.
   const { student } = await requireStudentAccess(studentId, "parent");
-  const [progress, { mastery, revision, achievements }] = await Promise.all([
-    getProgressOverview(student.id),
-    getLearningOverview(student.id),
-  ]);
+  const [progress, { mastery, revision, achievements, history }] =
+    await Promise.all([
+      getProgressOverview(student.id),
+      getLearningOverview(student.id, { historyLimit: historyShown }),
+    ]);
 
   return (
     <>
@@ -106,6 +111,20 @@ async function StudentDetails({
           improves.
         </p>
         <RevisionList rows={revision} linkLessons={false} />
+      </section>
+
+      <section
+        aria-labelledby="history-heading"
+        className="flex flex-col gap-4"
+      >
+        <h2 id="history-heading" className="text-2xl font-semibold">
+          Recent answers
+        </h2>
+        <p className="text-slate-700">
+          Each practice answer {student.displayName} gave, newest first, and how
+          much help was used.
+        </p>
+        {history ? <AssessmentHistoryList history={history} /> : null}
       </section>
 
       <section

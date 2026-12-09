@@ -4,6 +4,11 @@ import { getCurriculumCatalog } from "@/infrastructure/curriculum/catalog";
 import { getPracticeProgress } from "@/infrastructure/repositories";
 import { revisionPlan } from "@/modules/adaptive-learning/revision";
 import { assessAchievements } from "@/modules/gamification/achievements";
+import {
+  buildAssessmentHistory,
+  loadQuestionDetails,
+  recentAttempts,
+} from "@/modules/learning-analytics/assessment-history";
 import { loadMasteryOverview } from "@/modules/learning-analytics/mastery-overview";
 import { loadProgressOverview } from "@/modules/learning-analytics/progress-overview";
 
@@ -41,18 +46,37 @@ export function getMasteryOverview(studentId: string) {
 
 /**
  * Mastery per objective, when each practised one is due revision, and
- * XP and badges, all from one read of the student's attempts. Callers
+ * XP and badges, all from one read of the student's attempts. With
+ * `historyLimit`, also the most recent answers (for parents). Callers
  * must first use requireStudentAccess.
  */
-export async function getLearningOverview(studentId: string) {
+export async function getLearningOverview(
+  studentId: string,
+  options: { historyLimit?: number } = {},
+) {
+  const catalog = getCurriculumCatalog();
   const progress = getPracticeProgress();
   const attempts = await progress.listAttemptsForStudent(studentId);
   const mastery = await loadMasteryOverview(studentId, {
-    catalog: getCurriculumCatalog(),
+    catalog,
     progress,
     attempts,
   });
   const now = new Date();
+  const { historyLimit } = options;
+  const history =
+    historyLimit === undefined
+      ? null
+      : buildAssessmentHistory(
+          attempts,
+          await loadQuestionDetails(
+            catalog,
+            recentAttempts(attempts, historyLimit).map(
+              (attempt) => attempt.questionId,
+            ),
+          ),
+          historyLimit,
+        );
   return {
     mastery,
     revision: revisionPlan(mastery, now),
@@ -61,5 +85,6 @@ export async function getLearningOverview(studentId: string) {
       mastery.map((row) => row.level),
       now,
     ),
+    history,
   };
 }
