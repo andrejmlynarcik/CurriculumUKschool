@@ -26,14 +26,17 @@
       "id": "ALG-001-Q002",
       "objectiveId": "ALG-001",
       "difficulty": "apply",
-      "prompt": "Work out the value of 3a + 2 when a = 4.",
-      "answer": { "type": "numeric", "value": 14 },
-      "explanation": "3a means 3 multiplied by a. When a = 4, 3a = 3 × 4 = 12. Then 12 + 2 = 14.",
-      "hints": ["3a means 3 × a.", "Replace a with 4: 3 × 4 + 2."],
+      "prompt": "Work out the value of 5b - 3 when b = 6.",
+      "answer": {
+        "type": "numeric",
+        "value": 27
+      },
+      "explanation": "5b means 5 multiplied by b. When b = 6, 5b = 5 × 6 = 30. Then 30 - 3 = 27.",
+      "hints": ["5b means 5 × b.", "Replace b with 6: 5 × 6 - 3."],
       "misconceptions": [
-        "Treats 3a as the digits 3 and 4 written together (34)"
+        "Treats 5b as the digits 5 and 6 written together (56)"
       ],
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     },
@@ -41,23 +44,23 @@
       "id": "ALG-002-Q001",
       "objectiveId": "ALG-002",
       "difficulty": "core",
-      "prompt": "Simplify 3x + 5x - 2x.",
+      "prompt": "Simplify 7y + 2y - 4y.",
       "answer": {
         "type": "multiple_choice",
-        "options": ["6x", "10x", "6", "6x²"],
+        "options": ["5y", "13y", "5", "5y²"],
         "correctOptionIndex": 0
       },
-      "explanation": "All three terms are like terms in x. 3 + 5 - 2 = 6, so the expression simplifies to 6x.",
+      "explanation": "All three terms are like terms in y. 7 + 2 - 4 = 5, so the expression simplifies to 5y.",
       "hints": [
-        "All the terms are x terms, so you can combine them.",
-        "Work out 3 + 5 - 2."
+        "All the terms are y terms, so you can combine them.",
+        "Work out 7 + 2 - 4."
       ],
       "misconceptions": [
         "Ignores the subtraction sign",
         "Drops the letter when collecting terms",
         "Multiplies the letters together"
       ],
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     },
@@ -65,22 +68,23 @@
       "id": "ALG-002-Q002",
       "objectiveId": "ALG-002",
       "difficulty": "apply",
-      "prompt": "Simplify 4a + 3b - a + 2b.",
+      "prompt": "Simplify 5p + 2q - 2p + 4q.",
       "answer": {
         "type": "multiple_choice",
-        "options": ["3a + 5b", "5a + 5b", "3a + b", "8ab"],
+        "options": ["3p + 6q", "7p + 6q", "3p - 2q", "9pq"],
         "correctOptionIndex": 0
       },
-      "explanation": "Collect the a terms: 4a - a = 3a. Collect the b terms: 3b + 2b = 5b. The answer is 3a + 5b.",
+      "explanation": "Collect the p terms: 5p - 2p = 3p. Collect the q terms: 2q + 4q = 6q. The answer is 3p + 6q.",
       "hints": [
-        "Group the a terms and the b terms separately.",
-        "-a means subtract 1a."
+        "Group the p terms and the q terms separately.",
+        "-2p means subtract 2p. The + in front of 4q still means add."
       ],
       "misconceptions": [
-        "Adds -a instead of subtracting it",
+        "Adds -2p instead of subtracting it",
+        "Applies the minus sign to the 4q as well",
         "Combines unlike terms into a single term"
       ],
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     },
@@ -88,15 +92,19 @@
       "id": "ALG-003-Q001",
       "objectiveId": "ALG-003",
       "difficulty": "core",
-      "prompt": "Solve x + 4 = 9.",
-      "answer": { "type": "equation_solution", "variable": "x", "value": 5 },
-      "explanation": "Subtract 4 from both sides: x = 9 - 4 = 5. Check: 5 + 4 = 9.",
+      "prompt": "Solve x + 6 = 15.",
+      "answer": {
+        "type": "equation_solution",
+        "variable": "x",
+        "value": 9
+      },
+      "explanation": "Subtract 6 from both sides: x = 15 - 6 = 9. Check: 9 + 6 = 15.",
       "hints": [
-        "What do you do to undo adding 4?",
-        "Subtract 4 from both sides."
+        "What do you do to undo adding 6?",
+        "Subtract 6 from both sides."
       ],
-      "misconceptions": ["Adds 4 to both sides instead of subtracting"],
-      "version": 1,
+      "misconceptions": ["Adds 6 to both sides instead of subtracting"],
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     },
@@ -104,12 +112,16 @@
       "id": "ALG-003-Q002",
       "objectiveId": "ALG-003",
       "difficulty": "core",
-      "prompt": "Solve 7m = 42.",
-      "answer": { "type": "equation_solution", "variable": "m", "value": 6 },
-      "explanation": "7m means 7 × m. Divide both sides by 7: m = 42 ÷ 7 = 6. Check: 7 × 6 = 42.",
-      "hints": ["7m means 7 multiplied by m.", "Divide both sides by 7."],
-      "misconceptions": ["Subtracts 7 instead of dividing by 7"],
-      "version": 1,
+      "prompt": "Solve 8m = 56.",
+      "answer": {
+        "type": "equation_solution",
+        "variable": "m",
+        "value": 7
+      },
+      "explanation": "8m means 8 × m. Divide both sides by 8: m = 56 ÷ 8 = 7. Check: 8 × 7 = 56.",
+      "hints": ["8m means 8 multiplied by m.", "Divide both sides by 8."],
+      "misconceptions": ["Subtracts 8 instead of dividing by 8"],
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     },
@@ -117,12 +129,19 @@
       "id": "ALG-003-Q003",
       "objectiveId": "ALG-003",
       "difficulty": "apply",
-      "prompt": "Solve y ÷ 3 = 7.",
-      "answer": { "type": "equation_solution", "variable": "y", "value": 21 },
-      "explanation": "Multiply both sides by 3 to undo dividing by 3: y = 7 × 3 = 21. Check: 21 ÷ 3 = 7.",
-      "hints": ["The opposite of dividing by 3 is multiplying by 3."],
-      "misconceptions": ["Divides 7 by 3 instead of multiplying"],
-      "version": 1,
+      "prompt": "Solve y ÷ 4 = 6.",
+      "answer": {
+        "type": "equation_solution",
+        "variable": "y",
+        "value": 24
+      },
+      "explanation": "Multiply both sides by 4 to undo dividing by 4: y = 6 × 4 = 24. Check: 24 ÷ 4 = 6.",
+      "hints": [
+        "The opposite of dividing by 4 is multiplying by 4.",
+        "Ask yourself: what number divided by 4 gives 6?"
+      ],
+      "misconceptions": ["Divides 6 by 4 instead of multiplying"],
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     },
@@ -130,14 +149,16 @@
       "id": "ALG-004-Q001",
       "objectiveId": "ALG-004",
       "difficulty": "core",
-      "prompt": "Solve 3x + 5 = 20.",
-      "answer": { "type": "equation_solution", "variable": "x", "value": 5 },
-      "explanation": "Subtract 5 from both sides: 3x = 15. Divide both sides by 3: x = 5. Check: 3 × 5 + 5 = 20.",
-      "hints": ["First undo the + 5.", "Then undo the × 3."],
-      "misconceptions": [
-        "Divides by 3 before subtracting 5 and only divides part of the equation"
-      ],
-      "version": 1,
+      "prompt": "Solve 4x + 3 = 27.",
+      "answer": {
+        "type": "equation_solution",
+        "variable": "x",
+        "value": 6
+      },
+      "explanation": "Subtract 3 from both sides: 4x = 24. Divide both sides by 4: x = 6. Check: 4 × 6 + 3 = 27.",
+      "hints": ["First undo the + 3.", "Then undo the × 4."],
+      "misconceptions": ["Divides only 4x by 4, not every term"],
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     },
@@ -145,12 +166,16 @@
       "id": "ALG-004-Q002",
       "objectiveId": "ALG-004",
       "difficulty": "apply",
-      "prompt": "Solve x ÷ 2 - 3 = 4.",
-      "answer": { "type": "equation_solution", "variable": "x", "value": 14 },
-      "explanation": "Add 3 to both sides: x ÷ 2 = 7. Multiply both sides by 2: x = 14. Check: 14 ÷ 2 - 3 = 7 - 3 = 4.",
-      "hints": ["First undo the - 3 by adding 3.", "Then undo the ÷ 2."],
+      "prompt": "Solve x ÷ 5 - 4 = 2.",
+      "answer": {
+        "type": "equation_solution",
+        "variable": "x",
+        "value": 30
+      },
+      "explanation": "Add 4 to both sides: x ÷ 5 = 6. Multiply both sides by 5: x = 30. Check: 30 ÷ 5 - 4 = 6 - 4 = 2.",
+      "hints": ["First undo the - 4 by adding 4.", "Then undo the ÷ 5."],
       "misconceptions": ["Undoes the operations in the wrong order"],
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     },
@@ -158,15 +183,19 @@
       "id": "ALG-005-Q001",
       "objectiveId": "ALG-005",
       "difficulty": "core",
-      "prompt": "Solve x + 8 = 3.",
-      "answer": { "type": "equation_solution", "variable": "x", "value": -5 },
-      "explanation": "Subtract 8 from both sides: x = 3 - 8 = -5. Check: -5 + 8 = 3.",
-      "hints": ["Subtract 8 from both sides.", "3 - 8 goes below zero."],
+      "prompt": "Solve x + 10 = 6.",
+      "answer": {
+        "type": "equation_solution",
+        "variable": "x",
+        "value": -4
+      },
+      "explanation": "Subtract 10 from both sides: x = 6 - 10 = -4. Check: -4 + 10 = 6.",
+      "hints": ["Subtract 10 from both sides.", "6 - 10 goes below zero."],
       "misconceptions": [
         "Believes the answer to an equation cannot be negative",
-        "Calculates 8 - 3 instead of 3 - 8"
+        "Calculates 10 - 6 instead of 6 - 10"
       ],
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     },
@@ -174,15 +203,19 @@
       "id": "ALG-005-Q002",
       "objectiveId": "ALG-005",
       "difficulty": "apply",
-      "prompt": "Solve -4x = 20.",
-      "answer": { "type": "equation_solution", "variable": "x", "value": -5 },
-      "explanation": "Divide both sides by -4: x = 20 ÷ -4 = -5. Check: -4 × -5 = 20.",
+      "prompt": "Solve -3x = 21.",
+      "answer": {
+        "type": "equation_solution",
+        "variable": "x",
+        "value": -7
+      },
+      "explanation": "Divide both sides by -3: x = 21 ÷ -3 = -7. Check: -3 × -7 = 21.",
       "hints": [
-        "Divide both sides by -4, including the sign.",
+        "Divide both sides by -3, including the sign.",
         "A positive divided by a negative is negative."
       ],
-      "misconceptions": ["Divides by 4 and ignores the negative sign"],
-      "version": 1,
+      "misconceptions": ["Divides by 3 and ignores the negative sign"],
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     },
@@ -190,15 +223,22 @@
       "id": "ALG-005-Q003",
       "objectiveId": "ALG-005",
       "difficulty": "challenge",
-      "prompt": "Solve 2x - 7 = -15.",
-      "answer": { "type": "equation_solution", "variable": "x", "value": -4 },
-      "explanation": "Add 7 to both sides: 2x = -15 + 7 = -8. Divide both sides by 2: x = -4. Check: 2 × -4 - 7 = -8 - 7 = -15.",
-      "hints": ["First add 7 to both sides.", "-15 + 7 = -8."],
-      "misconceptions": [
-        "Calculates -15 + 7 as -22",
-        "Calculates -15 + 7 as 8"
+      "prompt": "Solve 3x - 5 = -17.",
+      "answer": {
+        "type": "equation_solution",
+        "variable": "x",
+        "value": -4
+      },
+      "explanation": "Add 5 to both sides: 3x = -17 + 5 = -12. Divide both sides by 3: x = -4. Check: 3 × -4 - 5 = -12 - 5 = -17.",
+      "hints": [
+        "First add 5 to both sides.",
+        "Use a number line: start at -17 and move 5 to the right."
       ],
-      "version": 1,
+      "misconceptions": [
+        "Calculates -17 + 5 as -22",
+        "Calculates -17 + 5 as 12"
+      ],
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     },
@@ -206,17 +246,20 @@
       "id": "ALG-006-Q001",
       "objectiveId": "ALG-006",
       "difficulty": "apply",
-      "prompt": "Sam thinks of a number, multiplies it by 4 and then adds 7. The answer is 31. What number did Sam think of?",
-      "answer": { "type": "numeric", "value": 6 },
-      "explanation": "Call the number n. Then 4n + 7 = 31. Subtract 7: 4n = 24. Divide by 4: n = 6. Check: 6 × 4 + 7 = 31.",
+      "prompt": "Priya thinks of a number, multiplies it by 3 and then adds 5. The answer is 26. What number did Priya think of?",
+      "answer": {
+        "type": "numeric",
+        "value": 7
+      },
+      "explanation": "Call the number n. Then 3n + 5 = 26. Subtract 5: 3n = 21. Divide by 3: n = 7. Check: 7 × 3 + 5 = 26.",
       "hints": [
         "Let the number be n and write an equation.",
-        "The equation is 4n + 7 = 31."
+        "The equation is 3n + 5 = 26."
       ],
       "misconceptions": [
         "Applies the operations forwards instead of using inverse operations"
       ],
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     },
@@ -224,15 +267,18 @@
       "id": "ALG-006-Q002",
       "objectiveId": "ALG-006",
       "difficulty": "challenge",
-      "prompt": "A taxi charges £3 plus £2 for every mile. A journey costs £15. How many miles long was the journey?",
-      "answer": { "type": "numeric", "value": 6 },
-      "explanation": "Let m be the number of miles. The cost is 3 + 2m = 15. Subtract 3: 2m = 12. Divide by 2: m = 6. The journey was 6 miles. Check: £3 + 6 × £2 = £15.",
+      "prompt": "A gym charges a £10 joining fee plus £4 for every visit. Ali has paid £42 in total. How many times has Ali visited?",
+      "answer": {
+        "type": "numeric",
+        "value": 8
+      },
+      "explanation": "Let v be the number of visits. The cost is 10 + 4v = 42. Subtract 10: 4v = 32. Divide by 4: v = 8. Ali has visited 8 times. Check: £10 + 8 × £4 = £42.",
       "hints": [
-        "The fixed charge is £3 and each mile adds £2.",
-        "Write 3 + 2m = 15 and solve for m."
+        "The joining fee is £10 and each visit adds £4.",
+        "Write 10 + 4v = 42 and solve for v."
       ],
-      "misconceptions": ["Divides 15 by 2 and forgets the fixed £3 charge"],
-      "version": 1,
+      "misconceptions": ["Divides 42 by 4 and forgets the £10 joining fee"],
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     }

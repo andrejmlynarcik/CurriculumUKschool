@@ -33,33 +33,33 @@ test("a student practises a lesson and gets feedback", async ({
   // The page never carries the answers. Reload first: the lesson page
   // stays mounted (hidden) after client-side navigation.
   await page.reload();
-  expect(await page.content()).not.toContain("Subtract 5 from both sides");
+  expect(await page.content()).not.toContain("Subtract 3 from both sides");
 
   const answer = page.getByLabel("Your answer (x = …)");
   const check = page.getByRole("button", { name: "Check answer" });
 
   // Question 1: wrong, then a hint, then right.
   await expect(
-    page.getByRole("heading", { name: "Solve 3x + 5 = 20." }),
+    page.getByRole("heading", { name: "Solve 4x + 3 = 27." }),
   ).toBeVisible();
   await answer.fill("15");
   await check.click();
   await expect(page.getByText(/Not quite/)).toBeVisible();
   await page.getByRole("button", { name: "Show a hint" }).click();
-  await answer.fill("x = 5");
+  await answer.fill("x = 6");
   await check.click();
   await expect(page.getByText("Correct, with hints!")).toBeVisible();
   await page.getByRole("button", { name: "Next question" }).click();
 
   // Question 2: ask to be shown how, then answer.
   await expect(
-    page.getByRole("heading", { name: "Solve x ÷ 2 - 3 = 4." }),
+    page.getByRole("heading", { name: "Solve x ÷ 5 - 4 = 2." }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Show me how" }).click();
   await expect(
     page.getByRole("region", { name: "How to solve it" }),
-  ).toContainText("x = 14");
-  await answer.fill("14");
+  ).toContainText("x = 30");
+  await answer.fill("30");
   await check.click();
   await expect(page.getByText("Correct, after seeing how!")).toBeVisible();
   await page.getByRole("button", { name: "Finish" }).click();
@@ -130,7 +130,7 @@ test("a student practises a lesson and gets feedback", async ({
   );
   const answers = history.getByRole("listitem");
   await expect(answers).toHaveCount(3);
-  await expect(answers.nth(0)).toContainText("Solve x ÷ 2 - 3 = 4.");
+  await expect(answers.nth(0)).toContainText("Solve x ÷ 5 - 4 = 2.");
   await expect(answers.nth(0)).toContainText(
     "Correct, after seeing the worked solution",
   );
@@ -177,7 +177,7 @@ test("practice starts with what the student has not shown yet", async ({
     "/api/v1/practice/questions/ALG-004-Q001/attempts",
     {
       headers: { origin: new URL(page.url()).origin },
-      data: { response: { type: "text", text: "x = 5" } },
+      data: { response: { type: "text", text: "x = 6" } },
     },
   );
   expect(await answered.json()).toMatchObject({
@@ -191,9 +191,9 @@ test("practice starts with what the student has not shown yet", async ({
     page.getByText("The 1 you have come at the end, as review."),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Solve x ÷ 2 - 3 = 4." }),
+    page.getByRole("heading", { name: "Solve x ÷ 5 - 4 = 2." }),
   ).toBeVisible();
-  await page.getByLabel("Your answer (x = …)").fill("14");
+  await page.getByLabel("Your answer (x = …)").fill("30");
   await page.getByRole("button", { name: "Check answer" }).click();
   await expect(page.getByText("Correct, on your own!")).toBeVisible();
   await page.getByRole("button", { name: "Next question" }).click();
@@ -201,6 +201,6 @@ test("practice starts with what the student has not shown yet", async ({
     page.getByText(/Question 2 of 2 · Review: you answered this on your own/),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Solve 3x + 5 = 20." }),
+    page.getByRole("heading", { name: "Solve 4x + 3 = 27." }),
   ).toBeVisible();
 });
