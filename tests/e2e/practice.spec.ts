@@ -130,7 +130,7 @@ test("a student practises a lesson and gets feedback", async ({
   );
   const answers = history.getByRole("listitem");
   await expect(answers).toHaveCount(3);
-  await expect(answers.nth(0)).toContainText("Solve x ÷ 2 - 3 = 4.");
+  await expect(answers.nth(0)).toContainText("Solve x ÷ 5 - 4 = 2.");
   await expect(answers.nth(0)).toContainText(
     "Correct, after seeing the worked solution",
   );
