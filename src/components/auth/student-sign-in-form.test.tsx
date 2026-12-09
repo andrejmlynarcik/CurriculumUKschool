@@ -106,4 +106,13 @@ describe("StudentSignInForm", () => {
       "Too many sign-in attempts from this device. Try again in 1 minute.",
     );
   });
+
+  it("can show the PIN and says who resets a forgotten one", async () => {
+    render(<StudentSignInForm config={config} />);
+    await userEvent.click(screen.getByRole("button", { name: "Show PIN" }));
+    expect(screen.getByLabelText("PIN")).toHaveAttribute("type", "text");
+    expect(
+      screen.getByText(/Forgot your PIN\? Ask your parent/),
+    ).toBeInTheDocument();
+  });
 });

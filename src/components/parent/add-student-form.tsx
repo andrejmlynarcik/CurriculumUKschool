@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 
+import { SecretField } from "@/components/auth/secret-field";
 import {
   SessionRequestError,
   sendJson,
@@ -67,22 +68,37 @@ export function AddStudentForm() {
       {(Object.keys(fieldLabels) as (keyof typeof fieldLabels)[]).map(
         (name) => (
           <div key={name} className="flex flex-col gap-1">
-            <label htmlFor={`${id}-${name}-input`} className="font-medium">
-              {fieldLabels[name]}
-            </label>
-            <input
-              id={`${id}-${name}-input`}
-              name={name}
-              type={name === "pin" ? "password" : "text"}
-              inputMode={name === "pin" ? "numeric" : undefined}
-              autoComplete={name === "pin" ? "new-password" : "off"}
-              autoCapitalize="none"
-              spellCheck={false}
-              required
-              aria-invalid={fields[name] ? true : undefined}
-              aria-describedby={fields[name] ? `${id}-${name}` : undefined}
-              className="min-h-11 rounded-md border border-slate-400 px-3 aria-invalid:border-red-700"
-            />
+            {name === "pin" ? (
+              <SecretField
+                label={fieldLabels[name]}
+                kind="PIN"
+                name={name}
+                inputMode="numeric"
+                autoComplete="new-password"
+                required
+                aria-invalid={fields[name] ? true : undefined}
+                aria-describedby={fields[name] ? `${id}-${name}` : undefined}
+                inputClassName="min-h-11 min-w-0 flex-1 rounded-md border border-slate-400 px-3 aria-invalid:border-red-700"
+              />
+            ) : (
+              <>
+                <label htmlFor={`${id}-${name}-input`} className="font-medium">
+                  {fieldLabels[name]}
+                </label>
+                <input
+                  id={`${id}-${name}-input`}
+                  name={name}
+                  type="text"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  required
+                  aria-invalid={fields[name] ? true : undefined}
+                  aria-describedby={fields[name] ? `${id}-${name}` : undefined}
+                  className="min-h-11 rounded-md border border-slate-400 px-3 aria-invalid:border-red-700"
+                />
+              </>
+            )}
             {fields[name] ? (
               <span id={`${id}-${name}`} className="text-red-700">
                 {fieldLabels[name]} {fields[name]}

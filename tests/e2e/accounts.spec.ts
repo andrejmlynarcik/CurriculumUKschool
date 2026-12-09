@@ -123,3 +123,52 @@ test("a parent deletes a student's account and data", async ({
   await signInStudent(page, username, "2749");
   await expect(formAlert(page)).toHaveText(/username and PIN don't match/);
 });
+
+test("a parent can show their password and get a reset link", async ({
+  browser,
+  page,
+}) => {
+  const email = `${uniqueUsername()}@example.test`;
+  await page.goto("/parent/sign-in");
+  await page.getByRole("button", { name: /create a parent account/i }).click();
+  await page.getByLabel("Email").fill(email);
+  const password = page.getByLabel("Password", { exact: true });
+  await password.fill("correct-horse-42");
+  await expect(password).toHaveAttribute("type", "password");
+  await page.getByRole("button", { name: "Show password" }).click();
+  await expect(password).toHaveAttribute("type", "text");
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page).toHaveURL("/parent", { timeout: 15_000 });
+
+  // Signed out, on another device: ask for a reset link.
+  const other = await browser.newPage();
+  await other.goto("/parent/sign-in");
+  await other.getByRole("button", { name: "Forgot your password?" }).click();
+  await other.getByLabel("Email").fill(email);
+  await other.getByRole("button", { name: "Send reset link" }).click();
+  await expect(other.getByRole("status")).toContainText(
+    "If a parent account uses that email, we've sent it a link",
+  );
+
+  // The Auth emulator received a password reset email for that address.
+  const codes = await fetch(
+    "http://127.0.0.1:9099/emulator/v1/projects/demo-year8-learning/oobCodes",
+  ).then(
+    (response) =>
+      response.json() as Promise<{
+        oobCodes: { email: string; requestType: string }[];
+      }>,
+  );
+  expect(codes.oobCodes).toContainEqual(
+    expect.objectContaining({ email, requestType: "PASSWORD_RESET" }),
+  );
+
+  // An unknown address gets the same answer, so it reveals nothing.
+  await other.getByLabel("Email").fill(`${uniqueUsername()}@example.test`);
+  await other.getByRole("button", { name: "Send reset link" }).click();
+  await expect(other.getByRole("status")).toContainText(
+    "If a parent account uses that email",
+  );
+  await expect(formAlert(other)).toHaveCount(0);
+  await other.close();
+});
