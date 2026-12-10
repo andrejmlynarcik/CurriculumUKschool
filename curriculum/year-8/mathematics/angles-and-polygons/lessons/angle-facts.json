@@ -5,7 +5,12 @@
   "objectiveIds": ["ANG-001"],
   "contentFile": "angle-facts.md",
   "estimatedMinutes": 15,
-  "version": 1,
-  "status": "draft",
-  "origin": "ai_assisted"
+  "version": 2,
+  "status": "approved",
+  "origin": "ai_assisted",
+  "review": {
+    "reviewedBy": "Andrej Mlynarcik (product owner)",
+    "reviewedOn": "2026-12-10",
+    "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+  }
 }

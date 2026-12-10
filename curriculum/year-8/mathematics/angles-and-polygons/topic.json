@@ -9,45 +9,70 @@
       "id": "ANG-001",
       "statement": "Use angle facts: angles on a straight line, angles around a point and vertically opposite angles.",
       "masteryCriteria": "Finds missing angles on straight lines, around points and where lines cross, giving reasons, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-002",
       "statement": "Find missing angles in triangles, including isosceles triangles, and in quadrilaterals.",
       "prerequisiteIds": ["ANG-001"],
       "masteryCriteria": "Uses the angle sums of triangles and quadrilaterals and the equal angles of isosceles triangles, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-003",
       "statement": "Find missing angles between parallel lines using alternate, corresponding and co-interior angles.",
       "prerequisiteIds": ["ANG-001"],
       "masteryCriteria": "Identifies and uses alternate, corresponding and co-interior angles to find missing angles, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-004",
       "statement": "Calculate interior and exterior angles of polygons, including regular polygons.",
       "prerequisiteIds": ["ANG-002"],
       "masteryCriteria": "Finds interior angle sums, and interior and exterior angles of regular polygons, and works back to the number of sides, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-005",
       "statement": "Form and solve equations to find angles given in terms of a letter.",
       "prerequisiteIds": ["ANG-002", "ALG-004"],
       "masteryCriteria": "Writes an equation from an angle fact and solves it to find the unknown, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     }
   ]
 }
