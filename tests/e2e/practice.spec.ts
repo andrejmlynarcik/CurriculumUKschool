@@ -114,8 +114,9 @@ test("a student practises a lesson and gets feedback", async ({
     .getByRole("list", { name: "Your students" })
     .getByRole("listitem")
     .filter({ hasText: username });
+  // The total grows as topics are added, so only the counts Jo changed are fixed.
   await expect(card).toContainText(
-    "Mathematics: 1 of 6 objectives started, 0 at Confident or above.",
+    /Mathematics: 1 of \d+ objectives started, 0 at Confident or above\./,
   );
   await expect(card).toContainText("1 knowledge gap · 0 due for revision");
   await expect(card).toContainText(
