@@ -19,9 +19,14 @@
       "misconceptions": [
         "Uses 90° or 360° instead of 180° for a straight line"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-001-Q002",
@@ -38,9 +43,14 @@
         "Add the three angles you know, then subtract from 360."
       ],
       "misconceptions": ["Uses 180° instead of 360° for angles around a point"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-001-Q003",
@@ -66,9 +76,14 @@
         "Thinks all four angles are equal",
         "Uses 90° instead of 180° for a straight line"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-002-Q001",
@@ -85,9 +100,14 @@
         "Add 47 and 68, then subtract from 180."
       ],
       "misconceptions": ["Uses 360° for a triangle"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-002-Q002",
@@ -104,9 +124,14 @@
         "Add the three angles, then subtract from 360."
       ],
       "misconceptions": ["Uses 180° for a quadrilateral"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-002-Q003",
@@ -126,9 +151,14 @@
         "Makes the obtuse angle one of the two equal angles",
         "Forgets to halve the remaining angle"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-002-Q004",
@@ -147,9 +177,14 @@
       "misconceptions": [
         "Halves the remaining angle instead of splitting it into three parts"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-003-Q001",
@@ -166,9 +201,14 @@
         "Alternate angles are equal."
       ],
       "misconceptions": ["Thinks alternate angles add up to 180°"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-003-Q002",
@@ -193,9 +233,14 @@
       "misconceptions": [
         "Confuses co-interior angles with alternate or corresponding angles"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-003-Q003",
@@ -209,9 +254,14 @@
       "explanation": "Co-interior angles add up to 180°. 180° - 124° = 56°.",
       "hints": ["Co-interior angles add up to 180°.", "Work out 180 - 124."],
       "misconceptions": ["Thinks co-interior angles are equal"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-004-Q001",
@@ -225,9 +275,14 @@
       "explanation": "Sum = (n - 2) × 180°. For a hexagon, (6 - 2) × 180° = 4 × 180° = 720°.",
       "hints": ["Use (n - 2) × 180°.", "A hexagon splits into 4 triangles."],
       "misconceptions": ["Uses n × 180° instead of (n - 2) × 180°"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-004-Q002",
@@ -244,9 +299,14 @@
         "Divide 360 by the number of sides."
       ],
       "misconceptions": ["Divides 180° by the number of sides"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-004-Q003",
@@ -265,9 +325,14 @@
       "misconceptions": [
         "Gives the exterior angle instead of the interior angle"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-004-Q004",
@@ -284,9 +349,14 @@
         "How many 24° angles make 360°?"
       ],
       "misconceptions": ["Divides 180° by the exterior angle"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-005-Q001",
@@ -305,9 +375,14 @@
       "misconceptions": [
         "Forgets the x when collecting terms (writes 3x = 180)"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-005-Q002",
@@ -321,9 +396,14 @@
       "explanation": "Angles in a triangle add up to 180°: x + 2x + 3x = 180, so 6x = 180 and x = 30. The angles are 30°, 60° and 90°.",
       "hints": ["The three angles add up to 180°.", "x + 2x + 3x = 6x."],
       "misconceptions": ["Uses 360° for the angles in a triangle"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "ANG-005-Q003",
@@ -343,9 +423,14 @@
         "Uses 180° for angles around a point",
         "Collects the numbers incorrectly"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     }
   ]
 }

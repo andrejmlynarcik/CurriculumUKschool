@@ -9,44 +9,69 @@
       "id": "RAT-001",
       "statement": "Write a ratio to compare two amounts and simplify it, converting to the same units first where needed.",
       "masteryCriteria": "Writes ratios in the order asked and simplifies them fully, including ratios with mixed units, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-002",
       "statement": "Share an amount in a given ratio.",
       "prerequisiteIds": ["RAT-001"],
       "masteryCriteria": "Shares amounts in two- and three-part ratios by finding the value of one part, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-003",
       "statement": "Use a ratio to find unknown amounts when one amount, or the difference between amounts, is known.",
       "prerequisiteIds": ["RAT-001"],
       "masteryCriteria": "Finds a missing amount, or the total, from a ratio and one known amount or difference, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-004",
       "statement": "Solve direct proportion problems using the unitary method and compare value for money.",
       "masteryCriteria": "Scales quantities and prices up and down via the value of one, and compares best buys, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-005",
       "statement": "Use scales on maps and models to convert between scaled and real lengths.",
       "prerequisiteIds": ["RAT-004"],
       "masteryCriteria": "Converts between map or model lengths and real lengths, changing units correctly, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     }
   ]
 }

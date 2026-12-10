@@ -21,9 +21,14 @@
         "Writes the parts of the ratio in the wrong order",
         "Multiplies instead of dividing to simplify"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-001-Q002",
@@ -41,9 +46,14 @@
         "Writes the parts of the ratio in the wrong order",
         "Stops before the ratio is fully simplified"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-001-Q003",
@@ -64,9 +74,14 @@
         "Simplifies without changing to the same units",
         "Writes the parts of the ratio in the wrong order"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-002-Q001",
@@ -82,9 +97,14 @@
       "misconceptions": [
         "Divides by one number in the ratio instead of the total number of parts"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-002-Q002",
@@ -103,9 +123,14 @@
       "misconceptions": [
         "Gives the larger share instead of the share asked for"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-002-Q003",
@@ -124,9 +149,14 @@
       "misconceptions": [
         "Treats the ratio 2 : 3 as the fraction 2/3 of the drink"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-003-Q001",
@@ -142,9 +172,14 @@
       "misconceptions": [
         "Shares the 300 g in the ratio 5 : 2 instead of treating it as the flour"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-003-Q002",
@@ -163,9 +198,14 @@
       "misconceptions": [
         "Gives the number of red counters instead of the total"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-003-Q003",
@@ -182,9 +222,14 @@
         "3 parts = £24, so one part is £8."
       ],
       "misconceptions": ["Treats the difference as the total amount"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-004-Q001",
@@ -200,9 +245,14 @@
       "misconceptions": [
         "Subtracts 2 notebooks' worth incorrectly instead of using the cost of one"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-004-Q002",
@@ -218,9 +268,14 @@
       "misconceptions": [
         "Adds 4 ml because there are 4 more pancakes (additive instead of multiplicative thinking)"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-004-Q003",
@@ -240,9 +295,14 @@
       "misconceptions": [
         "Picks the lower total price without comparing the price of one"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-005-Q001",
@@ -259,9 +319,14 @@
         "Divide by 100 to change centimetres to metres."
       ],
       "misconceptions": ["Forgets to convert centimetres to metres"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-005-Q002",
@@ -277,9 +342,14 @@
       "misconceptions": [
         "Multiplies by the scale when going from real life to the model"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "RAT-005-Q003",
@@ -299,9 +369,14 @@
         "Converts kilometres to centimetres incorrectly",
         "Multiplies by the scale instead of dividing"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     }
   ]
 }

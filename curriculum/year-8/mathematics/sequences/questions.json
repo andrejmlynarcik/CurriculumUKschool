@@ -19,9 +19,14 @@
       "misconceptions": [
         "Uses the difference between the first and last terms"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-001-Q002",
@@ -39,9 +44,14 @@
         "What do you multiply 2 by to get 6? Does it work for 6 to 18?"
       ],
       "misconceptions": ["Checks only the first pair of terms"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-001-Q003",
@@ -58,9 +68,14 @@
         "Subtract 8 four times to reach the 5th term."
       ],
       "misconceptions": ["Subtracts 8 five times instead of four"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-002-Q001",
@@ -74,9 +89,14 @@
       "explanation": "Put n = 6 into 4n + 1: 4 × 6 + 1 = 25.",
       "hints": ["Replace n with 6.", "Work out 4 × 6 + 1."],
       "misconceptions": ["Reads 4n as 4 + n"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-002-Q002",
@@ -99,9 +119,14 @@
         "Then find the 2nd term with n = 2."
       ],
       "misconceptions": ["Starts with n = 0", "Ignores the - 3"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-002-Q003",
@@ -118,9 +143,14 @@
         "Work out 2 × 12 first, then subtract from 30."
       ],
       "misconceptions": ["Works out 30 - 2 first, then multiplies by 12"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-003-Q001",
@@ -141,9 +171,14 @@
         "Uses the first term as the number in front of n",
         "Adds the first term instead of the adjustment"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-003-Q002",
@@ -164,9 +199,14 @@
         "Adds the first term instead of the adjustment",
         "Swaps the difference and the first term"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-003-Q003",
@@ -187,9 +227,14 @@
         "Uses a positive difference for a decreasing sequence",
         "Uses the first term as the number added"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-004-Q001",
@@ -203,9 +248,14 @@
       "explanation": "Solve 5n + 3 = 78. Subtract 3: 5n = 75. Divide by 5: n = 15. So 78 is the 15th term.",
       "hints": ["Write 5n + 3 = 78.", "Solve the equation for n."],
       "misconceptions": ["Substitutes 78 for n instead of solving"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-004-Q002",
@@ -231,9 +281,14 @@
         "Checks whether the number divides by 3 without subtracting 4 first",
         "Confuses the term with its position"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-004-Q003",
@@ -259,9 +314,14 @@
         "Checks only whether the number is odd or even",
         "Uses the first term instead of the nth term"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-005-Q001",
@@ -278,9 +338,14 @@
         "Work out 7 × 7."
       ],
       "misconceptions": ["Works out 7 × 2 instead of 7 × 7"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-005-Q002",
@@ -299,9 +364,14 @@
       "misconceptions": [
         "Adds the last difference again instead of the next one"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-005-Q003",
@@ -320,9 +390,14 @@
       "misconceptions": [
         "Adds a constant difference instead of the two previous terms"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     }
   ]
 }

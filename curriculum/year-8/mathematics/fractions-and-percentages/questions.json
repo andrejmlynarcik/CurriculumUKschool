@@ -21,9 +21,14 @@
         "Adds the numerators and adds the denominators",
         "Multiplies instead of adding"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "FRP-001-Q002",
@@ -44,9 +49,14 @@
         "Subtracts the numerators and subtracts the denominators",
         "Adds instead of subtracting"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "FRP-001-Q003",
@@ -67,9 +77,14 @@
         "Adds the numerators and adds the denominators",
         "Forgets the whole number part"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "FRP-002-Q001",
@@ -90,9 +105,14 @@
         "Adds the denominators when multiplying",
         "Flips a fraction when multiplying"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "FRP-002-Q002",
@@ -106,9 +126,14 @@
       "explanation": "Divide by the denominator: 64 ÷ 8 = 8. Multiply by the numerator: 8 × 3 = 24.",
       "hints": ["Find 1/8 of 64 first.", "64 ÷ 8 = 8. Now find 3 eighths."],
       "misconceptions": ["Divides by the numerator instead of the denominator"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "FRP-002-Q003",
@@ -129,9 +154,14 @@
         "Multiplies without flipping the second fraction",
         "Flips the first fraction instead of the second"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "FRP-003-Q001",
@@ -148,9 +178,14 @@
         "Multiply the top and bottom by 4."
       ],
       "misconceptions": ["Writes the numerator as the percentage (9%)"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "FRP-003-Q002",
@@ -171,9 +206,14 @@
         "Thinks 0.07 is larger than 0.7",
         "Compares the digits without converting"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "FRP-003-Q003",
@@ -193,9 +233,14 @@
         "Multiplies by 10 instead of 100",
         "Reads 0.045 as 45%"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "FRP-004-Q001",
@@ -209,9 +254,14 @@
       "explanation": "10% of 60 is 6. 5% is half of that, 3. So 15% is 6 + 3 = 9.",
       "hints": ["Find 10% first.", "15% = 10% + 5%."],
       "misconceptions": ["Divides by 15 instead of finding 15%"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "FRP-004-Q002",
@@ -225,9 +275,14 @@
       "explanation": "10% of £45 is £4.50. 40% is 4 × £4.50 = £18.",
       "hints": ["Find 10% of £45.", "Multiply 10% by 4."],
       "misconceptions": ["Subtracts 40 from the price"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "FRP-004-Q003",
@@ -241,9 +296,14 @@
       "explanation": "10% of 360 is 36. 5% is 18. 2.5% is 9. So 17.5% = 36 + 18 + 9 = 63.",
       "hints": ["17.5% = 10% + 5% + 2.5%.", "2.5% is half of 5%."],
       "misconceptions": ["Rounds 17.5% to 18% or 17%"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "FRP-005-Q001",
@@ -257,9 +317,14 @@
       "explanation": "25% of £80 is a quarter of it: £20. £80 + £20 = £100. Or: £80 × 1.25 = £100.",
       "hints": ["25% is a quarter.", "Find 25% of £80, then add it on."],
       "misconceptions": ["Gives the increase (£20) instead of the new amount"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "FRP-005-Q002",
@@ -276,9 +341,14 @@
         "Gives the amount taken off instead of the sale price",
         "Takes off £20 instead of 20%"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "FRP-005-Q003",
@@ -299,9 +369,14 @@
         "Uses the percentage taken off as the multiplier",
         "Uses the multiplier for an increase"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "FRP-006-Q001",
@@ -321,9 +396,14 @@
         "Divides by the new amount instead of the original",
         "Gives the change (5) instead of the percentage"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "FRP-006-Q002",
@@ -340,9 +420,14 @@
         "Divide £60 by the original price, £400."
       ],
       "misconceptions": ["Divides by the new price instead of the original"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "FRP-006-Q003",
@@ -368,9 +453,14 @@
         "Thinks the same change is always the same percentage",
         "Divides by the new amount instead of the original"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     }
   ]
 }

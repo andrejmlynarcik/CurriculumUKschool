@@ -9,45 +9,70 @@
       "id": "SEQ-001",
       "statement": "Continue a sequence and describe its term-to-term rule, for adding, subtracting and multiplying rules.",
       "masteryCriteria": "Finds the rule and the next terms of arithmetic and geometric sequences, increasing or decreasing, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-002",
       "statement": "Generate terms of a sequence from its nth term rule.",
       "prerequisiteIds": ["ALG-001"],
       "masteryCriteria": "Substitutes position numbers into an nth term rule to find any term, including decreasing sequences, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-003",
       "statement": "Find the nth term rule of a linear sequence.",
       "prerequisiteIds": ["SEQ-001", "SEQ-002"],
       "masteryCriteria": "Writes the nth term of increasing and decreasing linear sequences from the common difference, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-004",
       "statement": "Use an nth term rule to decide whether a number is in a sequence, and which term it is.",
       "prerequisiteIds": ["SEQ-003", "ALG-004"],
       "masteryCriteria": "Forms and solves an equation from the nth term and explains whether the position is a whole number, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     },
     {
       "id": "SEQ-005",
       "statement": "Recognise and continue square, cube, triangular and Fibonacci-type sequences.",
       "prerequisiteIds": ["SEQ-001"],
       "masteryCriteria": "Names and continues the special sequences and finds later terms of Fibonacci-type sequences, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-10",
+        "notes": "Approved in a Claude Code session: \"All approved\" (scope confirmed: the four M6 topics)."
+      }
     }
   ]
 }
