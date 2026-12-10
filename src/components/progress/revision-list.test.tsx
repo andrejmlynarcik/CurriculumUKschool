@@ -9,6 +9,7 @@ const row = (
   dueAt = new Date("2026-12-14T10:00:00Z"),
 ): RevisionRow => ({
   subjectId: "mathematics",
+  subjectName: "Mathematics",
   topicId: "algebra",
   topicName: "Algebra",
   statement: `Objective ${objectiveId}`,

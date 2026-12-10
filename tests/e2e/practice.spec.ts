@@ -109,6 +109,18 @@ test("a student practises a lesson and gets feedback", async ({
 
   // The parent sees the same.
   await parent.reload();
+  // The dashboard summarises Jo before the parent opens the details.
+  const card = parent
+    .getByRole("list", { name: "Your students" })
+    .getByRole("listitem")
+    .filter({ hasText: username });
+  await expect(card).toContainText(
+    "Mathematics: 1 of 6 objectives started, 0 at Confident or above.",
+  );
+  await expect(card).toContainText("1 knowledge gap · 0 due for revision");
+  await expect(card).toContainText(
+    "Next: Practise Solving two-step equations again, trying without hints first.",
+  );
   await parent.getByRole("link", { name: /^Jo\b/ }).click();
   await expect(
     parent

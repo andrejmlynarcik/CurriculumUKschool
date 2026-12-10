@@ -15,6 +15,7 @@ import {
 } from "@/modules/learning-analytics/assessment-history";
 import { loadMasteryOverview } from "@/modules/learning-analytics/mastery-overview";
 import { loadProgressOverview } from "@/modules/learning-analytics/progress-overview";
+import { summariseStudent } from "@/modules/learning-analytics/student-summary";
 
 /**
  * Practice progress for a student. Callers must first have proved access
@@ -95,4 +96,13 @@ export async function getLearningOverview(
     ),
     history,
   };
+}
+
+/**
+ * A short summary of a student for a parent's dashboard (M5). Callers
+ * must first have proved access: only students linked to the signed-in
+ * parent, as listParentStudents returns them.
+ */
+export async function getStudentSummary(studentId: string) {
+  return summariseStudent(await getLearningOverview(studentId));
 }

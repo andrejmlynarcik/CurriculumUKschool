@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "RAT-001-L01",
+  "title": "Writing and simplifying ratios",
+  "objectiveIds": ["RAT-001"],
+  "contentFile": "writing-and-simplifying-ratios.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

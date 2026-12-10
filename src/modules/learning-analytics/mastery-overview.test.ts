@@ -104,6 +104,7 @@ describe("loadMasteryOverview", () => {
     expect(rows).toEqual([
       {
         subjectId: "mathematics",
+        subjectName: "Mathematics",
         topicId: "algebra",
         topicName: "Algebra",
         statement: "An outcome.",
