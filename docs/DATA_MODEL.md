@@ -79,6 +79,10 @@ Rules:
   `practiceAttempts`, newest first and grouped by London day, with
   each question's current prompt and the help used (M5). Nothing new
   is stored for it.
+- The parent dashboard summarises each linked student from the same
+  computed overview: progress per subject, knowledge gaps, revision due,
+  last practice and the first suggested step (M5). Only students
+  linked to the signed-in parent are read.
 
 ## 3. Curriculum
 

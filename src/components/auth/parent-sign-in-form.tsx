@@ -3,6 +3,7 @@
 import {
   createUserWithEmailAndPassword,
   deleteUser,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
   type User,
@@ -14,8 +15,16 @@ import type { PublicFirebaseConfig } from "@/infrastructure/firebase/public-conf
 
 import { SessionRequestError, startParentSession } from "./server-session";
 import { loadPage } from "./full-page-navigation";
+import { SecretField } from "./secret-field";
 
-type Mode = "sign-in" | "create-account";
+type Mode = "sign-in" | "create-account" | "reset";
+
+/**
+ * Said whether or not an account uses the email, so the form never
+ * reveals who has an account.
+ */
+const resetSent =
+  "If a parent account uses that email, we've sent it a link to set a new password. Check your inbox and spam folder.";
 
 const messages: Record<string, string> = {
   "auth/invalid-credential": "That email and password don't match.",
@@ -46,9 +55,91 @@ function messageFor(error: unknown): string {
 export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
   const [mode, setMode] = useState<Mode>("sign-in");
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const errorId = useId();
   const creating = mode === "create-account";
+
+  function switchTo(next: Mode) {
+    setMode(next);
+    setError(null);
+    setNotice(null);
+  }
+
+  async function onReset(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const email = String(form.get("email") ?? "").trim();
+    if (!email) {
+      setError(messages["auth/invalid-email"] ?? null);
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      await sendPasswordResetEmail(getClientAuth(config), email);
+      setNotice(resetSent);
+    } catch (caught) {
+      const code =
+        typeof caught === "object" && caught !== null && "code" in caught
+          ? String(caught.code)
+          : "";
+      if (code === "auth/user-not-found") setNotice(resetSent);
+      else setError(messageFor(caught));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (mode === "reset") {
+    return (
+      <form
+        onSubmit={onReset}
+        noValidate
+        aria-describedby={error ? errorId : undefined}
+        className="flex max-w-sm flex-col gap-4"
+      >
+        <h2 className="text-xl font-semibold">Reset your password</h2>
+        <p className="text-slate-700">
+          Enter the email you sign in with. We&apos;ll send a link to set a new
+          password.
+        </p>
+        <label className="flex flex-col gap-1">
+          <span className="font-medium">Email</span>
+          <input
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            className="min-h-11 rounded-md border border-slate-400 px-3"
+          />
+        </label>
+        {error ? (
+          <p id={errorId} role="alert" className="font-medium text-red-700">
+            {error}
+          </p>
+        ) : null}
+        <p role="status" className="font-medium text-green-800">
+          {notice}
+        </p>
+        <button
+          type="submit"
+          disabled={busy}
+          className="min-h-11 rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 disabled:opacity-60"
+        >
+          {busy ? "Please wait…" : "Send reset link"}
+        </button>
+        <button
+          type="button"
+          onClick={() => switchTo("sign-in")}
+          className="min-h-11 self-start underline"
+        >
+          Back to sign in
+        </button>
+      </form>
+    );
+  }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -108,17 +199,14 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
         />
       </label>
 
-      <label className="flex flex-col gap-1">
-        <span className="font-medium">Password</span>
-        <input
-          name="password"
-          type="password"
-          autoComplete={creating ? "new-password" : "current-password"}
-          minLength={creating ? 8 : undefined}
-          required
-          className="min-h-11 rounded-md border border-slate-400 px-3"
-        />
-      </label>
+      <SecretField
+        label="Password"
+        kind="password"
+        name="password"
+        autoComplete={creating ? "new-password" : "current-password"}
+        minLength={creating ? 8 : undefined}
+        required
+      />
 
       {error ? (
         <p id={errorId} role="alert" className="font-medium text-red-700">
@@ -134,12 +222,19 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
         {busy ? "Please wait…" : creating ? "Create account" : "Sign in"}
       </button>
 
+      {creating ? null : (
+        <button
+          type="button"
+          onClick={() => switchTo("reset")}
+          className="min-h-11 self-start underline"
+        >
+          Forgot your password?
+        </button>
+      )}
+
       <button
         type="button"
-        onClick={() => {
-          setMode(creating ? "sign-in" : "create-account");
-          setError(null);
-        }}
+        onClick={() => switchTo(creating ? "sign-in" : "create-account")}
         className="min-h-11 self-start underline"
       >
         {creating

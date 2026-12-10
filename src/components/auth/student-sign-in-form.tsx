@@ -12,6 +12,7 @@ import {
   startStudentSession,
 } from "./server-session";
 import { loadPage } from "./full-page-navigation";
+import { SecretField } from "./secret-field";
 
 function messageFor(error: unknown): string {
   if (error instanceof SessionRequestError) {
@@ -82,18 +83,19 @@ export function StudentSignInForm({
         />
       </label>
 
-      <label className="flex flex-col gap-1">
-        <span className="font-medium">PIN</span>
-        <input
-          name="pin"
-          type="password"
-          inputMode="numeric"
-          autoComplete="current-password"
-          maxLength={6}
-          required
-          className="min-h-11 rounded-md border border-slate-400 px-3 tracking-widest"
-        />
-      </label>
+      <SecretField
+        label="PIN"
+        kind="PIN"
+        name="pin"
+        inputMode="numeric"
+        autoComplete="current-password"
+        maxLength={6}
+        required
+        inputClassName="min-h-11 min-w-0 flex-1 rounded-md border border-slate-400 px-3 tracking-widest"
+      />
+      <p className="text-slate-700">
+        Forgot your PIN? Ask your parent to set a new one from their dashboard.
+      </p>
 
       {error ? (
         <p id={errorId} role="alert" className="font-medium text-red-700">

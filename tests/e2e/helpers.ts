@@ -37,7 +37,7 @@ export async function signUpParent(page: Page): Promise<void> {
   await page.goto("/parent/sign-in");
   await page.getByRole("button", { name: /create a parent account/i }).click();
   await page.getByLabel("Email").fill(`${uniqueUsername()}@example.test`);
-  await page.getByLabel("Password").fill("correct-horse-42");
+  await page.getByLabel("Password", { exact: true }).fill("correct-horse-42");
   await page.getByRole("button", { name: "Create account" }).click();
   // Sign-up creates the account, registers the parent, sets role claims
   // and starts a session. The first ones after the server starts run
@@ -67,7 +67,7 @@ export async function signInStudent(
   pin: string,
 ): Promise<void> {
   await page.getByLabel("Username").fill(username);
-  await page.getByLabel("PIN").fill(pin);
+  await page.getByLabel("PIN", { exact: true }).fill(pin);
   const submit = page.getByRole("button", { name: "Sign in" });
   await submit.click();
 }
