@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ANG-001-L01",
+  "title": "Angle facts",
+  "objectiveIds": ["ANG-001"],
+  "contentFile": "angle-facts.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

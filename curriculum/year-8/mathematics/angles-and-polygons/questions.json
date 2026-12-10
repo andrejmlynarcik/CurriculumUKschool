@@ -1,0 +1,351 @@
+{
+  "kind": "question-bank",
+  "topicId": "angles-and-polygons",
+  "questions": [
+    {
+      "id": "ANG-001-Q001",
+      "objectiveId": "ANG-001",
+      "difficulty": "core",
+      "prompt": "Two angles lie on a straight line. One of them is 72°. What is the other angle, in degrees?",
+      "answer": {
+        "type": "numeric",
+        "value": 108
+      },
+      "explanation": "Angles on a straight line add up to 180°. 180° - 72° = 108°.",
+      "hints": [
+        "Angles on a straight line add up to 180°.",
+        "Work out 180 - 72."
+      ],
+      "misconceptions": [
+        "Uses 90° or 360° instead of 180° for a straight line"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ANG-001-Q002",
+      "objectiveId": "ANG-001",
+      "difficulty": "core",
+      "prompt": "Four angles meet at a point. Three of them are 85°, 95° and 110°. What is the fourth angle, in degrees?",
+      "answer": {
+        "type": "numeric",
+        "value": 70
+      },
+      "explanation": "Angles around a point add up to 360°. 85 + 95 + 110 = 290, and 360° - 290° = 70°.",
+      "hints": [
+        "Angles around a point add up to 360°.",
+        "Add the three angles you know, then subtract from 360."
+      ],
+      "misconceptions": ["Uses 180° instead of 360° for angles around a point"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ANG-001-Q003",
+      "objectiveId": "ANG-001",
+      "difficulty": "apply",
+      "prompt": "Two straight lines cross. One of the four angles they make is 38°. What are the other three angles?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "142°, 38° and 142°",
+          "38°, 38° and 38°",
+          "142°, 142° and 142°",
+          "52°, 38° and 52°"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "The vertically opposite angle is also 38°. The two angles next to the 38° angle are on a straight line with it, so each is 180° - 38° = 142°.",
+      "hints": [
+        "The angle opposite 38° is equal to it.",
+        "Each neighbouring angle makes a straight line with the 38° angle."
+      ],
+      "misconceptions": [
+        "Thinks all four angles are equal",
+        "Uses 90° instead of 180° for a straight line"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ANG-002-Q001",
+      "objectiveId": "ANG-002",
+      "difficulty": "core",
+      "prompt": "Two angles of a triangle are 47° and 68°. What is the third angle, in degrees?",
+      "answer": {
+        "type": "numeric",
+        "value": 65
+      },
+      "explanation": "Angles in a triangle add up to 180°. 47 + 68 = 115, and 180° - 115° = 65°.",
+      "hints": [
+        "Angles in a triangle add up to 180°.",
+        "Add 47 and 68, then subtract from 180."
+      ],
+      "misconceptions": ["Uses 360° for a triangle"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ANG-002-Q002",
+      "objectiveId": "ANG-002",
+      "difficulty": "core",
+      "prompt": "Three angles of a quadrilateral are 75°, 105° and 120°. What is the fourth angle, in degrees?",
+      "answer": {
+        "type": "numeric",
+        "value": 60
+      },
+      "explanation": "Angles in a quadrilateral add up to 360°. 75 + 105 + 120 = 300, and 360° - 300° = 60°.",
+      "hints": [
+        "Angles in a quadrilateral add up to 360°.",
+        "Add the three angles, then subtract from 360."
+      ],
+      "misconceptions": ["Uses 180° for a quadrilateral"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ANG-002-Q003",
+      "objectiveId": "ANG-002",
+      "difficulty": "apply",
+      "prompt": "An isosceles triangle has one angle of 116°. What size is each of the other two angles, in degrees?",
+      "answer": {
+        "type": "numeric",
+        "value": 32
+      },
+      "explanation": "A triangle can only have one obtuse angle, so 116° is the top angle and the two base angles are equal. They share 180° - 116° = 64°, so each is 64° ÷ 2 = 32°.",
+      "hints": [
+        "Can the 116° angle be one of the two equal angles?",
+        "The two equal angles share 180° - 116°."
+      ],
+      "misconceptions": [
+        "Makes the obtuse angle one of the two equal angles",
+        "Forgets to halve the remaining angle"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ANG-002-Q004",
+      "objectiveId": "ANG-002",
+      "difficulty": "challenge",
+      "prompt": "In triangle ABC, angle A is 54°. Angle B is twice the size of angle C. What is angle C, in degrees?",
+      "answer": {
+        "type": "numeric",
+        "value": 42
+      },
+      "explanation": "Angles B and C share 180° - 54° = 126°. B is 2 parts and C is 1 part, so 3 parts = 126° and C = 42°. Check: B = 84°, and 54 + 84 + 42 = 180.",
+      "hints": [
+        "Angles B and C add up to 180° - 54°.",
+        "B + C = 126° and B = 2C, so 3C = 126°."
+      ],
+      "misconceptions": [
+        "Halves the remaining angle instead of splitting it into three parts"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ANG-003-Q001",
+      "objectiveId": "ANG-003",
+      "difficulty": "core",
+      "prompt": "A straight line crosses two parallel lines. One angle between the parallel lines is 57°. What is the angle alternate to it, in degrees?",
+      "answer": {
+        "type": "numeric",
+        "value": 57
+      },
+      "explanation": "Alternate angles are equal, so the alternate angle is also 57°.",
+      "hints": [
+        "Alternate angles are on opposite sides of the crossing line, between the parallel lines.",
+        "Alternate angles are equal."
+      ],
+      "misconceptions": ["Thinks alternate angles add up to 180°"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ANG-003-Q002",
+      "objectiveId": "ANG-003",
+      "difficulty": "core",
+      "prompt": "When a straight line crosses two parallel lines, the co-interior angles …",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "add up to 180°",
+          "are equal",
+          "add up to 360°",
+          "add up to 90°"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Co-interior angles are between the parallel lines on the same side of the crossing line. They add up to 180°.",
+      "hints": [
+        "Co-interior angles make a C shape.",
+        "Picture one angle as acute and the other as obtuse."
+      ],
+      "misconceptions": [
+        "Confuses co-interior angles with alternate or corresponding angles"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ANG-003-Q003",
+      "objectiveId": "ANG-003",
+      "difficulty": "apply",
+      "prompt": "A straight line crosses two parallel lines. One angle between the parallel lines is 124°. What is the co-interior angle to it, in degrees?",
+      "answer": {
+        "type": "numeric",
+        "value": 56
+      },
+      "explanation": "Co-interior angles add up to 180°. 180° - 124° = 56°.",
+      "hints": ["Co-interior angles add up to 180°.", "Work out 180 - 124."],
+      "misconceptions": ["Thinks co-interior angles are equal"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ANG-004-Q001",
+      "objectiveId": "ANG-004",
+      "difficulty": "core",
+      "prompt": "What is the sum of the interior angles of a hexagon (6 sides), in degrees?",
+      "answer": {
+        "type": "numeric",
+        "value": 720
+      },
+      "explanation": "Sum = (n - 2) × 180°. For a hexagon, (6 - 2) × 180° = 4 × 180° = 720°.",
+      "hints": ["Use (n - 2) × 180°.", "A hexagon splits into 4 triangles."],
+      "misconceptions": ["Uses n × 180° instead of (n - 2) × 180°"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ANG-004-Q002",
+      "objectiveId": "ANG-004",
+      "difficulty": "apply",
+      "prompt": "What is the size of each exterior angle of a regular decagon (10 sides), in degrees?",
+      "answer": {
+        "type": "numeric",
+        "value": 36
+      },
+      "explanation": "Exterior angles add up to 360°. In a regular decagon they are equal, so each is 360° ÷ 10 = 36°.",
+      "hints": [
+        "The exterior angles of any polygon add up to 360°.",
+        "Divide 360 by the number of sides."
+      ],
+      "misconceptions": ["Divides 180° by the number of sides"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ANG-004-Q003",
+      "objectiveId": "ANG-004",
+      "difficulty": "apply",
+      "prompt": "What is the size of each interior angle of a regular hexagon, in degrees?",
+      "answer": {
+        "type": "numeric",
+        "value": 120
+      },
+      "explanation": "Each exterior angle is 360° ÷ 6 = 60°. Each interior angle is 180° - 60° = 120°. Or: 720° ÷ 6 = 120°.",
+      "hints": [
+        "Find the exterior angle first: 360 ÷ 6.",
+        "Interior + exterior = 180°."
+      ],
+      "misconceptions": [
+        "Gives the exterior angle instead of the interior angle"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ANG-004-Q004",
+      "objectiveId": "ANG-004",
+      "difficulty": "challenge",
+      "prompt": "Each exterior angle of a regular polygon is 24°. How many sides does the polygon have?",
+      "answer": {
+        "type": "numeric",
+        "value": 15
+      },
+      "explanation": "The exterior angles add up to 360°, so the number of sides is 360° ÷ 24° = 15.",
+      "hints": [
+        "All the exterior angles together make 360°.",
+        "How many 24° angles make 360°?"
+      ],
+      "misconceptions": ["Divides 180° by the exterior angle"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ANG-005-Q001",
+      "objectiveId": "ANG-005",
+      "difficulty": "apply",
+      "prompt": "Two angles on a straight line are x and 3x. Find the value of x.",
+      "answer": {
+        "type": "numeric",
+        "value": 45
+      },
+      "explanation": "Angles on a straight line add up to 180°: x + 3x = 180, so 4x = 180 and x = 45. The angles are 45° and 135°.",
+      "hints": [
+        "Write an equation: x + 3x = 180.",
+        "Collect the x terms: 4x = 180."
+      ],
+      "misconceptions": [
+        "Forgets the x when collecting terms (writes 3x = 180)"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ANG-005-Q002",
+      "objectiveId": "ANG-005",
+      "difficulty": "apply",
+      "prompt": "The angles of a triangle are x, 2x and 3x. Find the value of x.",
+      "answer": {
+        "type": "numeric",
+        "value": 30
+      },
+      "explanation": "Angles in a triangle add up to 180°: x + 2x + 3x = 180, so 6x = 180 and x = 30. The angles are 30°, 60° and 90°.",
+      "hints": ["The three angles add up to 180°.", "x + 2x + 3x = 6x."],
+      "misconceptions": ["Uses 360° for the angles in a triangle"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ANG-005-Q003",
+      "objectiveId": "ANG-005",
+      "difficulty": "challenge",
+      "prompt": "Three angles meet at a point. They are 2x, 3x + 10 and 4x - 10 degrees. Find the value of x.",
+      "answer": {
+        "type": "numeric",
+        "value": 40
+      },
+      "explanation": "Angles around a point add up to 360°: 2x + 3x + 10 + 4x - 10 = 360. The numbers cancel, so 9x = 360 and x = 40. The angles are 80°, 130° and 150°, which add up to 360.",
+      "hints": [
+        "Angles around a point add up to 360°.",
+        "Collect the x terms and the numbers: 9x + 0 = 360."
+      ],
+      "misconceptions": [
+        "Uses 180° for angles around a point",
+        "Collects the numbers incorrectly"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}
