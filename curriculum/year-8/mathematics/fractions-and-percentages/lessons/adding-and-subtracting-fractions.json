@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "FRP-001-L01",
+  "title": "Adding and subtracting fractions",
+  "objectiveIds": ["FRP-001"],
+  "contentFile": "adding-and-subtracting-fractions.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

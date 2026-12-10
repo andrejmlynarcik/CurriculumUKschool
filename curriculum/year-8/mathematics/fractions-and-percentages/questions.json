@@ -1,0 +1,376 @@
+{
+  "kind": "question-bank",
+  "topicId": "fractions-and-percentages",
+  "questions": [
+    {
+      "id": "FRP-001-Q001",
+      "objectiveId": "FRP-001",
+      "difficulty": "core",
+      "prompt": "Work out 2/5 + 1/3.",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["11/15", "3/8", "3/15", "2/15"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "5 and 3 both divide into 15. 2/5 = 6/15 and 1/3 = 5/15. 6/15 + 5/15 = 11/15.",
+      "hints": [
+        "Find a number that 5 and 3 both divide into.",
+        "Write both fractions out of 15."
+      ],
+      "misconceptions": [
+        "Adds the numerators and adds the denominators",
+        "Multiplies instead of adding"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-001-Q002",
+      "objectiveId": "FRP-001",
+      "difficulty": "apply",
+      "prompt": "Work out 3/4 - 2/3.",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["1/12", "1", "5/12", "1/7"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "4 and 3 both divide into 12. 3/4 = 9/12 and 2/3 = 8/12. 9/12 - 8/12 = 1/12.",
+      "hints": [
+        "Use 12 as the common denominator.",
+        "3/4 = 9/12 and 2/3 = 8/12."
+      ],
+      "misconceptions": [
+        "Subtracts the numerators and subtracts the denominators",
+        "Adds instead of subtracting"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-001-Q003",
+      "objectiveId": "FRP-001",
+      "difficulty": "challenge",
+      "prompt": "Work out 1 2/3 + 3/4. Give your answer as a mixed number.",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["2 5/12", "1 5/7", "2 1/12", "1 11/12"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "1 2/3 = 5/3. Using 12 as the common denominator: 5/3 = 20/12 and 3/4 = 9/12. 20/12 + 9/12 = 29/12 = 2 5/12.",
+      "hints": [
+        "Change 1 2/3 to an improper fraction first.",
+        "5/3 + 3/4: write both out of 12."
+      ],
+      "misconceptions": [
+        "Adds the numerators and adds the denominators",
+        "Forgets the whole number part"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-002-Q001",
+      "objectiveId": "FRP-002",
+      "difficulty": "core",
+      "prompt": "Work out 3/4 × 2/9. Give your answer in its simplest form.",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["1/6", "6/13", "5/13", "27/8"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Multiply the numerators: 3 × 2 = 6. Multiply the denominators: 4 × 9 = 36. 6/36 = 1/6.",
+      "hints": [
+        "Multiply the tops, then multiply the bottoms.",
+        "Simplify 6/36."
+      ],
+      "misconceptions": [
+        "Adds the denominators when multiplying",
+        "Flips a fraction when multiplying"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-002-Q002",
+      "objectiveId": "FRP-002",
+      "difficulty": "apply",
+      "prompt": "Work out 3/8 of 64.",
+      "answer": {
+        "type": "numeric",
+        "value": 24
+      },
+      "explanation": "Divide by the denominator: 64 ÷ 8 = 8. Multiply by the numerator: 8 × 3 = 24.",
+      "hints": ["Find 1/8 of 64 first.", "64 ÷ 8 = 8. Now find 3 eighths."],
+      "misconceptions": ["Divides by the numerator instead of the denominator"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-002-Q003",
+      "objectiveId": "FRP-002",
+      "difficulty": "challenge",
+      "prompt": "Work out 2/5 ÷ 4/15.",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["1 1/2", "8/75", "2/3", "6/20"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Flip the second fraction and multiply: 2/5 × 15/4 = 30/20 = 3/2 = 1 1/2.",
+      "hints": [
+        "Dividing by 4/15 is the same as multiplying by 15/4.",
+        "Work out 2/5 × 15/4, then simplify."
+      ],
+      "misconceptions": [
+        "Multiplies without flipping the second fraction",
+        "Flips the first fraction instead of the second"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-003-Q001",
+      "objectiveId": "FRP-003",
+      "difficulty": "core",
+      "prompt": "Write 9/25 as a percentage. Type the number, for example 40 for 40%.",
+      "answer": {
+        "type": "numeric",
+        "value": 36
+      },
+      "explanation": "Make the denominator 100: 9/25 = 36/100, and 36 out of 100 is 36%.",
+      "hints": [
+        "What do you multiply 25 by to get 100?",
+        "Multiply the top and bottom by 4."
+      ],
+      "misconceptions": ["Writes the numerator as the percentage (9%)"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-003-Q002",
+      "objectiveId": "FRP-003",
+      "difficulty": "core",
+      "prompt": "Which of these is the largest?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["0.7", "2/3", "65%", "0.07"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "As decimals: 0.7, 2/3 ≈ 0.667, 65% = 0.65 and 0.07. The largest is 0.7.",
+      "hints": [
+        "Change them all to decimals.",
+        "2/3 is about 0.667 and 65% is 0.65."
+      ],
+      "misconceptions": [
+        "Thinks 0.07 is larger than 0.7",
+        "Compares the digits without converting"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-003-Q003",
+      "objectiveId": "FRP-003",
+      "difficulty": "apply",
+      "prompt": "Write 0.045 as a percentage. Type the number, for example 40 for 40%.",
+      "answer": {
+        "type": "numeric",
+        "value": 4.5
+      },
+      "explanation": "Multiply by 100: 0.045 × 100 = 4.5, so 0.045 = 4.5%.",
+      "hints": [
+        "To change a decimal to a percentage, multiply by 100.",
+        "Move each digit two places to the left."
+      ],
+      "misconceptions": [
+        "Multiplies by 10 instead of 100",
+        "Reads 0.045 as 45%"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-004-Q001",
+      "objectiveId": "FRP-004",
+      "difficulty": "core",
+      "prompt": "Work out 15% of 60.",
+      "answer": {
+        "type": "numeric",
+        "value": 9
+      },
+      "explanation": "10% of 60 is 6. 5% is half of that, 3. So 15% is 6 + 3 = 9.",
+      "hints": ["Find 10% first.", "15% = 10% + 5%."],
+      "misconceptions": ["Divides by 15 instead of finding 15%"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-004-Q002",
+      "objectiveId": "FRP-004",
+      "difficulty": "apply",
+      "prompt": "A jacket costs £45. How much is 40% of the price, in pounds?",
+      "answer": {
+        "type": "numeric",
+        "value": 18
+      },
+      "explanation": "10% of £45 is £4.50. 40% is 4 × £4.50 = £18.",
+      "hints": ["Find 10% of £45.", "Multiply 10% by 4."],
+      "misconceptions": ["Subtracts 40 from the price"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-004-Q003",
+      "objectiveId": "FRP-004",
+      "difficulty": "challenge",
+      "prompt": "Work out 17.5% of 360.",
+      "answer": {
+        "type": "numeric",
+        "value": 63
+      },
+      "explanation": "10% of 360 is 36. 5% is 18. 2.5% is 9. So 17.5% = 36 + 18 + 9 = 63.",
+      "hints": ["17.5% = 10% + 5% + 2.5%.", "2.5% is half of 5%."],
+      "misconceptions": ["Rounds 17.5% to 18% or 17%"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-005-Q001",
+      "objectiveId": "FRP-005",
+      "difficulty": "core",
+      "prompt": "Increase £80 by 25%. Give your answer in pounds.",
+      "answer": {
+        "type": "numeric",
+        "value": 100
+      },
+      "explanation": "25% of £80 is a quarter of it: £20. £80 + £20 = £100. Or: £80 × 1.25 = £100.",
+      "hints": ["25% is a quarter.", "Find 25% of £80, then add it on."],
+      "misconceptions": ["Gives the increase (£20) instead of the new amount"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-005-Q002",
+      "objectiveId": "FRP-005",
+      "difficulty": "apply",
+      "prompt": "A TV costs £350. In a sale it is reduced by 20%. What is the sale price, in pounds?",
+      "answer": {
+        "type": "numeric",
+        "value": 280
+      },
+      "explanation": "20% of £350 is £70. £350 - £70 = £280. Or: £350 × 0.8 = £280.",
+      "hints": ["Find 20% of £350.", "Take the 20% away from £350."],
+      "misconceptions": [
+        "Gives the amount taken off instead of the sale price",
+        "Takes off £20 instead of 20%"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-005-Q003",
+      "objectiveId": "FRP-005",
+      "difficulty": "challenge",
+      "prompt": "Which multiplier decreases an amount by 8%?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["0.92", "0.08", "1.08", "0.2"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "After a decrease of 8%, 100% - 8% = 92% is left. 92% = 0.92, so multiply by 0.92.",
+      "hints": [
+        "What percentage is left after taking off 8%?",
+        "Write 92% as a decimal."
+      ],
+      "misconceptions": [
+        "Uses the percentage taken off as the multiplier",
+        "Uses the multiplier for an increase"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-006-Q001",
+      "objectiveId": "FRP-006",
+      "difficulty": "core",
+      "prompt": "A plant grows from 20 cm to 25 cm. What is the percentage increase? Type the number, for example 40 for 40%.",
+      "answer": {
+        "type": "numeric",
+        "value": 25
+      },
+      "explanation": "Change: 25 - 20 = 5 cm. 5 ÷ 20 = 0.25. 0.25 × 100 = 25%.",
+      "hints": [
+        "Work out how much it grew.",
+        "Divide the change by the original height, 20 cm."
+      ],
+      "misconceptions": [
+        "Divides by the new amount instead of the original",
+        "Gives the change (5) instead of the percentage"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-006-Q002",
+      "objectiveId": "FRP-006",
+      "difficulty": "apply",
+      "prompt": "A bike's price falls from £400 to £340. What is the percentage decrease? Type the number, for example 40 for 40%.",
+      "answer": {
+        "type": "numeric",
+        "value": 15
+      },
+      "explanation": "Change: £400 - £340 = £60. 60 ÷ 400 = 0.15. 0.15 × 100 = 15%.",
+      "hints": [
+        "Work out how much the price fell.",
+        "Divide £60 by the original price, £400."
+      ],
+      "misconceptions": ["Divides by the new price instead of the original"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-006-Q003",
+      "objectiveId": "FRP-006",
+      "difficulty": "challenge",
+      "prompt": "A shop sells 80 games one week and 100 the next. The week after, sales go back down to 80. Which is true?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Up 25%, then down 20%",
+          "Up 20%, then down 20%",
+          "Up 25%, then down 25%",
+          "Up 20%, then down 25%"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Up: change 20 ÷ original 80 = 25%. Down: change 20 ÷ original 100 = 20%. The same change is a different percentage because the starting amounts differ.",
+      "hints": [
+        "Each change is 20 games, but the starting amounts are different.",
+        "Divide by 80 for the rise and by 100 for the fall."
+      ],
+      "misconceptions": [
+        "Thinks the same change is always the same percentage",
+        "Divides by the new amount instead of the original"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "FRP-002-L01",
+  "title": "Multiplying and dividing fractions",
+  "objectiveIds": ["FRP-002"],
+  "contentFile": "multiplying-and-dividing-fractions.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

@@ -16,16 +16,27 @@ describe("parseNumber", () => {
     ["£6", 6],
     ["1,000", 1000],
     ["+4", 4],
+    ["36%", 36],
+    ["4.5 %", 4.5],
+    ["65°", 65],
   ])("reads %j as %d", (input, expected) => {
     expect(parseNumber(input)).toBe(expected);
   });
 
-  it.each(["", "five", "5x", "1/0", "2..5", "1e3", "0x10", "Infinity"])(
-    "rejects %j",
-    (input) => {
-      expect(parseNumber(input)).toBeNull();
-    },
-  );
+  it.each([
+    "",
+    "five",
+    "5x",
+    "1/0",
+    "2..5",
+    "1e3",
+    "0x10",
+    "Infinity",
+    "%",
+    "5%%",
+  ])("rejects %j", (input) => {
+    expect(parseNumber(input)).toBeNull();
+  });
 });
 
 describe("markAnswer", () => {

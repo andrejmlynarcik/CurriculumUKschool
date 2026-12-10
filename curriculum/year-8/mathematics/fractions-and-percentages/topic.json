@@ -1,0 +1,60 @@
+{
+  "kind": "topic",
+  "id": "fractions-and-percentages",
+  "subjectId": "mathematics",
+  "name": "Fractions and Percentages",
+  "order": 3,
+  "objectives": [
+    {
+      "id": "FRP-001",
+      "statement": "Add and subtract fractions and mixed numbers with different denominators.",
+      "masteryCriteria": "Uses a common denominator to add and subtract fractions and mixed numbers, giving answers in simplest form, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-002",
+      "statement": "Multiply and divide fractions, and find a fraction of an amount.",
+      "masteryCriteria": "Multiplies fractions, divides by a fraction using the reciprocal, and finds fractions of amounts, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-003",
+      "statement": "Convert between fractions, decimals and percentages, and order them.",
+      "masteryCriteria": "Converts in every direction between fractions, decimals and percentages and orders mixed values, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-004",
+      "statement": "Find a percentage of an amount without a calculator.",
+      "prerequisiteIds": ["FRP-003"],
+      "masteryCriteria": "Builds any whole or half percentage from 10%, 5% and 1% to find a percentage of an amount, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-005",
+      "statement": "Increase or decrease an amount by a percentage, including with a multiplier.",
+      "prerequisiteIds": ["FRP-004"],
+      "masteryCriteria": "Finds the new amount after a percentage increase or decrease and chooses the correct multiplier, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRP-006",
+      "statement": "Work out a change as a percentage of the original amount.",
+      "prerequisiteIds": ["FRP-004"],
+      "masteryCriteria": "Calculates percentage increase and decrease using the original amount as the whole, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

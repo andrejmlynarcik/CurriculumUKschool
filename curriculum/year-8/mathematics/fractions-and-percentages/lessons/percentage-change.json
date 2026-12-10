@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "FRP-006-L01",
+  "title": "Percentage change",
+  "objectiveIds": ["FRP-006"],
+  "contentFile": "percentage-change.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

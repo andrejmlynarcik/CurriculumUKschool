@@ -27,7 +27,9 @@ const maxTextLength = 40;
 
 /**
  * Reads a number as a Year 8 student might type it: "-5", "−5", "2.5",
- * "5/2", "£6", "1,000". Returns null for anything else.
+ * "5/2", "£6", "1,000", "36%", "65°". A trailing % or ° is read as part
+ * of the number the question asks for, so "36%" is 36. Returns null for
+ * anything else.
  */
 export function parseNumber(text: string): number | null {
   const cleaned = text
@@ -35,6 +37,7 @@ export function parseNumber(text: string): number | null {
     .replace(/[−–]/g, "-")
     .replace(/\s+/g, "")
     .replace(/^(-?)£/, "$1")
+    .replace(/(\d)[%°]$/, "$1")
     .replace(/(\d),(?=\d{3}\b)/g, "$1");
   const decimal = /^[+-]?(\d+(\.\d+)?|\.\d+)$/;
   if (decimal.test(cleaned)) return Number(cleaned);
