@@ -1,0 +1,307 @@
+{
+  "kind": "question-bank",
+  "topicId": "ratio-and-proportion",
+  "questions": [
+    {
+      "id": "RAT-001-Q001",
+      "objectiveId": "RAT-001",
+      "difficulty": "core",
+      "prompt": "Simplify 15 : 25.",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["3 : 5", "5 : 3", "1 : 5", "30 : 50"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "The HCF of 15 and 25 is 5. 15 ÷ 5 = 3 and 25 ÷ 5 = 5, so 15 : 25 = 3 : 5.",
+      "hints": [
+        "Find the highest number that divides both 15 and 25.",
+        "Divide both parts by 5."
+      ],
+      "misconceptions": [
+        "Writes the parts of the ratio in the wrong order",
+        "Multiplies instead of dividing to simplify"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RAT-001-Q002",
+      "objectiveId": "RAT-001",
+      "difficulty": "core",
+      "prompt": "A class has 8 boys and 20 girls. What is the ratio of boys to girls in its simplest form?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["2 : 5", "5 : 2", "4 : 10", "8 : 20"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Boys to girls is 8 : 20. The HCF of 8 and 20 is 4. 8 ÷ 4 = 2 and 20 ÷ 4 = 5, so the ratio is 2 : 5.",
+      "hints": ["Boys come first: write 8 : 20.", "Divide both parts by 4."],
+      "misconceptions": [
+        "Writes the parts of the ratio in the wrong order",
+        "Stops before the ratio is fully simplified"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RAT-001-Q003",
+      "objectiveId": "RAT-001",
+      "difficulty": "apply",
+      "prompt": "Simplify the ratio 75p : £3.",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["1 : 4", "25 : 1", "4 : 1", "75 : 3"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Use the same units: £3 = 300p, so the ratio is 75 : 300. The HCF is 75. 75 ÷ 75 = 1 and 300 ÷ 75 = 4, so 75p : £3 = 1 : 4.",
+      "hints": [
+        "Write both amounts in pence first.",
+        "£3 = 300p. Now simplify 75 : 300."
+      ],
+      "misconceptions": [
+        "Simplifies without changing to the same units",
+        "Writes the parts of the ratio in the wrong order"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RAT-002-Q001",
+      "objectiveId": "RAT-002",
+      "difficulty": "core",
+      "prompt": "Share £56 in the ratio 3 : 4. How much is the larger share, in pounds?",
+      "answer": {
+        "type": "numeric",
+        "value": 32
+      },
+      "explanation": "Total parts: 3 + 4 = 7. One part: £56 ÷ 7 = £8. The larger share is 4 parts: 4 × £8 = £32. Check: £24 + £32 = £56.",
+      "hints": ["Add the parts: 3 + 4 = 7.", "One part is £56 ÷ 7."],
+      "misconceptions": [
+        "Divides by one number in the ratio instead of the total number of parts"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RAT-002-Q002",
+      "objectiveId": "RAT-002",
+      "difficulty": "apply",
+      "prompt": "Amira and Ben share 45 stickers in the ratio 2 : 7. How many stickers does Amira get?",
+      "answer": {
+        "type": "numeric",
+        "value": 10
+      },
+      "explanation": "Total parts: 2 + 7 = 9. One part: 45 ÷ 9 = 5. Amira gets 2 parts: 2 × 5 = 10 stickers. Ben gets 35. Check: 10 + 35 = 45.",
+      "hints": [
+        "How many parts are there altogether?",
+        "One part is 45 ÷ 9 = 5. Amira has 2 parts."
+      ],
+      "misconceptions": [
+        "Gives the larger share instead of the share asked for"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RAT-002-Q003",
+      "objectiveId": "RAT-002",
+      "difficulty": "challenge",
+      "prompt": "A drink is made from juice and water in the ratio 2 : 3. How much juice is in 750 ml of the drink? Give your answer in ml.",
+      "answer": {
+        "type": "numeric",
+        "value": 300
+      },
+      "explanation": "Total parts: 2 + 3 = 5. One part: 750 ÷ 5 = 150 ml. Juice is 2 parts: 2 × 150 = 300 ml. Check: 300 + 450 = 750.",
+      "hints": [
+        "The whole drink is 2 + 3 = 5 parts.",
+        "One part is 750 ÷ 5 ml."
+      ],
+      "misconceptions": [
+        "Treats the ratio 2 : 3 as the fraction 2/3 of the drink"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RAT-003-Q001",
+      "objectiveId": "RAT-003",
+      "difficulty": "core",
+      "prompt": "Flour and sugar are mixed in the ratio 5 : 2. A baker uses 300 g of flour. How many grams of sugar does she use?",
+      "answer": {
+        "type": "numeric",
+        "value": 120
+      },
+      "explanation": "Flour is 5 parts, so 5 parts = 300 g. One part: 300 ÷ 5 = 60 g. Sugar is 2 parts: 2 × 60 = 120 g.",
+      "hints": ["The flour is 5 parts.", "One part is 300 ÷ 5 = 60 g."],
+      "misconceptions": [
+        "Shares the 300 g in the ratio 5 : 2 instead of treating it as the flour"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RAT-003-Q002",
+      "objectiveId": "RAT-003",
+      "difficulty": "apply",
+      "prompt": "The ratio of red to green counters in a bag is 4 : 3. There are 18 green counters. How many counters are in the bag altogether?",
+      "answer": {
+        "type": "numeric",
+        "value": 42
+      },
+      "explanation": "Green is 3 parts, so 3 parts = 18. One part: 18 ÷ 3 = 6. Altogether there are 4 + 3 = 7 parts: 7 × 6 = 42 counters.",
+      "hints": [
+        "The green counters are 3 parts.",
+        "Find one part, then the total of 7 parts."
+      ],
+      "misconceptions": [
+        "Gives the number of red counters instead of the total"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RAT-003-Q003",
+      "objectiveId": "RAT-003",
+      "difficulty": "challenge",
+      "prompt": "Ella and Finn share some money in the ratio 2 : 5. Finn gets £24 more than Ella. How much money do they share altogether, in pounds?",
+      "answer": {
+        "type": "numeric",
+        "value": 56
+      },
+      "explanation": "The difference is 5 - 2 = 3 parts, so 3 parts = £24. One part: £24 ÷ 3 = £8. Altogether there are 7 parts: 7 × £8 = £56. Check: Ella £16, Finn £40, and £40 - £16 = £24.",
+      "hints": [
+        "How many more parts does Finn have than Ella?",
+        "3 parts = £24, so one part is £8."
+      ],
+      "misconceptions": ["Treats the difference as the total amount"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RAT-004-Q001",
+      "objectiveId": "RAT-004",
+      "difficulty": "core",
+      "prompt": "5 notebooks cost £7.50. How much do 3 notebooks cost, in pounds?",
+      "answer": {
+        "type": "numeric",
+        "value": 4.5
+      },
+      "explanation": "One notebook: £7.50 ÷ 5 = £1.50. Three notebooks: 3 × £1.50 = £4.50.",
+      "hints": ["Find the cost of one notebook first.", "£7.50 ÷ 5 = £1.50."],
+      "misconceptions": [
+        "Subtracts 2 notebooks' worth incorrectly instead of using the cost of one"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RAT-004-Q002",
+      "objectiveId": "RAT-004",
+      "difficulty": "apply",
+      "prompt": "A recipe for 8 pancakes uses 200 ml of milk. How much milk is needed for 12 pancakes, in ml?",
+      "answer": {
+        "type": "numeric",
+        "value": 300
+      },
+      "explanation": "One pancake: 200 ÷ 8 = 25 ml. Twelve pancakes: 12 × 25 = 300 ml.",
+      "hints": ["How much milk does one pancake need?", "200 ÷ 8 = 25 ml."],
+      "misconceptions": [
+        "Adds 4 ml because there are 4 more pancakes (additive instead of multiplicative thinking)"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RAT-004-Q003",
+      "objectiveId": "RAT-004",
+      "difficulty": "challenge",
+      "prompt": "Shop A sells 6 bottles of water for £2.70. Shop B sells 4 bottles of the same water for £1.84. Which shop is better value?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Shop A", "Shop B", "They are the same value"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Shop A: £2.70 ÷ 6 = £0.45 a bottle. Shop B: £1.84 ÷ 4 = £0.46 a bottle. Shop A is cheaper for each bottle, so it is better value.",
+      "hints": [
+        "Work out the price of one bottle at each shop.",
+        "Shop A: £2.70 ÷ 6. Shop B: £1.84 ÷ 4."
+      ],
+      "misconceptions": [
+        "Picks the lower total price without comparing the price of one"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RAT-005-Q001",
+      "objectiveId": "RAT-005",
+      "difficulty": "core",
+      "prompt": "A map has a scale of 1 : 10 000. Two schools are 6 cm apart on the map. How far apart are they in real life, in metres?",
+      "answer": {
+        "type": "numeric",
+        "value": 600
+      },
+      "explanation": "Real distance: 6 × 10 000 = 60 000 cm. 100 cm = 1 m, so 60 000 cm = 600 m.",
+      "hints": [
+        "Multiply the map distance by 10 000 to get centimetres.",
+        "Divide by 100 to change centimetres to metres."
+      ],
+      "misconceptions": ["Forgets to convert centimetres to metres"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RAT-005-Q002",
+      "objectiveId": "RAT-005",
+      "difficulty": "apply",
+      "prompt": "A model boat is built to a scale of 1 : 50. The real boat is 12 m long. How long is the model, in cm?",
+      "answer": {
+        "type": "numeric",
+        "value": 24
+      },
+      "explanation": "12 m = 1200 cm. The model is 50 times smaller: 1200 ÷ 50 = 24 cm.",
+      "hints": ["Change 12 m to centimetres first.", "Divide 1200 cm by 50."],
+      "misconceptions": [
+        "Multiplies by the scale when going from real life to the model"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RAT-005-Q003",
+      "objectiveId": "RAT-005",
+      "difficulty": "challenge",
+      "prompt": "A map has a scale of 1 : 200 000. How many centimetres on the map represent a real distance of 9 km?",
+      "answer": {
+        "type": "numeric",
+        "value": 4.5
+      },
+      "explanation": "9 km = 9000 m = 900 000 cm. On the map: 900 000 ÷ 200 000 = 4.5 cm.",
+      "hints": [
+        "1 km = 100 000 cm, so write 9 km in centimetres.",
+        "Divide 900 000 by 200 000."
+      ],
+      "misconceptions": [
+        "Converts kilometres to centimetres incorrectly",
+        "Multiplies by the scale instead of dividing"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "RAT-005-L01",
+  "title": "Maps and scales",
+  "objectiveIds": ["RAT-005"],
+  "contentFile": "maps-and-scales.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

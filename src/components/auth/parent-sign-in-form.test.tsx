@@ -6,6 +6,7 @@ const firebaseAuth = vi.hoisted(() => ({
   signInWithEmailAndPassword: vi.fn(),
   createUserWithEmailAndPassword: vi.fn(),
   deleteUser: vi.fn(async () => undefined),
+  sendPasswordResetEmail: vi.fn(async () => undefined),
   signOut: vi.fn(async () => undefined),
 }));
 
@@ -109,5 +110,67 @@ describe("ParentSignInForm", () => {
     );
     expect(firebaseAuth.deleteUser).toHaveBeenCalledWith(user);
     expect(firebaseAuth.signOut).toHaveBeenCalled();
+  });
+
+  it("sends a reset link without saying whether the account exists", async () => {
+    render(<ParentSignInForm config={config} />);
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Forgot your password?" }),
+    );
+    expect(
+      screen.getByRole("heading", { name: "Reset your password" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByLabelText("Password")).toBeNull();
+
+    await userEvent.type(screen.getByLabelText("Email"), "a@example.test");
+    await userEvent.click(
+      screen.getByRole("button", { name: "Send reset link" }),
+    );
+    expect(firebaseAuth.sendPasswordResetEmail).toHaveBeenCalledWith(
+      {},
+      "a@example.test",
+    );
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      /If a parent account uses that email, we've sent it a link/,
+    );
+
+    // An unknown email gets the same answer.
+    firebaseAuth.sendPasswordResetEmail.mockRejectedValueOnce({
+      code: "auth/user-not-found",
+    });
+    await userEvent.click(
+      screen.getByRole("button", { name: "Send reset link" }),
+    );
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      /If a parent account uses that email/,
+    );
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Back to sign in" }),
+    );
+    expect(screen.getByLabelText("Password")).toBeInTheDocument();
+  });
+
+  it("asks for an email before sending a reset link", async () => {
+    render(<ParentSignInForm config={config} />);
+    await userEvent.click(
+      screen.getByRole("button", { name: "Forgot your password?" }),
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Send reset link" }),
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Enter a valid email address.",
+    );
+  });
+
+  it("can show the password", async () => {
+    render(<ParentSignInForm config={config} />);
+    await userEvent.click(
+      screen.getByRole("button", { name: "Show password" }),
+    );
+    expect(screen.getByLabelText("Password")).toHaveAttribute("type", "text");
   });
 });

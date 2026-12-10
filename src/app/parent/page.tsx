@@ -8,6 +8,8 @@ import {
   DashboardGrid,
 } from "@/components/dashboard/dashboard-card";
 import { AddStudentForm } from "@/components/parent/add-student-form";
+import { StudentSummaryText } from "@/components/parent/student-summary-card";
+import { getStudentSummary } from "@/infrastructure/assessment/progress-overview";
 import { requireRole } from "@/infrastructure/auth/access";
 import { getPublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
 import { getIdentityRepositories } from "@/infrastructure/repositories";
@@ -28,9 +30,13 @@ export default function ParentDashboardPage() {
 
 async function ParentDashboard() {
   const user = await requireRole("parent");
+  // Only students linked to this parent: that link is the access proof.
   const students = await listParentStudents(user, {
     repos: getIdentityRepositories(),
   });
+  const summaries = await Promise.all(
+    students.map((student) => getStudentSummary(student.id)),
+  );
 
   return (
     <>
@@ -53,14 +59,16 @@ async function ParentDashboard() {
           <p>No students yet. Add one below.</p>
         ) : (
           <DashboardGrid label="Your students">
-            {students.map((student) => (
+            {students.map((student, index) => (
               <DashboardCard
                 key={student.id}
                 title={student.displayName}
                 href={`/parent/students/${student.id}`}
               >
-                Username: {student.username}. View progress and manage their
-                PIN.
+                <p className="text-sm text-slate-600">
+                  Username: {student.username}
+                </p>
+                <StudentSummaryText summary={summaries[index]!} />
               </DashboardCard>
             ))}
           </DashboardGrid>

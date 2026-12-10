@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 
+import { SecretField } from "@/components/auth/secret-field";
 import {
   SessionRequestError,
   sendJson,
@@ -56,18 +57,17 @@ export function ResetPinForm({
       noValidate
       className="flex flex-wrap items-end gap-2"
     >
-      <label className="flex flex-col gap-1">
-        <span className="text-sm font-medium">New PIN for {displayName}</span>
-        <input
-          name="pin"
-          type="password"
-          inputMode="numeric"
-          autoComplete="new-password"
-          maxLength={6}
-          required
-          className="min-h-11 w-32 rounded-md border border-slate-400 px-3"
-        />
-      </label>
+      <SecretField
+        label={`New PIN for ${displayName}`}
+        kind="PIN"
+        labelClassName="text-sm font-medium"
+        name="pin"
+        inputMode="numeric"
+        autoComplete="new-password"
+        maxLength={6}
+        required
+        inputClassName="min-h-11 w-32 rounded-md border border-slate-400 px-3"
+      />
       <button
         type="submit"
         disabled={busy}
