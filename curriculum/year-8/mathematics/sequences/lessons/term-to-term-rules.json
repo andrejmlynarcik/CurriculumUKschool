@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "SEQ-001-L01",
+  "title": "Term-to-term rules",
+  "objectiveIds": ["SEQ-001"],
+  "contentFile": "term-to-term-rules.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
