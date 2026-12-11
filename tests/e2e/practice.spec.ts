@@ -155,6 +155,27 @@ test("a student practises a lesson and gets feedback", async ({
     "Start Letters, variables and expressions.",
   );
 
+  // Exam readiness per topic (ADR-016): algebra is under way, ratio is not.
+  const readiness = parent
+    .getByRole("region", { name: "Exam readiness" })
+    .getByRole("listitem");
+  const algebraReadiness = readiness.filter({
+    has: parent.getByRole("heading", { name: "Algebra" }),
+  });
+  await expect(algebraReadiness).toContainText(
+    "Building up (practice estimate)",
+  );
+  await expect(algebraReadiness).toContainText(
+    "Solve two-step linear equations",
+  );
+  await expect(
+    readiness.filter({
+      has: parent.getByRole("heading", { name: "Ratio and Proportion" }),
+    }),
+  ).toContainText(
+    "No objective in Ratio and Proportion has been practised yet.",
+  );
+
   // The parent also sees each answer, newest first, in words.
   const history = parent.getByRole("region", { name: "Recent answers" });
   await expect(history).toContainText(

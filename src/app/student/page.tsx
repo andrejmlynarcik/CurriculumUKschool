@@ -10,6 +10,7 @@ import {
   requireRole,
   requireStudentAccess,
 } from "@/infrastructure/auth/access";
+import { ExamReadinessList } from "@/components/progress/exam-readiness-list";
 import { AchievementsPanel } from "@/components/gamification/achievements-panel";
 import { MasteryList } from "@/components/progress/mastery-list";
 import { RevisionList } from "@/components/progress/revision-list";
@@ -36,10 +37,11 @@ export default function StudentDashboardPage() {
 async function StudentDashboard() {
   const user = await requireRole("student");
   const { student } = await requireStudentAccess(user.uid, "student");
-  const [progress, { mastery, revision, achievements }] = await Promise.all([
-    getProgressOverview(student.id),
-    getLearningOverview(student.id),
-  ]);
+  const [progress, { mastery, revision, achievements, readiness }] =
+    await Promise.all([
+      getProgressOverview(student.id),
+      getLearningOverview(student.id),
+    ]);
 
   return (
     <>
@@ -87,6 +89,20 @@ async function StudentDashboard() {
           Answer questions without hints to move up, from Beginner to Mastered.
         </p>
         <MasteryList rows={mastery} />
+      </section>
+
+      <section
+        aria-labelledby="readiness-heading"
+        className="flex flex-col gap-4"
+      >
+        <h2 id="readiness-heading" className="text-2xl font-semibold">
+          Ready for tests?
+        </h2>
+        <p className="text-slate-700">
+          A topic is ready when every objective in it is at Confident or above,
+          with no gaps and no revision due.
+        </p>
+        <ExamReadinessList topics={readiness} />
       </section>
 
       <section

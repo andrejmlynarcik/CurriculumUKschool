@@ -716,3 +716,68 @@ Not yet approved.
 
 Date:
 2026-12-09
+
+### ADR-016: Exam Readiness and the M7 Plan
+
+Status:
+Proposed. It needs the product owner's review, like ADR-010 to ADR-015.
+
+Context:
+M7 asks for exam schedules, topic-based revision, timed assessments,
+mock examinations, exam readiness indicators and parent revision
+insights (DEVELOPMENT_PLAN section 10, decision D007). CLAUDE.md
+section 13 asks for deterministic, explainable rules. Exam schedules and
+timed sessions need new stored data; readiness does not.
+
+Options:
+A readiness score or percentage per topic, or named levels from the
+existing mastery, revision and gap rules; build all of M7 at once, or
+in small steps that each work on their own.
+
+Decision:
+
+- Readiness is given per topic, from its objectives with practice
+  questions. An objective is secure when it is at Confident or above
+  (ADR-010), has no knowledge gap (ADR-015) and no revision due
+  (ADR-011).
+  - Not started: no objective in the topic practised.
+  - Building up: an objective is below Confident or not started.
+  - Nearly ready: all at Confident or above, but a gap or revision due.
+  - Ready: every objective secure.
+- Each topic says why, and lists up to 3 objectives to work on:
+  practised ones first, then ones not started, in teaching order.
+- Readiness is a practice estimate unless every level rests on
+  reviewed questions. It is computed when read; nothing is stored. The
+  thresholds live in `readinessRules`
+  (`src/modules/adaptive-learning/exam-readiness.ts`).
+- Shown to the student ("Ready for tests?") and to linked parents
+  ("Exam readiness").
+- The rest of M7, one small PR each, every step needing no paid
+  service:
+  1. Exam schedules: a parent adds an exam (subject, date, topics) for
+     a linked student. This adds a stored collection with
+     server-side access only, so it gets its own ADR and data model
+     change before it is built.
+  2. Topic revision: a practice set across one topic's objectives,
+     those to work on first.
+  3. Timed assessments and mock exams: a fixed set of questions with a
+     time limit, started and marked on the server, recorded as answers
+     on their own.
+  4. Parent revision insights: readiness against the scheduled exams,
+     with days left.
+
+Rationale:
+Named levels reuse rules the parent can already check on the same page,
+rather than adding a new score. Starting with readiness gives M7 value
+with no new data, and the later steps build on it.
+
+Consequences:
+Readiness changes when revision falls due, so a topic can move from
+Ready back to Nearly ready without new answers. That is intended: it
+shows what needs revising before an exam.
+
+Approval:
+Not yet approved.
+
+Date:
+2026-12-11
