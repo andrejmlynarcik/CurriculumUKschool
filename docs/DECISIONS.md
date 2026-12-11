@@ -781,3 +781,78 @@ Not yet approved.
 
 Date:
 2026-12-11
+
+### ADR-017: Exam Schedules
+
+Status:
+Proposed. Nothing is built until the product owner approves it: it adds
+a stored collection of student data.
+
+Context:
+M7 step 1 (ADR-016): a parent records a student's upcoming exams, so
+readiness (ADR-016) and revision can be shown against the exam date.
+CLAUDE.md section 10 asks for parent-managed data, server-side
+authorisation, minimal personal data and secure deletion.
+
+Options:
+
+- Who adds exams: the parent only, or the student too.
+- What is stored: subject, topics and date only, or also a free-text
+  name ("Spring term test").
+- Storage: a new top-level collection read only by the server, or a
+  subcollection under the student's profile that the browser can read.
+
+Decision:
+
+- A linked parent adds, changes and removes exams for their student.
+  The student sees them but cannot change them (parent-managed, as
+  with accounts and PINs).
+- An exam has a subject, one or more of its topics (from the
+  catalogue), a date, and an optional short name (up to 60
+  characters, plain text). Nothing else is stored about it.
+- Stored in a new top-level collection `examSchedules`, written and
+  read only by the server (Admin SDK), like practice evidence.
+  `firestore.rules` stays deny-all for it, and a rules test proves
+  that.
+- API, all after `requireStudentAccess(studentId, "parent")`; the
+  student ID in the path is checked against the parent's links, never
+  trusted:
+  - `POST /api/v1/parent/students/{studentId}/exams`
+  - `PATCH /api/v1/parent/students/{studentId}/exams/{examId}`
+  - `DELETE /api/v1/parent/students/{studentId}/exams/{examId}`
+    The exam must belong to that student, or the answer is 404.
+- Validation with Zod on the server: the subject and topics must exist
+  in the catalogue and the topics must belong to the subject; the
+  date must be from today to 1 year ahead (London dates); at most 20
+  upcoming exams per student. Requests are rate-limited like the
+  other parent actions.
+- Shown on the student's dashboard ("Coming up") and the parent's
+  student page: each upcoming exam with days left and the readiness of
+  its topics (ADR-016). An exam stays listed for 7 days after its date,
+  then only the parent sees it, under "Past exams".
+- Deleting a student deletes their exams too, with the practice
+  evidence (DATA_MODEL section 4).
+
+Rationale:
+Parent-only writes keep a child from entering data and match how
+accounts are managed. A server-only collection needs no change to the
+security rules, so the client can never read another student's exams.
+Subject, topics and date are all readiness needs; the short name only
+helps a family tell two exams apart.
+
+Consequences:
+
+- The free-text name is the only field a parent types. It is shown to
+  the student and parent only, never sent to AI, and could hold
+  personal details if a parent writes them; the form will say not to.
+- Past exams are kept until the parent removes them or the student
+  is deleted. An automatic clean-up (for example after 1 year) can be
+  added once there is a scheduled job.
+- Before real student data: exam dates are new personal data, so the
+  privacy review (CLAUDE.md section 10) must include them.
+
+Approval:
+Not yet approved.
+
+Date:
+2026-12-11
