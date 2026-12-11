@@ -2,6 +2,7 @@ import "server-only";
 
 import { getCurriculumCatalog } from "@/infrastructure/curriculum/catalog";
 import { getPracticeProgress } from "@/infrastructure/repositories";
+import { topicReadiness } from "@/modules/adaptive-learning/exam-readiness";
 import {
   knowledgeGaps,
   recommendations,
@@ -51,7 +52,7 @@ export function getMasteryOverview(studentId: string) {
 
 /**
  * Mastery per objective, when each practised one is due revision, XP
- * and badges, knowledge gaps and next steps, all from one read of the
+ * and badges, knowledge gaps, next steps and exam readiness per topic, all from one read of the
  * student's attempts. With `historyLimit`, also the most recent answers
  * (for parents). Callers must first use requireStudentAccess.
  */
@@ -84,10 +85,18 @@ export async function getLearningOverview(
         );
   const revision = revisionPlan(mastery, now);
   const gaps = knowledgeGaps(mastery, attempts);
+  const readiness = topicReadiness(
+    mastery,
+    new Set(gaps.map((gap) => gap.objective.objectiveId)),
+    new Set(
+      revision.filter((row) => row.revision.due).map((row) => row.objectiveId),
+    ),
+  );
   return {
     mastery,
     revision,
     gaps,
+    readiness,
     recommendations: recommendations(mastery, gaps, revision),
     achievements: assessAchievements(
       attempts,

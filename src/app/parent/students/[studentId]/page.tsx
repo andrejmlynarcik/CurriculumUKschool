@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { DeleteStudentForm } from "@/components/parent/delete-student-form";
 import { ResetPinForm } from "@/components/parent/reset-pin-form";
+import { ExamReadinessList } from "@/components/progress/exam-readiness-list";
 import { AchievementsPanel } from "@/components/gamification/achievements-panel";
 import { AssessmentHistoryList } from "@/components/progress/assessment-history-list";
 import { MasteryList } from "@/components/progress/mastery-list";
@@ -60,7 +61,15 @@ async function StudentDetails({
   const { student } = await requireStudentAccess(studentId, "parent");
   const [
     progress,
-    { mastery, revision, achievements, history, gaps, recommendations },
+    {
+      mastery,
+      revision,
+      achievements,
+      history,
+      gaps,
+      recommendations,
+      readiness,
+    },
   ] = await Promise.all([
     getProgressOverview(student.id),
     getLearningOverview(student.id, { historyLimit: historyShown }),
@@ -95,6 +104,21 @@ async function StudentDetails({
           yet.
         </p>
         <KnowledgeGapList gaps={gaps} />
+      </section>
+
+      <section
+        aria-labelledby="readiness-heading"
+        className="flex flex-col gap-4"
+      >
+        <h2 id="readiness-heading" className="text-2xl font-semibold">
+          Exam readiness
+        </h2>
+        <p className="text-slate-700">
+          Per topic, from {student.displayName}&apos;s answers. A topic is ready
+          when every objective is at Confident or above, with no gaps and no
+          revision due.
+        </p>
+        <ExamReadinessList topics={readiness} />
       </section>
 
       <section
