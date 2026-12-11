@@ -84,6 +84,18 @@ Rules:
   last practice and the first suggested step (M5). Only students
   linked to the signed-in parent are read.
 
+### Exam schedules (proposed, ADR-017, not built yet)
+
+| Collection      | Document ID | Fields                                                                                                 | Client reads        |
+| --------------- | ----------- | ------------------------------------------------------------------------------------------------------ | ------------------- |
+| `examSchedules` | Generated   | `studentId`, `subjectId`, `topicIds`, `date`, `name` (optional), `createdBy`, `createdAt`, `updatedAt` | Never (server only) |
+
+- Written only by the parent exam API for a linked student; read only
+  by the server after `requireStudentAccess`.
+- `date` is a London calendar date (`YYYY-MM-DD`); `createdBy` is the
+  parent's UID; `name` is up to 60 characters of plain text.
+- Deleted with the student (section 4).
+
 ## 3. Curriculum
 
 | Collection                  | Document ID    | Fields                                                                          | Client reads        |
@@ -110,7 +122,8 @@ student's username to confirm (`DELETE /api/v1/parent/students/{id}`,
 Everything about the student is removed:
 
 1. The Firebase Auth account, so sign-in and open sessions stop at once.
-2. Practice evidence: `practiceAttempts` and `questionProgress`.
+2. Practice evidence: `practiceAttempts` and `questionProgress`
+   (and, once ADR-017 is built, `examSchedules`).
 3. In one transaction: `studentProfiles`, the `usernames` reservation
    (the username can be used again), `studentCredentials`, and every
    `parentStudentLinks` document for the student.
