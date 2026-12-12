@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import {
   concernText,
   type ObjectiveForReadiness,
@@ -22,12 +24,15 @@ const badgeColours: Record<ReadinessLevel, string> = {
 /**
  * Exam readiness per topic (ADR-016), with why and what to work on
  * first. Readiness that rests on questions not reviewed yet is marked as
- * a practice estimate.
+ * a practice estimate. With `reviseLinks` (the student's own page), each
+ * topic links to its revision set.
  */
 export function ExamReadinessList({
   topics,
+  reviseLinks = false,
 }: {
   topics: readonly TopicReadiness<ObjectiveForReadiness>[];
+  reviseLinks?: boolean;
 }) {
   if (topics.length === 0) {
     return <p>No topics have practice questions yet.</p>;
@@ -71,6 +76,16 @@ export function ExamReadinessList({
               yet.
             </p>
           )}
+          {reviseLinks ? (
+            <p>
+              <Link
+                href={`/student/learn/${topic.subjectId}/${topic.topicId}/revise`}
+                className="underline"
+              >
+                Revise {topic.topicName}
+              </Link>
+            </p>
+          ) : null}
         </li>
       ))}
     </ul>
