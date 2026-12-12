@@ -101,6 +101,16 @@ Rules:
   days ahead; `name` is optional plain text, up to 60 characters; the
   subject and topics must exist in the catalogue. At most 20 upcoming
   exams per student.
+- API: parents use `POST /api/v1/parent/students/{studentId}/exams`,
+  `PATCH` and `DELETE .../exams/{examId}`, and
+  `PUT .../exam-settings` (`{ studentMayEdit }`); students use
+  `POST /api/v1/student/exams`, `PATCH` and `DELETE .../exams/{examId}`,
+  with their ID taken from the session. Unlinked or unknown students
+  and other students' exams answer 404. Changes are limited to 60 an
+  hour per client (`rateLimits.examChanges`).
+- Shown on the parent's student page ("Exams", with "Past exams" for
+  those more than 7 days past) and the student's dashboard ("Coming
+  up"), each with days left and topic readiness (ADR-016).
 - Reads use an equality query on `studentId`, so no composite index is
   needed.
 - Deleted with the student (section 4).

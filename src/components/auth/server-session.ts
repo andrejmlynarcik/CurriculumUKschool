@@ -6,6 +6,8 @@ export class SessionRequestError extends Error {
     readonly code: string,
     readonly fields?: Record<string, string>,
     readonly retryAfterSeconds?: number,
+    /** A message written by our server for people, if it sent one. */
+    readonly serverMessage?: string,
   ) {
     super(code);
     this.name = "SessionRequestError";
@@ -39,6 +41,7 @@ export async function sendJson(
     typeof record.error === "string" ? record.error : `http_${response.status}`,
     record.fields as Record<string, string> | undefined,
     Number(response.headers.get("retry-after")) || undefined,
+    typeof record.message === "string" ? record.message : undefined,
   );
 }
 

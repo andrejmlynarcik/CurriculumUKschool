@@ -21,6 +21,12 @@ export const rateLimits = {
     limit: 20,
     windowMs: 60 * 60_000,
   },
+  /** Adding, changing and removing exams, per client (ADR-017). */
+  examChanges: {
+    bucket: "exam-changes",
+    limit: 60,
+    windowMs: 60 * 60_000,
+  },
 } as const satisfies Record<string, RateLimitRule>;
 
 export interface RateLimitWindow {
