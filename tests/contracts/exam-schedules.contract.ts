@@ -1,0 +1,140 @@
+import { beforeEach, describe, expect, it } from "vitest";
+
+import type {
+  ExamScheduleRepository,
+  NewExam,
+} from "@/modules/exam-preparation/exams";
+
+const at = new Date("2026-12-12T10:00:00Z");
+
+function exam(overrides: Partial<NewExam> = {}): NewExam {
+  return {
+    studentId: "student-1",
+    subjectId: "mathematics",
+    topicIds: ["algebra"],
+    date: "2027-03-15",
+    name: "Spring test",
+    createdBy: { role: "parent", uid: "parent-1" },
+    createdAt: at,
+    updatedAt: at,
+    ...overrides,
+  };
+}
+
+/** Behaviour every ExamScheduleRepository must have (ADR-017). */
+export function describeExamSchedulesContract(
+  name: string,
+  setup: () => Promise<ExamScheduleRepository>,
+) {
+  describe(`${name} exam schedules`, () => {
+    let repository: ExamScheduleRepository;
+
+    beforeEach(async () => {
+      repository = await setup();
+    });
+
+    it("has no exams and student editing off at first", async () => {
+      expect(await repository.listForStudent("student-1")).toEqual([]);
+      expect(await repository.getSettings("student-1")).toEqual({
+        studentId: "student-1",
+        studentMayEdit: false,
+        updatedAt: null,
+      });
+    });
+
+    it("stores an exam and reads it back", async () => {
+      const created = await repository.create(exam());
+      expect(created.id).toMatch(/^[A-Za-z0-9-]+$/);
+      expect(await repository.get("student-1", created.id)).toEqual({
+        ...exam(),
+        id: created.id,
+      });
+    });
+
+    it("lists a student's exams soonest first, and no one else's", async () => {
+      await repository.create(exam({ date: "2027-05-01", name: "Later" }));
+      await repository.create(exam({ date: "2027-01-10", name: "Sooner" }));
+      await repository.create(exam({ studentId: "student-2" }));
+      const names = (await repository.listForStudent("student-1")).map(
+        (e) => e.name,
+      );
+      expect(names).toEqual(["Sooner", "Later"]);
+    });
+
+    it("never gives or changes an exam through another student", async () => {
+      const created = await repository.create(exam());
+      expect(await repository.get("student-2", created.id)).toBeNull();
+      expect(
+        await repository.update("student-2", created.id, {
+          subjectId: "mathematics",
+          topicIds: ["sequences"],
+          date: "2027-04-01",
+          name: null,
+          updatedAt: at,
+        }),
+      ).toBeNull();
+      expect(await repository.delete("student-2", created.id)).toBe(false);
+      expect(await repository.get("student-1", created.id)).not.toBeNull();
+    });
+
+    it("updates and deletes an exam", async () => {
+      const created = await repository.create(exam());
+      const later = new Date("2026-12-13T09:00:00Z");
+      const updated = await repository.update("student-1", created.id, {
+        subjectId: "mathematics",
+        topicIds: ["algebra", "sequences"],
+        date: "2027-04-01",
+        name: null,
+        updatedAt: later,
+      });
+      expect(updated).toMatchObject({
+        topicIds: ["algebra", "sequences"],
+        date: "2027-04-01",
+        name: null,
+        createdBy: { role: "parent", uid: "parent-1" },
+        updatedAt: later,
+      });
+      expect(await repository.get("student-1", created.id)).toEqual(updated);
+
+      expect(await repository.delete("student-1", created.id)).toBe(true);
+      expect(await repository.get("student-1", created.id)).toBeNull();
+      expect(await repository.delete("student-1", created.id)).toBe(false);
+    });
+
+    it("answers unknown exam IDs with nothing", async () => {
+      expect(await repository.get("student-1", "missing")).toBeNull();
+      expect(await repository.delete("student-1", "missing")).toBe(false);
+    });
+
+    it("turns student editing on and off", async () => {
+      expect(await repository.setStudentMayEdit("student-1", true, at)).toEqual(
+        { studentId: "student-1", studentMayEdit: true, updatedAt: at },
+      );
+      expect((await repository.getSettings("student-1")).studentMayEdit).toBe(
+        true,
+      );
+      expect((await repository.getSettings("student-2")).studentMayEdit).toBe(
+        false,
+      );
+      await repository.setStudentMayEdit("student-1", false, at);
+      expect((await repository.getSettings("student-1")).studentMayEdit).toBe(
+        false,
+      );
+    });
+
+    it("deletes every exam and setting of one student only", async () => {
+      await repository.create(exam());
+      await repository.create(exam({ date: "2027-06-01" }));
+      const kept = await repository.create(exam({ studentId: "student-2" }));
+      await repository.setStudentMayEdit("student-1", true, at);
+
+      await repository.deleteForStudent("student-1");
+
+      expect(await repository.listForStudent("student-1")).toEqual([]);
+      expect((await repository.getSettings("student-1")).studentMayEdit).toBe(
+        false,
+      );
+      expect(await repository.get("student-2", kept.id)).not.toBeNull();
+    });
+  });
+}

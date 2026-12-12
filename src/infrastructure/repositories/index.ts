@@ -2,8 +2,10 @@ import "server-only";
 
 import { getAdminFirestore } from "@/infrastructure/firebase/admin";
 import type { PracticeProgressRepository } from "@/modules/assessment/progress";
+import type { ExamScheduleRepository } from "@/modules/exam-preparation/exams";
 import type { IdentityRepositories } from "@/modules/identity/repositories";
 
+import { createFirestoreExamSchedules } from "./firestore-exams";
 import { createFirestoreIdentityRepositories } from "./firestore-identity";
 import { createFirestorePracticeProgress } from "./firestore-progress";
 
@@ -21,4 +23,12 @@ let progress: PracticeProgressRepository | undefined;
 export function getPracticeProgress(): PracticeProgressRepository {
   progress ??= createFirestorePracticeProgress(getAdminFirestore());
   return progress;
+}
+
+let exams: ExamScheduleRepository | undefined;
+
+/** Server-side composition root for exam schedules (ADR-017). */
+export function getExamSchedules(): ExamScheduleRepository {
+  exams ??= createFirestoreExamSchedules(getAdminFirestore());
+  return exams;
 }
