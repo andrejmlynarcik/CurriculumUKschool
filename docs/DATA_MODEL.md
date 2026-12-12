@@ -115,6 +115,26 @@ Rules:
   needed.
 - Deleted with the student (section 4).
 
+### Timed assessments (ADR-018, proposed, not built)
+
+| Collection    | Document ID | Fields                                                                                                                                                                                            | Client reads        |
+| ------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| `assessments` | Generated   | `studentId`, `kind` (`topic_check`, `mock_exam`), `subjectId`, `topicIds`, `examId`, `questions` (`questionId`, `questionVersion`, `objectiveId`), `startedAt`, `endsAt`, `finishedAt`, `results` | Never (server only) |
+
+- `results` maps each answered question ID to `{ result, answeredAt }`;
+  the answer itself is never stored. At most 20 questions, so one small
+  document per assessment.
+- `endsAt` is set by the server at the start, from the question count
+  and the student's extra time; `finishedAt` is null while in progress.
+  At most one in progress per student.
+- When an assessment ends, each answered question is also written to
+  `practiceAttempts` with `support: "independent"` and a new optional
+  field `assessmentId`. A missing `assessmentId` means ordinary
+  practice, so existing attempts stay valid.
+- `examSettings` gains an optional `extraTimePercent` (0, 25 or 50;
+  missing means 0), set only by a linked parent.
+- Deleted with the student (section 4).
+
 ## 3. Curriculum
 
 | Collection                  | Document ID    | Fields                                                                          | Client reads        |
