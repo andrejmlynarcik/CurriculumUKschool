@@ -4,6 +4,11 @@ import { Suspense } from "react";
 
 import { DeleteStudentForm } from "@/components/parent/delete-student-form";
 import { ResetPinForm } from "@/components/parent/reset-pin-form";
+import {
+  AddExamForm,
+  ExamList,
+  StudentEditingSwitch,
+} from "@/components/exams/exam-planner";
 import { ExamReadinessList } from "@/components/progress/exam-readiness-list";
 import { AchievementsPanel } from "@/components/gamification/achievements-panel";
 import { AssessmentHistoryList } from "@/components/progress/assessment-history-list";
@@ -22,6 +27,8 @@ import {
   requireRole,
   requireStudentAccess,
 } from "@/infrastructure/auth/access";
+import { getExamPlan } from "@/infrastructure/exams/exam-plan";
+import { londonDay } from "@/modules/exam-preparation/exams";
 
 export const metadata: Metadata = { title: "Student details" };
 
@@ -75,6 +82,9 @@ async function StudentDetails({
     getLearningOverview(student.id, { historyLimit: historyShown }),
   ]);
 
+  const plan = await getExamPlan(student.id, readiness);
+  const examsUrl = `/api/v1/parent/students/${encodeURIComponent(student.id)}/exams`;
+
   return (
     <>
       <h1 className="text-3xl font-bold">{student.displayName}</h1>
@@ -104,6 +114,46 @@ async function StudentDetails({
           yet.
         </p>
         <KnowledgeGapList gaps={gaps} />
+      </section>
+
+      <section aria-labelledby="exams-heading" className="flex flex-col gap-4">
+        <h2 id="exams-heading" className="text-2xl font-semibold">
+          Exams
+        </h2>
+        <p className="text-slate-700">
+          Upcoming exams, with how ready {student.displayName} is in each topic.
+        </p>
+        <ExamList
+          exams={plan.upcoming}
+          removeBase={examsUrl}
+          mayRemove="all"
+          showAddedBy
+          emptyText="No exams added yet."
+        />
+        <AddExamForm
+          url={examsUrl}
+          subjects={plan.subjects}
+          today={londonDay(new Date())}
+        />
+        <StudentEditingSwitch
+          url={`/api/v1/parent/students/${encodeURIComponent(student.id)}/exam-settings`}
+          displayName={student.displayName}
+          initiallyOn={plan.studentMayEdit}
+        />
+        {plan.past.length > 0 ? (
+          <details className="flex flex-col gap-2">
+            <summary className="min-h-11 cursor-pointer font-semibold">
+              Past exams ({plan.past.length})
+            </summary>
+            <ExamList
+              exams={plan.past}
+              removeBase={examsUrl}
+              mayRemove="all"
+              showAddedBy
+              emptyText=""
+            />
+          </details>
+        ) : null}
       </section>
 
       <section

@@ -828,8 +828,8 @@ Decision:
 - Validation with Zod on the server: the subject and topics must exist
   in the catalogue and the topics must belong to the subject; the
   date must be from today to 1 year ahead (London dates); at most 20
-  upcoming exams per student. Requests are rate-limited like the
-  other parent actions.
+  upcoming exams per student. Exam changes are rate-limited per
+  client (60 an hour, `rateLimits.examChanges`).
 - Shown on the student's dashboard ("Coming up") and the parent's
   student page: each upcoming exam with days left and the readiness of
   its topics (ADR-016). An exam stays listed for 7 days after its date,

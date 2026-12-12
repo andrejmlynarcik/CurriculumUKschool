@@ -45,7 +45,7 @@ export function getRateLimiter(): RateLimiter {
   return rateLimiter;
 }
 
-function rateLimitOptions() {
+export function rateLimitOptions() {
   return {
     rateLimiter: getRateLimiter,
     clientKeySecret: getServerEnv().pinPepper,
