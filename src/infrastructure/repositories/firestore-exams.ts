@@ -1,0 +1,131 @@
+import "server-only";
+import { Timestamp, type Firestore } from "firebase-admin/firestore";
+import { z } from "zod";
+
+import {
+  examRules,
+  isoDay,
+  type ExamSchedule,
+  type ExamScheduleRepository,
+  type ExamSettings,
+} from "@/modules/exam-preparation/exams";
+
+/**
+ * Firestore collections (docs/DATA_MODEL.md, ADR-017). Server only: the
+ * security rules deny every client read and write.
+ */
+export const examCollections = {
+  examSchedules: "examSchedules",
+  examSettings: "examSettings",
+} as const;
+
+const timestamp = z.instanceof(Timestamp).transform((t) => t.toDate());
+
+// Stored documents are validated on read rather than trusted.
+const storedExam = z.object({
+  studentId: z.string().min(1),
+  subjectId: z.string().min(1),
+  topicIds: z.array(z.string().min(1)).min(1),
+  date: isoDay,
+  name: z.string().max(examRules.nameMaxLength).nullable(),
+  createdBy: z.object({
+    role: z.enum(["parent", "student"]),
+    uid: z.string().min(1),
+  }),
+  createdAt: timestamp,
+  updatedAt: timestamp,
+});
+
+const storedSettings = z.object({
+  studentId: z.string().min(1),
+  studentMayEdit: z.boolean(),
+  updatedAt: timestamp,
+});
+
+function parseExam(id: string, data: unknown): ExamSchedule {
+  return { id, ...storedExam.parse(data) };
+}
+
+export function createFirestoreExamSchedules(
+  db: Firestore,
+): ExamScheduleRepository {
+  const exams = db.collection(examCollections.examSchedules);
+  const settings = db.collection(examCollections.examSettings);
+
+  async function own(studentId: string, examId: string) {
+    if (!/^[A-Za-z0-9]{1,64}$/.test(examId)) return null;
+    const snapshot = await exams.doc(examId).get();
+    if (!snapshot.exists) return null;
+    const exam = parseExam(snapshot.id, snapshot.data());
+    return exam.studentId === studentId ? exam : null;
+  }
+
+  return {
+    async create(exam) {
+      const ref = exams.doc();
+      await ref.create({
+        ...exam,
+        topicIds: [...exam.topicIds],
+        createdBy: { ...exam.createdBy },
+        createdAt: Timestamp.fromDate(exam.createdAt),
+        updatedAt: Timestamp.fromDate(exam.updatedAt),
+      });
+      return { ...exam, id: ref.id, topicIds: [...exam.topicIds] };
+    },
+    get: own,
+    async update(studentId, examId, changes) {
+      const exam = await own(studentId, examId);
+      if (!exam) return null;
+      await exams.doc(examId).update({
+        subjectId: changes.subjectId,
+        topicIds: [...changes.topicIds],
+        date: changes.date,
+        name: changes.name,
+        updatedAt: Timestamp.fromDate(changes.updatedAt),
+      });
+      return { ...exam, ...changes, topicIds: [...changes.topicIds] };
+    },
+    async delete(studentId, examId) {
+      if (!(await own(studentId, examId))) return false;
+      await exams.doc(examId).delete();
+      return true;
+    },
+    async listForStudent(studentId) {
+      // Equality only, so no composite index is needed; sorted here.
+      const snapshot = await exams.where("studentId", "==", studentId).get();
+      return snapshot.docs
+        .map((doc) => parseExam(doc.id, doc.data()))
+        .sort(
+          (a, b) =>
+            a.date.localeCompare(b.date) ||
+            a.createdAt.getTime() - b.createdAt.getTime(),
+        );
+    },
+    async getSettings(studentId): Promise<ExamSettings> {
+      const snapshot = await settings.doc(studentId).get();
+      return snapshot.exists
+        ? storedSettings.parse(snapshot.data())
+        : { studentId, studentMayEdit: false, updatedAt: null };
+    },
+    async setStudentMayEdit(studentId, studentMayEdit, at) {
+      await settings
+        .doc(studentId)
+        .set({ studentId, studentMayEdit, updatedAt: Timestamp.fromDate(at) });
+      return { studentId, studentMayEdit, updatedAt: at };
+    },
+    async deleteForStudent(studentId) {
+      // A query per batch, until none are left (500 writes per batch).
+      for (;;) {
+        const page = await exams
+          .where("studentId", "==", studentId)
+          .limit(400)
+          .get();
+        if (page.empty) break;
+        const batch = db.batch();
+        for (const doc of page.docs) batch.delete(doc.ref);
+        await batch.commit();
+      }
+      await settings.doc(studentId).delete();
+    },
+  };
+}

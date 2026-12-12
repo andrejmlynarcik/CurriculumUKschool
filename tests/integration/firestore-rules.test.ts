@@ -257,6 +257,41 @@ describe("Firestore rules: server-only and unknown data", () => {
     );
   });
 
+  it("keeps exam schedules and exam settings server-only (ADR-017)", async () => {
+    await env.withSecurityRulesDisabled(async (context) => {
+      await context
+        .firestore()
+        .doc("examSchedules/exam-1")
+        .set({
+          studentId: student,
+          subjectId: "mathematics",
+          topicIds: ["algebra"],
+          date: "2027-03-15",
+          name: null,
+        });
+      await context
+        .firestore()
+        .doc(`examSettings/${student}`)
+        .set({ studentId: student, studentMayEdit: true });
+    });
+
+    for (const user of [student, parent, null]) {
+      await assertFails(getDoc(doc(as(user), "examSchedules", "exam-1")));
+      await assertFails(getDocs(collection(as(user), "examSchedules")));
+      await assertFails(getDoc(doc(as(user), "examSettings", student)));
+    }
+    await assertFails(
+      setDoc(doc(as(student), "examSchedules", "exam-2"), {
+        studentId: student,
+      }),
+    );
+    await assertFails(
+      setDoc(doc(as(parent), "examSettings", student), {
+        studentMayEdit: true,
+      }),
+    );
+  });
+
   it("keeps per-client rate limit counters server-only", async () => {
     await assertFails(getDoc(doc(as(student), "rateLimits", "any")));
     await assertFails(

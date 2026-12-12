@@ -21,6 +21,7 @@ import {
 
 import {
   getIdentityRepositories,
+  getExamSchedules,
   getPracticeProgress,
 } from "@/infrastructure/repositories";
 
@@ -84,6 +85,7 @@ export function getStudentRoutes() {
     hasher: getPinHasher,
     eraseStudentData: () => [
       (studentId) => getPracticeProgress().deleteForStudent(studentId),
+      (studentId) => getExamSchedules().deleteForStudent(studentId),
     ],
   });
 }

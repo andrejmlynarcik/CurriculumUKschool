@@ -84,16 +84,25 @@ Rules:
   last practice and the first suggested step (M5). Only students
   linked to the signed-in parent are read.
 
-### Exam schedules (proposed, ADR-017, not built yet)
+### Exam schedules (ADR-017)
 
-| Collection      | Document ID | Fields                                                                                                 | Client reads        |
-| --------------- | ----------- | ------------------------------------------------------------------------------------------------------ | ------------------- |
-| `examSchedules` | Generated   | `studentId`, `subjectId`, `topicIds`, `date`, `name` (optional), `createdBy`, `createdAt`, `updatedAt` | Never (server only) |
+| Collection      | Document ID   | Fields                                                                                                      | Client reads        |
+| --------------- | ------------- | ----------------------------------------------------------------------------------------------------------- | ------------------- |
+| `examSchedules` | Generated     | `studentId`, `subjectId`, `topicIds`, `date`, `name`, `createdBy` (`role`, `uid`), `createdAt`, `updatedAt` | Never (server only) |
+| `examSettings`  | `{studentId}` | `studentId`, `studentMayEdit`, `updatedAt`                                                                  | Never (server only) |
 
-- Written only by the parent exam API for a linked student; read only
-  by the server after `requireStudentAccess`.
-- `date` is a London calendar date (`YYYY-MM-DD`); `createdBy` is the
-  parent's UID; `name` is up to 60 characters of plain text.
+- Written only through the exam service
+  (`src/modules/exam-preparation/exam-schedules.ts`), after
+  `requireStudentAccess`. A linked parent may change any of the
+  student's exams; the student only the ones they added, and only while
+  `studentMayEdit` is on. Only a parent sets `studentMayEdit`; a missing
+  document means off.
+- `date` is a London calendar date (`YYYY-MM-DD`), from today to 366
+  days ahead; `name` is optional plain text, up to 60 characters; the
+  subject and topics must exist in the catalogue. At most 20 upcoming
+  exams per student.
+- Reads use an equality query on `studentId`, so no composite index is
+  needed.
 - Deleted with the student (section 4).
 
 ## 3. Curriculum
@@ -122,8 +131,8 @@ student's username to confirm (`DELETE /api/v1/parent/students/{id}`,
 Everything about the student is removed:
 
 1. The Firebase Auth account, so sign-in and open sessions stop at once.
-2. Practice evidence: `practiceAttempts` and `questionProgress`
-   (and, once ADR-017 is built, `examSchedules`).
+2. Practice evidence: `practiceAttempts` and `questionProgress`, and
+   exam schedules: `examSchedules` and `examSettings`.
 3. In one transaction: `studentProfiles`, the `usernames` reservation
    (the username can be used again), `studentCredentials`, and every
    `parentStudentLinks` document for the student.

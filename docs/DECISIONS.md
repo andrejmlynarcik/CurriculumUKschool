@@ -785,8 +785,7 @@ Date:
 ### ADR-017: Exam Schedules
 
 Status:
-Proposed. Nothing is built until the product owner approves it: it adds
-a stored collection of student data.
+Approved, with one change (below), by the product owner on 2026-12-12.
 
 Context:
 M7 step 1 (ADR-016): a parent records a student's upcoming exams, so
@@ -805,8 +804,13 @@ Options:
 Decision:
 
 - A linked parent adds, changes and removes exams for their student.
-  The student sees them but cannot change them (parent-managed, as
-  with accounts and PINs).
+  The student sees them.
+- Change at approval: the parent can turn on, per student, "Let the
+  student add their own exams" (off by default). While it is on, the
+  student may add exams and change or remove the ones they added; never
+  the parent's. Only the parent can turn it on or off. The setting is
+  stored server-only in `examSettings/{studentId}`. Student requests use
+  `/api/v1/student/exams`, with the student ID taken from the session.
 - An exam has a subject, one or more of its topics (from the
   catalogue), a date, and an optional short name (up to 60
   characters, plain text). Nothing else is stored about it.
@@ -830,8 +834,8 @@ Decision:
   student page: each upcoming exam with days left and the readiness of
   its topics (ADR-016). An exam stays listed for 7 days after its date,
   then only the parent sees it, under "Past exams".
-- Deleting a student deletes their exams too, with the practice
-  evidence (DATA_MODEL section 4).
+- Deleting a student deletes their exams and exam setting too, with
+  the practice evidence (DATA_MODEL section 4).
 
 Rationale:
 Parent-only writes keep a child from entering data and match how
@@ -852,7 +856,9 @@ Consequences:
   privacy review (CLAUDE.md section 10) must include them.
 
 Approval:
-Not yet approved.
+Approved by Andrej Mlynarcik (product owner) on 2026-12-12 in a Claude
+Code session: "I do approve but add to parent's menu option to turn it
+on for kid." The change is recorded above.
 
 Date:
-2026-12-11
+2026-12-11 (approved 2026-12-12)
