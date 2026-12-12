@@ -135,7 +135,7 @@ async function StudentDashboard() {
           A topic is ready when every objective in it is at Confident or above,
           with no gaps and no revision due.
         </p>
-        <ExamReadinessList topics={readiness} />
+        <ExamReadinessList topics={readiness} reviseLinks />
       </section>
 
       <section

@@ -759,7 +759,15 @@ Decision:
      server-side access only, so it gets its own ADR and data model
      change before it is built.
   2. Topic revision: a practice set across one topic's objectives,
-     those to work on first.
+     those to work on first. Built (no new data, no new API): up to 3
+     questions from each objective readiness lists to work on, then 1
+     from each of the topic's other objectives as a check, at most 10;
+     within an objective, questions not yet answered on the student's
+     own come first (ADR-013). Answers are ordinary practice attempts.
+     The numbers live in `topicRevisionRules`
+     (`src/modules/adaptive-learning/topic-revision.ts`); the student
+     opens it from "Ready for tests?" at
+     `/student/learn/{subject}/{topic}/revise`.
   3. Timed assessments and mock exams: a fixed set of questions with a
      time limit, started and marked on the server, recorded as answers
      on their own.
