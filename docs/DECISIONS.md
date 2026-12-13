@@ -874,7 +874,7 @@ Date:
 ### ADR-018: Timed Assessments and Mock Exams
 
 Status:
-Proposed. It needs the product owner's review before it is built.
+Approved as written by the product owner on 2026-12-13.
 
 Context:
 M7 step 3 (ADR-016): timed assessments and mock examinations. Practice
@@ -991,7 +991,11 @@ To be built in small PRs once approved:
    and results on the parent's page.
 
 Approval:
-Not yet approved.
+Approved by Andrej Mlynarcik (product owner) on 2026-12-13 in a Claude
+Code session: "Approve", in answer to the three questions put with it
+(assessment answers count towards mastery and readiness; extra time of
+none, 25% or 50% set by a parent; 10 questions in 15 minutes and 20 in
+30 minutes), so all three as proposed.
 
 Date:
-2026-12-12
+2026-12-12 (approved 2026-12-13)

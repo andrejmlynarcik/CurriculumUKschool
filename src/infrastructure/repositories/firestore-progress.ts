@@ -43,6 +43,8 @@ const storedAttempt = z.object({
   objectiveId: z.string().min(1),
   result: z.enum(["correct", "incorrect"]),
   support: z.enum(supportLevels),
+  // Only on answers given in a timed assessment (ADR-018).
+  assessmentId: z.string().min(1).optional(),
   at: timestamp,
 });
 
@@ -74,8 +76,11 @@ export function createFirestorePracticeProgress(
           snapshot.exists ? parse(snapshot.data()) : null,
           attempt,
         );
+        // Firestore refuses undefined fields: practice has no assessment.
+        const { assessmentId, ...rest } = attempt;
         transaction.create(attempts.doc(), {
-          ...attempt,
+          ...rest,
+          ...(assessmentId === undefined ? {} : { assessmentId }),
           at: Timestamp.fromDate(attempt.at),
         });
         transaction.set(summaryRef, toDocument(next));
@@ -137,7 +142,10 @@ export function createFirestorePracticeProgress(
       // Equality only, so no composite index is needed; sorted here.
       const snapshot = await attempts.where("studentId", "==", studentId).get();
       return snapshot.docs
-        .map((doc): PracticeAttempt => storedAttempt.parse(doc.data()))
+        .map((doc): PracticeAttempt => {
+          const { assessmentId, ...rest } = storedAttempt.parse(doc.data());
+          return assessmentId === undefined ? rest : { ...rest, assessmentId };
+        })
         .sort((a, b) => a.at.getTime() - b.at.getTime());
     },
 

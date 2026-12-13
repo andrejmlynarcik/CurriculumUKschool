@@ -16,6 +16,11 @@ export interface PracticeAttempt {
   objectiveId: string;
   result: "correct" | "incorrect";
   support: SupportLevel;
+  /**
+   * Set when the answer was given in a timed assessment (ADR-018).
+   * Absent for ordinary practice.
+   */
+  assessmentId?: string;
   at: Date;
 }
 
