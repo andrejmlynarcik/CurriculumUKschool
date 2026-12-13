@@ -870,3 +870,128 @@ on for kid." The change is recorded above.
 
 Date:
 2026-12-11 (approved 2026-12-12)
+
+### ADR-018: Timed Assessments and Mock Exams
+
+Status:
+Proposed. It needs the product owner's review before it is built.
+
+Context:
+M7 step 3 (ADR-016): timed assessments and mock examinations. Practice
+so far is untimed, marks each answer at once and offers hints and worked
+solutions. An assessment is the opposite: no help, a time limit, and
+the result at the end. The time limit has to be enforced by the server,
+so an assessment needs new stored data. CLAUDE.md asks for
+deterministic marking (section 12), server-side authorisation and
+minimal data (section 10), and accessible interfaces (section 9).
+
+Options:
+
+- Kinds: a topic check only, or also a mock exam across the topics of
+  a scheduled exam (ADR-017).
+- Marking: each answer marked when saved, with the result hidden until
+  the end; or the raw answers stored and all marked at the end.
+- Evidence: results kept apart from practice, or each answer also
+  counted as practice evidence (and so in mastery and readiness).
+- Time: strict, or adjustable for students who need extra time.
+
+Decision:
+
+- Two kinds, started by the student only:
+  - Topic check: 10 questions from one topic, 15 minutes.
+  - Mock exam: from the topics of one of the student's upcoming exams
+    (ADR-017), up to 20 questions, 30 minutes.
+  - Time is 1.5 minutes a question, rounded up to whole minutes. The
+    numbers live in `assessmentRules`.
+- Questions are chosen by the server, deterministically: the topics'
+  objectives in teaching order, taking one question from each in turn
+  until the limit, so every objective is covered before any repeats.
+  Within an objective, questions not yet in one of the student's
+  assessments come first, then core, apply, challenge. Draft questions
+  can be used; the result then says it is a practice estimate, as
+  mastery does (ADR-010).
+- Exam conditions: no hints, no worked solutions, no feedback until the
+  end. The student can move between questions and change answers until
+  they finish or time runs out.
+- Each answer is marked by the server when it is saved, with the same
+  deterministic marking as practice (`src/modules/assessment/marking.ts`). Only the result (`correct` or
+  `incorrect`) is stored, never the answer itself, and it is not
+  returned until the assessment ends. Changing an answer replaces the
+  result. Unreadable answers ("five") are refused, as in practice.
+- The server owns the clock: it sets `startedAt` and `endsAt` when the
+  assessment starts. Answers saved after `endsAt` (plus 30 seconds for
+  the network) are refused. An assessment past `endsAt` is finished
+  when next read, with the answers saved so far. The timer in the
+  browser only displays the server's `endsAt`.
+- Extra time (accessibility, WCAG 2.2.1; like exam access
+  arrangements): a linked parent can set, per student, extra time of
+  none, 25% or 50%, stored with the exam setting in
+  `examSettings/{studentId}` (`extraTimePercent`, missing means none).
+  A student can also choose "Practise without a timer", which is
+  ordinary practice of the same questions and records nothing in
+  `assessments`.
+- One assessment in progress per student at a time; starting another
+  while one is in progress returns that one.
+- Evidence: when an assessment ends, each answered question is also
+  recorded as a practice attempt with support `independent` and the
+  assessment's ID (`assessmentId`, a new optional field; missing means
+  ordinary practice). So assessments count towards mastery, revision
+  and readiness like answers without help, and the rules in ADR-010 to
+  ADR-016 do not change. Unanswered questions record nothing.
+- Results: score, time taken, and per objective how many were correct,
+  then each question with its result and its worked solution. Shown to
+  the student at the end and on their dashboard, and to linked parents
+  on the student's page (the last 10). Answers are never shown, as they
+  are not stored.
+- Stored in a new top-level collection `assessments`, written and read
+  only by the server (Admin SDK), like practice evidence and exams.
+  `firestore.rules` stays deny-all for it, proved by a rules test.
+- API, students only, the student ID always from the session:
+  - `POST /api/v1/student/assessments` with
+    `{ kind: "topic_check", subjectId, topicId }` or
+    `{ kind: "mock_exam", examId }`. The exam must be the student's
+    own and upcoming.
+  - `PUT /api/v1/student/assessments/{id}/answers/{questionId}` with
+    the same answer body as practice (`attemptRequestSchema`).
+  - `POST /api/v1/student/assessments/{id}/finish`.
+  - Another student's assessment, or a question not in it, answers 404. Starts are rate-limited per client (20 an hour,
+    `rateLimits.assessmentStarts`), and so are saved answers (300 an
+    hour, `rateLimits.assessmentAnswers`), as each is a write.
+- Deleting a student deletes their assessments, with the practice
+  evidence (DATA_MODEL section 4).
+
+Rationale:
+Marking when saved keeps no answers on the server, only results, and
+lets an assessment end cleanly when time runs out. Counting the answers
+as practice evidence means a mock exam moves readiness, which is what a
+student and parent would expect; they are answers without help, so
+they are honest evidence. A server-owned clock cannot be paused from
+the browser. Extra time is a setting the parent controls, so a child
+does not have to ask for it in front of others.
+
+Consequences:
+
+- A new collection and a new optional field on `practiceAttempts`.
+  Existing attempts are unchanged (missing `assessmentId` means
+  practice), so the change is compatible.
+- About 2 writes per answered question plus 2 per assessment; well
+  inside the free tier at the expected scale.
+- Selection is deterministic, so with few questions in a topic a
+  retake repeats questions. More reviewed questions fix that over time.
+- Before real student data: results are new data about a child, so the
+  privacy review must include them, as for exam dates (ADR-017).
+
+To be built in small PRs once approved:
+
+1. Domain rules and storage (selection, timing, marking on save,
+   in-memory and Firestore repositories, contract and rules tests,
+   deletion).
+2. API and the student's assessment page with timer and results.
+3. Mock exams from an upcoming exam, the parent's extra-time setting,
+   and results on the parent's page.
+
+Approval:
+Not yet approved.
+
+Date:
+2026-12-12
