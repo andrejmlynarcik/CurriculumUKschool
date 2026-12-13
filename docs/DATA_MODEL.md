@@ -140,8 +140,22 @@ Rules:
   evidence is recorded once.
 - Reads use equality filters only (`studentId`, and `finishedAt` null
   for the one in progress), so no composite index is needed.
-- Built so far: storage and rules (step 1). The API, the pages and
-  `extraTimePercent` come in later steps (ADR-018).
+- API, students only, the student ID from the session:
+  `POST /api/v1/student/assessments` (`{ kind: "topic_check",
+subjectId, topicId }`; 201, or 200 with the one in progress),
+  `PUT .../assessments/{id}/answers/{questionId}` (`{ response }`; 204,
+  400 for an unreadable answer, 409 once time is up) and
+  `POST .../assessments/{id}/finish`. Another student's assessment
+  answers 404. No response says whether an answer is right. Starts are
+  limited to 20 an hour per client (`rateLimits.assessmentStarts`),
+  answers and finishing to 300 (`rateLimits.assessmentAnswers`).
+- Pages: the student starts a timed check from a topic's revision page,
+  takes it at `/student/assessments/{id}` (the timer only shows
+  `endsAt`), and sees the results there once it ends; "Timed checks" on
+  the dashboard lists the latest 5. An assessment whose time is up is
+  finished when either page reads it.
+- Still to come (ADR-018 step 3): mock exams, `extraTimePercent` and
+  results on the parent's page.
 - Deleted with the student (section 4).
 
 ## 3. Curriculum

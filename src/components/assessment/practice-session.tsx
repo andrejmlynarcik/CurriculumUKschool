@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
 import { sendJson } from "@/components/auth/server-session";
+import { invalidAnswerMessages } from "@/modules/assessment/marking";
 import type {
   PracticeQuestion,
   SupportLevel,
@@ -15,13 +16,7 @@ type Feedback =
   | { kind: "invalid"; message: string }
   | { kind: "error" };
 
-const invalidMessages: Record<string, string> = {
-  empty: "Type an answer first.",
-  not_a_number: "Type a number, like 7, -3 or 2.5.",
-  wrong_letter:
-    "Check the letter: give the value of the letter in the question.",
-  no_such_option: "Choose one of the answers.",
-};
+const invalidMessages: Record<string, string> = invalidAnswerMessages;
 
 const supportLabels: Record<SupportLevel, string> = {
   independent: "on your own",

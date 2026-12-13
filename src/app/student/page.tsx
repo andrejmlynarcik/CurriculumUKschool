@@ -20,6 +20,8 @@ import {
   getLearningOverview,
   getProgressOverview,
 } from "@/infrastructure/assessment/progress-overview";
+import { RecentAssessmentsList } from "@/components/assessment/recent-assessments-list";
+import { getRecentAssessments } from "@/infrastructure/exams/assessment-view";
 import { getExamPlan } from "@/infrastructure/exams/exam-plan";
 import { getPublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
 import { londonDay } from "@/modules/exam-preparation/exams";
@@ -46,7 +48,10 @@ async function StudentDashboard() {
       getLearningOverview(student.id),
     ]);
 
-  const plan = await getExamPlan(student.id, readiness);
+  const [plan, checks] = await Promise.all([
+    getExamPlan(student.id, readiness),
+    getRecentAssessments(student.id),
+  ]);
   const examsUrl = "/api/v1/student/exams";
 
   return (
@@ -136,6 +141,16 @@ async function StudentDashboard() {
           with no gaps and no revision due.
         </p>
         <ExamReadinessList topics={readiness} reviseLinks />
+      </section>
+
+      <section
+        aria-labelledby="timed-checks-heading"
+        className="flex flex-col gap-4"
+      >
+        <h2 id="timed-checks-heading" className="text-2xl font-semibold">
+          Timed checks
+        </h2>
+        <RecentAssessmentsList checks={checks} />
       </section>
 
       <section

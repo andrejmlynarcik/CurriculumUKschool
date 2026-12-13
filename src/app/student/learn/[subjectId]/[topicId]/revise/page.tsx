@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { PracticeSession } from "@/components/assessment/practice-session";
+import { StartAssessmentButton } from "@/components/assessment/start-assessment-button";
 import { Breadcrumbs, DraftBadge } from "@/components/learn/breadcrumbs";
 import { readinessLabels } from "@/components/progress/exam-readiness-list";
 import { getTopicRevision } from "@/infrastructure/assessment/topic-revision";
@@ -12,6 +13,10 @@ import {
 import { getCurriculumCatalog } from "@/infrastructure/curriculum/catalog";
 import { concernText } from "@/modules/adaptive-learning/exam-readiness";
 import { toPracticeQuestion } from "@/modules/assessment/practice";
+import {
+  assessmentRules,
+  minutesAllowed,
+} from "@/modules/exam-preparation/assessments";
 
 type Params =
   PageProps<"/student/learn/[subjectId]/[topicId]/revise">["params"];
@@ -93,6 +98,22 @@ async function Revise({ params }: { params: Params }) {
           </p>
         )}
       </header>
+      <section
+        aria-labelledby="timed-check"
+        className="flex flex-col gap-2 rounded-lg border border-slate-300 p-4"
+      >
+        <h2 id="timed-check" className="text-xl font-semibold">
+          Timed check
+        </h2>
+        <p className="text-slate-700">
+          Ready to test yourself? Up to {assessmentRules.topicCheckQuestions}{" "}
+          questions from across {topic.name}, about{" "}
+          {minutesAllowed(assessmentRules.topicCheckQuestions)} minutes, no
+          hints, results at the end.
+        </p>
+        <StartAssessmentButton subjectId={subject.id} topicId={topic.id} />
+      </section>
+      <h2 className="text-xl font-semibold">Revision practice</h2>
       {/* Only the public view crosses to the browser: no answers. */}
       <PracticeSession
         questions={questions.map(({ question, review }) =>
