@@ -150,6 +150,20 @@ export function describePracticeProgressContract(
       expect(await repository.listAttemptsForStudent("student-3")).toEqual([]);
     });
 
+    it("keeps the assessment an answer was given in, and none for practice (ADR-018)", async () => {
+      await repository.recordAttempt(attempt({ at: at(1) }));
+      await repository.recordAttempt(
+        attempt({ assessmentId: "assessment-1", at: at(2) }),
+      );
+      const [practice, timed] =
+        await repository.listAttemptsForStudent("student-1");
+      expect(practice).toEqual(attempt({ at: at(1) }));
+      expect(practice).not.toHaveProperty("assessmentId");
+      expect(timed).toEqual(
+        attempt({ assessmentId: "assessment-1", at: at(2) }),
+      );
+    });
+
     it("deletes all of one student's evidence", async () => {
       await repository.recordAttempt(attempt({ studentId: "student-1" }));
       await repository.recordSolutionViewed(

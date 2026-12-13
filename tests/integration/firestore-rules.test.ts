@@ -292,6 +292,26 @@ describe("Firestore rules: server-only and unknown data", () => {
     );
   });
 
+  it("keeps timed assessments server-only (ADR-018)", async () => {
+    await env.withSecurityRulesDisabled(async (context) => {
+      await context
+        .firestore()
+        .doc("assessments/assessment-1")
+        .set({ studentId: student, kind: "topic_check", results: {} });
+    });
+
+    for (const user of [student, parent, null]) {
+      await assertFails(getDoc(doc(as(user), "assessments", "assessment-1")));
+      await assertFails(getDocs(collection(as(user), "assessments")));
+    }
+    await assertFails(
+      setDoc(doc(as(student), "assessments", "assessment-2"), {
+        studentId: student,
+        results: {},
+      }),
+    );
+  });
+
   it("keeps per-client rate limit counters server-only", async () => {
     await assertFails(getDoc(doc(as(student), "rateLimits", "any")));
     await assertFails(

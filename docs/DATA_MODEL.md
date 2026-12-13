@@ -115,7 +115,7 @@ Rules:
   needed.
 - Deleted with the student (section 4).
 
-### Timed assessments (ADR-018, proposed, not built)
+### Timed assessments (ADR-018)
 
 | Collection    | Document ID | Fields                                                                                                                                                                                            | Client reads        |
 | ------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
@@ -133,6 +133,15 @@ Rules:
   practice, so existing attempts stay valid.
 - `examSettings` gains an optional `extraTimePercent` (0, 25 or 50;
   missing means 0), set only by a linked parent.
+- Written only through the assessment service
+  (`src/modules/exam-preparation/assessment-service.ts`) for the
+  signed-in student. Results are saved, and an assessment finished, in
+  transactions, so a late answer or a second finish changes nothing and
+  evidence is recorded once.
+- Reads use equality filters only (`studentId`, and `finishedAt` null
+  for the one in progress), so no composite index is needed.
+- Built so far: storage and rules (step 1). The API, the pages and
+  `extraTimePercent` come in later steps (ADR-018).
 - Deleted with the student (section 4).
 
 ## 3. Curriculum
@@ -161,8 +170,9 @@ student's username to confirm (`DELETE /api/v1/parent/students/{id}`,
 Everything about the student is removed:
 
 1. The Firebase Auth account, so sign-in and open sessions stop at once.
-2. Practice evidence: `practiceAttempts` and `questionProgress`, and
-   exam schedules: `examSchedules` and `examSettings`.
+2. Practice evidence: `practiceAttempts` and `questionProgress`, exam
+   schedules: `examSchedules` and `examSettings`, and timed
+   assessments: `assessments`.
 3. In one transaction: `studentProfiles`, the `usernames` reservation
    (the username can be used again), `studentCredentials`, and every
    `parentStudentLinks` document for the student.

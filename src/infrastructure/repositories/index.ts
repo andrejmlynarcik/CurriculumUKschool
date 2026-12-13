@@ -2,9 +2,11 @@ import "server-only";
 
 import { getAdminFirestore } from "@/infrastructure/firebase/admin";
 import type { PracticeProgressRepository } from "@/modules/assessment/progress";
+import type { AssessmentRepository } from "@/modules/exam-preparation/assessments";
 import type { ExamScheduleRepository } from "@/modules/exam-preparation/exams";
 import type { IdentityRepositories } from "@/modules/identity/repositories";
 
+import { createFirestoreAssessments } from "./firestore-assessments";
 import { createFirestoreExamSchedules } from "./firestore-exams";
 import { createFirestoreIdentityRepositories } from "./firestore-identity";
 import { createFirestorePracticeProgress } from "./firestore-progress";
@@ -31,4 +33,12 @@ let exams: ExamScheduleRepository | undefined;
 export function getExamSchedules(): ExamScheduleRepository {
   exams ??= createFirestoreExamSchedules(getAdminFirestore());
   return exams;
+}
+
+let assessments: AssessmentRepository | undefined;
+
+/** Server-side composition root for timed assessments (ADR-018). */
+export function getAssessments(): AssessmentRepository {
+  assessments ??= createFirestoreAssessments(getAdminFirestore());
+  return assessments;
 }
