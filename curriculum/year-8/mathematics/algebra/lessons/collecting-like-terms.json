@@ -5,7 +5,12 @@
   "objectiveIds": ["ALG-002"],
   "contentFile": "collecting-like-terms.md",
   "estimatedMinutes": 15,
-  "version": 1,
-  "status": "draft",
-  "origin": "ai_assisted"
+  "version": 2,
+  "status": "approved",
+  "origin": "ai_assisted",
+  "review": {
+    "reviewedBy": "Andrej Mlynarcik (product owner)",
+    "reviewedOn": "2026-12-14",
+    "notes": "Approved in a Claude Code session: \"Approve\", in answer to approving the draft algebra lessons and questions."
+  }
 }

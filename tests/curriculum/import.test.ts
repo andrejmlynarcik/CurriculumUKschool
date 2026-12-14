@@ -112,18 +112,18 @@ describe("curriculum import", () => {
       now,
     });
     const plan = await importCurriculum(
-      editLesson("ALG-004-L01", { title: "Two-step equations", version: 2 }),
+      editLesson("ALG-004-L01", { title: "Two-step equations", version: 3 }),
       store,
       { dryRun: false, now },
     );
 
     expect(
       plan.write.map((item) => `${item.kind} ${item.id} v${item.version}`),
-    ).toEqual(["lesson ALG-004-L01 v2"]);
-    expect(store.archive.get("lesson_ALG-004-L01@1")?.data.title).toBe(
+    ).toEqual(["lesson ALG-004-L01 v3"]);
+    expect(store.archive.get("lesson_ALG-004-L01@2")?.data.title).toBe(
       "Solving two-step equations",
     );
-    expect(store.archive.get("lesson_ALG-004-L01@2")?.data.title).toBe(
+    expect(store.archive.get("lesson_ALG-004-L01@3")?.data.title).toBe(
       "Two-step equations",
     );
   });
@@ -143,7 +143,7 @@ describe("curriculum import", () => {
         content.title = "Changed";
       }
       if (content.kind === "lesson" && content.id === "ALG-005-L01") {
-        content.version = 2;
+        content.version = 3;
         content.estimatedMinutes = 25;
       }
     });
@@ -151,14 +151,14 @@ describe("curriculum import", () => {
 
     await expect(refused).rejects.toThrow(CurriculumImportError);
     await expect(refused).rejects.toThrow(
-      "lesson ALG-004-L01: content changed but version 1 was already imported; increase its version",
+      "lesson ALG-004-L01: content changed but version 2 was already imported; increase its version",
     );
     expect(await store.listCurrent()).toEqual(before);
   });
 
   it("refuses an older version than the imported one", async () => {
     const store = createInMemoryCurriculumStore();
-    await importCurriculum(editLesson("ALG-004-L01", { version: 3 }), store, {
+    await importCurriculum(editLesson("ALG-004-L01", { version: 4 }), store, {
       dryRun: false,
       now,
     });
@@ -168,7 +168,7 @@ describe("curriculum import", () => {
         now,
       }),
     ).rejects.toThrow(
-      "lesson ALG-004-L01: version 1 is older than the imported version 3",
+      "lesson ALG-004-L01: version 2 is older than the imported version 4",
     );
   });
 
