@@ -18,6 +18,16 @@ export type InvalidReason =
   | "no_such_option"
   | "wrong_response_type";
 
+/** What to tell the student when an answer cannot be read. */
+export const invalidAnswerMessages: Record<InvalidReason, string> = {
+  empty: "Type an answer first.",
+  not_a_number: "Type a number, like 7, -3 or 2.5.",
+  wrong_letter:
+    "Check the letter: give the value of the letter in the question.",
+  no_such_option: "Choose one of the answers.",
+  wrong_response_type: "Check your answer.",
+};
+
 export type MarkResult =
   | { status: "correct" | "incorrect" }
   /** Not marked: the student is asked to try again, nothing is counted. */

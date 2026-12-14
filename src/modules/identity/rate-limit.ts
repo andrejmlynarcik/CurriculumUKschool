@@ -27,6 +27,18 @@ export const rateLimits = {
     limit: 60,
     windowMs: 60 * 60_000,
   },
+  /** Starting timed assessments, per client (ADR-018). */
+  assessmentStarts: {
+    bucket: "assessment-starts",
+    limit: 20,
+    windowMs: 60 * 60_000,
+  },
+  /** Saving answers in timed assessments, per client (ADR-018). */
+  assessmentAnswers: {
+    bucket: "assessment-answers",
+    limit: 300,
+    windowMs: 60 * 60_000,
+  },
 } as const satisfies Record<string, RateLimitRule>;
 
 export interface RateLimitWindow {
