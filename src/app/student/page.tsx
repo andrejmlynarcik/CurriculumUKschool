@@ -42,16 +42,16 @@ export default function StudentDashboardPage() {
 async function StudentDashboard() {
   const user = await requireRole("student");
   const { student } = await requireStudentAccess(user.uid, "student");
+  // First: this finishes any check whose time ran out, recording its
+  // answers, so the progress read next includes them.
+  const checks = await getRecentAssessments(student.id);
   const [progress, { mastery, revision, achievements, readiness }] =
     await Promise.all([
       getProgressOverview(student.id),
       getLearningOverview(student.id),
     ]);
 
-  const [plan, checks] = await Promise.all([
-    getExamPlan(student.id, readiness),
-    getRecentAssessments(student.id),
-  ]);
+  const plan = await getExamPlan(student.id, readiness);
   const examsUrl = "/api/v1/student/exams";
 
   return (

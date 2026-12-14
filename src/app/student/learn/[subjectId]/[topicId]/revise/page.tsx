@@ -11,6 +11,7 @@ import {
   requireStudentAccess,
 } from "@/infrastructure/auth/access";
 import { getCurriculumCatalog } from "@/infrastructure/curriculum/catalog";
+import { getExamSchedules } from "@/infrastructure/repositories";
 import { concernText } from "@/modules/adaptive-learning/exam-readiness";
 import { toPracticeQuestion } from "@/modules/assessment/practice";
 import {
@@ -36,10 +37,11 @@ async function Revise({ params }: { params: Params }) {
   const { student } = await requireStudentAccess(user.uid, "student");
   const { subjectId, topicId } = await params;
   const catalog = getCurriculumCatalog();
-  const [subject, topic, revision] = await Promise.all([
+  const [subject, topic, revision, settings] = await Promise.all([
     catalog.getSubject(subjectId),
     catalog.getTopic(subjectId, topicId),
     getTopicRevision(student.id, subjectId, topicId),
+    getExamSchedules().getSettings(student.id),
   ]);
   if (!subject || !topic || !revision || revision.questions.length === 0) {
     notFound();
@@ -108,8 +110,15 @@ async function Revise({ params }: { params: Params }) {
         <p className="text-slate-700">
           Ready to test yourself? Up to {assessmentRules.topicCheckQuestions}{" "}
           questions from across {topic.name}, about{" "}
-          {minutesAllowed(assessmentRules.topicCheckQuestions)} minutes, no
-          hints, results at the end.
+          {minutesAllowed(
+            assessmentRules.topicCheckQuestions,
+            settings.extraTimePercent,
+          )}{" "}
+          minutes
+          {settings.extraTimePercent > 0
+            ? ` (with your ${settings.extraTimePercent}% extra time)`
+            : ""}
+          , no hints, results at the end.
         </p>
         <StartAssessmentButton
           start={{

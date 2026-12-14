@@ -38,6 +38,7 @@ export async function getExamPlan(
   return {
     ...examOverview(list, readiness, subjects, londonDay(new Date())),
     studentMayEdit: settings.studentMayEdit,
+    extraTimePercent: settings.extraTimePercent,
     subjects,
   };
 }

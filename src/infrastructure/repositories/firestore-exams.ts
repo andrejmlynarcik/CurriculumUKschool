@@ -2,6 +2,7 @@ import "server-only";
 import { Timestamp, type Firestore } from "firebase-admin/firestore";
 import { z } from "zod";
 
+import { assessmentRules } from "@/modules/exam-preparation/assessments";
 import {
   examRules,
   isoDay,
@@ -38,7 +39,11 @@ const storedExam = z.object({
 
 const storedSettings = z.object({
   studentId: z.string().min(1),
-  studentMayEdit: z.boolean(),
+  // Absent in settings saved before ADR-018.
+  studentMayEdit: z.boolean().default(false),
+  extraTimePercent: z
+    .union(assessmentRules.extraTimeOptions.map((n) => z.literal(n)))
+    .default(0),
   updatedAt: timestamp,
 });
 
@@ -51,6 +56,33 @@ export function createFirestoreExamSchedules(
 ): ExamScheduleRepository {
   const exams = db.collection(examCollections.examSchedules);
   const settings = db.collection(examCollections.examSettings);
+
+  async function getSettings(studentId: string): Promise<ExamSettings> {
+    const snapshot = await settings.doc(studentId).get();
+    return snapshot.exists
+      ? storedSettings.parse(snapshot.data())
+      : {
+          studentId,
+          studentMayEdit: false,
+          extraTimePercent: 0,
+          updatedAt: null,
+        };
+  }
+
+  /** Merges one setting into the document, keeping the others. */
+  async function change(
+    studentId: string,
+    changes: Partial<Pick<ExamSettings, "studentMayEdit" | "extraTimePercent">>,
+    at: Date,
+  ) {
+    await settings
+      .doc(studentId)
+      .set(
+        { studentId, ...changes, updatedAt: Timestamp.fromDate(at) },
+        { merge: true },
+      );
+    return getSettings(studentId);
+  }
 
   async function own(studentId: string, examId: string) {
     if (!/^[A-Za-z0-9]{1,64}$/.test(examId)) return null;
@@ -101,17 +133,12 @@ export function createFirestoreExamSchedules(
             a.createdAt.getTime() - b.createdAt.getTime(),
         );
     },
-    async getSettings(studentId): Promise<ExamSettings> {
-      const snapshot = await settings.doc(studentId).get();
-      return snapshot.exists
-        ? storedSettings.parse(snapshot.data())
-        : { studentId, studentMayEdit: false, updatedAt: null };
-    },
+    getSettings,
     async setStudentMayEdit(studentId, studentMayEdit, at) {
-      await settings
-        .doc(studentId)
-        .set({ studentId, studentMayEdit, updatedAt: Timestamp.fromDate(at) });
-      return { studentId, studentMayEdit, updatedAt: at };
+      return change(studentId, { studentMayEdit }, at);
+    },
+    async setExtraTime(studentId, extraTimePercent, at) {
+      return change(studentId, { extraTimePercent }, at);
     },
     async deleteForStudent(studentId) {
       // A query per batch, until none are left (500 writes per batch).

@@ -89,21 +89,24 @@ Rules:
 | Collection      | Document ID   | Fields                                                                                                      | Client reads        |
 | --------------- | ------------- | ----------------------------------------------------------------------------------------------------------- | ------------------- |
 | `examSchedules` | Generated     | `studentId`, `subjectId`, `topicIds`, `date`, `name`, `createdBy` (`role`, `uid`), `createdAt`, `updatedAt` | Never (server only) |
-| `examSettings`  | `{studentId}` | `studentId`, `studentMayEdit`, `updatedAt`                                                                  | Never (server only) |
+| `examSettings`  | `{studentId}` | `studentId`, `studentMayEdit`, `extraTimePercent`, `updatedAt`                                              | Never (server only) |
 
 - Written only through the exam service
   (`src/modules/exam-preparation/exam-schedules.ts`), after
   `requireStudentAccess`. A linked parent may change any of the
   student's exams; the student only the ones they added, and only while
-  `studentMayEdit` is on. Only a parent sets `studentMayEdit`; a missing
-  document means off.
+  `studentMayEdit` is on. Only a parent sets `studentMayEdit` and
+  `extraTimePercent` (ADR-018); a missing document or field means off
+  and none. Each setting is merged into the document, so changing one
+  keeps the other.
 - `date` is a London calendar date (`YYYY-MM-DD`), from today to 366
   days ahead; `name` is optional plain text, up to 60 characters; the
   subject and topics must exist in the catalogue. At most 20 upcoming
   exams per student.
 - API: parents use `POST /api/v1/parent/students/{studentId}/exams`,
   `PATCH` and `DELETE .../exams/{examId}`, and
-  `PUT .../exam-settings` (`{ studentMayEdit }`); students use
+  `PUT .../exam-settings` (`{ studentMayEdit?, extraTimePercent? }`,
+  at least one; answers with both); students use
   `POST /api/v1/student/exams`, `PATCH` and `DELETE .../exams/{examId}`,
   with their ID taken from the session. Unlinked or unknown students
   and other students' exams answer 404. Changes are limited to 60 an
@@ -131,8 +134,10 @@ Rules:
   `practiceAttempts` with `support: "independent"` and a new optional
   field `assessmentId`. A missing `assessmentId` means ordinary
   practice, so existing attempts stay valid.
-- `examSettings` gains an optional `extraTimePercent` (0, 25 or 50;
-  missing means 0), set only by a linked parent.
+- `examSettings` has an optional `extraTimePercent` (0, 25 or 50;
+  missing means 0), set only by a linked parent on the student page
+  ("Extra time for …" under "Exams"). It applies to assessments started
+  after it changes; the start request cannot set it.
 - Written only through the assessment service
   (`src/modules/exam-preparation/assessment-service.ts`) for the
   signed-in student. Results are saved, and an assessment finished, in
@@ -156,10 +161,11 @@ Rules:
   or a mock exam from an upcoming exam under "Coming up"; takes it at
   `/student/assessments/{id}` (the timer only shows `endsAt`); and sees
   the results there once it ends. "Timed checks and mock exams" on the
-  dashboard lists the latest 5. An assessment whose time is up is
-  finished when either page reads it.
-- Still to come (ADR-018 step 3): `extraTimePercent` and results on
-  the parent's page.
+  dashboard lists the latest 5. The parent's student page lists the
+  latest 10 with their scores, without links: the questions and answers
+  are only on the student's results page. An assessment whose time is
+  up is finished when any of these pages reads it, before progress is
+  read, so its answers count at once.
 - Deleted with the student (section 4).
 
 ## 3. Curriculum

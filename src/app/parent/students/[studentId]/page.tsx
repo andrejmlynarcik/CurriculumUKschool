@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { RecentAssessmentsList } from "@/components/assessment/recent-assessments-list";
 import { DeleteStudentForm } from "@/components/parent/delete-student-form";
 import { ResetPinForm } from "@/components/parent/reset-pin-form";
 import {
   AddExamForm,
   ExamList,
+  ExtraTimeSelect,
   StudentEditingSwitch,
 } from "@/components/exams/exam-planner";
 import { ExamReadinessList } from "@/components/progress/exam-readiness-list";
@@ -28,12 +30,15 @@ import {
   requireStudentAccess,
 } from "@/infrastructure/auth/access";
 import { getExamPlan } from "@/infrastructure/exams/exam-plan";
+import { getRecentAssessments } from "@/infrastructure/exams/assessment-view";
 import { londonDay } from "@/modules/exam-preparation/exams";
 
 export const metadata: Metadata = { title: "Student details" };
 
 /** How many recent answers the history shows. */
 const historyShown = 30;
+/** How many timed checks and mock exams the page lists. */
+const checksShown = 10;
 
 export default function ParentStudentPage({
   params,
@@ -66,6 +71,9 @@ async function StudentDetails({
   const { studentId } = await params;
   // Access is proved before any progress is read.
   const { student } = await requireStudentAccess(studentId, "parent");
+  // First: this finishes any check whose time ran out, recording its
+  // answers, so the progress read next includes them.
+  const checks = await getRecentAssessments(student.id, checksShown);
   const [
     progress,
     {
@@ -84,6 +92,7 @@ async function StudentDetails({
 
   const plan = await getExamPlan(student.id, readiness);
   const examsUrl = `/api/v1/parent/students/${encodeURIComponent(student.id)}/exams`;
+  const settingsUrl = `/api/v1/parent/students/${encodeURIComponent(student.id)}/exam-settings`;
 
   return (
     <>
@@ -136,9 +145,14 @@ async function StudentDetails({
           today={londonDay(new Date())}
         />
         <StudentEditingSwitch
-          url={`/api/v1/parent/students/${encodeURIComponent(student.id)}/exam-settings`}
+          url={settingsUrl}
           displayName={student.displayName}
           initiallyOn={plan.studentMayEdit}
+        />
+        <ExtraTimeSelect
+          url={settingsUrl}
+          displayName={student.displayName}
+          initial={plan.extraTimePercent}
         />
         {plan.past.length > 0 ? (
           <details className="flex flex-col gap-2">
@@ -169,6 +183,21 @@ async function StudentDetails({
           revision due.
         </p>
         <ExamReadinessList topics={readiness} />
+      </section>
+
+      <section aria-labelledby="checks-heading" className="flex flex-col gap-4">
+        <h2 id="checks-heading" className="text-2xl font-semibold">
+          Timed checks and mock exams
+        </h2>
+        <p className="text-slate-700">
+          {student.displayName}&apos;s latest scores, under exam conditions with
+          no hints.
+        </p>
+        <RecentAssessmentsList
+          checks={checks}
+          linkResults={false}
+          emptyText={`${student.displayName} has not taken a timed check or mock exam yet.`}
+        />
       </section>
 
       <section

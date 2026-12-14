@@ -1,3 +1,4 @@
+import type { ExtraTimePercent } from "./assessments";
 import {
   checkExam,
   examInputSchema,
@@ -174,6 +175,28 @@ export async function setStudentMayEdit(
   const settings = await deps.exams.setStudentMayEdit(
     studentId,
     studentMayEdit,
+    deps.now?.() ?? new Date(),
+  );
+  return { ok: true, settings };
+}
+
+/**
+ * Sets the extra time on the student's timed checks and mock exams
+ * (ADR-018). Only a parent may: it is an access arrangement, not a
+ * student preference.
+ */
+export async function setExtraTime(
+  deps: ExamDeps,
+  actor: ExamAuthor,
+  studentId: string,
+  extraTimePercent: ExtraTimePercent,
+): Promise<
+  { ok: true; settings: ExamSettings } | { ok: false; error: "forbidden" }
+> {
+  if (actor.role !== "parent") return { ok: false, error: "forbidden" };
+  const settings = await deps.exams.setExtraTime(
+    studentId,
+    extraTimePercent,
     deps.now?.() ?? new Date(),
   );
   return { ok: true, settings };

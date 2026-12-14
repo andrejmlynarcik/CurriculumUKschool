@@ -16,6 +16,21 @@ export function createInMemoryExamSchedules(): ExamScheduleRepository {
     createdAt: new Date(exam.createdAt),
     updatedAt: new Date(exam.updatedAt),
   });
+  const current = (studentId: string): ExamSettings =>
+    settings.get(studentId) ?? {
+      studentId,
+      studentMayEdit: false,
+      extraTimePercent: 0,
+      updatedAt: null,
+    };
+  const save = (stored: ExamSettings) => {
+    const copied = {
+      ...stored,
+      updatedAt: stored.updatedAt && new Date(stored.updatedAt),
+    };
+    settings.set(stored.studentId, copied);
+    return { ...copied };
+  };
   const own = (studentId: string, examId: string) => {
     const exam = exams.get(examId);
     return exam && exam.studentId === studentId ? exam : null;
@@ -54,15 +69,13 @@ export function createInMemoryExamSchedules(): ExamScheduleRepository {
         .map(copy);
     },
     async getSettings(studentId) {
-      const stored = settings.get(studentId);
-      return stored
-        ? { ...stored }
-        : { studentId, studentMayEdit: false, updatedAt: null };
+      return { ...current(studentId) };
     },
     async setStudentMayEdit(studentId, studentMayEdit, at) {
-      const stored = { studentId, studentMayEdit, updatedAt: new Date(at) };
-      settings.set(studentId, stored);
-      return { ...stored };
+      return save({ ...current(studentId), studentMayEdit, updatedAt: at });
+    },
+    async setExtraTime(studentId, extraTimePercent, at) {
+      return save({ ...current(studentId), extraTimePercent, updatedAt: at });
     },
     async deleteForStudent(studentId) {
       for (const [id, exam] of exams) {

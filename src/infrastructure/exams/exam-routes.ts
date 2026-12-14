@@ -6,9 +6,11 @@ import {
   addExam,
   changeExam,
   removeExam,
+  setExtraTime,
   setStudentMayEdit,
   type ExamDeps,
 } from "@/modules/exam-preparation/exam-schedules";
+import { assessmentRules } from "@/modules/exam-preparation/assessments";
 import {
   examProblemMessages,
   type ExamAuthor,
@@ -82,7 +84,19 @@ function respond(outcome: Outcome, created = false): NextResponse {
   }
 }
 
-const settingsInput = z.object({ studentMayEdit: z.boolean() });
+const settingsInput = z
+  .object({
+    studentMayEdit: z.boolean().optional(),
+    extraTimePercent: z
+      .union(assessmentRules.extraTimeOptions.map((n) => z.literal(n)))
+      .optional(),
+  })
+  .strict()
+  .refine(
+    (input) =>
+      input.studentMayEdit !== undefined ||
+      input.extraTimePercent !== undefined,
+  );
 
 /**
  * Route handlers for exam schedules (ADR-017). Parents act for a linked
@@ -170,22 +184,39 @@ export function createExamRoutes(options: ExamRouteOptions) {
     parentRemove: (request: NextRequest, studentId: string, examId: string) =>
       parent.remove(request, studentId, examId),
 
-    /** PUT /api/v1/parent/students/{studentId}/exam-settings — { studentMayEdit } */
+    /**
+     * PUT /api/v1/parent/students/{studentId}/exam-settings —
+     * { studentMayEdit?, extraTimePercent? }, at least one.
+     */
     parentSettings: (request: NextRequest, studentId: string) =>
       guarded(request, options, true, async (gateway) => {
         const who = await actorFor(request, gateway, "parent", studentId);
         if ("response" in who) return who.response;
         const parsed = settingsInput.safeParse(await readJson(request));
         if (!parsed.success) return error(400, "invalid_input");
-        const result = await setStudentMayEdit(
-          deps(),
-          who.actor,
-          who.studentId,
-          parsed.data.studentMayEdit,
-        );
-        return result.ok
+        const { studentMayEdit, extraTimePercent } = parsed.data;
+        let result: Awaited<ReturnType<typeof setStudentMayEdit>> | undefined;
+        if (studentMayEdit !== undefined) {
+          result = await setStudentMayEdit(
+            deps(),
+            who.actor,
+            who.studentId,
+            studentMayEdit,
+          );
+          if (!result.ok) return error(403, "forbidden");
+        }
+        if (extraTimePercent !== undefined) {
+          result = await setExtraTime(
+            deps(),
+            who.actor,
+            who.studentId,
+            extraTimePercent,
+          );
+        }
+        return result?.ok
           ? NextResponse.json({
               studentMayEdit: result.settings.studentMayEdit,
+              extraTimePercent: result.settings.extraTimePercent,
             })
           : error(403, "forbidden");
       }),
