@@ -772,7 +772,19 @@ Decision:
      time limit, started and marked on the server, recorded as answers
      on their own.
   4. Parent revision insights: readiness against the scheduled exams,
-     with days left.
+     with days left. Built (no new data, no new API): "Revision
+     insights" on the parent's student page gives, for each exam from
+     today on, how many of its topics are ready, the topics not ready
+     (least ready first, each with up to 3 objectives to work on), the
+     latest mock exam score for that exam (from the last 10 timed
+     checks and mock exams), and one suggestion: start a topic not
+     practised yet; else revise the least ready topic; else, with every
+     topic ready, take a mock exam if none has been taken; else keep
+     revising as items fall due. An exam 7 days away or fewer with a
+     topic not ready is marked as soon. The parent dashboard shows the
+     next exam on each student's card. The rules live in
+     `revisionInsightRules`
+     (`src/modules/exam-preparation/revision-insights.ts`).
 
 Rationale:
 Named levels reuse rules the parent can already check on the same page,

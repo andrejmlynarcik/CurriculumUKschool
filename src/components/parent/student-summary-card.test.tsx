@@ -53,4 +53,34 @@ describe("StudentSummaryText", () => {
       ),
     ).toBeInTheDocument();
   });
+
+  it("shows the next exam with days left and topics ready (M7 step 4)", () => {
+    const { container } = render(
+      <StudentSummaryText
+        summary={{
+          subjects: [],
+          gaps: 0,
+          revisionDue: 0,
+          lastPractisedAt: null,
+          nextStep: null,
+          nextExam: {
+            examId: "exam-1",
+            title: "End of term test",
+            date: "2026-12-20",
+            daysLeft: 5,
+            soon: true,
+            level: "building",
+            topics: 2,
+            readyTopics: 1,
+            notReady: [],
+            latestMock: null,
+            suggestion: { kind: "keep_revising" },
+          },
+        }}
+      />,
+    );
+    expect(container).toHaveTextContent(
+      "Next exam: End of term test, in 5 days. 1 of 2 topics ready (Building up). Soon.",
+    );
+  });
 });

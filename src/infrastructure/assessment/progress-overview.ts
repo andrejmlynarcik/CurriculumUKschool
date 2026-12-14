@@ -16,7 +16,10 @@ import {
 } from "@/modules/learning-analytics/assessment-history";
 import { loadMasteryOverview } from "@/modules/learning-analytics/mastery-overview";
 import { loadProgressOverview } from "@/modules/learning-analytics/progress-overview";
+import { revisionInsights } from "@/modules/exam-preparation/revision-insights";
 import { summariseStudent } from "@/modules/learning-analytics/student-summary";
+
+import { getExamPlan } from "../exams/exam-plan";
 
 /**
  * Practice progress for a student. Callers must first have proved access
@@ -112,6 +115,16 @@ export async function getLearningOverview(
  * must first have proved access: only students linked to the signed-in
  * parent, as listParentStudents returns them.
  */
+/**
+ * What the parent dashboard shows for one student: the learning summary
+ * (M5) and the next exam's revision insight, if any (M7 step 4).
+ */
 export async function getStudentSummary(studentId: string) {
-  return summariseStudent(await getLearningOverview(studentId));
+  const overview = await getLearningOverview(studentId);
+  const plan = await getExamPlan(studentId, overview.readiness);
+  return {
+    ...summariseStudent(overview),
+    nextExam:
+      revisionInsights(plan.upcoming, overview.readiness, [])[0] ?? null,
+  };
 }
