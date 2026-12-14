@@ -114,6 +114,7 @@ async function StudentDashboard() {
           removeBase={examsUrl}
           mayRemove={plan.studentMayEdit ? "own" : "none"}
           showAddedBy={false}
+          mockExams
           emptyText={
             plan.studentMayEdit
               ? "No exams yet. Add one below."
@@ -148,7 +149,7 @@ async function StudentDashboard() {
         className="flex flex-col gap-4"
       >
         <h2 id="timed-checks-heading" className="text-2xl font-semibold">
-          Timed checks
+          Timed checks and mock exams
         </h2>
         <RecentAssessmentsList checks={checks} />
       </section>

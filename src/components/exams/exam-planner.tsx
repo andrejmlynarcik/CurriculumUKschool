@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 
+import { StartAssessmentButton } from "@/components/assessment/start-assessment-button";
 import {
   SessionRequestError,
   sendJson,
@@ -49,10 +50,12 @@ function ExamItem({
   exam,
   removeUrl,
   addedByText,
+  mockExam,
 }: {
   exam: ExamView;
   removeUrl: string | null;
   addedByText: string | null;
+  mockExam: boolean;
 }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -97,6 +100,12 @@ function ExamItem({
           ))}
         </ul>
       ) : null}
+      {mockExam && exam.daysLeft >= 0 ? (
+        <StartAssessmentButton
+          start={{ kind: "mock_exam", examId: exam.id }}
+          label={`Start a mock exam for ${title}`}
+        />
+      ) : null}
       {removeUrl ? (
         <button
           type="button"
@@ -123,6 +132,7 @@ export function ExamList({
   mayRemove,
   showAddedBy,
   emptyText,
+  mockExams = false,
 }: {
   exams: readonly ExamView[];
   /** The exams endpoint for this user; DELETE goes to `{removeBase}/{id}`. */
@@ -131,6 +141,8 @@ export function ExamList({
   mayRemove: "all" | "own" | "none";
   showAddedBy: boolean;
   emptyText: string;
+  /** The student's own page: offer a mock exam for each upcoming exam. */
+  mockExams?: boolean;
 }) {
   const removeUrlFor = (exam: ExamView) =>
     mayRemove === "all" || (mayRemove === "own" && exam.addedByStudent)
@@ -144,6 +156,7 @@ export function ExamList({
           key={exam.id}
           exam={exam}
           removeUrl={removeUrlFor(exam)}
+          mockExam={mockExams}
           addedByText={
             showAddedBy
               ? exam.addedBy === "student"

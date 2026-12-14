@@ -141,21 +141,25 @@ Rules:
 - Reads use equality filters only (`studentId`, and `finishedAt` null
   for the one in progress), so no composite index is needed.
 - API, students only, the student ID from the session:
-  `POST /api/v1/student/assessments` (`{ kind: "topic_check",
-subjectId, topicId }`; 201, or 200 with the one in progress),
-  `PUT .../assessments/{id}/answers/{questionId}` (`{ response }`; 204,
-  400 for an unreadable answer, 409 once time is up) and
-  `POST .../assessments/{id}/finish`. Another student's assessment
-  answers 404. No response says whether an answer is right. Starts are
-  limited to 20 an hour per client (`rateLimits.assessmentStarts`),
-  answers and finishing to 300 (`rateLimits.assessmentAnswers`).
+  - `POST /api/v1/student/assessments` starts one: a topic check
+    (`kind: "topic_check"`, `subjectId`, `topicId`) or a mock exam
+    (`kind: "mock_exam"`, `examId`, one of the student's own exams
+    dated today or later). 201, or 200 with the one in progress.
+  - `PUT .../assessments/{id}/answers/{questionId}` with `{ response }`
+    saves an answer: 204, 400 if it cannot be read, 409 once time is up.
+  - `POST .../assessments/{id}/finish` ends it.
+  - Another student's assessment answers 404. No response says whether
+    an answer is right. Starts are limited to 20 an hour per client
+    (`rateLimits.assessmentStarts`), answers and finishing to 300
+    (`rateLimits.assessmentAnswers`).
 - Pages: the student starts a timed check from a topic's revision page,
-  takes it at `/student/assessments/{id}` (the timer only shows
-  `endsAt`), and sees the results there once it ends; "Timed checks" on
-  the dashboard lists the latest 5. An assessment whose time is up is
+  or a mock exam from an upcoming exam under "Coming up"; takes it at
+  `/student/assessments/{id}` (the timer only shows `endsAt`); and sees
+  the results there once it ends. "Timed checks and mock exams" on the
+  dashboard lists the latest 5. An assessment whose time is up is
   finished when either page reads it.
-- Still to come (ADR-018 step 3): mock exams, `extraTimePercent` and
-  results on the parent's page.
+- Still to come (ADR-018 step 3): `extraTimePercent` and results on
+  the parent's page.
 - Deleted with the student (section 4).
 
 ## 3. Curriculum

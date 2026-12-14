@@ -19,8 +19,8 @@ test("a student takes a timed check and sees results at the end (ADR-018)", asyn
   await signInStudent(page, username, "7295");
   await expect(page).toHaveURL("/student");
   await expect(
-    page.getByRole("region", { name: "Timed checks" }),
-  ).toContainText("No timed checks yet.");
+    page.getByRole("region", { name: "Timed checks and mock exams" }),
+  ).toContainText("None yet.");
 
   await page.goto("/student/learn/mathematics/algebra/revise");
   await page.getByRole("button", { name: "Start a timed check" }).click();
@@ -89,7 +89,7 @@ test("a student takes a timed check and sees results at the end (ADR-018)", asyn
   // The dashboard lists it, and the answers count as evidence.
   await page.goto("/student");
   await expect(
-    page.getByRole("region", { name: "Timed checks" }),
+    page.getByRole("region", { name: "Timed checks and mock exams" }),
   ).toContainText("1 out of 10");
   await expect(
     page
@@ -108,4 +108,57 @@ test("assessment APIs need a signed-in student", async ({
     headers: { origin: new URL(baseURL!).origin },
   });
   expect(response.status()).toBe(401);
+});
+
+test("a student takes a mock exam for an upcoming exam (ADR-018)", async ({
+  browser,
+  page,
+}) => {
+  const parent = await newParentPage(browser);
+  const username = uniqueUsername();
+  await addStudent(parent, { username, displayName: "Bea", pin: "4826" });
+  await parent.getByRole("link", { name: /^Bea\b/ }).click();
+  const form = parent
+    .getByRole("region", { name: "Exams" })
+    .getByRole("form", { name: "Add an exam" });
+  await form.getByLabel("Subject").selectOption({ label: "Mathematics" });
+  await form.getByLabel("Algebra: Solving Linear Equations").check();
+  await form.getByLabel("Sequences").check();
+  const inTwoWeeks = new Date(Date.now() + 14 * 86_400_000)
+    .toISOString()
+    .slice(0, 10);
+  await form.getByLabel("Date").fill(inTwoWeeks);
+  await form.getByLabel("Name (optional)").fill("End of term test");
+  await form.getByRole("button", { name: "Add exam" }).click();
+  await expect(form.getByRole("status")).toHaveText("Exam added.");
+  // Parents see the exam, but only the student can start a mock exam.
+  await expect(
+    parent.getByRole("button", { name: /Start a mock exam/ }),
+  ).toHaveCount(0);
+
+  await page.goto("/student/sign-in");
+  await signInStudent(page, username, "4826");
+  await page
+    .getByRole("region", { name: "Coming up" })
+    .getByRole("button", { name: "Start a mock exam for End of term test" })
+    .click();
+  await expect(page).toHaveURL(/\/student\/assessments\/[A-Za-z0-9-]+$/);
+  await expect(
+    page.getByRole("heading", {
+      name: "Mock exam: Algebra: Solving Linear Equations, Sequences",
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("0 of 20 answered")).toBeVisible();
+  await expect(page.getByRole("timer")).toHaveText(/^(29|30):\d\d$/);
+
+  await page.getByRole("button", { name: "Finish", exact: true }).click();
+  await page.getByRole("button", { name: "Yes, finish" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your score: 0 out of 20" }),
+  ).toBeVisible();
+
+  await page.goto("/student");
+  await expect(
+    page.getByRole("region", { name: "Timed checks and mock exams" }),
+  ).toContainText("Mock exam: Algebra: Solving Linear Equations, Sequences");
 });

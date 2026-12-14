@@ -15,7 +15,7 @@ export interface RecentAssessment {
   questions: number;
 }
 
-/** The student's latest timed checks, newest first (ADR-018). */
+/** The student's latest timed checks and mock exams, newest first (ADR-018). */
 export function RecentAssessmentsList({
   checks,
 }: {
@@ -23,7 +23,10 @@ export function RecentAssessmentsList({
 }) {
   if (checks.length === 0) {
     return (
-      <p>No timed checks yet. Start one from a topic&apos;s revision page.</p>
+      <p>
+        None yet. Start a timed check from a topic&apos;s revision page, or a
+        mock exam from one of your exams.
+      </p>
     );
   }
   return (
