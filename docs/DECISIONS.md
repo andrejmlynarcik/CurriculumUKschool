@@ -1030,9 +1030,8 @@ Date:
 ### ADR-019: AI Tutor Gateway from Lingify (M3)
 
 Status:
-Proposed. It needs the product owner's approval before any code is
-built, because it changes the AI provider direction (D022) and sends
-student data to new processors.
+Approved by the product owner on 2026-12-14, with Gemini enabled as
+well (see Approval).
 
 Context:
 M3 (DEVELOPMENT_PLAN section 6) asks for an AI provider interface, an
@@ -1078,10 +1077,14 @@ Decision:
   terms say API inputs are not used to train models or kept beyond
   processing, checked by the product owner against current terms
   before each is enabled (privacy review section 6):
-  - Proposed on: Groq and Cloudflare Workers AI.
-  - Proposed off until checked: Gemini's free tier (Google's terms for
-    unpaid services allow use of inputs to improve its products) and
-    OpenRouter free models (data use depends on the model's host).
+  - On, as the product owner chose: Groq, Cloudflare Workers AI and
+    Gemini's free tier, tried in that order. Google's terms for unpaid
+    services allow use of inputs to improve its products; the product
+    owner accepted this for the minimal data below, and the privacy
+    review records it.
+  - Off: OpenRouter free models (data use depends on the model's
+    host) and the custom server (`AI_BASE_URL`), until the product
+    owner decides otherwise.
   - An allowlist setting, `AI_PROVIDERS`, enables them by name.
 - **Data sent.** Only verified curriculum and the answer:
   - the objective statement;
@@ -1134,7 +1137,13 @@ Consequences:
   Preview, never in CI.
 
 Approval:
-Not yet approved.
+Approved by Andrej Mlynarcik (product owner) on 2026-12-14 in a Claude
+Code session: "Approve ADR-019, Groq and Cloudflare, and Gemini, 20 a
+day, off", in answer to four questions: approve ADR-019; which
+providers (Groq and Cloudflare were proposed; Gemini was proposed off
+because of its free-tier terms, and the product owner chose to enable
+it); 20 AI requests per student per day; the parent switch off by
+default.
 
 Date:
 2026-12-14
