@@ -11,6 +11,7 @@ import {
   ExtraTimeSelect,
   StudentEditingSwitch,
 } from "@/components/exams/exam-planner";
+import { RevisionInsightsList } from "@/components/exams/revision-insights-list";
 import { ExamReadinessList } from "@/components/progress/exam-readiness-list";
 import { AchievementsPanel } from "@/components/gamification/achievements-panel";
 import { AssessmentHistoryList } from "@/components/progress/assessment-history-list";
@@ -32,6 +33,10 @@ import {
 import { getExamPlan } from "@/infrastructure/exams/exam-plan";
 import { getRecentAssessments } from "@/infrastructure/exams/assessment-view";
 import { londonDay } from "@/modules/exam-preparation/exams";
+import {
+  mockExamScores,
+  revisionInsights,
+} from "@/modules/exam-preparation/revision-insights";
 
 export const metadata: Metadata = { title: "Student details" };
 
@@ -91,6 +96,11 @@ async function StudentDetails({
   ]);
 
   const plan = await getExamPlan(student.id, readiness);
+  const insights = revisionInsights(
+    plan.upcoming,
+    readiness,
+    mockExamScores(checks),
+  );
   const examsUrl = `/api/v1/parent/students/${encodeURIComponent(student.id)}/exams`;
   const settingsUrl = `/api/v1/parent/students/${encodeURIComponent(student.id)}/exam-settings`;
 
@@ -123,6 +133,23 @@ async function StudentDetails({
           yet.
         </p>
         <KnowledgeGapList gaps={gaps} />
+      </section>
+
+      <section
+        aria-labelledby="insights-heading"
+        className="flex flex-col gap-4"
+      >
+        <h2 id="insights-heading" className="text-2xl font-semibold">
+          Revision insights
+        </h2>
+        <p className="text-slate-700">
+          How ready {student.displayName} is for each upcoming exam, from their
+          answers so far.
+        </p>
+        <RevisionInsightsList
+          insights={insights}
+          displayName={student.displayName}
+        />
       </section>
 
       <section aria-labelledby="exams-heading" className="flex flex-col gap-4">

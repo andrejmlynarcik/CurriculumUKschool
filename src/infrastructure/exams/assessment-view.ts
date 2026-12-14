@@ -148,6 +148,9 @@ export async function getRecentAssessments(studentId: string, limit = 5) {
         title: titleOf(assessment, names),
         startedAt: assessment.startedAt,
         inProgress: assessment.finishedAt === null,
+        kind: assessment.kind,
+        examId: assessment.examId,
+        finishedAt: assessment.finishedAt,
         correct: score.correct,
         questions: score.questions,
       };

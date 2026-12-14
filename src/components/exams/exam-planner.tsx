@@ -18,6 +18,7 @@ import {
   type ExtraTimePercent,
 } from "@/modules/exam-preparation/assessments";
 import { examRules } from "@/modules/exam-preparation/exams";
+import { examTitle } from "@/modules/exam-preparation/revision-insights";
 
 export interface SubjectChoice {
   id: string;
@@ -64,7 +65,7 @@ function ExamItem({
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
-  const title = exam.name ?? `${exam.subjectName} exam`;
+  const title = examTitle(exam);
 
   async function remove() {
     if (!removeUrl) return;
