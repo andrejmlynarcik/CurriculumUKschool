@@ -38,6 +38,7 @@ export function describeExamSchedulesContract(
       expect(await repository.getSettings("student-1")).toEqual({
         studentId: "student-1",
         studentMayEdit: false,
+        extraTimePercent: 0,
         updatedAt: null,
       });
     });
@@ -108,7 +109,12 @@ export function describeExamSchedulesContract(
 
     it("turns student editing on and off", async () => {
       expect(await repository.setStudentMayEdit("student-1", true, at)).toEqual(
-        { studentId: "student-1", studentMayEdit: true, updatedAt: at },
+        {
+          studentId: "student-1",
+          studentMayEdit: true,
+          extraTimePercent: 0,
+          updatedAt: at,
+        },
       );
       expect((await repository.getSettings("student-1")).studentMayEdit).toBe(
         true,
@@ -119,6 +125,25 @@ export function describeExamSchedulesContract(
       await repository.setStudentMayEdit("student-1", false, at);
       expect((await repository.getSettings("student-1")).studentMayEdit).toBe(
         false,
+      );
+    });
+
+    it("sets extra time without changing student editing (ADR-018)", async () => {
+      const later = new Date(at.getTime() + 60_000);
+      await repository.setStudentMayEdit("student-1", true, at);
+      expect(await repository.setExtraTime("student-1", 25, later)).toEqual({
+        studentId: "student-1",
+        studentMayEdit: true,
+        extraTimePercent: 25,
+        updatedAt: later,
+      });
+      await repository.setStudentMayEdit("student-1", false, later);
+      expect(await repository.getSettings("student-1")).toMatchObject({
+        studentMayEdit: false,
+        extraTimePercent: 25,
+      });
+      expect((await repository.getSettings("student-2")).extraTimePercent).toBe(
+        0,
       );
     });
 

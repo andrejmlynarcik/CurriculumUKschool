@@ -27,7 +27,7 @@ test("a parent adds an exam, then lets the student add their own (ADR-017)", asy
   await parent.getByRole("link", { name: /^Kim\b/ }).click();
 
   // The parent adds an algebra exam.
-  const exams = parent.getByRole("region", { name: "Exams" });
+  const exams = parent.getByRole("region", { name: "Exams", exact: true });
   await expect(exams).toContainText("No exams added yet.");
   const form = exams.getByRole("form", { name: "Add an exam" });
   await form.getByLabel("Subject").selectOption({ label: "Mathematics" });

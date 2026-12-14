@@ -4,6 +4,7 @@ import {
   addExam,
   changeExam,
   removeExam,
+  setExtraTime,
   setStudentMayEdit,
   type ExamDeps,
 } from "./exam-schedules";
@@ -187,6 +188,17 @@ describe("a student", () => {
     });
     await setStudentMayEdit(deps, parent, "student-1", true);
     expect((await addExam(deps, student, "student-1", input())).ok).toBe(true);
+  });
+
+  it("may not set their own extra time (ADR-018)", async () => {
+    expect(await setExtraTime(deps, student, "student-1", 25)).toEqual({
+      ok: false,
+      error: "forbidden",
+    });
+    expect(await setExtraTime(deps, parent, "student-1", 25)).toMatchObject({
+      ok: true,
+      settings: { extraTimePercent: 25 },
+    });
   });
 
   it("may not turn editing on for themself", async () => {

@@ -199,11 +199,39 @@ describe("exam routes", () => {
       request("PUT", settingsPath, { studentMayEdit: true }, asParent),
       "student-1",
     );
-    expect(await turnedOn.json()).toEqual({ studentMayEdit: true });
+    expect(await turnedOn.json()).toEqual({
+      studentMayEdit: true,
+      extraTimePercent: 0,
+    });
 
     const added = await studentAdd();
     expect(added.status).toBe(201);
     expect((await added.json()).exam.addedBy).toBe("student");
+  });
+
+  it("lets only the parent set extra time, keeping student editing (ADR-018)", async () => {
+    const settingsPath = "/api/v1/parent/students/student-1/exam-settings";
+    const put = (body: unknown, as = asParent) =>
+      routes.parentSettings(
+        request("PUT", settingsPath, body, as),
+        "student-1",
+      );
+    expect((await put({ extraTimePercent: 25 }, asStudent)).status).toBe(403);
+    expect((await put({ extraTimePercent: 30 })).status).toBe(400);
+    expect((await put({})).status).toBe(400);
+    expect((await put({ extraTimePercent: 25, other: 1 })).status).toBe(400);
+
+    await put({ studentMayEdit: true });
+    const set = await put({ extraTimePercent: 50 });
+    expect(await set.json()).toEqual({
+      studentMayEdit: true,
+      extraTimePercent: 50,
+    });
+    const both = await put({ studentMayEdit: false, extraTimePercent: 0 });
+    expect(await both.json()).toEqual({
+      studentMayEdit: false,
+      extraTimePercent: 0,
+    });
   });
 
   it("never lets a student change the parent's exam", async () => {

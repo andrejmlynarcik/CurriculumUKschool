@@ -2,6 +2,8 @@ import { z } from "zod";
 
 import { dayOf } from "@/modules/gamification/achievements";
 
+import type { ExtraTimePercent } from "./assessments";
+
 /**
  * Exam schedules (M7, ADR-017). A linked parent records a student's
  * upcoming exams; if the parent allows it, the student may add their
@@ -45,6 +47,11 @@ export interface ExamSettings {
   studentId: string;
   /** The parent lets the student add and change their own exams. */
   studentMayEdit: boolean;
+  /**
+   * Extra time in timed checks and mock exams, set by a parent
+   * (ADR-018). 0 when never set.
+   */
+  extraTimePercent: ExtraTimePercent;
   updatedAt: Date | null;
 }
 
@@ -73,9 +80,16 @@ export interface ExamScheduleRepository {
   /** All of a student's exams, soonest first. */
   listForStudent(studentId: string): Promise<ExamSchedule[]>;
   getSettings(studentId: string): Promise<ExamSettings>;
+  /** Changes only this setting; the others are kept. */
   setStudentMayEdit(
     studentId: string,
     studentMayEdit: boolean,
+    at: Date,
+  ): Promise<ExamSettings>;
+  /** Changes only this setting; the others are kept (ADR-018). */
+  setExtraTime(
+    studentId: string,
+    extraTimePercent: ExtraTimePercent,
     at: Date,
   ): Promise<ExamSettings>;
   /** Removes every exam and setting of the student. */

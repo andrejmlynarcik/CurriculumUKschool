@@ -119,7 +119,7 @@ test("a student takes a mock exam for an upcoming exam (ADR-018)", async ({
   await addStudent(parent, { username, displayName: "Bea", pin: "4826" });
   await parent.getByRole("link", { name: /^Bea\b/ }).click();
   const form = parent
-    .getByRole("region", { name: "Exams" })
+    .getByRole("region", { name: "Exams", exact: true })
     .getByRole("form", { name: "Add an exam" });
   await form.getByLabel("Subject").selectOption({ label: "Mathematics" });
   await form.getByLabel("Algebra: Solving Linear Equations").check();
@@ -161,4 +161,63 @@ test("a student takes a mock exam for an upcoming exam (ADR-018)", async ({
   await expect(
     page.getByRole("region", { name: "Timed checks and mock exams" }),
   ).toContainText("Mock exam: Algebra: Solving Linear Equations, Sequences");
+});
+
+test("a parent sets extra time and sees the results (ADR-018)", async ({
+  browser,
+  page,
+}) => {
+  const parent = await newParentPage(browser);
+  const username = uniqueUsername();
+  await addStudent(parent, { username, displayName: "Cal", pin: "3816" });
+  await parent.getByRole("link", { name: /^Cal\b/ }).click();
+  const checks = parent.getByRole("region", {
+    name: "Timed checks and mock exams",
+  });
+  await expect(checks).toContainText(
+    "Cal has not taken a timed check or mock exam yet.",
+  );
+  const exams = parent.getByRole("region", { name: "Exams", exact: true });
+  await expect(exams.getByLabel("Extra time for Cal")).toHaveValue("0");
+  await exams.getByLabel("Extra time for Cal").selectOption("50% extra time");
+  await expect(
+    exams.getByRole("status").filter({ hasText: "50% extra time" }),
+  ).toHaveText("Cal now has 50% extra time on timed checks and mock exams.");
+
+  await page.goto("/student/sign-in");
+  await signInStudent(page, username, "3816");
+  await expect(page).toHaveURL("/student");
+  await page.goto("/student/learn/mathematics/algebra/revise");
+  // 10 questions: 15 minutes, plus half again, rounded up.
+  await expect(
+    page.getByText("23 minutes (with your 50% extra time)"),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Start a timed check" }).click();
+  await expect(page).toHaveURL(/\/student\/assessments\/[A-Za-z0-9-]+$/);
+  await expect(page.getByRole("timer")).toHaveText(/^2[23]:\d\d$/);
+  await expect(page.getByText("0 of 10 answered")).toBeVisible();
+  // The revision page stays in the DOM, hidden: ask for visible radios.
+  await page.getByRole("radio", { name: "n + 5" }).check();
+  await page.getByRole("button", { name: "Save answer" }).click();
+  await expect(
+    page.getByRole("status").filter({ hasText: "Answer saved." }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Finish", exact: true }).click();
+  await page.getByRole("button", { name: "Yes, finish" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your score: 1 out of 10" }),
+  ).toBeVisible();
+
+  // The parent sees the score, but not the questions or answers.
+  await parent.reload();
+  await expect(checks).toContainText(
+    "Timed check: Algebra: Solving Linear Equations",
+  );
+  await expect(checks).toContainText("1 out of 10");
+  await expect(checks.getByRole("link")).toHaveCount(0);
+  await expect(
+    parent
+      .getByRole("region", { name: "Exams", exact: true })
+      .getByLabel("Extra time for Cal"),
+  ).toHaveValue("50");
 });

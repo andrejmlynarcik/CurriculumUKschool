@@ -13,6 +13,10 @@ import {
   daysLeftText,
   type ExamView,
 } from "@/modules/exam-preparation/exam-overview";
+import {
+  assessmentRules,
+  type ExtraTimePercent,
+} from "@/modules/exam-preparation/assessments";
 import { examRules } from "@/modules/exam-preparation/exams";
 
 export interface SubjectChoice {
@@ -374,6 +378,93 @@ export function StudentEditingSwitch({
       <p className="text-sm text-slate-600">
         {displayName} can then change or remove only the exams they added. You
         can still change every exam.
+      </p>
+      {message ? (
+        <p
+          role={message.ok ? "status" : "alert"}
+          className={message.ok ? "text-green-800" : "text-red-700"}
+        >
+          {message.text}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+const extraTimeLabels: Record<ExtraTimePercent, string> = {
+  0: "None",
+  25: "25% extra time",
+  50: "50% extra time",
+};
+
+/**
+ * The parent's choice of extra time on timed checks and mock exams, as
+ * an access arrangement (ADR-018). Saved as soon as it changes.
+ */
+export function ExtraTimeSelect({
+  url,
+  displayName,
+  initial,
+}: {
+  url: string;
+  displayName: string;
+  initial: ExtraTimePercent;
+}) {
+  const router = useRouter();
+  const id = useId();
+  const [value, setValue] = useState<ExtraTimePercent>(initial);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(
+    null,
+  );
+
+  async function change(next: ExtraTimePercent) {
+    const previous = value;
+    setValue(next);
+    setBusy(true);
+    setMessage(null);
+    try {
+      await sendJson(url, { extraTimePercent: next }, "PUT");
+      setMessage({
+        ok: true,
+        text:
+          next === 0
+            ? `${displayName} now has no extra time.`
+            : `${displayName} now has ${next}% extra time on timed checks and mock exams.`,
+      });
+      router.refresh();
+    } catch (caught) {
+      setValue(previous);
+      setMessage({ ok: false, text: failureText(caught) });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-1">
+      <label htmlFor={`${id}-extra`} className="font-medium">
+        Extra time for {displayName}
+      </label>
+      <select
+        id={`${id}-extra`}
+        aria-describedby={`${id}-extra-hint`}
+        value={value}
+        disabled={busy}
+        onChange={(event) =>
+          change(Number(event.target.value) as ExtraTimePercent)
+        }
+        className="min-h-11 self-start rounded-md border border-slate-400 bg-white px-3"
+      >
+        {assessmentRules.extraTimeOptions.map((option) => (
+          <option key={option} value={option}>
+            {extraTimeLabels[option]}
+          </option>
+        ))}
+      </select>
+      <p id={`${id}-extra-hint`} className="text-sm text-slate-600">
+        For timed checks and mock exams started from now on, for example if{" "}
+        {displayName} has extra time in school exams.
       </p>
       {message ? (
         <p

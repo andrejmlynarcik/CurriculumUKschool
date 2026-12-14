@@ -5,7 +5,10 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { createInMemoryPracticeProgress } from "@/modules/assessment/in-memory-progress";
 import type { CurriculumCatalog } from "@/modules/curriculum/catalog";
 import type { Question } from "@/modules/curriculum/schema";
-import type { AssessmentRepository } from "@/modules/exam-preparation/assessments";
+import {
+  minutesAllowed,
+  type AssessmentRepository,
+} from "@/modules/exam-preparation/assessments";
 import type { ExamScheduleRepository } from "@/modules/exam-preparation/exams";
 import { createInMemoryAssessments } from "@/modules/exam-preparation/in-memory-assessments";
 import { createInMemoryExamSchedules } from "@/modules/exam-preparation/in-memory-exams";
@@ -167,6 +170,20 @@ describe("assessment routes", () => {
       assessment: { id: body.assessment.id },
       resumed: true,
     });
+  });
+
+  it("gives the extra time the parent set, never one from the request (ADR-018)", async () => {
+    expect((await start({ ...topicCheck, extraTimePercent: 50 })).status).toBe(
+      400,
+    );
+    await exams.setExtraTime("student-1", 50, now);
+    const stored = await assessments.get("student-1", await startedId());
+    const minutes =
+      ((stored?.endsAt.getTime() ?? 0) - (stored?.startedAt.getTime() ?? 0)) /
+      60_000;
+    // Three questions: 5 minutes, plus half again, rounded up.
+    expect(minutes).toBe(minutesAllowed(3, 50));
+    expect(minutes).toBe(8);
   });
 
   it("starts a mock exam from the student's own upcoming exam", async () => {

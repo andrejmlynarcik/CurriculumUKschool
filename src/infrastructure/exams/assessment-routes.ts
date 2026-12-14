@@ -94,6 +94,10 @@ export function createAssessmentRoutes(options: AssessmentRouteOptions) {
         const parsed = startInput.safeParse(await readJson(request));
         if (!parsed.success) return error(400, "invalid_input");
         const input = parsed.data;
+        // Set by a parent only (ADR-018); never taken from the request.
+        const { extraTimePercent } = await options
+          .exams()
+          .getSettings(who.studentId);
         const started =
           input.kind === "topic_check"
             ? await startTopicCheck(
@@ -101,11 +105,13 @@ export function createAssessmentRoutes(options: AssessmentRouteOptions) {
                 who.studentId,
                 input.subjectId,
                 input.topicId,
+                extraTimePercent,
               )
             : await startMockExam(
                 { ...deps(), exams: options.exams() },
                 who.studentId,
                 input.examId,
+                extraTimePercent,
               );
         if (!started.ok) return error(404, "not_found");
         return NextResponse.json(
