@@ -27,19 +27,27 @@ being configured as production.
 
 ## 3. Variables
 
-| Variable                       | Required                 | Default                       | Values                                   | Notes                                                                                          |
-| ------------------------------ | ------------------------ | ----------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `APP_ENV`                      | No                       | See section 2                 | development, test, preview, production   | Leave unset on Vercel                                                                          |
-| `LOG_LEVEL`                    | No                       | `info`                        | debug, info, warn, error                 |                                                                                                |
-| `FIREBASE_USE_EMULATORS`       | No                       | `false`                       | true, false                              | Refused when production                                                                        |
-| `FIREBASE_PROJECT_ID`          | No                       | See notes                     | Firebase project ID                      | `demo-year8-learning` with emulators; must start with `demo-` then                             |
-| `VERCEL_ENV`                   | No                       | (Vercel)                      | development, preview, production         | Set by Vercel; do not set manually                                                             |
-| `FIREBASE_WEB_API_KEY`         | With a real project      | None                          | Firebase web API key                     | An identifier, not a secret (section 7)                                                        |
-| `FIREBASE_AUTH_DOMAIN`         | No                       | `{projectId}.firebaseapp.com` | Host name                                |                                                                                                |
-| `FIREBASE_SERVICE_ACCOUNT_KEY` | With a real project      | None                          | Service account key, JSON or base64 JSON | Secret. Must belong to `FIREBASE_PROJECT_ID`                                                   |
-| `PIN_PEPPER`                   | With a real project      | None                          | Random secret, 32+ characters            | Secret. Mixed into PIN hashes and rate-limit keys; different per environment                   |
-| `PARENT_SIGN_UP_ALLOWLIST`     | With a real project      | None (anyone, emulators only) | Comma-separated email addresses          | Who may create a parent account (ADR-009)                                                      |
-| `CURRICULUM_SOURCE`            | With production Firebase | `files`                       | files, firestore                         | `firestore` serves the imported curriculum (section 11); required once production has Firebase |
+| Variable                       | Required                 | Default                                  | Values                                   | Notes                                                                                          |
+| ------------------------------ | ------------------------ | ---------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `APP_ENV`                      | No                       | See section 2                            | development, test, preview, production   | Leave unset on Vercel                                                                          |
+| `LOG_LEVEL`                    | No                       | `info`                                   | debug, info, warn, error                 |                                                                                                |
+| `FIREBASE_USE_EMULATORS`       | No                       | `false`                                  | true, false                              | Refused when production                                                                        |
+| `FIREBASE_PROJECT_ID`          | No                       | See notes                                | Firebase project ID                      | `demo-year8-learning` with emulators; must start with `demo-` then                             |
+| `VERCEL_ENV`                   | No                       | (Vercel)                                 | development, preview, production         | Set by Vercel; do not set manually                                                             |
+| `FIREBASE_WEB_API_KEY`         | With a real project      | None                                     | Firebase web API key                     | An identifier, not a secret (section 7)                                                        |
+| `FIREBASE_AUTH_DOMAIN`         | No                       | `{projectId}.firebaseapp.com`            | Host name                                |                                                                                                |
+| `FIREBASE_SERVICE_ACCOUNT_KEY` | With a real project      | None                                     | Service account key, JSON or base64 JSON | Secret. Must belong to `FIREBASE_PROJECT_ID`                                                   |
+| `PIN_PEPPER`                   | With a real project      | None                                     | Random secret, 32+ characters            | Secret. Mixed into PIN hashes and rate-limit keys; different per environment                   |
+| `PARENT_SIGN_UP_ALLOWLIST`     | With a real project      | None (anyone, emulators only)            | Comma-separated email addresses          | Who may create a parent account (ADR-009)                                                      |
+| `CURRICULUM_SOURCE`            | With production Firebase | `files`                                  | files, firestore                         | `firestore` serves the imported curriculum (section 11); required once production has Firebase |
+| `AI_PROVIDERS`                 | No                       | All approved                             | groq, cloudflare, gemini                 | ADR-019: which approved AI providers to use, in that order                                     |
+| `GROQ_API_KEY`                 | No                       | None                                     | Groq API key                             | Secret. Free tier                                                                              |
+| `GROQ_MODEL`                   | No                       | `openai/gpt-oss-120b,openai/gpt-oss-20b` | Comma-separated model names              | Tried in order                                                                                 |
+| `CLOUDFLARE_ACCOUNT_ID`        | With the token           | None                                     | Cloudflare account ID                    | Workers AI                                                                                     |
+| `CLOUDFLARE_API_TOKEN`         | With the account ID      | None                                     | Cloudflare API token                     | Secret. Free daily allowance                                                                   |
+| `CLOUDFLARE_MODEL`             | No                       | Gemma 4, then Llama 3.3                  | Comma-separated model names              | Tried in order                                                                                 |
+| `GEMINI_API_KEY`               | No                       | None                                     | Gemini API key                           | Secret. Free tier: Google may use inputs (ADR-019)                                             |
+| `GEMINI_MODEL`                 | No                       | Gemini Flash Lite models                 | Comma-separated model names              | Tried in order                                                                                 |
 
 Settings for the test Firebase project are described in section 7.
 Each new variable must be added to the schema, `.env.example`
@@ -70,6 +78,9 @@ Client Component fails the build.
   contains no `NEXT_PUBLIC_` variables.
 - Firebase Admin credentials are server-only and differ per
   environment.
+- AI provider keys (ADR-019) are server-only. Add them in Vercel's
+  settings yourself, Preview first; never paste them into a chat, an
+  issue or a file. Without them the app shows verified content only.
 - `PIN_PEPPER` must never change once real PINs exist: every PIN
   hashed with the old value would stop working. Generate it with
   `openssl rand -base64 48` and keep a copy in a password manager.

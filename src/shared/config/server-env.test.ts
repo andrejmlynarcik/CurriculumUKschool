@@ -28,6 +28,13 @@ describe("parseServerEnv", () => {
       parentSignUpAllowlist: undefined,
       curriculumSource: "files",
       firebaseProject: undefined,
+      // No keys: no AI provider is used (ADR-019).
+      ai: {
+        enabled: ["groq", "cloudflare", "gemini"],
+        groq: undefined,
+        cloudflare: undefined,
+        gemini: undefined,
+      },
     });
   });
 
