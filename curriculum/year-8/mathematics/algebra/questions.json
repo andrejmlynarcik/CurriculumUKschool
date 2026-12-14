@@ -18,9 +18,14 @@
         "Start with n, then add 5 to it."
       ],
       "misconceptions": ["Reads \"5 more than n\" as 5 multiplied by n"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-14",
+        "notes": "Approved in a Claude Code session: \"Approve\", in answer to approving the draft algebra lessons and questions."
+      }
     },
     {
       "id": "ALG-001-Q002",
@@ -36,9 +41,14 @@
       "misconceptions": [
         "Treats 5b as the digits 5 and 6 written together (56)"
       ],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-14",
+        "notes": "Approved in a Claude Code session: \"Approve\", in answer to approving the draft algebra lessons and questions."
+      }
     },
     {
       "id": "ALG-002-Q001",
@@ -60,9 +70,14 @@
         "Drops the letter when collecting terms",
         "Multiplies the letters together"
       ],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-14",
+        "notes": "Approved in a Claude Code session: \"Approve\", in answer to approving the draft algebra lessons and questions."
+      }
     },
     {
       "id": "ALG-002-Q002",
@@ -84,9 +99,14 @@
         "Applies the minus sign to the 4q as well",
         "Combines unlike terms into a single term"
       ],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-14",
+        "notes": "Approved in a Claude Code session: \"Approve\", in answer to approving the draft algebra lessons and questions."
+      }
     },
     {
       "id": "ALG-003-Q001",
@@ -104,9 +124,14 @@
         "Subtract 6 from both sides."
       ],
       "misconceptions": ["Adds 6 to both sides instead of subtracting"],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-14",
+        "notes": "Approved in a Claude Code session: \"Approve\", in answer to approving the draft algebra lessons and questions."
+      }
     },
     {
       "id": "ALG-003-Q002",
@@ -121,9 +146,14 @@
       "explanation": "8m means 8 × m. Divide both sides by 8: m = 56 ÷ 8 = 7. Check: 8 × 7 = 56.",
       "hints": ["8m means 8 multiplied by m.", "Divide both sides by 8."],
       "misconceptions": ["Subtracts 8 instead of dividing by 8"],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-14",
+        "notes": "Approved in a Claude Code session: \"Approve\", in answer to approving the draft algebra lessons and questions."
+      }
     },
     {
       "id": "ALG-003-Q003",
@@ -141,9 +171,14 @@
         "Ask yourself: what number divided by 4 gives 6?"
       ],
       "misconceptions": ["Divides 6 by 4 instead of multiplying"],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-14",
+        "notes": "Approved in a Claude Code session: \"Approve\", in answer to approving the draft algebra lessons and questions."
+      }
     },
     {
       "id": "ALG-004-Q001",
@@ -158,9 +193,14 @@
       "explanation": "Subtract 3 from both sides: 4x = 24. Divide both sides by 4: x = 6. Check: 4 × 6 + 3 = 27.",
       "hints": ["First undo the + 3.", "Then undo the × 4."],
       "misconceptions": ["Divides only 4x by 4, not every term"],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-14",
+        "notes": "Approved in a Claude Code session: \"Approve\", in answer to approving the draft algebra lessons and questions."
+      }
     },
     {
       "id": "ALG-004-Q002",
@@ -175,9 +215,14 @@
       "explanation": "Add 4 to both sides: x ÷ 5 = 6. Multiply both sides by 5: x = 30. Check: 30 ÷ 5 - 4 = 6 - 4 = 2.",
       "hints": ["First undo the - 4 by adding 4.", "Then undo the ÷ 5."],
       "misconceptions": ["Undoes the operations in the wrong order"],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-14",
+        "notes": "Approved in a Claude Code session: \"Approve\", in answer to approving the draft algebra lessons and questions."
+      }
     },
     {
       "id": "ALG-005-Q001",
@@ -195,9 +240,14 @@
         "Believes the answer to an equation cannot be negative",
         "Calculates 10 - 6 instead of 6 - 10"
       ],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-14",
+        "notes": "Approved in a Claude Code session: \"Approve\", in answer to approving the draft algebra lessons and questions."
+      }
     },
     {
       "id": "ALG-005-Q002",
@@ -215,9 +265,14 @@
         "A positive divided by a negative is negative."
       ],
       "misconceptions": ["Divides by 3 and ignores the negative sign"],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-14",
+        "notes": "Approved in a Claude Code session: \"Approve\", in answer to approving the draft algebra lessons and questions."
+      }
     },
     {
       "id": "ALG-005-Q003",
@@ -238,9 +293,14 @@
         "Calculates -17 + 5 as -22",
         "Calculates -17 + 5 as 12"
       ],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-14",
+        "notes": "Approved in a Claude Code session: \"Approve\", in answer to approving the draft algebra lessons and questions."
+      }
     },
     {
       "id": "ALG-006-Q001",
@@ -259,9 +319,14 @@
       "misconceptions": [
         "Applies the operations forwards instead of using inverse operations"
       ],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-14",
+        "notes": "Approved in a Claude Code session: \"Approve\", in answer to approving the draft algebra lessons and questions."
+      }
     },
     {
       "id": "ALG-006-Q002",
@@ -278,9 +343,14 @@
         "Write 10 + 4v = 42 and solve for v."
       ],
       "misconceptions": ["Divides 42 by 4 and forgets the £10 joining fee"],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-14",
+        "notes": "Approved in a Claude Code session: \"Approve\", in answer to approving the draft algebra lessons and questions."
+      }
     }
   ]
 }

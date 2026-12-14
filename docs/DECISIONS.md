@@ -440,8 +440,7 @@ Date:
 ### ADR-010: Mastery Rules
 
 Status:
-Proposed. It needs the product owner's review before mastery feeds
-recommendations or reports outside the app.
+Approved.
 
 Context:
 M4 needs a mastery record per learning objective. CLAUDE.md sections
@@ -489,7 +488,9 @@ by revision scheduling. Reading all of a student's attempts is cheap
 now but should become a stored record if the attempt count grows large.
 
 Approval:
-Not yet approved.
+Approved by Andrej Mlynarcik (product owner) on 2026-12-14 in a
+Claude Code session: "Approve", in answer to approving ADR-010 to
+ADR-016 as written.
 
 Date:
 2026-12-07
@@ -497,7 +498,7 @@ Date:
 ### ADR-011: Revision Scheduling
 
 Status:
-Proposed. It needs the product owner's review, like ADR-010.
+Approved.
 
 Context:
 M4 needs revision scheduling from assessment evidence, with
@@ -535,7 +536,9 @@ because help sticks to a question (ADR-010), re-answering a question
 first seen with help does not move the date on.
 
 Approval:
-Not yet approved.
+Approved by Andrej Mlynarcik (product owner) on 2026-12-14 in a
+Claude Code session: "Approve", in answer to approving ADR-010 to
+ADR-016 as written.
 
 Date:
 2026-12-08
@@ -543,8 +546,7 @@ Date:
 ### ADR-012: Prerequisite Checks
 
 Status:
-Proposed. It needs the product owner's review, like ADR-010 and
-ADR-011.
+Approved.
 
 Context:
 M4 includes prerequisite checks. Objectives already list their
@@ -577,7 +579,9 @@ estimates (unreviewed questions) count, because this is only advice,
 not formal mastery.
 
 Approval:
-Not yet approved.
+Approved by Andrej Mlynarcik (product owner) on 2026-12-14 in a
+Claude Code session: "Approve", in answer to approving ADR-010 to
+ADR-016 as written.
 
 Date:
 2026-12-08
@@ -585,7 +589,7 @@ Date:
 ### ADR-013: Practice Order
 
 Status:
-Proposed. It needs the product owner's review, like ADR-010 to ADR-012.
+Approved.
 
 Context:
 M4 includes difficulty progression. Each lesson has only a few
@@ -618,7 +622,9 @@ The order changes between sessions, not within one. When question banks
 grow, choosing a subset by level may be worth revisiting.
 
 Approval:
-Not yet approved.
+Approved by Andrej Mlynarcik (product owner) on 2026-12-14 in a
+Claude Code session: "Approve", in answer to approving ADR-010 to
+ADR-016 as written.
 
 Date:
 2026-12-08
@@ -626,7 +632,7 @@ Date:
 ### ADR-014: XP and Badges
 
 Status:
-Proposed. It needs the product owner's review, like ADR-010 to ADR-013.
+Approved.
 
 Context:
 M4 includes XP and achievements. CLAUDE.md section 12 says XP must not
@@ -665,7 +671,9 @@ changes past XP totals, which is acceptable while there are no real
 students.
 
 Approval:
-Not yet approved.
+Approved by Andrej Mlynarcik (product owner) on 2026-12-14 in a
+Claude Code session: "Approve", in answer to approving ADR-010 to
+ADR-016 as written.
 
 Date:
 2026-12-08
@@ -673,7 +681,7 @@ Date:
 ### ADR-015: Knowledge Gaps and Next Steps
 
 Status:
-Proposed. It needs the product owner's review, like ADR-010 to ADR-014.
+Approved.
 
 Context:
 M5 asks for knowledge gap summaries and basic learning recommendations
@@ -712,7 +720,9 @@ Gaps use practice estimates too, so draft questions count. A gap is
 not a diagnosis of a misconception; that needs the AI tutor later.
 
 Approval:
-Not yet approved.
+Approved by Andrej Mlynarcik (product owner) on 2026-12-14 in a
+Claude Code session: "Approve", in answer to approving ADR-010 to
+ADR-016 as written.
 
 Date:
 2026-12-09
@@ -720,7 +730,7 @@ Date:
 ### ADR-016: Exam Readiness and the M7 Plan
 
 Status:
-Proposed. It needs the product owner's review, like ADR-010 to ADR-015.
+Approved.
 
 Context:
 M7 asks for exam schedules, topic-based revision, timed assessments,
@@ -797,7 +807,9 @@ Ready back to Nearly ready without new answers. That is intended: it
 shows what needs revising before an exam.
 
 Approval:
-Not yet approved.
+Approved by Andrej Mlynarcik (product owner) on 2026-12-14 in a
+Claude Code session: "Approve", in answer to approving ADR-010 to
+ADR-016 as written.
 
 Date:
 2026-12-11
@@ -949,7 +961,10 @@ Decision:
   assessment's ID (`assessmentId`, a new optional field; missing means
   ordinary practice). So assessments count towards mastery, revision
   and readiness like answers without help, and the rules in ADR-010 to
-  ADR-016 do not change. Unanswered questions record nothing.
+  ADR-016 do not change. Unanswered questions record nothing. This
+  holds even if the student saw that question's hints or worked
+  solution earlier in practice: confirmed by the product owner on
+  2026-12-14 ("Yes", in answer to that question).
 - Results: score, time taken, and per objective how many were correct,
   then each question with its result and its worked solution. Shown to
   the student at the end and on their dashboard, and to linked parents

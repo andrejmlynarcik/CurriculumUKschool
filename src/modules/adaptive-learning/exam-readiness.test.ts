@@ -120,6 +120,19 @@ describe("topicReadiness", () => {
     expect(formal!.formal).toBe(true);
   });
 
+  it("is not made an estimate by objectives not started yet", () => {
+    const [topic] = topicReadiness(
+      [
+        objective("A", "beginner", { formal: true }),
+        objective("B", "not_started"),
+      ],
+      none,
+      none,
+    );
+    expect(topic!.level).toBe("building");
+    expect(topic!.formal).toBe(true);
+  });
+
   it("keeps topics apart, in teaching order, and lists at most three to work on, practised first", () => {
     const ratio = { topicId: "ratio", topicName: "Ratio" };
     const topics = topicReadiness(

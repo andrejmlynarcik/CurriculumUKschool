@@ -39,8 +39,8 @@ test("a student finds the algebra lessons from their dashboard", async ({
     .getByRole("listitem");
   await expect(lessons).toHaveCount(6);
   await expect(lessons.first()).toContainText("Lesson 1:");
-  // Content is still waiting for review, and says so.
-  await expect(lessons.first()).toContainText("Draft: not reviewed yet");
+  // Reviewed content carries no draft label.
+  await expect(lessons.first()).not.toContainText("Draft: not reviewed yet");
 
   // Open the first lesson and move on to the next one.
   await lessons.first().getByRole("link").click();
@@ -59,7 +59,7 @@ test("a student finds the algebra lessons from their dashboard", async ({
   await expect(
     article.getByRole("heading", { name: "By the end you will be able to" }),
   ).toBeVisible();
-  await expect(article.getByText("Draft: not reviewed yet")).toBeVisible();
+  await expect(article.getByText("Draft: not reviewed yet")).toHaveCount(0);
   await page.getByRole("link", { name: /^Next:/ }).click();
   await expect(page).toHaveURL(
     "/student/learn/mathematics/algebra/ALG-002-L01",

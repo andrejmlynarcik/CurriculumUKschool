@@ -81,14 +81,15 @@ test("a student practises a lesson and gets feedback", async ({
     progress.getByRole("listitem").filter({ hasText: "Solving two-step" }),
   ).toContainText(summary);
 
-  // Mastery: answered, but never without help, so still Beginner; the
-  // questions are drafts, so it is only a practice estimate.
+  // Mastery: answered, but never without help, so still Beginner. The
+  // questions are reviewed, so it is not marked as a practice estimate.
   const objective = /Solve two-step linear equations/;
   const mastery = page
     .getByRole("region", { name: "What you know" })
     .getByRole("listitem")
     .filter({ hasText: objective });
-  await expect(mastery).toContainText("Beginner (practice estimate)");
+  await expect(mastery).toContainText("Beginner");
+  await expect(mastery).not.toContainText("practice estimate");
   await expect(mastery).toContainText("no question answered without help");
 
   // Revision: Beginner, so due a day after practising, not now.
@@ -134,7 +135,7 @@ test("a student practises a lesson and gets feedback", async ({
       .getByRole("region", { name: "Mastery" })
       .getByRole("listitem")
       .filter({ hasText: objective }),
-  ).toContainText("Beginner (practice estimate)");
+  ).toContainText(/Beginner(?! \(practice estimate\))/);
 
   // Two-step equations is a gap: answered, but never without help. So
   // the first step is to practise it again; then the first lesson, which
@@ -162,9 +163,8 @@ test("a student practises a lesson and gets feedback", async ({
   const algebraReadiness = readiness.filter({
     has: parent.getByRole("heading", { name: "Algebra" }),
   });
-  await expect(algebraReadiness).toContainText(
-    "Building up (practice estimate)",
-  );
+  await expect(algebraReadiness).toContainText("Building up");
+  await expect(algebraReadiness).not.toContainText("practice estimate");
   await expect(algebraReadiness).toContainText(
     "Solve two-step linear equations",
   );

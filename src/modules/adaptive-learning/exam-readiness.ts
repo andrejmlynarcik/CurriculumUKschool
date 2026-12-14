@@ -170,7 +170,8 @@ export function topicReadiness<T extends ObjectiveForReadiness>(
       level,
       objectives: rows.length,
       secure,
-      formal: rows.every((row) => row.formal),
+      // An objective not started rests on no answers, reviewed or not.
+      formal: rows.every((row) => row.formal || row.level === "not_started"),
       reason,
       // Practised objectives first: they are closest to secure.
       toWorkOn: [
