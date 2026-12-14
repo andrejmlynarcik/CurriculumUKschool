@@ -168,6 +168,21 @@ Rules:
   read, so its answers count at once.
 - Deleted with the student (section 4).
 
+### Daily AI tutor usage (ADR-019)
+
+| Collection | Document ID         | Fields                                   | Client reads        |
+| ---------- | ------------------- | ---------------------------------------- | ------------------- |
+| `aiUsage`  | `{studentId}_{day}` | `studentId`, `day`, `count`, `expiresAt` | Never (server only) |
+
+- One counter per student per London calendar day (`YYYY-MM-DD`). Each
+  AI request is counted in a transaction before it is sent; at 20 a day
+  further requests are refused and not counted
+  (`aiUsageRules` in `src/modules/ai-tutor/usage.ts`).
+- Only the count is stored: never the student's answer, the prompt or
+  the AI's reply.
+- `expiresAt` is two days after the day ends, for a Firestore TTL
+  policy. The counters are also deleted with the student.
+
 ## 3. Curriculum
 
 | Collection                  | Document ID    | Fields                                                                          | Client reads        |
@@ -196,7 +211,7 @@ Everything about the student is removed:
 1. The Firebase Auth account, so sign-in and open sessions stop at once.
 2. Practice evidence: `practiceAttempts` and `questionProgress`, exam
    schedules: `examSchedules` and `examSettings`, and timed
-   assessments: `assessments`.
+   assessments: `assessments`, and daily AI usage counts: `aiUsage`.
 3. In one transaction: `studentProfiles`, the `usernames` reservation
    (the username can be used again), `studentCredentials`, and every
    `parentStudentLinks` document for the student.
