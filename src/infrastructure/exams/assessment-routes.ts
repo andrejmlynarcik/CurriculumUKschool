@@ -9,10 +9,12 @@ import type { CurriculumCatalog } from "@/modules/curriculum/catalog";
 import {
   finishAssessment,
   saveAnswer,
+  startMockExam,
   startTopicCheck,
   type AssessmentDeps,
 } from "@/modules/exam-preparation/assessment-service";
 import type { AssessmentRepository } from "@/modules/exam-preparation/assessments";
+import type { ExamScheduleRepository } from "@/modules/exam-preparation/exams";
 import { rateLimits, type RateLimitRule } from "@/modules/identity/rate-limit";
 import type { AuthGateway } from "@/modules/identity/session";
 
@@ -28,6 +30,7 @@ import {
 export interface AssessmentRouteOptions extends RateLimitOptions {
   gateway: () => AuthGateway | null;
   assessments: () => AssessmentRepository;
+  exams: () => ExamScheduleRepository;
   progress: () => PracticeProgressRepository;
   catalog: () => CurriculumCatalog;
   now?: () => Date;
@@ -35,11 +38,17 @@ export interface AssessmentRouteOptions extends RateLimitOptions {
 
 const contentId = z.string().regex(/^[a-z0-9-]{1,100}$/);
 
-const startInput = z.strictObject({
-  kind: z.literal("topic_check"),
-  subjectId: contentId,
-  topicId: contentId,
-});
+const startInput = z.discriminatedUnion("kind", [
+  z.strictObject({
+    kind: z.literal("topic_check"),
+    subjectId: contentId,
+    topicId: contentId,
+  }),
+  z.strictObject({
+    kind: z.literal("mock_exam"),
+    examId: z.string().regex(/^[A-Za-z0-9-]{1,64}$/),
+  }),
+]);
 
 /**
  * Route handlers for timed assessments (ADR-018). Students only; the
@@ -70,7 +79,10 @@ export function createAssessmentRoutes(options: AssessmentRouteOptions) {
   }
 
   return {
-    /** POST /api/v1/student/assessments: { kind, subjectId, topicId }. */
+    /**
+     * POST /api/v1/student/assessments: { kind: "topic_check", subjectId,
+     * topicId } or { kind: "mock_exam", examId } (the student's own exam).
+     */
     start: (request: NextRequest) =>
       guarded(request, options, true, async (gateway) => {
         const who = await studentFor(
@@ -81,12 +93,20 @@ export function createAssessmentRoutes(options: AssessmentRouteOptions) {
         if ("response" in who) return who.response;
         const parsed = startInput.safeParse(await readJson(request));
         if (!parsed.success) return error(400, "invalid_input");
-        const started = await startTopicCheck(
-          deps(),
-          who.studentId,
-          parsed.data.subjectId,
-          parsed.data.topicId,
-        );
+        const input = parsed.data;
+        const started =
+          input.kind === "topic_check"
+            ? await startTopicCheck(
+                deps(),
+                who.studentId,
+                input.subjectId,
+                input.topicId,
+              )
+            : await startMockExam(
+                { ...deps(), exams: options.exams() },
+                who.studentId,
+                input.examId,
+              );
         if (!started.ok) return error(404, "not_found");
         return NextResponse.json(
           {

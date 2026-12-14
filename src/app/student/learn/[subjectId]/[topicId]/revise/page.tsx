@@ -111,7 +111,14 @@ async function Revise({ params }: { params: Params }) {
           {minutesAllowed(assessmentRules.topicCheckQuestions)} minutes, no
           hints, results at the end.
         </p>
-        <StartAssessmentButton subjectId={subject.id} topicId={topic.id} />
+        <StartAssessmentButton
+          start={{
+            kind: "topic_check",
+            subjectId: subject.id,
+            topicId: topic.id,
+          }}
+          label="Start a timed check"
+        />
       </section>
       <h2 className="text-xl font-semibold">Revision practice</h2>
       {/* Only the public view crosses to the browser: no answers. */}

@@ -8,10 +8,12 @@ import {
   finishAssessment,
   getAssessment,
   saveAnswer,
+  startMockExam,
   startTopicCheck,
   type AssessmentDeps,
 } from "./assessment-service";
 import { createInMemoryAssessments } from "./in-memory-assessments";
+import { createInMemoryExamSchedules } from "./in-memory-exams";
 
 /** Question `${objective}-Q${n}`: "What is n?", answer n. */
 const question = (objectiveId: string, n: number): Question => ({
@@ -259,5 +261,50 @@ describe("finishAssessment", () => {
   it("is only for the student's own assessment", async () => {
     const { assessment } = await start();
     expect(await finishAssessment(deps, "student-2", assessment.id)).toBeNull();
+  });
+});
+
+describe("startMockExam", () => {
+  const exam = (date: string, studentId = "student-1") => ({
+    studentId,
+    subjectId: "mathematics",
+    topicIds: ["algebra"],
+    date,
+    name: "Spring test",
+    createdBy: { role: "parent" as const, uid: "parent-1" },
+    createdAt: clock,
+    updatedAt: clock,
+  });
+
+  it("chooses up to 20 questions from the exam's topics, with 30 minutes", async () => {
+    const exams = createInMemoryExamSchedules();
+    const { id } = await exams.create(exam("2027-01-20"));
+    const started = await startMockExam({ ...deps, exams }, "student-1", id);
+    if (!started.ok) throw new Error("not started");
+    expect(started.assessment).toMatchObject({
+      kind: "mock_exam",
+      subjectId: "mathematics",
+      topicIds: ["algebra"],
+      examId: id,
+    });
+    // The topic has 12 questions: all of them, under the limit of 20.
+    expect(started.assessment.questions).toHaveLength(12);
+    expect(started.assessment.endsAt).toEqual(minutesLater(18));
+  });
+
+  it("is only for the student's own exams, from today on", async () => {
+    const exams = createInMemoryExamSchedules();
+    const past = await exams.create(exam("2026-12-12"));
+    const other = await exams.create(exam("2027-01-20", "student-2"));
+    const today = await exams.create(exam("2026-12-13"));
+    for (const id of [past.id, other.id, "nope"]) {
+      expect(await startMockExam({ ...deps, exams }, "student-1", id)).toEqual({
+        ok: false,
+        error: "not_found",
+      });
+    }
+    expect(
+      (await startMockExam({ ...deps, exams }, "student-1", today.id)).ok,
+    ).toBe(true);
   });
 });

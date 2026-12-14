@@ -8,13 +8,18 @@ import {
   sendJson,
 } from "@/components/auth/server-session";
 
-/** Starts a timed topic check (ADR-018) and opens it. */
+/** What to start: a topic check, or a mock exam for one exam. */
+export type AssessmentStart =
+  | { kind: "topic_check"; subjectId: string; topicId: string }
+  | { kind: "mock_exam"; examId: string };
+
+/** Starts a timed check or mock exam (ADR-018) and opens it. */
 export function StartAssessmentButton({
-  subjectId,
-  topicId,
+  start: what,
+  label,
 }: {
-  subjectId: string;
-  topicId: string;
+  start: AssessmentStart;
+  label: string;
 }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -24,11 +29,10 @@ export function StartAssessmentButton({
     setBusy(true);
     setFailed(null);
     try {
-      const { assessment } = (await sendJson("/api/v1/student/assessments", {
-        kind: "topic_check",
-        subjectId,
-        topicId,
-      })) as { assessment: { id: string } };
+      const { assessment } = (await sendJson(
+        "/api/v1/student/assessments",
+        what,
+      )) as { assessment: { id: string } };
       router.push(`/student/assessments/${encodeURIComponent(assessment.id)}`);
     } catch (caught) {
       setFailed(
@@ -48,7 +52,7 @@ export function StartAssessmentButton({
         disabled={busy}
         className="min-h-11 w-fit rounded-lg bg-indigo-700 px-4 font-semibold text-white disabled:opacity-60"
       >
-        Start a timed check
+        {label}
       </button>
       {failed ? (
         <p role="alert" className="text-red-800">

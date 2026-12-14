@@ -27,6 +27,7 @@ export function getAssessmentRoutes() {
     ...rateLimitOptions(),
     gateway: getAuthGateway,
     assessments: getAssessments,
+    exams: getExamSchedules,
     progress: getPracticeProgress,
     catalog: getCurriculumCatalog,
   });

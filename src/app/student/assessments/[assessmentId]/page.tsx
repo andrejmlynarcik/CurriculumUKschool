@@ -32,15 +32,15 @@ async function Assessment({ params }: { params: Params }) {
 
   return (
     <>
-      <title>{`Timed check: ${page.title}`}</title>
+      <title>{page.title}</title>
       <Breadcrumbs
         items={[
           { label: "Dashboard", href: "/student" },
-          { label: `Timed check: ${page.title}` },
+          { label: page.title },
         ]}
       />
       <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold">Timed check: {page.title}</h1>
+        <h1 className="text-3xl font-bold">{page.title}</h1>
         {page.estimate ? (
           <p>
             <DraftBadge />

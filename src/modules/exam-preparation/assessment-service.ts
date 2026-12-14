@@ -13,6 +13,7 @@ import {
   type AssessmentRepository,
   type ExtraTimePercent,
 } from "./assessments";
+import { londonDay, type ExamScheduleRepository } from "./exams";
 
 /**
  * Starting, answering and finishing timed assessments (ADR-018). Callers
@@ -91,17 +92,23 @@ async function settle(
     : assessment;
 }
 
+interface StartSpec {
+  kind: Assessment["kind"];
+  subjectId: string;
+  topicIds: readonly string[];
+  examId: string | null;
+  count: number;
+}
+
 /**
- * Starts a topic check: `assessmentRules.topicCheckQuestions` questions
- * from one topic. A student has at most one assessment in progress: if
- * one is, it is returned instead (`resumed`).
+ * Returns the assessment in progress, if any (a student has at most
+ * one), or starts one from the topics' questions.
  */
-export async function startTopicCheck(
+async function startFrom(
   deps: AssessmentDeps,
   studentId: string,
-  subjectId: string,
-  topicId: string,
-  extraTimePercent: ExtraTimePercent = 0,
+  spec: () => Promise<StartSpec | null>,
+  extraTimePercent: ExtraTimePercent,
 ): Promise<StartResult> {
   const current = await deps.assessments.findInProgress(studentId);
   if (current) {
@@ -111,11 +118,18 @@ export async function startTopicCheck(
     }
   }
 
-  const topic = await deps.catalog.getTopic(subjectId, topicId);
-  if (!topic) return { ok: false, error: "not_found" };
+  const wanted = await spec();
+  if (!wanted) return { ok: false, error: "not_found" };
+  const topics = await Promise.all(
+    wanted.topicIds.map((id) => deps.catalog.getTopic(wanted.subjectId, id)),
+  );
   const questions = (
     await Promise.all(
-      topic.lessons.map((lesson) => deps.catalog.getLessonQuestions(lesson.id)),
+      topics.flatMap((topic) =>
+        (topic?.lessons ?? []).map((lesson) =>
+          deps.catalog.getLessonQuestions(lesson.id),
+        ),
+      ),
     )
   ).flat();
   const earlier = await deps.assessments.listForStudent(
@@ -125,21 +139,17 @@ export async function startTopicCheck(
   const usedBefore = new Set(
     earlier.flatMap((a) => a.questions.map((q) => q.questionId)),
   );
-  const chosen = chooseQuestions(
-    questions,
-    usedBefore,
-    assessmentRules.topicCheckQuestions,
-  );
+  const chosen = chooseQuestions(questions, usedBefore, wanted.count);
   if (chosen.length === 0) return { ok: false, error: "not_found" };
 
   const startedAt = nowOf(deps);
   const minutes = minutesAllowed(chosen.length, extraTimePercent);
   const assessment = await deps.assessments.create({
     studentId,
-    kind: "topic_check",
-    subjectId,
-    topicIds: [topicId],
-    examId: null,
+    kind: wanted.kind,
+    subjectId: wanted.subjectId,
+    topicIds: [...wanted.topicIds],
+    examId: wanted.examId,
     questions: chosen.map((question) => ({
       questionId: question.id,
       questionVersion: question.version,
@@ -151,6 +161,65 @@ export async function startTopicCheck(
     results: {},
   });
   return { ok: true, assessment, resumed: false };
+}
+
+/**
+ * Starts a topic check: `assessmentRules.topicCheckQuestions` questions
+ * from one topic. If an assessment is in progress, it is returned
+ * instead (`resumed`).
+ */
+export async function startTopicCheck(
+  deps: AssessmentDeps,
+  studentId: string,
+  subjectId: string,
+  topicId: string,
+  extraTimePercent: ExtraTimePercent = 0,
+): Promise<StartResult> {
+  return startFrom(
+    deps,
+    studentId,
+    async () =>
+      (await deps.catalog.getTopic(subjectId, topicId))
+        ? {
+            kind: "topic_check",
+            subjectId,
+            topicIds: [topicId],
+            examId: null,
+            count: assessmentRules.topicCheckQuestions,
+          }
+        : null,
+    extraTimePercent,
+  );
+}
+
+/**
+ * Starts a mock exam: up to `assessmentRules.mockExamQuestions`
+ * questions from the topics of one of the student's own exams, dated
+ * today or later (ADR-017). If an assessment is in progress, it is
+ * returned instead (`resumed`).
+ */
+export async function startMockExam(
+  deps: AssessmentDeps & { exams: Pick<ExamScheduleRepository, "get"> },
+  studentId: string,
+  examId: string,
+  extraTimePercent: ExtraTimePercent = 0,
+): Promise<StartResult> {
+  return startFrom(
+    deps,
+    studentId,
+    async () => {
+      const exam = await deps.exams.get(studentId, examId);
+      if (!exam || exam.date < londonDay(nowOf(deps))) return null;
+      return {
+        kind: "mock_exam",
+        subjectId: exam.subjectId,
+        topicIds: exam.topicIds,
+        examId: exam.id,
+        count: assessmentRules.mockExamQuestions,
+      };
+    },
+    extraTimePercent,
+  );
 }
 
 /** The student's own assessment, finished first if its time is up. */

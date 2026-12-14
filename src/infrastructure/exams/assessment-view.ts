@@ -27,6 +27,15 @@ const deps = () => {
 const reviewed = (question: Question) =>
   question.status === "approved" || question.status === "published";
 
+const kindLabels: Record<Assessment["kind"], string> = {
+  topic_check: "Timed check",
+  mock_exam: "Mock exam",
+};
+
+/** "Timed check: Algebra" or "Mock exam: Algebra, Sequences". */
+const titleOf = (assessment: Assessment, topicNames: readonly string[]) =>
+  `${kindLabels[assessment.kind]}: ${topicNames.join(", ") || "topics removed"}`;
+
 async function topicNames(assessment: Assessment) {
   const catalog = getCurriculumCatalog();
   const topics = await Promise.all(
@@ -63,7 +72,7 @@ export async function getAssessmentPage(
     assessment.questions.map((entry) => catalog.getQuestion(entry.questionId)),
   );
   const { names, statements } = await topicNames(assessment);
-  const title = names.join(", ") || "Topic check";
+  const title = titleOf(assessment, names);
   const estimate = questions.some((q) => !q || !reviewed(q));
 
   if (assessment.finishedAt === null) {
@@ -136,7 +145,7 @@ export async function getRecentAssessments(studentId: string, limit = 5) {
       const score = scoreAssessment(assessment);
       return {
         id: assessment.id,
-        title: names.join(", ") || "Topic check",
+        title: titleOf(assessment, names),
         startedAt: assessment.startedAt,
         inProgress: assessment.finishedAt === null,
         correct: score.correct,

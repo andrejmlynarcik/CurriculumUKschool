@@ -6,7 +6,9 @@ import { createInMemoryPracticeProgress } from "@/modules/assessment/in-memory-p
 import type { CurriculumCatalog } from "@/modules/curriculum/catalog";
 import type { Question } from "@/modules/curriculum/schema";
 import type { AssessmentRepository } from "@/modules/exam-preparation/assessments";
+import type { ExamScheduleRepository } from "@/modules/exam-preparation/exams";
 import { createInMemoryAssessments } from "@/modules/exam-preparation/in-memory-assessments";
+import { createInMemoryExamSchedules } from "@/modules/exam-preparation/in-memory-exams";
 import { InMemoryAuthGateway } from "@/modules/identity/in-memory-auth-gateway";
 import { InMemoryRateLimiter, rateLimits } from "@/modules/identity/rate-limit";
 
@@ -75,6 +77,7 @@ const topicCheck = {
 describe("assessment routes", () => {
   let routes: ReturnType<typeof createAssessmentRoutes>;
   let assessments: AssessmentRepository;
+  let exams: ExamScheduleRepository;
   let progress: ReturnType<typeof createInMemoryPracticeProgress>;
 
   beforeEach(() => {
@@ -92,12 +95,14 @@ describe("assessment routes", () => {
       });
     }
     assessments = createInMemoryAssessments();
+    exams = createInMemoryExamSchedules();
     progress = createInMemoryPracticeProgress();
     const limiter = new InMemoryRateLimiter();
     routes = createAssessmentRoutes({
       rateLimiter: () => limiter,
       gateway: () => gateway,
       assessments: () => assessments,
+      exams: () => exams,
       progress: () => progress,
       catalog: () => catalog,
       now: () => now,
@@ -161,6 +166,34 @@ describe("assessment routes", () => {
     expect(await again.json()).toMatchObject({
       assessment: { id: body.assessment.id },
       resumed: true,
+    });
+  });
+
+  it("starts a mock exam from the student's own upcoming exam", async () => {
+    const exam = (studentId: string) =>
+      exams.create({
+        studentId,
+        subjectId: "mathematics",
+        topicIds: ["algebra"],
+        date: "2027-01-20",
+        name: null,
+        createdBy: { role: "parent", uid: "parent-1" },
+        createdAt: now,
+        updatedAt: now,
+      });
+    const others = await exam("student-2");
+    expect((await start({ kind: "mock_exam", examId: others.id })).status).toBe(
+      404,
+    );
+    expect((await start({ kind: "mock_exam", examId: "../x" })).status).toBe(
+      400,
+    );
+
+    const own = await exam("student-1");
+    const response = await start({ kind: "mock_exam", examId: own.id });
+    expect(response.status).toBe(201);
+    expect(await response.json()).toMatchObject({
+      assessment: { kind: "mock_exam", topicIds: ["algebra"] },
     });
   });
 
