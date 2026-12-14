@@ -1,0 +1,173 @@
+# Privacy Review
+
+Version: 0.1
+Status: Draft for the product owner. Not signed off.
+Date: 2026-12-14
+Scope: the application as built up to M7 (commit `edaecd5`), with
+emphasis on the M7 data: exam dates, assessment results and extra time.
+
+## 1. What this review is, and is not
+
+This is an engineering review: what personal data the code collects,
+why, where it goes, who can see it, how long it stays and how it is
+deleted. It measures the code against UK GDPR principles and the ICO's
+Age Appropriate Design Code ("Children's code"). It lists gaps and the
+decisions only the product owner can make.
+
+It is not legal advice and does not on its own make the application
+compliant. CLAUDE.md section 10 requires privacy and legal compliance
+to be validated before real student data is processed. Until section 9
+is signed off, that condition is **not met**: only test and emulator
+data may be used, and production must not hold real student data.
+
+## 2. Who uses it
+
+- **Parents:** adults with an email and password account. They create
+  and manage student accounts. In production, only invited email
+  addresses can register (`PARENT_EMAIL_ALLOWLIST`, ADR-001).
+- **Students:** Year 8, so aged 12 or 13. Accounts are created only by a
+  linked parent. Students sign in with a username and PIN; they have no
+  email address.
+
+## 3. Personal data inventory
+
+All Firestore collections are in `europe-west2` (London) and are
+server-only unless stated. No client can write to Firestore
+(`firestore.rules`, with rules tests).
+
+| Data                                   | About             | Fields                                                                                             | Why                                                               | Who sees it                                                     | Kept until                                                  |
+| -------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------- |
+| Parent account (Firebase Auth)         | Parent            | Email, password hash (held by Firebase), role claim                                                | Sign-in                                                           | The parent                                                      | Account deleted (no self-service deletion yet, section 8)   |
+| `studentProfiles`                      | Student           | Username, display name, year group, created date                                                   | Identify the student to them and their parent                     | The student; linked parents                                     | Student deleted                                             |
+| `usernames`, `parentStudentLinks`      | Student, parent   | Username reservation; parent and student IDs                                                       | Unique usernames; access control                                  | Server; the linked parent                                       | Student deleted                                             |
+| `studentCredentials`                   | Student           | PIN hash (peppered scrypt), failed attempts, lockouts                                              | Sign-in, brute-force protection                                   | Server only                                                     | Student deleted                                             |
+| Student account (Firebase Auth)        | Student           | UID only, role claim; no email or name                                                             | Sessions                                                          | Server only                                                     | Student deleted                                             |
+| `practiceAttempts`, `questionProgress` | Student           | Question, objective, right or wrong, help used (hints, worked solution), times                     | Feedback, mastery, revision, recommendations (ADR-010 to ADR-016) | Student; linked parents (as summaries)                          | Student deleted                                             |
+| `examSchedules` (M7)                   | Student           | Subject, topics, date, optional name (60 characters), who added it                                 | Exam readiness and revision (ADR-017)                             | Student; linked parents                                         | Student deleted                                             |
+| `examSettings` (M7)                    | Student           | Whether the student may add exams; **extra time** (0, 25 or 50%)                                   | ADR-017, ADR-018                                                  | Student (as minutes); linked parents                            | Student deleted                                             |
+| `assessments` (M7)                     | Student           | Questions asked, right or wrong per question, start, end and finish times; never the answers typed | Timed checks and mock exams (ADR-018)                             | Student (full results); linked parents (titles and scores only) | Student deleted                                             |
+| `rateLimits`                           | Device            | HMAC of the IP address, request counts                                                             | Abuse protection                                                  | Server only                                                     | Expires (needs a TTL policy in the real project, section 8) |
+| Session cookie `__session`             | Parent or student | Firebase session token                                                                             | Stay signed in: 5 days for parents, 12 hours for students         | The browser                                                     | Expiry or sign-out                                          |
+
+Not collected: student surname, date of birth, school, email, photo,
+location, contacts, free text written by students (answers are marked
+and only the result is stored), or reasons for extra time.
+
+Not present in the code today: AI tutoring or any call to an AI
+provider, analytics, advertising, third-party scripts, push
+notifications, chat between users, and application logging of personal
+data (there are no `console` calls in `src`).
+
+## 4. The M7 data in detail
+
+**Exam dates and names.** They say when a student sits an exam and in
+which subject. That is low risk on its own. The optional name is free
+text typed by a parent or student, so it could hold anything. It is
+limited to 60 plain-text characters, is shown only to that student and
+their linked parents, and is never sent anywhere else.
+_Recommendation:_ add a hint under the field: "For example: End of term
+test. Do not include names or other personal details."
+
+**Assessment results.** Scores per question and per objective. These are
+the same kind of data as practice evidence, which already exists.
+Parents see titles and scores, not the questions or answers. That is
+proportionate and was decided in ADR-018.
+
+**Extra time.** This is the most sensitive item. Extra time in school
+exams is usually an access arrangement, often linked to a special
+educational need or disability. The percentage alone could let someone
+**infer health or disability information**, which UK GDPR treats as
+special category data. The app reduces this risk:
+
+- It stores only the percentage, never a reason.
+- Only a linked parent can set it.
+- It is shown only to that parent and the student, and never to other
+  users or third parties.
+- It is deleted with the student.
+
+_Decision needed (section 9):_ whether the product owner treats extra
+time as special category data. If so, an Article 9 condition must be
+identified, for example explicit consent from the parent. If the
+product owner prefers not to hold it, the setting can be removed.
+
+## 5. Children's code: the 15 standards
+
+| #   | Standard                          | Where the app stands                                                                                                        | Gap                                                                                                                                 |
+| --- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Best interests of the child       | Learning comes first (CLAUDE.md section 2); no ads, no engagement metrics                                                   | Record the assessment in the DPIA (standard 2)                                                                                      |
+| 2   | Data protection impact assessment | Not done                                                                                                                    | **Needed before real data.** This review is input to it                                                                             |
+| 3   | Age-appropriate application       | All students are Year 8; parent-managed accounts                                                                            | None for this audience                                                                                                              |
+| 4   | Transparency                      | No privacy notice for parents or students                                                                                   | **Needed:** a parent privacy notice, plus a short notice students can understand                                                    |
+| 5   | Detrimental use of data           | Data is used only for learning features                                                                                     | None found                                                                                                                          |
+| 6   | Policies and community standards  | No published terms                                                                                                          | Needed with the privacy notice                                                                                                      |
+| 7   | Default settings                  | Student editing of exams off by default; extra time none; no sharing                                                        | None found                                                                                                                          |
+| 8   | Data minimisation                 | Minimal identity data; answers not stored, only results                                                                     | Exam name hint (section 4)                                                                                                          |
+| 9   | Data sharing                      | No sharing beyond processors (section 6)                                                                                    | None found                                                                                                                          |
+| 10  | Geolocation                       | None collected                                                                                                              | None                                                                                                                                |
+| 11  | Parental controls                 | Parents see progress, results and exams                                                                                     | **Students are not told that their parent can see their progress.** Add an obvious, age-appropriate notice on the student dashboard |
+| 12  | Profiling                         | Mastery, readiness and recommendations are profiling for the core service; deterministic and explained (ADR-010 to ADR-016) | Mention in the privacy notice; document as core-service profiling in the DPIA                                                       |
+| 13  | Nudge techniques                  | Achievements include a 3-day streak; no notifications or rewards for time spent                                             | Review in the DPIA that streaks do not pressure students; consider wording that never punishes a broken streak                      |
+| 14  | Connected toys and devices        | Not applicable                                                                                                              | None                                                                                                                                |
+| 15  | Online tools                      | Students can ask their parent to reset a PIN; parents can delete a student                                                  | **Needed:** a way for a parent to export a student's data and to delete their own account (section 8)                               |
+
+## 6. Processors and transfers
+
+| Processor                       | What                                         | Where                                                             | To confirm                                                                                     |
+| ------------------------------- | -------------------------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Google Firebase: Firestore      | All application data                         | `europe-west2` (London)                                           | The Data Processing Terms are accepted in the Firebase project                                 |
+| Google Firebase: Authentication | Parent emails, password hashes, student UIDs | Google's infrastructure; this project sets no location for it     | Whether this is a restricted transfer, and the safeguards Google provides                      |
+| Vercel                          | Server functions; request logs and hosting   | Functions in `lhr1` (London); edge network and logs may be global | Vercel's Data Processing Addendum; log retention; that logs hold no more than request metadata |
+| GitHub                          | Source code and test fixtures only           | Not applicable                                                    | Tests use no production data (CLAUDE.md section 10)                                            |
+
+## 7. Security measures already in place
+
+- Server-side authorisation on every read and write. A student ID from
+  the client is never trusted; parent access needs a verified link.
+- All Firestore access is server-only, and rules tests prove it.
+- PINs are peppered and hashed, with lockouts and rate limits. IP
+  addresses are stored only as HMACs.
+- Sessions are httpOnly cookies, revoked on sign-out everywhere. Students
+  get short sessions.
+- Student deletion removes every record (DATA_MODEL section 4), and
+  tests cover it.
+- No secrets in frontend code, and no production data in tests.
+
+## 8. Gaps to close before real student data
+
+1. **DPIA** (Children's code standard 2), drawing on this review.
+2. **Privacy notice and terms:** one for parents and a short one for
+   students, both linked from the sign-in pages.
+3. **Monitoring notice for students:** say on the student dashboard
+   that their parent can see their progress and results.
+4. **Lawful basis** for each purpose, and the Article 9 decision on
+   extra time (section 4).
+5. **Retention:** today, student data is kept until a parent deletes the
+   student. Decide whether to delete accounts after a period of
+   inactivity (for example 12 months), then build it.
+6. **Parent account deletion**, which also deletes their students. This
+   is listed in DATA_MODEL section 8 and not built yet.
+7. **Data export** for a parent (right of access), for example a JSON
+   download of one student's records.
+8. **Rate-limit TTL policy** on `rateLimits.expiresAt` in the real
+   Firebase project.
+9. **Processor terms:** confirm the Google and Vercel data processing
+   terms, and the Firebase Authentication transfer (section 6).
+10. **Exam name hint** (section 4).
+11. **Before AI tutoring is built:** a separate review of what student
+    data reaches an AI provider (AI_STRATEGY section 9; CLAUDE.md
+    section 14). Nothing reaches one today.
+
+Items 3, 6, 7, 8 and 10 are engineering work and need no legal advice.
+Items 1, 2, 4, 5 and 9 need product owner decisions, and possibly
+qualified advice.
+
+## 9. Sign-off
+
+Real student data may be processed only after the product owner signs
+off this review, with the gaps in section 8 closed or accepted, and
+records the decision here.
+
+- Extra time, special category data: _not decided_
+- Lawful basis: _not decided_
+- Retention period: _not decided_
+- Signed off by: _not signed off_
