@@ -8,7 +8,14 @@ import {
 
 import { getAuthGateway, rateLimitOptions } from "../auth";
 import { getServerEnv } from "../config/server-env";
-import { getAiTutorSettings, getIdentityRepositories } from "../repositories";
+import { getCurriculumCatalog } from "../curriculum/catalog";
+import {
+  getAiTutorSettings,
+  getAiUsage,
+  getAssessments,
+  getIdentityRepositories,
+  getPracticeProgress,
+} from "../repositories";
 import { providersFrom } from "./providers";
 import { createAiTutorRoutes } from "./tutor-routes";
 
@@ -26,11 +33,32 @@ export function askTutor<T>(
   });
 }
 
+/** Whether any approved provider has keys in this environment. */
+export function aiTutorAvailable(): boolean {
+  return providersFrom(getServerEnv().ai).length > 0;
+}
+
+/**
+ * Whether to offer "Why is my answer wrong?" to this student: their
+ * parent turned the tutor on and a provider is configured.
+ */
+export async function offerAiTutor(studentId: string): Promise<boolean> {
+  return (
+    aiTutorAvailable() && (await getAiTutorSettings().get(studentId)).tutorOn
+  );
+}
+
 export function getAiTutorRoutes() {
   return createAiTutorRoutes({
     ...rateLimitOptions(),
     gateway: getAuthGateway,
     links: () => getIdentityRepositories().parentStudentLinks,
     settings: getAiTutorSettings,
+    catalog: getCurriculumCatalog,
+    progress: getPracticeProgress,
+    assessments: getAssessments,
+    usage: getAiUsage,
+    available: aiTutorAvailable,
+    ask: askTutor,
   });
 }

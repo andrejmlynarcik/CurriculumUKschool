@@ -3,6 +3,7 @@ import { Suspense } from "react";
 
 import { PracticeSession } from "@/components/assessment/practice-session";
 import { Breadcrumbs, DraftBadge } from "@/components/learn/breadcrumbs";
+import { offerAiTutor } from "@/infrastructure/ai";
 import { getQuestionsAnsweredOnOwn } from "@/infrastructure/assessment/progress-overview";
 import {
   requireRole,
@@ -87,6 +88,7 @@ async function Practice({ params }: { params: Params }) {
       </header>
       {/* Only the public view crosses to the browser: no answers. */}
       <PracticeSession
+        aiTutor={await offerAiTutor(student.id)}
         questions={ordered.map(({ question, review }) =>
           toPracticeQuestion(question, review),
         )}

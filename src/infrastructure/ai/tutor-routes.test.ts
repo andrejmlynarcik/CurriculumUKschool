@@ -3,11 +3,15 @@ import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { createInMemoryAiTutorSettings } from "@/modules/ai-tutor/in-memory-settings";
+import { createInMemoryAiUsage } from "@/modules/ai-tutor/in-memory-usage";
+import { createInMemoryPracticeProgress } from "@/modules/assessment/in-memory-progress";
+import { createInMemoryAssessments } from "@/modules/exam-preparation/in-memory-assessments";
 import type { AiTutorSettingsRepository } from "@/modules/ai-tutor/settings";
 import { InMemoryAuthGateway } from "@/modules/identity/in-memory-auth-gateway";
 import { InMemoryRateLimiter, rateLimits } from "@/modules/identity/rate-limit";
 
 import { sessionCookieName } from "../auth/route-handlers";
+import { tutorTestCatalog } from "../../../tests/fixtures/ai-tutor-catalog";
 import { createAiTutorRoutes } from "./tutor-routes";
 
 const site = "https://learn.example";
@@ -42,6 +46,9 @@ describe("AI tutor routes (ADR-019)", () => {
       });
     }
     settings = createInMemoryAiTutorSettings();
+    const progress = createInMemoryPracticeProgress();
+    const assessments = createInMemoryAssessments();
+    const usage = createInMemoryAiUsage();
     const limiter = new InMemoryRateLimiter();
     routes = createAiTutorRoutes({
       rateLimiter: () => limiter,
@@ -52,6 +59,22 @@ describe("AI tutor routes (ADR-019)", () => {
         listForParent: async () => [],
       }),
       settings: () => settings,
+      catalog: tutorTestCatalog,
+      progress: () => progress,
+      assessments: () => assessments,
+      usage: () => usage,
+      available: () => true,
+      ask: async (_messages, parse) => {
+        const value = parse(
+          JSON.stringify({
+            why: "Take away 5 first, then divide by 3.",
+            tip: "Undo in reverse.",
+          }),
+        );
+        return value
+          ? { ok: true, value, provider: "fake", model: "m", tried: [] }
+          : { ok: false, tried: [] };
+      },
       now: () => now,
     });
   });
@@ -119,5 +142,71 @@ describe("AI tutor routes (ADR-019)", () => {
       "student-1",
     );
     expect(response.status).toBe(429);
+  });
+
+  describe("why is my answer wrong", () => {
+    const whyPath = "/api/v1/practice/questions/ALG-004-Q001/why-wrong";
+    const ask = (body: unknown, cookie?: string) => {
+      const headers = new Headers({
+        origin: site,
+        "content-type": "application/json",
+      });
+      if (cookie) headers.set("cookie", `${sessionCookieName}=${cookie}`);
+      return routes.whyWrong(
+        new NextRequest(`${site}${whyPath}`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(body),
+        }),
+        "ALG-004-Q001",
+      );
+    };
+    const wrong = { response: { type: "text", text: "x = 25" } };
+
+    it("answers a student whose parent turned the tutor on", async () => {
+      expect((await ask(wrong, "session:student-1")).status).toBe(403);
+      await settings.setTutorOn("student-1", true, now);
+      const response = await ask(wrong, "session:student-1");
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({
+        answer: "x = 5",
+        explanation: "Subtract 5, then divide by 3: x = 5.",
+        ai: {
+          why: "Take away 5 first, then divide by 3.",
+          tip: "Undo in reverse.",
+        },
+        remaining: 19,
+      });
+    });
+
+    it("refuses parents, signed-out users, bad input and right answers", async () => {
+      await settings.setTutorOn("student-1", true, now);
+      expect((await ask(wrong)).status).toBe(401);
+      expect((await ask(wrong, "session:parent-1")).status).toBe(403);
+      expect((await ask({}, "session:student-1")).status).toBe(400);
+      const right = await ask(
+        { response: { type: "text", text: "x = 5" } },
+        "session:student-1",
+      );
+      expect(right.status).toBe(400);
+      expect((await right.json()).error).toBe("not_wrong");
+    });
+
+    it("returns 404 for a question the student can't open", async () => {
+      const headers = new Headers({
+        origin: site,
+        "content-type": "application/json",
+        cookie: `${sessionCookieName}=session:student-1`,
+      });
+      const response = await routes.whyWrong(
+        new NextRequest(`${site}/api/v1/practice/questions/NOPE/why-wrong`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(wrong),
+        }),
+        "NOPE",
+      );
+      expect(response.status).toBe(404);
+    });
   });
 });

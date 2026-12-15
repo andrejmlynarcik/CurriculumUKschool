@@ -3,8 +3,14 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
-import { sendJson } from "@/components/auth/server-session";
-import { invalidAnswerMessages } from "@/modules/assessment/marking";
+import {
+  SessionRequestError,
+  sendJson,
+} from "@/components/auth/server-session";
+import {
+  invalidAnswerMessages,
+  type StudentResponse,
+} from "@/modules/assessment/marking";
 import type {
   PracticeQuestion,
   SupportLevel,
@@ -24,15 +30,32 @@ const supportLabels: Record<SupportLevel, string> = {
   after_worked_example: "after seeing how",
 };
 
-/** One question at a time: answer, hints, feedback, then the next. */
+/** Why the AI tutor could not answer, in words for the student. */
+const aiRefusals: Record<string, string> = {
+  ai_daily_limit:
+    "You have used all your AI tutor questions for today. Try “Show me how”.",
+  ai_tutor_off: "The AI tutor is turned off. Try “Show me how”.",
+  ai_unavailable: "The AI tutor is not available. Try “Show me how”.",
+  assessment_in_progress:
+    "The AI tutor is not available while a timed check is running.",
+  rate_limited: "Too many questions in a short time. Please wait a little.",
+};
+
+/**
+ * One question at a time: answer, hints, feedback, then the next.
+ * With `aiTutor`, a wrong answer can be explained by the AI tutor
+ * (ADR-019); that counts like "Show me how".
+ */
 export function PracticeSession({
   questions,
   finishHref,
   finishLabel,
+  aiTutor = false,
 }: {
   questions: readonly PracticeQuestion[];
   finishHref: string;
   finishLabel: string;
+  aiTutor?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const [hints, setHints] = useState<string[]>([]);
@@ -41,6 +64,13 @@ export function PracticeSession({
     explanation: string;
   } | null>(null);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [lastWrong, setLastWrong] = useState<StudentResponse | null>(null);
+  const [aiHelp, setAiHelp] = useState<{
+    why: string;
+    tip: string;
+    remaining: number;
+  } | null>(null);
+  const [aiNotice, setAiNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [results, setResults] = useState<SupportLevel[]>([]);
 
@@ -107,6 +137,7 @@ export function PracticeSession({
         setResults((previous) => [...previous, support]);
       } else if (result.result === "incorrect") {
         setFeedback({ kind: "incorrect" });
+        setLastWrong(response as StudentResponse);
       } else {
         setFeedback({
           kind: "invalid",
@@ -151,7 +182,44 @@ export function PracticeSession({
     }
   }
 
+  async function explainWrong() {
+    if (!lastWrong) return;
+    setBusy(true);
+    setAiNotice(null);
+    try {
+      const result = (await sendJson(`${endpoint}/why-wrong`, {
+        response: lastWrong,
+      })) as {
+        answer: string;
+        explanation: string;
+        ai: { why: string; tip: string } | null;
+        remaining: number;
+      };
+      setSolution({ answer: result.answer, explanation: result.explanation });
+      if (result.ai) {
+        setAiHelp({ ...result.ai, remaining: result.remaining });
+      } else {
+        setAiNotice(
+          "The AI tutor could not help this time, so here is how to solve it.",
+        );
+      }
+      setFeedback(null);
+    } catch (caught) {
+      const text =
+        caught instanceof SessionRequestError
+          ? aiRefusals[caught.code]
+          : undefined;
+      if (text) setAiNotice(text);
+      else setFeedback({ kind: "error" });
+    } finally {
+      setBusy(false);
+    }
+  }
+
   function next() {
+    setLastWrong(null);
+    setAiHelp(null);
+    setAiNotice(null);
     setIndex((value) => value + 1);
     setHints([]);
     setSolution(null);
@@ -239,6 +307,19 @@ export function PracticeSession({
                 {hints.length === 0 ? "Show a hint" : "Another hint"}
               </button>
             ) : null}
+            {aiTutor &&
+            feedback?.kind === "incorrect" &&
+            lastWrong &&
+            solution === null ? (
+              <button
+                type="button"
+                onClick={explainWrong}
+                disabled={busy}
+                className="min-h-11 rounded-lg border border-violet-700 px-4 font-semibold text-violet-900 disabled:opacity-60"
+              >
+                Why is my answer wrong?
+              </button>
+            ) : null}
             {solution === null ? (
               <button
                 type="button"
@@ -261,6 +342,31 @@ export function PracticeSession({
             ))}
           </ol>
         </section>
+      ) : null}
+
+      {aiHelp ? (
+        <section
+          aria-label="Why your answer is wrong"
+          className="flex flex-col gap-2 rounded-md bg-violet-50 p-3"
+        >
+          <p>{aiHelp.why}</p>
+          {aiHelp.tip ? (
+            <p>
+              <span className="font-semibold">Tip:</span> {aiHelp.tip}
+            </p>
+          ) : null}
+          <p className="text-sm text-slate-700">
+            From the AI tutor, which can make mistakes: the worked solution
+            below is the one to trust. {aiHelp.remaining} AI{" "}
+            {aiHelp.remaining === 1 ? "question" : "questions"} left today.
+          </p>
+        </section>
+      ) : null}
+
+      {aiNotice ? (
+        <p role="status" className="rounded-md bg-slate-100 p-3">
+          {aiNotice}
+        </p>
       ) : null}
 
       {solution ? (

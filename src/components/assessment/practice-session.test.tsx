@@ -171,4 +171,101 @@ describe("PracticeSession", () => {
     );
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it("explains a wrong answer with the AI tutor when it is on (ADR-019)", async () => {
+    const user = userEvent.setup();
+    const fetchMock = respondWith(
+      { result: "incorrect", support: "independent" },
+      {
+        answer: "x = 5",
+        explanation: "Subtract 5, then divide by 3.",
+        ai: {
+          why: "You added 5 instead of subtracting.",
+          tip: "Undo in reverse.",
+        },
+        remaining: 19,
+      },
+    );
+    render(
+      <PracticeSession
+        questions={questions}
+        finishHref="/next"
+        finishLabel="Next"
+        aiTutor
+      />,
+    );
+    expect(
+      screen.queryByRole("button", { name: "Why is my answer wrong?" }),
+    ).toBeNull();
+    await user.type(screen.getByLabelText("Your answer (x = …)"), "x = 25");
+    await user.click(screen.getByRole("button", { name: "Check answer" }));
+    await user.click(
+      await screen.findByRole("button", { name: "Why is my answer wrong?" }),
+    );
+
+    const help = await screen.findByRole("region", {
+      name: "Why your answer is wrong",
+    });
+    expect(help).toHaveTextContent("You added 5 instead of subtracting.");
+    expect(help).toHaveTextContent("19 AI questions left today.");
+    expect(
+      screen.getByRole("region", { name: "How to solve it" }),
+    ).toHaveTextContent("x = 5");
+    expect(fetchMock.mock.calls[1]?.[0]).toBe(
+      "/api/v1/practice/questions/ALG-004-Q001/why-wrong",
+    );
+    expect(sentBody(fetchMock, 1)).toEqual({
+      response: { type: "text", text: "x = 25" },
+    });
+  });
+
+  it("says when the daily AI limit is reached", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn<typeof fetch>();
+    fetchMock
+      .mockResolvedValueOnce(
+        Response.json({ result: "incorrect", support: "independent" }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({ error: "ai_daily_limit" }, { status: 429 }),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+    render(
+      <PracticeSession
+        questions={questions}
+        finishHref="/next"
+        finishLabel="Next"
+        aiTutor
+      />,
+    );
+    await user.type(screen.getByLabelText("Your answer (x = …)"), "x = 25");
+    await user.click(screen.getByRole("button", { name: "Check answer" }));
+    await user.click(
+      await screen.findByRole("button", { name: "Why is my answer wrong?" }),
+    );
+    expect(
+      await screen.findByText(/used all your AI tutor questions for today/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Show me how" }),
+    ).toBeInTheDocument();
+  });
+
+  it("never offers the AI tutor when it is off", async () => {
+    const user = userEvent.setup();
+    respondWith({ result: "incorrect", support: "independent" });
+    render(
+      <PracticeSession
+        questions={questions}
+        finishHref="/next"
+        finishLabel="Next"
+      />,
+    );
+    await user.type(screen.getByLabelText("Your answer (x = …)"), "x = 25");
+    await user.click(screen.getByRole("button", { name: "Check answer" }));
+    await screen.findByText(/Not quite/);
+    expect(
+      screen.queryByRole("button", { name: "Why is my answer wrong?" }),
+    ).toBeNull();
+  });
 });

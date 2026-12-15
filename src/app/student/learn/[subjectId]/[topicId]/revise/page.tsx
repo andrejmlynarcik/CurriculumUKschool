@@ -5,6 +5,7 @@ import { PracticeSession } from "@/components/assessment/practice-session";
 import { StartAssessmentButton } from "@/components/assessment/start-assessment-button";
 import { Breadcrumbs, DraftBadge } from "@/components/learn/breadcrumbs";
 import { readinessLabels } from "@/components/progress/exam-readiness-list";
+import { offerAiTutor } from "@/infrastructure/ai";
 import { getTopicRevision } from "@/infrastructure/assessment/topic-revision";
 import {
   requireRole,
@@ -132,6 +133,7 @@ async function Revise({ params }: { params: Params }) {
       <h2 className="text-xl font-semibold">Revision practice</h2>
       {/* Only the public view crosses to the browser: no answers. */}
       <PracticeSession
+        aiTutor={await offerAiTutor(student.id)}
         questions={questions.map(({ question, review }) =>
           toPracticeQuestion(question, review),
         )}

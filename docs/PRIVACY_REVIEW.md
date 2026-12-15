@@ -1,6 +1,6 @@
 # Privacy Review
 
-Version: 0.3
+Version: 0.4
 Status: Draft for the product owner. Not signed off.
 Date: 2026-12-15
 Scope: the application as built up to M7 (commit `edaecd5`), with
@@ -35,19 +35,21 @@ All Firestore collections are in `europe-west2` (London) and are
 server-only unless stated. No client can write to Firestore
 (`firestore.rules`, with rules tests).
 
-| Data                                   | About             | Fields                                                                                             | Why                                                               | Who sees it                                                     | Kept until                                                  |
-| -------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------- |
-| Parent account (Firebase Auth)         | Parent            | Email, password hash (held by Firebase), role claim                                                | Sign-in                                                           | The parent                                                      | Account deleted (no self-service deletion yet, section 8)   |
-| `studentProfiles`                      | Student           | Username, display name, year group, created date                                                   | Identify the student to them and their parent                     | The student; linked parents                                     | Student deleted                                             |
-| `usernames`, `parentStudentLinks`      | Student, parent   | Username reservation; parent and student IDs                                                       | Unique usernames; access control                                  | Server; the linked parent                                       | Student deleted                                             |
-| `studentCredentials`                   | Student           | PIN hash (peppered scrypt), failed attempts, lockouts                                              | Sign-in, brute-force protection                                   | Server only                                                     | Student deleted                                             |
-| Student account (Firebase Auth)        | Student           | UID only, role claim; no email or name                                                             | Sessions                                                          | Server only                                                     | Student deleted                                             |
-| `practiceAttempts`, `questionProgress` | Student           | Question, objective, right or wrong, help used (hints, worked solution), times                     | Feedback, mastery, revision, recommendations (ADR-010 to ADR-016) | Student; linked parents (as summaries)                          | Student deleted                                             |
-| `examSchedules` (M7)                   | Student           | Subject, topics, date, optional name (60 characters), who added it                                 | Exam readiness and revision (ADR-017)                             | Student; linked parents                                         | Student deleted                                             |
-| `examSettings` (M7)                    | Student           | Whether the student may add exams; **extra time** (0, 25 or 50%)                                   | ADR-017, ADR-018                                                  | Student (as minutes); linked parents                            | Student deleted                                             |
-| `assessments` (M7)                     | Student           | Questions asked, right or wrong per question, start, end and finish times; never the answers typed | Timed checks and mock exams (ADR-018)                             | Student (full results); linked parents (titles and scores only) | Student deleted                                             |
-| `rateLimits`                           | Device            | HMAC of the IP address, request counts                                                             | Abuse protection                                                  | Server only                                                     | Expires (needs a TTL policy in the real project, section 8) |
-| Session cookie `__session`             | Parent or student | Firebase session token                                                                             | Stay signed in: 5 days for parents, 12 hours for students         | The browser                                                     | Expiry or sign-out                                          |
+| Data                                   | About             | Fields                                                                                             | Why                                                               | Who sees it                                                     | Kept until                                                                      |
+| -------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Parent account (Firebase Auth)         | Parent            | Email, password hash (held by Firebase), role claim                                                | Sign-in                                                           | The parent                                                      | Account deleted (no self-service deletion yet, section 8)                       |
+| `studentProfiles`                      | Student           | Username, display name, year group, created date                                                   | Identify the student to them and their parent                     | The student; linked parents                                     | Student deleted                                                                 |
+| `usernames`, `parentStudentLinks`      | Student, parent   | Username reservation; parent and student IDs                                                       | Unique usernames; access control                                  | Server; the linked parent                                       | Student deleted                                                                 |
+| `studentCredentials`                   | Student           | PIN hash (peppered scrypt), failed attempts, lockouts                                              | Sign-in, brute-force protection                                   | Server only                                                     | Student deleted                                                                 |
+| Student account (Firebase Auth)        | Student           | UID only, role claim; no email or name                                                             | Sessions                                                          | Server only                                                     | Student deleted                                                                 |
+| `practiceAttempts`, `questionProgress` | Student           | Question, objective, right or wrong, help used (hints, worked solution), times                     | Feedback, mastery, revision, recommendations (ADR-010 to ADR-016) | Student; linked parents (as summaries)                          | Student deleted                                                                 |
+| `examSchedules` (M7)                   | Student           | Subject, topics, date, optional name (60 characters), who added it                                 | Exam readiness and revision (ADR-017)                             | Student; linked parents                                         | Student deleted                                                                 |
+| `examSettings` (M7)                    | Student           | Whether the student may add exams; **extra time** (0, 25 or 50%)                                   | ADR-017, ADR-018                                                  | Student (as minutes); linked parents                            | Student deleted                                                                 |
+| `assessments` (M7)                     | Student           | Questions asked, right or wrong per question, start, end and finish times; never the answers typed | Timed checks and mock exams (ADR-018)                             | Student (full results); linked parents (titles and scores only) | Student deleted                                                                 |
+| `rateLimits`                           | Device            | HMAC of the IP address, request counts                                                             | Abuse protection                                                  | Server only                                                     | Expires (needs a TTL policy in the real project, section 8)                     |
+| `aiTutorSettings` (ADR-019)            | Student           | Whether the parent turned the AI tutor on, and when                                                | The parent's choice (off by default)                              | Linked parents                                                  | Student deleted                                                                 |
+| `aiUsage` (ADR-019)                    | Student           | A count of AI requests per London day; never answers, prompts or replies                           | The 20-a-day limit                                                | Server only                                                     | Student deleted; expires two days after the day (needs a TTL policy, section 8) |
+| Session cookie `__session`             | Parent or student | Firebase session token                                                                             | Stay signed in: 5 days for parents, 12 hours for students         | The browser                                                     | Expiry or sign-out                                                              |
 
 Not collected: student surname, date of birth, school, email, photo,
 location, contacts, free text written by students (answers are marked
@@ -157,10 +159,15 @@ product owner prefers not to hold it, the setting can be removed.
 9. **Processor terms:** confirm the Google and Vercel data processing
    terms, and the Firebase Authentication transfer (section 6).
 10. ~~Exam name hint~~: already in place (section 4).
-11. **Before AI tutoring reaches students** (ADR-019, approved; the
-    gateway exists, no route sends data yet): a separate review of what student
-    data reaches an AI provider (AI_STRATEGY section 9; CLAUDE.md
-    section 14). Nothing reaches one today.
+11. **Before AI tutoring reaches students** (ADR-019, approved): a
+    separate review of what student data reaches an AI provider
+    (AI_STRATEGY section 9; CLAUDE.md section 14). "Why is my answer
+    wrong?" (`src/modules/ai-tutor/why-wrong-service.ts`) sends a
+    request only when the parent has turned the tutor on and AI keys
+    are set; neither is true anywhere yet. Each request carries the
+    objective, question, verified answer and explanation, and the
+    student's wrong answer (at most 200 characters), never who the
+    student is, and nothing of the reply is stored.
 
 Items 6, 7 and 8 are engineering work and need no legal advice; 3 and
 10 are done.

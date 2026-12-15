@@ -3,6 +3,15 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 
 import type { AiTutorSettingsRepository } from "@/modules/ai-tutor/settings";
+import type { AiUsageRepository } from "@/modules/ai-tutor/usage";
+import {
+  explainWrongAnswer,
+  type WhyWrongDeps,
+} from "@/modules/ai-tutor/why-wrong-service";
+import { attemptRequestSchema } from "@/modules/assessment/practice";
+import type { PracticeProgressRepository } from "@/modules/assessment/progress";
+import type { CurriculumCatalog } from "@/modules/curriculum/catalog";
+import type { AssessmentRepository } from "@/modules/exam-preparation/assessments";
 import type { ParentStudentLinkRepository } from "@/modules/identity/repositories";
 import { rateLimits } from "@/modules/identity/rate-limit";
 import { canAccessStudent, type AuthGateway } from "@/modules/identity/session";
@@ -20,8 +29,24 @@ export interface AiTutorRouteOptions extends RateLimitOptions {
   gateway: () => AuthGateway | null;
   links: () => ParentStudentLinkRepository;
   settings: () => AiTutorSettingsRepository;
+  catalog: () => CurriculumCatalog;
+  progress: () => PracticeProgressRepository;
+  assessments: () => AssessmentRepository;
+  usage: () => AiUsageRepository;
+  available: WhyWrongDeps["available"];
+  ask: WhyWrongDeps["ask"];
   now?: () => Date;
 }
+
+/** Status and code for each refusal of "Why is my answer wrong?". */
+const whyWrongErrors = {
+  invalid: [400, "invalid_input"],
+  not_wrong: [400, "not_wrong"],
+  in_assessment: [409, "assessment_in_progress"],
+  tutor_off: [403, "ai_tutor_off"],
+  unavailable: [503, "ai_unavailable"],
+  daily_limit: [429, "ai_daily_limit"],
+} as const;
 
 const switchInput = z.object({ tutorOn: z.boolean() }).strict();
 
@@ -49,6 +74,48 @@ export function createAiTutorRoutes(options: AiTutorRouteOptions) {
           .settings()
           .setTutorOn(studentId, parsed.data.tutorOn, now());
         return NextResponse.json({ tutorOn: settings.tutorOn });
+      }),
+
+    /**
+     * POST /api/v1/practice/questions/{questionId}/why-wrong —
+     * { response } (as for attempts) → { answer, explanation, ai,
+     * remaining }. Students only, for their own wrong answer.
+     */
+    whyWrong: (request: NextRequest, questionId: string) =>
+      guarded(request, options, true, async (gateway) => {
+        const user = await sessionUserFrom(request, gateway);
+        if (!user) return error(401, "signed_out");
+        if (user.role !== "student") return error(403, "forbidden");
+        const question = await options.catalog().getQuestion(questionId);
+        if (!question) return error(404, "not_found");
+        await limitClient(request, options, rateLimits.aiTutorRequests);
+        const parsed = attemptRequestSchema.safeParse(await readJson(request));
+        if (!parsed.success) return error(400, "invalid_input");
+        const outcome = await explainWrongAnswer(
+          {
+            catalog: options.catalog(),
+            progress: options.progress(),
+            assessments: options.assessments(),
+            usage: options.usage(),
+            settings: options.settings(),
+            available: options.available,
+            ask: options.ask,
+            now: now(),
+          },
+          user.uid,
+          question,
+          parsed.data,
+        );
+        if (!outcome.ok) {
+          const [status, code] = whyWrongErrors[outcome.error];
+          return error(status, code);
+        }
+        return NextResponse.json({
+          answer: outcome.answer,
+          explanation: outcome.explanation,
+          ai: outcome.ai,
+          remaining: outcome.remaining,
+        });
       }),
   };
 }
