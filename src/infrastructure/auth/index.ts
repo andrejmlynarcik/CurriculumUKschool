@@ -21,6 +21,7 @@ import {
 
 import {
   getIdentityRepositories,
+  getAiTutorSettings,
   getAiUsage,
   getAssessments,
   getExamSchedules,
@@ -90,6 +91,7 @@ export function getStudentRoutes() {
       (studentId) => getExamSchedules().deleteForStudent(studentId),
       (studentId) => getAssessments().deleteForStudent(studentId),
       (studentId) => getAiUsage().deleteForStudent(studentId),
+      (studentId) => getAiTutorSettings().deleteForStudent(studentId),
     ],
   });
 }

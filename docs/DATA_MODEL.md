@@ -183,6 +183,17 @@ Rules:
 - `expiresAt` is two days after the day ends, for a Firestore TTL
   policy. The counters are also deleted with the student.
 
+### AI tutor switch (ADR-019)
+
+| Collection        | Document ID   | Fields                              | Client reads        |
+| ----------------- | ------------- | ----------------------------------- | ------------------- |
+| `aiTutorSettings` | `{studentId}` | `studentId`, `tutorOn`, `updatedAt` | Never (server only) |
+
+- No document means off. Only a linked parent can change it
+  (`PUT /api/v1/parent/students/{studentId}/ai-tutor`, `{ tutorOn }`),
+  at most 60 changes an hour per client (`rateLimits.aiTutorSettings`).
+- Nothing reaches an AI provider for a student while it is off.
+
 ## 3. Curriculum
 
 | Collection                  | Document ID    | Fields                                                                          | Client reads        |
@@ -211,7 +222,8 @@ Everything about the student is removed:
 1. The Firebase Auth account, so sign-in and open sessions stop at once.
 2. Practice evidence: `practiceAttempts` and `questionProgress`, exam
    schedules: `examSchedules` and `examSettings`, and timed
-   assessments: `assessments`, and daily AI usage counts: `aiUsage`.
+   assessments: `assessments`, daily AI usage counts: `aiUsage`, and the AI tutor switch:
+   `aiTutorSettings`.
 3. In one transaction: `studentProfiles`, the `usernames` reservation
    (the username can be used again), `studentCredentials`, and every
    `parentStudentLinks` document for the student.
