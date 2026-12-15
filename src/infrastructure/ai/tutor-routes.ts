@@ -2,8 +2,10 @@ import "server-only";
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 
+import type { AskTutor } from "@/modules/ai-tutor/gateway";
 import type { AiTutorSettingsRepository } from "@/modules/ai-tutor/settings";
 import type { AiUsageRepository } from "@/modules/ai-tutor/usage";
+import { explainLesson } from "@/modules/ai-tutor/explain-service";
 import {
   explainWrongAnswer,
   type WhyWrongDeps,
@@ -34,14 +36,15 @@ export interface AiTutorRouteOptions extends RateLimitOptions {
   assessments: () => AssessmentRepository;
   usage: () => AiUsageRepository;
   available: WhyWrongDeps["available"];
-  ask: WhyWrongDeps["ask"];
+  ask: AskTutor;
   now?: () => Date;
 }
 
-/** Status and code for each refusal of "Why is my answer wrong?". */
-const whyWrongErrors = {
+/** Status and code for each refusal of an AI tutor request. */
+const aiErrors = {
   invalid: [400, "invalid_input"],
   not_wrong: [400, "not_wrong"],
+  not_found: [404, "not_found"],
   in_assessment: [409, "assessment_in_progress"],
   tutor_off: [403, "ai_tutor_off"],
   unavailable: [503, "ai_unavailable"],
@@ -49,10 +52,20 @@ const whyWrongErrors = {
 } as const;
 
 const switchInput = z.object({ tutorOn: z.boolean() }).strict();
+const emptyInput = z.object({}).strict();
 
 /** Route handlers for the AI tutor (ADR-019). */
 export function createAiTutorRoutes(options: AiTutorRouteOptions) {
   const now = options.now ?? (() => new Date());
+
+  /** Deps shared by every AI tutor request. */
+  const accessDeps = () => ({
+    assessments: options.assessments(),
+    usage: options.usage(),
+    settings: options.settings(),
+    available: options.available,
+    now: now(),
+  });
 
   return {
     /**
@@ -93,26 +106,50 @@ export function createAiTutorRoutes(options: AiTutorRouteOptions) {
         if (!parsed.success) return error(400, "invalid_input");
         const outcome = await explainWrongAnswer(
           {
+            ...accessDeps(),
             catalog: options.catalog(),
             progress: options.progress(),
-            assessments: options.assessments(),
-            usage: options.usage(),
-            settings: options.settings(),
-            available: options.available,
             ask: options.ask,
-            now: now(),
           },
           user.uid,
           question,
           parsed.data,
         );
         if (!outcome.ok) {
-          const [status, code] = whyWrongErrors[outcome.error];
+          const [status, code] = aiErrors[outcome.error];
           return error(status, code);
         }
         return NextResponse.json({
           answer: outcome.answer,
           explanation: outcome.explanation,
+          ai: outcome.ai,
+          remaining: outcome.remaining,
+        });
+      }),
+
+    /**
+     * POST /api/v1/learn/lessons/{lessonId}/explain — {} →
+     * { ai, remaining }. Students only, for a lesson they can open.
+     */
+    explain: (request: NextRequest, lessonId: string) =>
+      guarded(request, options, true, async (gateway) => {
+        const user = await sessionUserFrom(request, gateway);
+        if (!user) return error(401, "signed_out");
+        if (user.role !== "student") return error(403, "forbidden");
+        await limitClient(request, options, rateLimits.aiTutorRequests);
+        if (!emptyInput.safeParse(await readJson(request)).success) {
+          return error(400, "invalid_input");
+        }
+        const outcome = await explainLesson(
+          { ...accessDeps(), catalog: options.catalog(), ask: options.ask },
+          user.uid,
+          lessonId,
+        );
+        if (!outcome.ok) {
+          const [status, code] = aiErrors[outcome.error];
+          return error(status, code);
+        }
+        return NextResponse.json({
           ai: outcome.ai,
           remaining: outcome.remaining,
         });

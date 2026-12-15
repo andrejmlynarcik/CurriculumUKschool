@@ -1,6 +1,6 @@
 # Privacy Review
 
-Version: 0.4
+Version: 0.5
 Status: Draft for the product owner. Not signed off.
 Date: 2026-12-15
 Scope: the application as built up to M7 (commit `edaecd5`), with
@@ -167,7 +167,10 @@ product owner prefers not to hold it, the setting can be removed.
     are set; neither is true anywhere yet. Each request carries the
     objective, question, verified answer and explanation, and the
     student's wrong answer (at most 200 characters), never who the
-    student is, and nothing of the reply is stored.
+    student is, and nothing of the reply is stored. "Explain it another
+    way" (`src/modules/ai-tutor/explain-service.ts`) has the same
+    conditions and sends only the lesson's title, objectives and text:
+    no student data at all.
 
 Items 6, 7 and 8 are engineering work and need no legal advice; 3 and
 10 are done.

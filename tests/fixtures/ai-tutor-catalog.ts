@@ -1,4 +1,5 @@
 import { buildCatalog, staticCatalog } from "@/modules/curriculum/catalog";
+import type { LessonBlock } from "@/modules/curriculum/lesson-markdown";
 import type { Lesson, Question, Topic } from "@/modules/curriculum/schema";
 
 /** A one-lesson catalog for AI tutor tests: no real curriculum needed. */
@@ -63,5 +64,30 @@ export function tutorTestCatalog() {
     },
     { includeUnreviewed: true },
   );
-  return staticCatalog(subjects, new Map(), [tutorTestQuestion]);
+  const body: LessonBlock[] = [
+    {
+      type: "heading",
+      level: 2,
+      content: [{ type: "text", text: "Undo each step" }],
+    },
+    {
+      type: "paragraph",
+      content: [
+        { type: "text", text: "To solve " },
+        { type: "code", text: "2x + 3 = 11" },
+        { type: "text", text: ", subtract 3, then divide by 2." },
+      ],
+    },
+    {
+      type: "list",
+      ordered: true,
+      items: [
+        [{ type: "text", text: "Subtract 3: 2x = 8" }],
+        [{ type: "text", text: "Divide by 2: x = 4" }],
+      ],
+    },
+  ];
+  return staticCatalog(subjects, new Map([[lesson.id, body]]), [
+    tutorTestQuestion,
+  ]);
 }

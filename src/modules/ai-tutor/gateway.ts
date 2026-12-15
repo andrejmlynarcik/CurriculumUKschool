@@ -68,6 +68,12 @@ function replyText(body: unknown): string | null {
  * accepts an answer. `tried` lists `provider/model:outcome` for
  * diagnosis; it never contains a key or any reply text.
  */
+/** Asks the configured providers; any reply type (see askProviders). */
+export type AskTutor = <T>(
+  messages: readonly ChatMessage[],
+  parse: (text: string) => T | null,
+) => Promise<GatewayResult<T>>;
+
 export async function askProviders<T>(
   providers: readonly ChatProvider[],
   messages: readonly ChatMessage[],
