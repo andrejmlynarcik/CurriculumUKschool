@@ -65,6 +65,10 @@ const saysCorrect =
   /\b(your answer is (correct|right)|you (are|were) (correct|right)|that is (correct|right))\b/i;
 const hasLink = /(https?:\/\/|www\.)/i;
 const hasMarkup = /<\/?[a-z][^>]*>/i;
+
+/** True for replies with links or HTML, which are never shown. */
+export const hasLinkOrMarkup = (text: string) =>
+  hasLink.test(text) || hasMarkup.test(text);
 const statedAnswer =
   /\banswer (?:is|should be|=)\s*(?:[a-z]\s*=\s*)?(-?\d+(?:\.\d+)?)/gi;
 

@@ -2,9 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { ExplainAnotherWay } from "@/components/ai-tutor/explain-another-way";
 import { Breadcrumbs, DraftBadge } from "@/components/learn/breadcrumbs";
 import { LessonBody } from "@/components/learn/lesson-body";
 import { PrerequisiteAdvice } from "@/components/learn/prerequisite-advice";
+import { offerAiTutor } from "@/infrastructure/ai";
 import { getMasteryOverview } from "@/infrastructure/assessment/progress-overview";
 import {
   requireRole,
@@ -37,13 +39,14 @@ async function Lesson({ params }: { params: Params }) {
   ]);
   const index = topic?.lessons.findIndex((l) => l.id === lessonId) ?? -1;
   const lesson = topic?.lessons[index];
-  const [body, questions, mastery] = lesson
+  const [body, questions, mastery, aiTutor] = lesson
     ? await Promise.all([
         catalog.getLessonBody(lesson.id),
         catalog.getLessonQuestions(lesson.id),
         getMasteryOverview(student.id),
+        offerAiTutor(student.id),
       ])
-    : [null, [], []];
+    : [null, [], [], false];
   if (!subject || !topic || !lesson || !body) notFound();
   const toReview = prerequisitesToReview(
     lesson.objectives,
@@ -95,6 +98,7 @@ async function Lesson({ params }: { params: Params }) {
         <PrerequisiteAdvice rows={toReview} />
         <LessonBody blocks={body} />
       </article>
+      {aiTutor ? <ExplainAnotherWay lessonId={lesson.id} /> : null}
       {questions.length > 0 ? (
         <section
           aria-labelledby="practise"

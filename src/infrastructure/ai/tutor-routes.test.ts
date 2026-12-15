@@ -65,12 +65,20 @@ describe("AI tutor routes (ADR-019)", () => {
       usage: () => usage,
       available: () => true,
       ask: async (_messages, parse) => {
-        const value = parse(
-          JSON.stringify({
-            why: "Take away 5 first, then divide by 3.",
-            tip: "Undo in reverse.",
-          }),
-        );
+        // One canned reply per feature; the parser picks the one it reads.
+        const value =
+          parse(
+            JSON.stringify({
+              why: "Take away 5 first, then divide by 3.",
+              tip: "Undo in reverse.",
+            }),
+          ) ??
+          parse(
+            JSON.stringify({
+              explanation: "Undo the last step first.",
+              example: "x + 2 = 5, so x = 3.",
+            }),
+          );
         return value
           ? { ok: true, value, provider: "fake", model: "m", tried: [] }
           : { ok: false, tried: [] };
@@ -207,6 +215,52 @@ describe("AI tutor routes (ADR-019)", () => {
         "NOPE",
       );
       expect(response.status).toBe(404);
+    });
+  });
+
+  describe("explain it another way", () => {
+    const explain = (lessonId: string, cookie?: string, body: unknown = {}) => {
+      const headers = new Headers({
+        origin: site,
+        "content-type": "application/json",
+      });
+      if (cookie) headers.set("cookie", `${sessionCookieName}=${cookie}`);
+      return routes.explain(
+        new NextRequest(`${site}/api/v1/learn/lessons/${lessonId}/explain`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(body),
+        }),
+        lessonId,
+      );
+    };
+
+    it("explains a lesson for a student whose parent turned the tutor on", async () => {
+      expect((await explain("ALG-004-L01", "session:student-1")).status).toBe(
+        403,
+      );
+      await settings.setTutorOn("student-1", true, now);
+      const response = await explain("ALG-004-L01", "session:student-1");
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({
+        ai: {
+          explanation: "Undo the last step first.",
+          example: "x + 2 = 5, so x = 3.",
+        },
+        remaining: 19,
+      });
+    });
+
+    it("refuses others, bad input and unknown lessons", async () => {
+      await settings.setTutorOn("student-1", true, now);
+      expect((await explain("ALG-004-L01")).status).toBe(401);
+      expect((await explain("ALG-004-L01", "session:parent-1")).status).toBe(
+        403,
+      );
+      expect(
+        (await explain("ALG-004-L01", "session:student-1", { x: 1 })).status,
+      ).toBe(400);
+      expect((await explain("NOPE", "session:student-1")).status).toBe(404);
     });
   });
 });

@@ -3,14 +3,13 @@ import type { AttemptRequest } from "@/modules/assessment/practice";
 import type { PracticeProgressRepository } from "@/modules/assessment/progress";
 import type { CurriculumCatalog } from "@/modules/curriculum/catalog";
 import type { Question } from "@/modules/curriculum/schema";
-import {
-  type AssessmentRepository,
-  isOver,
-} from "@/modules/exam-preparation/assessments";
 
+import {
+  type AiAccessDeps,
+  type AiAccessRefusal,
+  beginAiRequest,
+} from "./access";
 import type { ChatMessage, GatewayResult } from "./gateway";
-import type { AiTutorSettingsRepository } from "./settings";
-import { aiUsageRules, type AiUsageRepository, usageDayOf } from "./usage";
 import {
   parseWhyWrong,
   type WhyWrongInput,
@@ -18,19 +17,13 @@ import {
   whyWrongMessages,
 } from "./why-wrong";
 
-export interface WhyWrongDeps {
+export interface WhyWrongDeps extends AiAccessDeps {
   catalog: CurriculumCatalog;
   progress: PracticeProgressRepository;
-  assessments: AssessmentRepository;
-  usage: AiUsageRepository;
-  settings: AiTutorSettingsRepository;
-  /** Whether any approved provider has keys in this environment. */
-  available: () => boolean;
   ask: (
     messages: readonly ChatMessage[],
     parse: (text: string) => WhyWrongReply | null,
   ) => Promise<GatewayResult<WhyWrongReply>>;
-  now: Date;
 }
 
 export type WhyWrongOutcome =
@@ -45,13 +38,7 @@ export type WhyWrongOutcome =
     }
   | {
       ok: false;
-      error:
-        | "invalid"
-        | "not_wrong"
-        | "in_assessment"
-        | "tutor_off"
-        | "unavailable"
-        | "daily_limit";
+      error: "invalid" | "not_wrong" | AiAccessRefusal;
     };
 
 /** What the student answered, as text for the prompt. */
@@ -88,10 +75,8 @@ async function objectiveStatement(
  * "Why is my answer wrong?" (ADR-019 step 2), for a student's wrong
  * practice answer. In order:
  * - the answer is marked again on the server and must be wrong;
- * - never while a timed check or mock exam is in progress (ADR-018);
- * - only when the parent has turned the AI tutor on;
- * - at most `aiUsageRules.dailyLimit` requests a day, counted before
- *   anything is sent;
+ * - the checks in `beginAiRequest`: no timed check in progress, the
+ *   parent's switch on, a provider configured, and the daily limit;
  * - recorded as viewing the worked solution before any reply is shown,
  *   so it never counts as independent (ADR-010);
  * - the verified solution is always returned, and the AI reply is added
@@ -107,21 +92,8 @@ export async function explainWrongAnswer(
   if (mark.status === "invalid") return { ok: false, error: "invalid" };
   if (mark.status === "correct") return { ok: false, error: "not_wrong" };
 
-  const running = await deps.assessments.findInProgress(studentId);
-  if (running && !isOver(running, deps.now)) {
-    return { ok: false, error: "in_assessment" };
-  }
-  if (!(await deps.settings.get(studentId)).tutorOn) {
-    return { ok: false, error: "tutor_off" };
-  }
-  if (!deps.available()) return { ok: false, error: "unavailable" };
-
-  const usage = await deps.usage.consume(
-    studentId,
-    usageDayOf(deps.now),
-    aiUsageRules.dailyLimit,
-  );
-  if (!usage.allowed) return { ok: false, error: "daily_limit" };
+  const access = await beginAiRequest(deps, studentId);
+  if (!access.ok) return access;
 
   await deps.progress.recordSolutionViewed(
     { studentId, questionId: question.id, objectiveId: question.objectiveId },
@@ -144,6 +116,6 @@ export async function explainWrongAnswer(
     answer: input.correctAnswer,
     explanation: question.explanation,
     ai: reply.ok ? reply.value : null,
-    remaining: usage.remaining,
+    remaining: access.remaining,
   };
 }
