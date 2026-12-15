@@ -57,6 +57,12 @@ async function StudentDashboard() {
   return (
     <>
       <p className="text-xl">Hi, {student.displayName}!</p>
+      {/* Children's code standard 11: say plainly that a parent can see. */}
+      <p className="max-w-prose rounded-lg border border-sky-300 bg-sky-50 p-3 text-slate-900">
+        Your parent can see your progress (including when you used hints), your
+        scores in timed checks and mock exams, and your exams. They can&apos;t
+        see the answers you typed.
+      </p>
 
       <section
         aria-labelledby="learning-heading"

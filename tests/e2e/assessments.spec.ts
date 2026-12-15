@@ -18,6 +18,10 @@ test("a student takes a timed check and sees results at the end (ADR-018)", asyn
   await page.goto("/student/sign-in");
   await signInStudent(page, username, "7295");
   await expect(page).toHaveURL("/student");
+  // Children's code standard 11: the student is told what a parent sees.
+  await expect(
+    page.getByText(/^Your parent can see your progress/),
+  ).toContainText("They can't see the answers you typed.");
   await expect(
     page.getByRole("region", { name: "Timed checks and mock exams" }),
   ).toContainText("None yet.");
