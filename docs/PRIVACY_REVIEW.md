@@ -1,8 +1,8 @@
 # Privacy Review
 
-Version: 0.2
+Version: 0.3
 Status: Draft for the product owner. Not signed off.
-Date: 2026-12-14
+Date: 2026-12-15
 Scope: the application as built up to M7 (commit `edaecd5`), with
 emphasis on the M7 data: exam dates, assessment results and extra time.
 
@@ -113,12 +113,15 @@ product owner prefers not to hold it, the setting can be removed.
 
 ## 6. Processors and transfers
 
-| Processor                       | What                                         | Where                                                             | To confirm                                                                                     |
-| ------------------------------- | -------------------------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Google Firebase: Firestore      | All application data                         | `europe-west2` (London)                                           | The Data Processing Terms are accepted in the Firebase project                                 |
-| Google Firebase: Authentication | Parent emails, password hashes, student UIDs | Google's infrastructure; this project sets no location for it     | Whether this is a restricted transfer, and the safeguards Google provides                      |
-| Vercel                          | Server functions; request logs and hosting   | Functions in `lhr1` (London); edge network and logs may be global | Vercel's Data Processing Addendum; log retention; that logs hold no more than request metadata |
-| GitHub                          | Source code and test fixtures only           | Not applicable                                                    | Tests use no production data (CLAUDE.md section 10)                                            |
+| Processor                          | What                                                                                                                      | Where                                                             | To confirm                                                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Google Firebase: Firestore         | All application data                                                                                                      | `europe-west2` (London)                                           | The Data Processing Terms are accepted in the Firebase project                                                           |
+| Google Firebase: Authentication    | Parent emails, password hashes, student UIDs                                                                              | Google's infrastructure; this project sets no location for it     | Whether this is a restricted transfer, and the safeguards Google provides                                                |
+| Vercel                             | Server functions; request logs and hosting                                                                                | Functions in `lhr1` (London); edge network and logs may be global | Vercel's Data Processing Addendum; log retention; that logs hold no more than request metadata                           |
+| GitHub                             | Source code and test fixtures only                                                                                        | Not applicable                                                    | Tests use no production data (CLAUDE.md section 10)                                                                      |
+| Groq (ADR-019)                     | From step 2: the objective, question, verified answer and explanation, and the student's answer; never who the student is | Groq's infrastructure                                             | Its API terms: no training on inputs, retention                                                                          |
+| Cloudflare Workers AI (ADR-019)    | As Groq                                                                                                                   | Cloudflare's network                                              | Its terms for Workers AI inputs                                                                                          |
+| Google Gemini, free tier (ADR-019) | As Groq                                                                                                                   | Google's infrastructure                                           | Google's unpaid-service terms allow use of inputs to improve its products; the product owner accepted this on 2026-12-14 |
 
 ## 7. Security measures already in place
 
@@ -154,7 +157,8 @@ product owner prefers not to hold it, the setting can be removed.
 9. **Processor terms:** confirm the Google and Vercel data processing
    terms, and the Firebase Authentication transfer (section 6).
 10. ~~Exam name hint~~: already in place (section 4).
-11. **Before AI tutoring is built:** a separate review of what student
+11. **Before AI tutoring reaches students** (ADR-019, approved; the
+    gateway exists, no route sends data yet): a separate review of what student
     data reaches an AI provider (AI_STRATEGY section 9; CLAUDE.md
     section 14). Nothing reaches one today.
 

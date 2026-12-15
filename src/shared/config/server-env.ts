@@ -24,6 +24,16 @@ export type LogLevel = (typeof logLevels)[number];
 export const curriculumSources = ["files", "firestore"] as const;
 export type CurriculumSource = (typeof curriculumSources)[number];
 
+/** AI providers approved in ADR-019, in the order they are tried. */
+export const aiProviderNames = ["groq", "cloudflare", "gemini"] as const;
+export type AiProviderName = (typeof aiProviderNames)[number];
+
+const secret = z.string().trim().min(1).optional();
+const modelList = z
+  .string()
+  .regex(/^[A-Za-z0-9@/._:, -]+$/, "must be model names, comma-separated")
+  .optional();
+
 const booleanFlag = z
   .enum(["true", "false"], {
     error: 'must be "true" or "false"',
@@ -93,6 +103,34 @@ export const serverEnvSchema = z.object({
     .string()
     .min(32, "must be at least 32 characters (use a random secret)")
     .optional(),
+  /** ADR-019: which approved AI providers may be used. Default: all. */
+  AI_PROVIDERS: z
+    .string()
+    .transform((value) =>
+      value
+        .split(",")
+        .map((name) => name.trim().toLowerCase())
+        .filter(Boolean),
+    )
+    .pipe(
+      z.array(
+        z.enum(aiProviderNames, {
+          error: `may only list: ${aiProviderNames.join(", ")}`,
+        }),
+      ),
+    )
+    .optional(),
+  GROQ_API_KEY: secret,
+  GROQ_MODEL: modelList,
+  CLOUDFLARE_ACCOUNT_ID: z
+    .string()
+    .trim()
+    .regex(/^[a-f0-9]{32}$/i, "must be a Cloudflare account ID")
+    .optional(),
+  CLOUDFLARE_API_TOKEN: secret,
+  CLOUDFLARE_MODEL: modelList,
+  GEMINI_API_KEY: secret,
+  GEMINI_MODEL: modelList,
 });
 
 export interface ServerEnv {
@@ -117,6 +155,18 @@ export interface ServerEnv {
   curriculumSource: CurriculumSource;
   /** Set only when a real (non-production) Firebase project is configured. */
   firebaseProject: FirebaseProjectConfig | undefined;
+  /** AI tutor providers (ADR-019). Keys are secrets: never log them. */
+  ai: AiSettings;
+}
+
+export interface AiSettings {
+  /** Approved providers this environment may use, in order. */
+  enabled: readonly AiProviderName[];
+  groq: { apiKey: string; models: string | undefined } | undefined;
+  cloudflare:
+    | { accountId: string; apiToken: string; models: string | undefined }
+    | undefined;
+  gemini: { apiKey: string; models: string | undefined } | undefined;
 }
 
 export interface FirebaseProjectConfig {
@@ -309,9 +359,23 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
     }
   }
 
+  if (
+    Boolean(parsed.CLOUDFLARE_ACCOUNT_ID) !==
+    Boolean(parsed.CLOUDFLARE_API_TOKEN)
+  ) {
+    issues.push({
+      variable: parsed.CLOUDFLARE_ACCOUNT_ID
+        ? "CLOUDFLARE_API_TOKEN"
+        : "CLOUDFLARE_ACCOUNT_ID",
+      problem: "is required with the other Cloudflare setting",
+    });
+  }
+
   if (issues.length > 0) {
     throw new EnvValidationError(issues);
   }
+
+  const enabled = new Set(parsed.AI_PROVIDERS ?? aiProviderNames);
 
   return {
     appEnv,
@@ -324,5 +388,22 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
     curriculumSource: parsed.CURRICULUM_SOURCE,
     parentSignUpAllowlist: parsed.PARENT_SIGN_UP_ALLOWLIST,
     firebaseProject,
+    ai: {
+      enabled: aiProviderNames.filter((name) => enabled.has(name)),
+      groq: parsed.GROQ_API_KEY
+        ? { apiKey: parsed.GROQ_API_KEY, models: parsed.GROQ_MODEL }
+        : undefined,
+      cloudflare:
+        parsed.CLOUDFLARE_ACCOUNT_ID && parsed.CLOUDFLARE_API_TOKEN
+          ? {
+              accountId: parsed.CLOUDFLARE_ACCOUNT_ID,
+              apiToken: parsed.CLOUDFLARE_API_TOKEN,
+              models: parsed.CLOUDFLARE_MODEL,
+            }
+          : undefined,
+      gemini: parsed.GEMINI_API_KEY
+        ? { apiKey: parsed.GEMINI_API_KEY, models: parsed.GEMINI_MODEL }
+        : undefined,
+    },
   };
 }
