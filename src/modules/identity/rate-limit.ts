@@ -45,6 +45,12 @@ export const rateLimits = {
     limit: 60,
     windowMs: 60 * 60_000,
   },
+  /** "Why is my answer wrong?" requests, per client (ADR-019). */
+  aiTutorRequests: {
+    bucket: "ai-tutor-requests",
+    limit: 60,
+    windowMs: 60 * 60_000,
+  },
 } as const satisfies Record<string, RateLimitRule>;
 
 export interface RateLimitWindow {
