@@ -1,11 +1,13 @@
 import "server-only";
 
 import { getAdminFirestore } from "@/infrastructure/firebase/admin";
+import type { AiUsageRepository } from "@/modules/ai-tutor/usage";
 import type { PracticeProgressRepository } from "@/modules/assessment/progress";
 import type { AssessmentRepository } from "@/modules/exam-preparation/assessments";
 import type { ExamScheduleRepository } from "@/modules/exam-preparation/exams";
 import type { IdentityRepositories } from "@/modules/identity/repositories";
 
+import { createFirestoreAiUsage } from "./firestore-ai-usage";
 import { createFirestoreAssessments } from "./firestore-assessments";
 import { createFirestoreExamSchedules } from "./firestore-exams";
 import { createFirestoreIdentityRepositories } from "./firestore-identity";
@@ -41,4 +43,12 @@ let assessments: AssessmentRepository | undefined;
 export function getAssessments(): AssessmentRepository {
   assessments ??= createFirestoreAssessments(getAdminFirestore());
   return assessments;
+}
+
+let aiUsage: AiUsageRepository | undefined;
+
+/** Server-side composition root for daily AI tutor counts (ADR-019). */
+export function getAiUsage(): AiUsageRepository {
+  aiUsage ??= createFirestoreAiUsage(getAdminFirestore());
+  return aiUsage;
 }
