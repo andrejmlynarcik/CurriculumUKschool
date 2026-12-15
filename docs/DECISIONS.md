@@ -1026,3 +1026,124 @@ none, 25% or 50% set by a parent; 10 questions in 15 minutes and 20 in
 
 Date:
 2026-12-12 (approved 2026-12-13)
+
+### ADR-019: AI Tutor Gateway from Lingify (M3)
+
+Status:
+Approved by the product owner on 2026-12-14, with Gemini enabled as
+well (see Approval).
+
+Context:
+M3 (DEVELOPMENT_PLAN section 6) asks for an AI provider interface, an
+initial adapter, verified curriculum retrieval, guided tutoring,
+response validation and usage controls. D022 and AI_STRATEGY section 3
+name OpenAI and Gemini as candidates. On 2026-12-14 the product owner
+asked: "use ai tutors from my lingify project, i do have them free
+there." Lingify (repository A1A2EnglishApp) has a working server-side
+AI gateway, `api/_ai.js`. It speaks the OpenAI chat format and tries
+free providers in order until one answers: a custom OpenAI-compatible
+server, Groq, Cloudflare Workers AI, OpenRouter free models and Gemini's
+free tier, with Meta's paid API last. Keys are Vercel environment
+variables only. CLAUDE.md requires that AI requests pass through
+authenticated server logic (section 14), that students' data stays
+minimal (section 10), that no paid service is enabled without approval
+(section 15), and that AI never grants mastery or approves content
+(sections 11 and 12).
+
+Options:
+Build a new OpenAI or Gemini adapter and evaluate first (D022); or port
+Lingify's provider chain, which the product owner already runs on free
+tiers.
+
+Decision:
+
+- **Gateway.** Port Lingify's provider chain to TypeScript, server only:
+  - The domain interface `TutorGateway` lives in
+    `src/modules/ai-tutor/`; the HTTP providers live in
+    `src/infrastructure/ai/`.
+  - Providers are tried in order, each with its list of models, a
+    timeout, and skip on 401 or 403, as in Lingify 3.22.0.
+  - It uses the same environment variable names as Lingify
+    (`GROQ_API_KEY`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`,
+    `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, `AI_BASE_URL`,
+    `AI_API_KEY`, and the `*_MODEL` settings), so the same keys can be
+    added to this project's Vercel settings.
+  - Keys are never in code, the browser, tests or chat.
+- **Free only.** Meta's paid API (`LLAMA_API_KEY`) is not ported. Only
+  free tiers are used, and a provider that runs out answers with an
+  error, never a charge. When all fail, the student gets the verified
+  content (AI_STRATEGY section 14).
+- **Which providers may receive student requests.** Only those whose
+  terms say API inputs are not used to train models or kept beyond
+  processing, checked by the product owner against current terms
+  before each is enabled (privacy review section 6):
+  - On, as the product owner chose: Groq, Cloudflare Workers AI and
+    Gemini's free tier, tried in that order. Google's terms for unpaid
+    services allow use of inputs to improve its products; the product
+    owner accepted this for the minimal data below, and the privacy
+    review records it.
+  - Off: OpenRouter free models (data use depends on the model's
+    host) and the custom server (`AI_BASE_URL`), until the product
+    owner decides otherwise.
+  - An allowlist setting, `AI_PROVIDERS`, enables them by name.
+- **Data sent.** Only verified curriculum and the answer:
+  - the objective statement;
+  - the question, its correct answer and its worked explanation;
+  - the student's answer;
+  - "Year 8".
+  - Never a name, username, ID, other answers or any other record.
+  - Student text is limited to 200 characters and wrapped as data,
+    never as instructions (AI_STRATEGY section 11).
+- **First features, one small PR each:**
+  1. The gateway with a fake provider for tests, response validation,
+     usage limits and a "golden" scenario suite (AI_STRATEGY
+     section 16) that runs in CI without network access.
+  2. "Why is my answer wrong?" after a wrong practice answer (like
+     Lingify's `why` mode). The reply is JSON `{why, tip}`. It is
+     checked for shape and length, and it must not contradict the
+     verified answer; otherwise the verified explanation is shown.
+  3. "Explain it another way" on a lesson, built on the same checks.
+  - Never during timed checks and mock exams (ADR-018).
+- **Evidence.** Asking the AI counts as help: it is recorded like
+  viewing the worked solution, so it never raises formal mastery or
+  counts as independent (ADR-010). AI replies are never stored and
+  never become curriculum (CURRICULUM_FORMAT section 3).
+- **Usage.**
+  - Each student gets 20 AI requests a day. The count is kept in a new
+    server-only collection, `aiUsage/{studentId}_{day}`, holding only
+    a count, and it is deleted with the student.
+  - A per-client rate limit applies, as for other routes.
+  - Nothing of the conversation is logged.
+- **Parents** see on the student page that the AI tutor exists and what
+  it receives, and can turn it off for their student (default: off
+  until the parent turns it on).
+- **Privacy review.** Before production use, section 6 lists each
+  enabled provider and item 11 is closed.
+
+Rationale:
+The product owner already runs these providers on free tiers, so M3
+needs no paid service. Their shared format keeps the gateway
+provider-independent, as AI_STRATEGY section 3 asks. Limiting the data
+sent to verified curriculum and one answer means no personal data needs
+to leave the app.
+
+Consequences:
+
+- D022 (evaluate OpenAI and Gemini) is replaced by evaluating the
+  enabled free providers with the golden suite on Vercel Preview.
+- Free tiers change without notice; when they fail, the app falls back
+  to verified content.
+- This sandbox cannot reach the providers, so live checks run on Vercel
+  Preview, never in CI.
+
+Approval:
+Approved by Andrej Mlynarcik (product owner) on 2026-12-14 in a Claude
+Code session: "Approve ADR-019, Groq and Cloudflare, and Gemini, 20 a
+day, off", in answer to four questions: approve ADR-019; which
+providers (Groq and Cloudflare were proposed; Gemini was proposed off
+because of its free-tier terms, and the product owner chose to enable
+it); 20 AI requests per student per day; the parent switch off by
+default.
+
+Date:
+2026-12-14
