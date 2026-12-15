@@ -312,6 +312,24 @@ describe("Firestore rules: server-only and unknown data", () => {
     );
   });
 
+  it("keeps the AI tutor switch server-only (ADR-019)", async () => {
+    await env.withSecurityRulesDisabled(async (context) => {
+      await context
+        .firestore()
+        .doc(`aiTutorSettings/${student}`)
+        .set({ studentId: student, tutorOn: false });
+    });
+    for (const user of [student, parent, null]) {
+      await assertFails(getDoc(doc(as(user), "aiTutorSettings", student)));
+    }
+    await assertFails(
+      setDoc(doc(as(student), "aiTutorSettings", student), {
+        studentId: student,
+        tutorOn: true,
+      }),
+    );
+  });
+
   it("keeps daily AI usage counts server-only (ADR-019)", async () => {
     const id = `${student}_2026-12-14`;
     await env.withSecurityRulesDisabled(async (context) => {

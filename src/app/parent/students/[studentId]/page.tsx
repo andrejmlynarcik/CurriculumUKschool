@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { AiTutorSwitch } from "@/components/ai-tutor/ai-tutor-switch";
 import { RecentAssessmentsList } from "@/components/assessment/recent-assessments-list";
 import { DeleteStudentForm } from "@/components/parent/delete-student-form";
 import { ResetPinForm } from "@/components/parent/reset-pin-form";
@@ -30,6 +31,7 @@ import {
   requireRole,
   requireStudentAccess,
 } from "@/infrastructure/auth/access";
+import { getAiTutorSettings } from "@/infrastructure/repositories";
 import { getExamPlan } from "@/infrastructure/exams/exam-plan";
 import { getRecentAssessments } from "@/infrastructure/exams/assessment-view";
 import { londonDay } from "@/modules/exam-preparation/exams";
@@ -95,7 +97,10 @@ async function StudentDetails({
     getLearningOverview(student.id, { historyLimit: historyShown }),
   ]);
 
-  const plan = await getExamPlan(student.id, readiness);
+  const [plan, aiTutor] = await Promise.all([
+    getExamPlan(student.id, readiness),
+    getAiTutorSettings().get(student.id),
+  ]);
   const insights = revisionInsights(
     plan.upcoming,
     readiness,
@@ -295,6 +300,20 @@ async function StudentDetails({
           Achievements
         </h2>
         <AchievementsPanel achievements={achievements} />
+      </section>
+
+      <section
+        aria-labelledby="ai-tutor-heading"
+        className="flex flex-col gap-4"
+      >
+        <h2 id="ai-tutor-heading" className="text-2xl font-semibold">
+          AI tutor
+        </h2>
+        <AiTutorSwitch
+          studentId={student.id}
+          displayName={student.displayName}
+          initiallyOn={aiTutor.tutorOn}
+        />
       </section>
 
       <section

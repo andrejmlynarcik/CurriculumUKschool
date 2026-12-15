@@ -1,12 +1,14 @@
 import "server-only";
 
 import { getAdminFirestore } from "@/infrastructure/firebase/admin";
+import type { AiTutorSettingsRepository } from "@/modules/ai-tutor/settings";
 import type { AiUsageRepository } from "@/modules/ai-tutor/usage";
 import type { PracticeProgressRepository } from "@/modules/assessment/progress";
 import type { AssessmentRepository } from "@/modules/exam-preparation/assessments";
 import type { ExamScheduleRepository } from "@/modules/exam-preparation/exams";
 import type { IdentityRepositories } from "@/modules/identity/repositories";
 
+import { createFirestoreAiTutorSettings } from "./firestore-ai-tutor-settings";
 import { createFirestoreAiUsage } from "./firestore-ai-usage";
 import { createFirestoreAssessments } from "./firestore-assessments";
 import { createFirestoreExamSchedules } from "./firestore-exams";
@@ -51,4 +53,12 @@ let aiUsage: AiUsageRepository | undefined;
 export function getAiUsage(): AiUsageRepository {
   aiUsage ??= createFirestoreAiUsage(getAdminFirestore());
   return aiUsage;
+}
+
+let aiTutorSettings: AiTutorSettingsRepository | undefined;
+
+/** Server-side composition root for the parent's AI tutor switch (ADR-019). */
+export function getAiTutorSettings(): AiTutorSettingsRepository {
+  aiTutorSettings ??= createFirestoreAiTutorSettings(getAdminFirestore());
+  return aiTutorSettings;
 }
