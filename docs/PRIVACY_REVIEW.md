@@ -1,8 +1,8 @@
 # Privacy Review
 
-Version: 0.1
+Version: 0.3
 Status: Draft for the product owner. Not signed off.
-Date: 2026-12-14
+Date: 2026-12-15
 Scope: the application as built up to M7 (commit `edaecd5`), with
 emphasis on the M7 data: exam dates, assessment results and extra time.
 
@@ -65,8 +65,9 @@ which subject. That is low risk on its own. The optional name is free
 text typed by a parent or student, so it could hold anything. It is
 limited to 60 plain-text characters, is shown only to that student and
 their linked parents, and is never sent anywhere else.
-_Recommendation:_ add a hint under the field: "For example: End of term
-test. Do not include names or other personal details."
+The field already asks: "Please don't include names or other personal
+details." (corrected in version 0.2; version 0.1 wrongly listed this
+as missing).
 
 **Assessment results.** Scores per question and per objective. These are
 the same kind of data as practice evidence, which already exists.
@@ -92,23 +93,23 @@ product owner prefers not to hold it, the setting can be removed.
 
 ## 5. Children's code: the 15 standards
 
-| #   | Standard                          | Where the app stands                                                                                                        | Gap                                                                                                                                 |
-| --- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Best interests of the child       | Learning comes first (CLAUDE.md section 2); no ads, no engagement metrics                                                   | Record the assessment in the DPIA (standard 2)                                                                                      |
-| 2   | Data protection impact assessment | Not done                                                                                                                    | **Needed before real data.** This review is input to it                                                                             |
-| 3   | Age-appropriate application       | All students are Year 8; parent-managed accounts                                                                            | None for this audience                                                                                                              |
-| 4   | Transparency                      | No privacy notice for parents or students                                                                                   | **Needed:** a parent privacy notice, plus a short notice students can understand                                                    |
-| 5   | Detrimental use of data           | Data is used only for learning features                                                                                     | None found                                                                                                                          |
-| 6   | Policies and community standards  | No published terms                                                                                                          | Needed with the privacy notice                                                                                                      |
-| 7   | Default settings                  | Student editing of exams off by default; extra time none; no sharing                                                        | None found                                                                                                                          |
-| 8   | Data minimisation                 | Minimal identity data; answers not stored, only results                                                                     | Exam name hint (section 4)                                                                                                          |
-| 9   | Data sharing                      | No sharing beyond processors (section 6)                                                                                    | None found                                                                                                                          |
-| 10  | Geolocation                       | None collected                                                                                                              | None                                                                                                                                |
-| 11  | Parental controls                 | Parents see progress, results and exams                                                                                     | **Students are not told that their parent can see their progress.** Add an obvious, age-appropriate notice on the student dashboard |
-| 12  | Profiling                         | Mastery, readiness and recommendations are profiling for the core service; deterministic and explained (ADR-010 to ADR-016) | Mention in the privacy notice; document as core-service profiling in the DPIA                                                       |
-| 13  | Nudge techniques                  | Achievements include a 3-day streak; no notifications or rewards for time spent                                             | Review in the DPIA that streaks do not pressure students; consider wording that never punishes a broken streak                      |
-| 14  | Connected toys and devices        | Not applicable                                                                                                              | None                                                                                                                                |
-| 15  | Online tools                      | Students can ask their parent to reset a PIN; parents can delete a student                                                  | **Needed:** a way for a parent to export a student's data and to delete their own account (section 8)                               |
+| #   | Standard                          | Where the app stands                                                                                                        | Gap                                                                                                            |
+| --- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| 1   | Best interests of the child       | Learning comes first (CLAUDE.md section 2); no ads, no engagement metrics                                                   | Record the assessment in the DPIA (standard 2)                                                                 |
+| 2   | Data protection impact assessment | Not done                                                                                                                    | **Needed before real data.** This review is input to it                                                        |
+| 3   | Age-appropriate application       | All students are Year 8; parent-managed accounts                                                                            | None for this audience                                                                                         |
+| 4   | Transparency                      | No privacy notice for parents or students                                                                                   | **Needed:** a parent privacy notice, plus a short notice students can understand                               |
+| 5   | Detrimental use of data           | Data is used only for learning features                                                                                     | None found                                                                                                     |
+| 6   | Policies and community standards  | No published terms                                                                                                          | Needed with the privacy notice                                                                                 |
+| 7   | Default settings                  | Student editing of exams off by default; extra time none; no sharing                                                        | None found                                                                                                     |
+| 8   | Data minimisation                 | Minimal identity data; answers not stored, only results                                                                     | None found                                                                                                     |
+| 9   | Data sharing                      | No sharing beyond processors (section 6)                                                                                    | None found                                                                                                     |
+| 10  | Geolocation                       | None collected                                                                                                              | None                                                                                                           |
+| 11  | Parental controls                 | Parents see progress, results and exams                                                                                     | Done: the student dashboard says what the parent can see                                                       |
+| 12  | Profiling                         | Mastery, readiness and recommendations are profiling for the core service; deterministic and explained (ADR-010 to ADR-016) | Mention in the privacy notice; document as core-service profiling in the DPIA                                  |
+| 13  | Nudge techniques                  | Achievements include a 3-day streak; no notifications or rewards for time spent                                             | Review in the DPIA that streaks do not pressure students; consider wording that never punishes a broken streak |
+| 14  | Connected toys and devices        | Not applicable                                                                                                              | None                                                                                                           |
+| 15  | Online tools                      | Students can ask their parent to reset a PIN; parents can delete a student                                                  | **Needed:** a way for a parent to export a student's data and to delete their own account (section 8)          |
 
 ## 6. Processors and transfers
 
@@ -140,7 +141,7 @@ product owner prefers not to hold it, the setting can be removed.
 1. **DPIA** (Children's code standard 2), drawing on this review.
 2. **Privacy notice and terms:** one for parents and a short one for
    students, both linked from the sign-in pages.
-3. **Monitoring notice for students:** say on the student dashboard
+3. ~~Monitoring notice for students~~ (done in version 0.2): say on the student dashboard
    that their parent can see their progress and results.
 4. **Lawful basis** for each purpose, and the Article 9 decision on
    extra time (section 4).
@@ -155,12 +156,14 @@ product owner prefers not to hold it, the setting can be removed.
    Firebase project.
 9. **Processor terms:** confirm the Google and Vercel data processing
    terms, and the Firebase Authentication transfer (section 6).
-10. **Exam name hint** (section 4).
-11. **Before AI tutoring reaches students** (ADR-019, approved; the gateway exists, no route sends data yet): a separate review of what student
+10. ~~Exam name hint~~: already in place (section 4).
+11. **Before AI tutoring reaches students** (ADR-019, approved; the
+    gateway exists, no route sends data yet): a separate review of what student
     data reaches an AI provider (AI_STRATEGY section 9; CLAUDE.md
     section 14). Nothing reaches one today.
 
-Items 3, 6, 7, 8 and 10 are engineering work and need no legal advice.
+Items 6, 7 and 8 are engineering work and need no legal advice; 3 and
+10 are done.
 Items 1, 2, 4, 5 and 9 need product owner decisions, and possibly
 qualified advice.
 
