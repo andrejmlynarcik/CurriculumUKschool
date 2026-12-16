@@ -1,0 +1,52 @@
+{
+  "kind": "topic",
+  "id": "nutrition-and-digestion",
+  "subjectId": "biology",
+  "name": "Nutrition and Digestion",
+  "order": 1,
+  "objectives": [
+    {
+      "id": "DIG-001",
+      "statement": "Name the seven components of a balanced diet and what each is needed for.",
+      "masteryCriteria": "Matches carbohydrates, lipids, proteins, vitamins, minerals, fibre and water to their uses, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-002",
+      "statement": "Describe the effects of an unbalanced diet, including obesity, starvation and deficiency diseases.",
+      "prerequisiteIds": ["DIG-001"],
+      "masteryCriteria": "Links named deficiency diseases and energy imbalances to their causes, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-003",
+      "statement": "Calculate daily energy needs and compare them with the energy in foods, using food labels.",
+      "prerequisiteIds": ["DIG-001"],
+      "masteryCriteria": "Calculates energy totals and differences from food label data in kJ, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-004",
+      "statement": "Describe the organs of the digestive system and what happens in each.",
+      "masteryCriteria": "Puts the organs in order and matches each to its role, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-005",
+      "statement": "Explain how enzymes break large food molecules into small ones that can be absorbed, and the role of bacteria in the gut.",
+      "prerequisiteIds": ["DIG-004"],
+      "masteryCriteria": "Matches carbohydrase, protease and lipase to their substrates and products, and explains absorption in the small intestine, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "kind": "topic",
+  "id": "electricity",
+  "subjectId": "physics",
+  "name": "Electricity",
+  "order": 2,
+  "objectives": [
+    {
+      "id": "ELC-001",
+      "statement": "Read circuit diagrams and use the standard symbols for common components.",
+      "masteryCriteria": "Matches symbols to components and circuit diagrams to descriptions, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-002",
+      "statement": "Describe current in series and parallel circuits and predict ammeter readings.",
+      "prerequisiteIds": ["ELC-001"],
+      "masteryCriteria": "Predicts current readings at different points of series and parallel circuits, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-003",
+      "statement": "Describe potential difference in series and parallel circuits and predict voltmeter readings.",
+      "prerequisiteIds": ["ELC-002"],
+      "masteryCriteria": "Predicts voltmeter readings across components in series and parallel, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-004",
+      "statement": "Calculate resistance as potential difference divided by current.",
+      "prerequisiteIds": ["ELC-002", "ELC-003"],
+      "masteryCriteria": "Calculates resistance, potential difference or current from the other two, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-005",
+      "statement": "Describe static electricity in terms of the transfer of electrons, and forces between charges.",
+      "masteryCriteria": "Predicts which object becomes charged and whether objects attract or repel, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}
