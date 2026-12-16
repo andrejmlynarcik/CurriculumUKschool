@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "GRP-004-L01",
+  "title": "Apostrophes",
+  "objectiveIds": ["GRP-004"],
+  "contentFile": "apostrophes.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

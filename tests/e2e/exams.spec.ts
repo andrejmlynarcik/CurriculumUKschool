@@ -48,7 +48,9 @@ test("a parent adds an exam, then lets the student add their own (ADR-017)", asy
   );
   await expect(springTest).toContainText("Sequences: Not started");
 
-  // An exam in the past is refused, with the reason.
+  // An exam in the past is refused, with the reason. The form starts
+  // again from the first subject after an exam is added.
+  await form.getByLabel("Subject").selectOption({ label: "Mathematics" });
   await form.getByLabel("Sequences").check();
   await form.getByLabel("Date").fill(daysFromNow(-1));
   await form.getByRole("button", { name: "Add exam" }).click();
@@ -77,6 +79,9 @@ test("a parent adds an exam, then lets the student add their own (ADR-017)", asy
 
   await page.reload();
   const studentForm = comingUp.getByRole("form", { name: "Add an exam" });
+  await studentForm
+    .getByLabel("Subject")
+    .selectOption({ label: "Mathematics" });
   await studentForm.getByLabel("Ratio and Proportion").check();
   await studentForm.getByLabel("Date").fill(daysFromNow(10));
   await studentForm.getByRole("button", { name: "Add exam" }).click();

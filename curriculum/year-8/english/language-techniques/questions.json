@@ -1,0 +1,360 @@
+{
+  "kind": "question-bank",
+  "topicId": "language-techniques",
+  "questions": [
+    {
+      "id": "LNG-001-Q001",
+      "objectiveId": "LNG-001",
+      "difficulty": "core",
+      "prompt": "\"The waves were as tall as houses.\" Which technique is this?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Metaphor", "Simile", "Personification", "Onomatopoeia"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "It compares the waves to houses using \"as ... as\", so it is a simile.",
+      "hints": [
+        "Look for \"like\" or \"as\".",
+        "A comparison using \"as\" is a simile."
+      ],
+      "misconceptions": ["Calls every comparison a metaphor"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "LNG-001-Q002",
+      "objectiveId": "LNG-001",
+      "difficulty": "apply",
+      "prompt": "\"The old car coughed and wheezed up the hill.\" Which technique is this?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Simile", "Alliteration", "Personification", "Metaphor"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Coughing and wheezing are things people do. Giving them to a car is personification.",
+      "hints": [
+        "Can a car really cough?",
+        "Which technique gives human actions to non-human things?"
+      ],
+      "misconceptions": ["Confuses personification with metaphor"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "LNG-001-Q003",
+      "objectiveId": "LNG-001",
+      "difficulty": "challenge",
+      "prompt": "\"Grief was a heavy coat he could not take off.\" Which technique is this?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Simile", "Metaphor", "Personification", "Repetition"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "It says grief is a coat, without \"like\" or \"as\". That is a metaphor.",
+      "hints": [
+        "Is there \"like\" or \"as\"?",
+        "Grief is described as being a coat."
+      ],
+      "misconceptions": ["Thinks a metaphor needs \"like\""],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "LNG-002-Q001",
+      "objectiveId": "LNG-002",
+      "difficulty": "core",
+      "prompt": "\"The bees buzzed around the hive.\" Which word is onomatopoeia?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["bees", "hive", "around", "buzzed"],
+        "correctOptionIndex": 3
+      },
+      "explanation": "\"Buzzed\" sounds like the noise bees make, so it is onomatopoeia.",
+      "hints": [
+        "Which word sounds like what it describes?",
+        "Say the words aloud."
+      ],
+      "misconceptions": ["Picks a noun connected to sound"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "LNG-002-Q002",
+      "objectiveId": "LNG-002",
+      "difficulty": "apply",
+      "prompt": "\"Seven silver swans swam silently south.\" Which is the most precise term?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Onomatopoeia", "Sibilance", "Personification", "Simile"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "The repeated s sounds are sibilance, a kind of alliteration using s sounds.",
+      "hints": [
+        "Which sound is repeated?",
+        "Repeated s sounds have a special name."
+      ],
+      "misconceptions": ["Says alliteration when sibilance is more precise"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "LNG-002-Q003",
+      "objectiveId": "LNG-002",
+      "difficulty": "challenge",
+      "prompt": "\"Run. Run as fast as you can. Run and don't look back.\" What is the main technique, and its likely effect?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Repetition, creating urgency and panic",
+          "Onomatopoeia, copying the sound of feet",
+          "Simile, comparing running to speed",
+          "Personification, making the road seem alive"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "\"Run\" is repeated three times. The short, repeated commands create urgency and panic.",
+      "hints": [
+        "Which word appears again and again?",
+        "How do short, repeated orders make you feel?"
+      ],
+      "misconceptions": ["Names a technique without checking the effect fits"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "LNG-003-Q001",
+      "objectiveId": "LNG-003",
+      "difficulty": "core",
+      "prompt": "\"The door creaked open.\" What does \"creaked\" most suggest?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The door is brand new.",
+          "The door is old and the moment is tense.",
+          "The door is made of glass.",
+          "The door opened quickly and happily."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "A creak suggests an old door and adds tension, as in a spooky story.",
+      "hints": [
+        "What kind of door creaks?",
+        "How does the sound make you feel?"
+      ],
+      "misconceptions": ["Ignores connotation and reads literally"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "LNG-003-Q002",
+      "objectiveId": "LNG-003",
+      "difficulty": "apply",
+      "prompt": "\"Tom slammed his bag onto the desk.\" What does \"slammed\" show about Tom?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "He is calm.",
+          "He is angry or frustrated.",
+          "He is careful.",
+          "He is sleepy."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "\"Slammed\" means put down with force and noise, which suggests anger or frustration.",
+      "hints": [
+        "How would you put a bag down if you were upset?",
+        "Compare \"slammed\" with \"placed\"."
+      ],
+      "misconceptions": ["Describes the action, not the feeling it reveals"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "LNG-003-Q003",
+      "objectiveId": "LNG-003",
+      "difficulty": "challenge",
+      "prompt": "\"The city glittered below us, a box of jewels.\" Which explanation of the effect is best?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It tells us there were lights.",
+          "It makes you want to read on.",
+          "The metaphor makes the city seem precious and beautiful, so the moment feels magical.",
+          "It is a simile about a box."
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "The best explanation names the technique (a metaphor), what it suggests (precious and beautiful) and the effect on the reader (a magical moment).",
+      "hints": [
+        "Which answer explains what the reader feels?",
+        "Is \"a box of jewels\" a simile or a metaphor?"
+      ],
+      "misconceptions": ["Gives a vague effect such as \"makes you read on\""],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "LNG-004-Q001",
+      "objectiveId": "LNG-004",
+      "difficulty": "core",
+      "prompt": "\"I couldn't believe my eyes when I opened the box.\" Which narrative voice is this?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "First person",
+          "Second person",
+          "Third person",
+          "No narrator"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "The narrator says \"I\" and \"my\", so this is first person.",
+      "hints": [
+        "Look at the pronouns the narrator uses.",
+        "\"I\" means first person."
+      ],
+      "misconceptions": ["Confuses first and third person"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "LNG-004-Q002",
+      "objectiveId": "LNG-004",
+      "difficulty": "apply",
+      "prompt": "\"Amira watched the clock, wishing the lesson would end.\" Which narrative voice is this?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "First person",
+          "Third person",
+          "Second person",
+          "It cannot be told"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "The narrator calls the character \"Amira\" and describes her from outside, so this is third person.",
+      "hints": [
+        "Is the narrator a character saying \"I\"?",
+        "A name and \"she\" or \"he\" suggest third person."
+      ],
+      "misconceptions": [
+        "Thinks seeing a character's wishes means first person"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "LNG-004-Q003",
+      "objectiveId": "LNG-004",
+      "difficulty": "challenge",
+      "prompt": "Why might a writer choose first person for a mystery story?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "So the reader knows every character's secrets.",
+          "So the reader only knows what the narrator knows, keeping the mystery.",
+          "Because third person cannot describe feelings.",
+          "Because first person is always more exciting."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "First person limits the reader to one character's knowledge, so clues stay hidden and the mystery lasts.",
+      "hints": [
+        "What can a first-person narrator not know?",
+        "How does limited knowledge help a mystery?"
+      ],
+      "misconceptions": ["Thinks third person cannot show feelings"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "LNG-005-Q001",
+      "objectiveId": "LNG-005",
+      "difficulty": "core",
+      "prompt": "Point: Jack is brave. Which quotation is the best evidence?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "\"Jack lived near the river.\"",
+          "\"Jack dived in to save the drowning child.\"",
+          "\"Jack had brown hair.\"",
+          "\"Jack liked rivers.\""
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Diving in to save a child shows bravery. The other quotations mention Jack but do not show courage.",
+      "hints": [
+        "Which quotation shows Jack being brave?",
+        "Evidence must prove the point, not just mention Jack."
+      ],
+      "misconceptions": [
+        "Picks a quotation about the right character but not the point"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "LNG-005-Q002",
+      "objectiveId": "LNG-005",
+      "difficulty": "apply",
+      "prompt": "Point: the setting is frightening. Which quotation is the best evidence?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "\"The forest was near the town.\"",
+          "\"Twisted branches clawed at the dark sky.\"",
+          "\"There were many trees.\"",
+          "\"It was a Tuesday.\""
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "\"Twisted\", \"clawed\" and \"dark\" create a frightening setting. The others give facts, not fear.",
+      "hints": [
+        "Which words create fear?",
+        "Look for strong verbs and adjectives."
+      ],
+      "misconceptions": ["Picks a quotation that only names the setting"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "LNG-005-Q003",
+      "objectiveId": "LNG-005",
+      "difficulty": "challenge",
+      "prompt": "Point: Ella is jealous of her sister. Which is the strongest evidence?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "\"Ella was jealous.\"",
+          "\"Ella forced a smile as everyone praised her sister's prize.\"",
+          "\"Ella had a sister.\"",
+          "\"Her sister won a prize.\""
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Forcing a smile while her sister is praised shows jealousy through detail. \"Ella was jealous\" only repeats the point.",
+      "hints": [
+        "Which quotation shows the feeling, rather than just stating it?",
+        "Look for a detail that reveals hidden feelings."
+      ],
+      "misconceptions": ["Chooses a quotation that simply repeats the point"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

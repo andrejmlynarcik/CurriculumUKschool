@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "GRP-003-L01",
+  "title": "Using commas",
+  "objectiveIds": ["GRP-003"],
+  "contentFile": "commas.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
