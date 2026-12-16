@@ -9,43 +9,68 @@
       "id": "LNG-001",
       "statement": "Identify similes, metaphors and personification in fiction and poetry.",
       "masteryCriteria": "Names the technique in unseen extracts, including metaphors without 'is', without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "LNG-002",
       "statement": "Identify alliteration, onomatopoeia, sibilance and repetition in fiction and poetry.",
       "masteryCriteria": "Names the sound technique in unseen extracts, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "LNG-003",
       "statement": "Explain the effect of a writer's word choice on the reader, such as mood, tone or how a character is presented.",
       "prerequisiteIds": ["LNG-001", "LNG-002"],
       "masteryCriteria": "Chooses the best explanation of an effect from close alternatives, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "LNG-004",
       "statement": "Identify first-person and third-person narrative voice, and explain what each lets the reader know.",
       "masteryCriteria": "Identifies the narrative voice of unseen extracts and what it reveals, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "LNG-005",
       "statement": "Use evidence from a text to support a point about character or setting.",
       "prerequisiteIds": ["LNG-003"],
       "masteryCriteria": "Chooses the quotation that best supports a given point, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     }
   ]
 }

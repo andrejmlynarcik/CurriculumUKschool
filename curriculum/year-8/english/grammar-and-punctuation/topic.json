@@ -9,44 +9,69 @@
       "id": "GRP-001",
       "statement": "Identify nouns, verbs, adjectives, adverbs, pronouns, prepositions and conjunctions in a sentence.",
       "masteryCriteria": "Names the word class of words in unfamiliar sentences, including words that change class with use, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "GRP-002",
       "statement": "Tell simple, compound and complex sentences apart, and identify main and subordinate clauses.",
       "prerequisiteIds": ["GRP-001"],
       "masteryCriteria": "Classifies sentences and picks out the main clause in compound and complex sentences, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "GRP-003",
       "statement": "Use commas correctly in lists, after fronted adverbials and around subordinate clauses, and avoid comma splices.",
       "prerequisiteIds": ["GRP-002"],
       "masteryCriteria": "Chooses the correctly punctuated version of sentences and spots comma splices, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "GRP-004",
       "statement": "Use apostrophes correctly for contraction and for singular and plural possession.",
       "masteryCriteria": "Chooses the correct form, including its and it's and plural possession, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "GRP-005",
       "statement": "Use semicolons and colons correctly to join clauses and to introduce lists or explanations.",
       "prerequisiteIds": ["GRP-002"],
       "masteryCriteria": "Chooses where a semicolon or colon belongs and why, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     }
   ]
 }

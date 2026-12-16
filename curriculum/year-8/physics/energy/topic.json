@@ -9,45 +9,70 @@
       "id": "ENR-001",
       "statement": "Name energy stores and describe how energy is transferred between them.",
       "masteryCriteria": "Identifies the stores and the transfer pathway in everyday examples, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "ENR-002",
       "statement": "Explain conservation of energy and identify useful and wasted energy.",
       "prerequisiteIds": ["ENR-001"],
       "masteryCriteria": "Completes energy transfer diagrams and calculates wasted energy, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "ENR-003",
       "statement": "Calculate efficiency as useful energy out divided by total energy in.",
       "prerequisiteIds": ["ENR-002"],
       "masteryCriteria": "Calculates efficiency as a decimal or percentage and finds a missing energy value, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "ENR-004",
       "statement": "Calculate power as energy divided by time, in watts.",
       "prerequisiteIds": ["ENR-001"],
       "masteryCriteria": "Calculates power, energy or time, using kJ and minutes where needed, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "ENR-005",
       "statement": "Calculate the cost of using appliances from power, time and price per kilowatt-hour.",
       "prerequisiteIds": ["ENR-004"],
       "masteryCriteria": "Calculates kilowatt-hours and cost for given appliances, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     }
   ]
 }

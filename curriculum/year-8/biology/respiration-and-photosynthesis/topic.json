@@ -9,44 +9,69 @@
       "id": "RSP-001",
       "statement": "Write the word equation for aerobic respiration and explain why living things need it.",
       "masteryCriteria": "Completes the word equation and identifies where respiration happens in cells, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "RSP-002",
       "statement": "Compare aerobic and anaerobic respiration in humans and in yeast, including fermentation.",
       "prerequisiteIds": ["RSP-001"],
       "masteryCriteria": "Identifies the products of each type and when each happens, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "RSP-003",
       "statement": "Write the word equation for photosynthesis and name where it happens in a plant.",
       "masteryCriteria": "Completes the word equation and identifies chloroplasts and chlorophyll, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "RSP-004",
       "statement": "Explain how plants take in carbon dioxide, water and minerals, and how leaves are adapted for photosynthesis.",
       "prerequisiteIds": ["RSP-003"],
       "masteryCriteria": "Matches leaf and root adaptations to their functions, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "RSP-005",
       "statement": "Explain how organisms depend on each other for food and gases in food chains and webs.",
       "prerequisiteIds": ["RSP-001", "RSP-003"],
       "masteryCriteria": "Predicts the effect of a change in one population on others in a food web, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     }
   ]
 }
