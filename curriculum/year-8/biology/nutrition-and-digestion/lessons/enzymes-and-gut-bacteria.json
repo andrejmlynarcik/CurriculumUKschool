@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "DIG-005-L01",
+  "title": "Enzymes and gut bacteria",
+  "objectiveIds": ["DIG-005"],
+  "contentFile": "enzymes-and-gut-bacteria.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

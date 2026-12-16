@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "RSP-004-L01",
+  "title": "Leaves and roots",
+  "objectiveIds": ["RSP-004"],
+  "contentFile": "leaves-and-roots.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

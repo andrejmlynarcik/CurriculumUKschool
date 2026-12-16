@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "DIG-002-L01",
+  "title": "An unbalanced diet",
+  "objectiveIds": ["DIG-002"],
+  "contentFile": "unbalanced-diet.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "DIG-003-L01",
+  "title": "Energy in food",
+  "objectiveIds": ["DIG-003"],
+  "contentFile": "energy-in-food.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
