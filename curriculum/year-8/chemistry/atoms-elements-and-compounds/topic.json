@@ -1,0 +1,53 @@
+{
+  "kind": "topic",
+  "id": "atoms-elements-and-compounds",
+  "subjectId": "chemistry",
+  "name": "Atoms, Elements and Compounds",
+  "order": 1,
+  "objectives": [
+    {
+      "id": "ELM-001",
+      "statement": "Describe atoms, elements, molecules and compounds, and tell them apart in particle diagrams.",
+      "masteryCriteria": "Classifies particle diagrams and named substances correctly, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-002",
+      "statement": "Use chemical symbols and simple formulae to say which elements, and how many atoms of each, a substance contains.",
+      "prerequisiteIds": ["ELM-001"],
+      "masteryCriteria": "Counts the atoms of each element in formulae such as H2O, CO2 and CaCO3, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-003",
+      "statement": "Tell mixtures and compounds apart, and choose a method to separate a mixture.",
+      "prerequisiteIds": ["ELM-001"],
+      "masteryCriteria": "Chooses filtration, evaporation, distillation or chromatography for a given mixture, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-004",
+      "statement": "Describe how the periodic table is arranged in groups and periods, and tell metals and non-metals apart.",
+      "prerequisiteIds": ["ELM-001"],
+      "masteryCriteria": "Locates elements by group and period and predicts metal or non-metal, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-005",
+      "statement": "Describe and predict trends in Group 1, Group 7 and Group 0 elements.",
+      "prerequisiteIds": ["ELM-004"],
+      "masteryCriteria": "Predicts reactivity or melting point trends for an element down a group, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}
