@@ -1,0 +1,320 @@
+{
+  "kind": "question-bank",
+  "topicId": "electricity",
+  "questions": [
+    {
+      "id": "ELC-001-Q001",
+      "objectiveId": "ELC-001",
+      "difficulty": "core",
+      "prompt": "Which symbol is a circle with a cross inside?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Resistor", "Lamp", "Ammeter", "Cell"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "A circle with a cross inside is a lamp.",
+      "hints": [
+        "Ammeters have a letter inside.",
+        "Which component gives out light?"
+      ],
+      "misconceptions": ["Confuses lamp and meter symbols"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-001-Q002",
+      "objectiveId": "ELC-001",
+      "difficulty": "apply",
+      "prompt": "A circuit has a cell, an open switch and a lamp in one loop. What happens?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The lamp lights brightly.",
+          "The lamp does not light, because the loop is broken.",
+          "The lamp lights dimly.",
+          "The cell charges up."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "An open switch breaks the loop, so no current flows and the lamp stays off.",
+      "hints": ["Is the loop complete?", "Current needs a complete circuit."],
+      "misconceptions": ["Thinks current flows up to the gap"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-001-Q003",
+      "objectiveId": "ELC-001",
+      "difficulty": "challenge",
+      "prompt": "Which component would you use to measure the current through a lamp?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "A voltmeter in parallel with the lamp",
+          "An ammeter in series with the lamp",
+          "A resistor in series",
+          "An ammeter in parallel with the lamp"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Current is measured with an ammeter, connected in series so the current flows through it.",
+      "hints": [
+        "Which meter measures current?",
+        "The current must flow through the meter."
+      ],
+      "misconceptions": ["Puts the ammeter in parallel"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-002-Q001",
+      "objectiveId": "ELC-002",
+      "difficulty": "core",
+      "prompt": "In a series circuit, how does the current compare at different points?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It is biggest near the cell.",
+          "It is the same everywhere.",
+          "It gets smaller after each lamp.",
+          "It is zero after the last lamp."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "There is only one path, so the same current flows everywhere in a series circuit.",
+      "hints": ["How many paths are there?", "Is current used up by lamps?"],
+      "misconceptions": ["Thinks lamps use up current"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-002-Q002",
+      "objectiveId": "ELC-002",
+      "difficulty": "apply",
+      "prompt": "A parallel circuit has two branches, with 0.3 A and 0.5 A. What current flows from the cell, in amps? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 0.8
+      },
+      "explanation": "In parallel, the total current is the sum of the branch currents: 0.3 + 0.5 = 0.8 A.",
+      "hints": [
+        "The branch currents join up again.",
+        "Add the branch currents."
+      ],
+      "misconceptions": ["Thinks every branch has the total current"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-002-Q003",
+      "objectiveId": "ELC-002",
+      "difficulty": "challenge",
+      "prompt": "The total current in a parallel circuit is 1.2 A. One of two branches has 0.5 A. What current is in the other branch, in amps? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 0.7
+      },
+      "explanation": "total = sum of branches. 1.2 − 0.5 = 0.7 A.",
+      "hints": [
+        "Total = branch 1 + branch 2.",
+        "Subtract the known branch from the total."
+      ],
+      "misconceptions": ["Halves the total current between branches"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-003-Q001",
+      "objectiveId": "ELC-003",
+      "difficulty": "core",
+      "prompt": "How is a voltmeter connected?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "In series with the component",
+          "In parallel across the component",
+          "Only next to the cell",
+          "It does not need to be connected"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "A voltmeter goes in parallel, across the component, to compare the energy either side.",
+      "hints": [
+        "Ammeters go in series. Voltmeters go ...?",
+        "It measures the difference between two points."
+      ],
+      "misconceptions": ["Connects voltmeters in series"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-003-Q002",
+      "objectiveId": "ELC-003",
+      "difficulty": "apply",
+      "prompt": "A 9 V battery is in series with two lamps. One lamp has 4 V across it. What is the p.d. across the other lamp, in volts? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 5
+      },
+      "explanation": "In series, the supply p.d. is shared: 9 − 4 = 5 V.",
+      "hints": [
+        "In series, the p.d.s add up to the supply.",
+        "Subtract 4 from 9."
+      ],
+      "misconceptions": ["Thinks each series lamp gets the full supply p.d."],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-003-Q003",
+      "objectiveId": "ELC-003",
+      "difficulty": "challenge",
+      "prompt": "A 6 V battery has three lamps connected in parallel. What is the p.d. across each lamp, in volts? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 6
+      },
+      "explanation": "Each branch of a parallel circuit gets the full supply p.d., so each lamp has 6 V.",
+      "hints": [
+        "Is the p.d. shared in parallel?",
+        "Each branch connects straight across the battery."
+      ],
+      "misconceptions": ["Divides the p.d. between parallel branches"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-004-Q001",
+      "objectiveId": "ELC-004",
+      "difficulty": "core",
+      "prompt": "What is the unit of resistance?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Amp", "Volt", "Ohm", "Watt"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Resistance is measured in ohms (Ω).",
+      "hints": ["Its symbol is Ω.", "Current is in amps and p.d. in volts."],
+      "misconceptions": ["Confuses the units of current, p.d. and resistance"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-004-Q002",
+      "objectiveId": "ELC-004",
+      "difficulty": "apply",
+      "prompt": "A lamp has 12 V across it and 3 A through it. What is its resistance, in ohms? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 4
+      },
+      "explanation": "R = V ÷ I = 12 ÷ 3 = 4 Ω.",
+      "hints": ["resistance = p.d. ÷ current", "Divide 12 by 3."],
+      "misconceptions": ["Multiplies p.d. by current"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-004-Q003",
+      "objectiveId": "ELC-004",
+      "difficulty": "challenge",
+      "prompt": "A resistor has 6 V across it and 0.2 A through it. What is its resistance, in ohms? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 30
+      },
+      "explanation": "R = V ÷ I = 6 ÷ 0.2 = 30 Ω.",
+      "hints": [
+        "Divide the p.d. by the current.",
+        "Dividing by 0.2 is the same as multiplying by 5."
+      ],
+      "misconceptions": ["Divides current by p.d."],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-005-Q001",
+      "objectiveId": "ELC-005",
+      "difficulty": "core",
+      "prompt": "Which particles move when an object becomes charged by rubbing?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Protons", "Electrons", "Neutrons", "Atoms"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Only electrons move. Protons stay in the nucleus.",
+      "hints": [
+        "Which particles are on the outside of atoms?",
+        "They carry negative charge."
+      ],
+      "misconceptions": ["Thinks positive charges move"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-005-Q002",
+      "objectiveId": "ELC-005",
+      "difficulty": "apply",
+      "prompt": "Two negatively charged balloons are held close together. What happens?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "They attract.",
+          "They repel.",
+          "Nothing happens.",
+          "They become positive."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Like charges repel, so two negative balloons push apart.",
+      "hints": [
+        "Are the charges the same or different?",
+        "Like charges repel."
+      ],
+      "misconceptions": ["Thinks all charged objects attract"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELC-005-Q003",
+      "objectiveId": "ELC-005",
+      "difficulty": "challenge",
+      "prompt": "A cloth rubs a plastic rod, and the rod becomes negatively charged. Which is correct?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The rod lost electrons; the cloth gained them.",
+          "The rod gained electrons; the cloth is now positive.",
+          "The rod gained protons.",
+          "Both are now negative."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "The rod became negative, so it gained electrons. The cloth lost them, so it is positive.",
+      "hints": [
+        "Electrons are negative.",
+        "If the rod gained electrons, where did they come from?"
+      ],
+      "misconceptions": [
+        "Thinks objects become positive by gaining positive charge"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

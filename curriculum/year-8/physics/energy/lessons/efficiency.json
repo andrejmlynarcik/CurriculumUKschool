@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ENR-003-L01",
+  "title": "Efficiency",
+  "objectiveIds": ["ENR-003"],
+  "contentFile": "efficiency.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

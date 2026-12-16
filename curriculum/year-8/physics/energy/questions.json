@@ -1,0 +1,306 @@
+{
+  "kind": "question-bank",
+  "topicId": "energy",
+  "questions": [
+    {
+      "id": "ENR-001-Q001",
+      "objectiveId": "ENR-001",
+      "difficulty": "core",
+      "prompt": "Which energy store does a moving car have most of because of its movement?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Thermal", "Kinetic", "Elastic potential", "Nuclear"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Moving objects have energy in their kinetic store.",
+      "hints": [
+        "Which store is linked to movement?",
+        "Kinetic means to do with motion."
+      ],
+      "misconceptions": ["Calls movement a transfer rather than a store"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ENR-001-Q002",
+      "objectiveId": "ENR-001",
+      "difficulty": "apply",
+      "prompt": "A book sits on a high shelf. Which store holds energy because of its position?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Kinetic",
+          "Chemical",
+          "Gravitational potential",
+          "Elastic potential"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "A raised object has energy in its gravitational potential store. The higher it is, the more energy.",
+      "hints": ["The book is not moving.", "Which store depends on height?"],
+      "misconceptions": ["Thinks objects at rest have no energy"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ENR-001-Q003",
+      "objectiveId": "ENR-001",
+      "difficulty": "challenge",
+      "prompt": "Which describes the main energy transfer when a torch is switched on?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Kinetic store → chemical store",
+          "Chemical store of the battery → electrically → light and the thermal store of the surroundings",
+          "Thermal store → nuclear store",
+          "Light store → chemical store"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "The battery's chemical store transfers energy electrically to the bulb, which transfers it by light, with some heating of the surroundings.",
+      "hints": [
+        "Where is energy stored before the torch is on?",
+        "Light is a transfer, not a store."
+      ],
+      "misconceptions": ["Calls light a store"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ENR-002-Q001",
+      "objectiveId": "ENR-002",
+      "difficulty": "core",
+      "prompt": "What does conservation of energy mean?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Energy should be saved at home.",
+          "Energy cannot be created or destroyed, only transferred.",
+          "Energy is used up when things move.",
+          "Wasted energy disappears."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "The total energy stays the same. It only moves between stores.",
+      "hints": [
+        "Can energy be destroyed?",
+        "This is a scientific law, not advice about saving energy."
+      ],
+      "misconceptions": ["Thinks energy gets used up"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ENR-002-Q002",
+      "objectiveId": "ENR-002",
+      "difficulty": "apply",
+      "prompt": "A kettle takes in 2 500 J. 2 200 J heats the water. How many joules are wasted? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 300
+      },
+      "explanation": "useful + wasted = total in. 2 200 + wasted = 2 500, so 300 J is wasted.",
+      "hints": [
+        "Total in = useful + wasted.",
+        "Subtract the useful energy from the total."
+      ],
+      "misconceptions": ["Adds the energies instead of subtracting"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ENR-002-Q003",
+      "objectiveId": "ENR-002",
+      "difficulty": "challenge",
+      "prompt": "Why does oiling a bicycle chain reduce wasted energy?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Oil adds energy to the chain.",
+          "It reduces friction, so less energy is transferred to the thermal store.",
+          "Oil stores kinetic energy.",
+          "It makes the bicycle heavier."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Friction transfers energy to the thermal store of the chain and surroundings. Lubrication reduces friction, so less is wasted.",
+      "hints": [
+        "Where does energy go when parts rub together?",
+        "What does oil do to friction?"
+      ],
+      "misconceptions": ["Thinks lubrication adds energy"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ENR-003-Q001",
+      "objectiveId": "ENR-003",
+      "difficulty": "core",
+      "prompt": "Which is the formula for efficiency?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "total energy in ÷ useful energy out",
+          "useful energy out ÷ total energy in",
+          "useful energy out × total energy in",
+          "wasted energy ÷ useful energy out"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Efficiency = useful energy out ÷ total energy in. Multiply by 100 for a percentage.",
+      "hints": [
+        "Efficiency can never be more than 1.",
+        "Put the smaller, useful energy on top."
+      ],
+      "misconceptions": ["Divides the wrong way round"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ENR-003-Q002",
+      "objectiveId": "ENR-003",
+      "difficulty": "apply",
+      "prompt": "A lamp takes in 200 J and gives out 30 J of light. What is its efficiency as a percentage? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 15
+      },
+      "explanation": "30 ÷ 200 = 0.15. 0.15 × 100 = 15%.",
+      "hints": ["Useful out ÷ total in.", "Then multiply by 100."],
+      "misconceptions": ["Forgets to multiply by 100 for a percentage"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ENR-003-Q003",
+      "objectiveId": "ENR-003",
+      "difficulty": "challenge",
+      "prompt": "A motor is 60% efficient and takes in 800 J. How many joules of useful energy does it give out? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 480
+      },
+      "explanation": "60% is 0.6. 0.6 × 800 = 480 J of useful energy.",
+      "hints": [
+        "Write 60% as a decimal.",
+        "Useful out = efficiency × total in."
+      ],
+      "misconceptions": ["Divides by the efficiency instead of multiplying"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ENR-004-Q001",
+      "objectiveId": "ENR-004",
+      "difficulty": "core",
+      "prompt": "What is the unit of power?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Joule", "Watt", "Volt", "Newton"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Power is measured in watts. 1 watt is 1 joule per second.",
+      "hints": [
+        "Energy is in joules; power is how fast it is transferred.",
+        "Light bulbs are labelled with this unit."
+      ],
+      "misconceptions": ["Confuses power with energy"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ENR-004-Q002",
+      "objectiveId": "ENR-004",
+      "difficulty": "apply",
+      "prompt": "A motor transfers 3 000 J in 60 s. What is its power, in watts? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 50
+      },
+      "explanation": "power = energy ÷ time = 3 000 ÷ 60 = 50 W.",
+      "hints": ["power = energy ÷ time", "Divide 3 000 by 60."],
+      "misconceptions": ["Multiplies energy by time"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ENR-004-Q003",
+      "objectiveId": "ENR-004",
+      "difficulty": "challenge",
+      "prompt": "A 1 500 W heater runs for 2 minutes. How much energy does it transfer, in joules? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 180000
+      },
+      "explanation": "2 minutes = 120 s. energy = power × time = 1 500 × 120 = 180 000 J.",
+      "hints": ["Convert minutes to seconds first.", "energy = power × time"],
+      "misconceptions": ["Uses minutes instead of seconds"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ENR-005-Q001",
+      "objectiveId": "ENR-005",
+      "difficulty": "core",
+      "prompt": "What does a kilowatt-hour (kWh) measure?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Power", "Energy", "Current", "Time"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "A kWh is an amount of energy: what a 1 kW appliance uses in 1 hour.",
+      "hints": ["It is power multiplied by time.", "Power × time gives ...?"],
+      "misconceptions": ["Thinks kWh is a unit of power"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ENR-005-Q002",
+      "objectiveId": "ENR-005",
+      "difficulty": "apply",
+      "prompt": "A 2 kW heater is on for 3 hours. Electricity costs 30p per kWh. How much does it cost, in pence? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 180
+      },
+      "explanation": "energy = 2 × 3 = 6 kWh. cost = 6 × 30 = 180p, or £1.80.",
+      "hints": [
+        "Find the kWh first: kW × hours.",
+        "Then multiply by the price per kWh."
+      ],
+      "misconceptions": ["Multiplies power by price and forgets the time"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ENR-005-Q003",
+      "objectiveId": "ENR-005",
+      "difficulty": "challenge",
+      "prompt": "A 500 W TV is on for 4 hours. Electricity costs 25p per kWh. How much does it cost, in pence? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 50
+      },
+      "explanation": "500 W = 0.5 kW. energy = 0.5 × 4 = 2 kWh. cost = 2 × 25 = 50p.",
+      "hints": ["Convert watts to kilowatts first.", "Divide 500 by 1 000."],
+      "misconceptions": ["Uses watts instead of kilowatts"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

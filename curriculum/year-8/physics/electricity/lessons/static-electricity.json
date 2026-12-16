@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ELC-005-L01",
+  "title": "Static electricity",
+  "objectiveIds": ["ELC-005"],
+  "contentFile": "static-electricity.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
