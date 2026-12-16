@@ -138,8 +138,8 @@ test("a student practises a lesson and gets feedback", async ({
   ).toContainText(/Beginner(?! \(practice estimate\))/);
 
   // Two-step equations is a gap: answered, but never without help. So
-  // the first step is to practise it again; then the first lesson, which
-  // builds on nothing.
+  // the first step is to practise it again; then the first lesson, in
+  // any subject, that builds on nothing.
   await expect(
     parent.getByRole("region", { name: "Knowledge gaps" }),
   ).toContainText(
@@ -153,7 +153,7 @@ test("a student practises a lesson and gets feedback", async ({
     "Practise Solving two-step equations again, trying without hints first.",
   );
   await expect(steps.nth(1)).toContainText(
-    "Start Letters, variables and expressions.",
+    /^Start .+\.Why: It is the next lesson, and it builds on nothing earlier here\.$/,
   );
 
   // Exam readiness per topic (ADR-016): algebra is under way, ratio is not.

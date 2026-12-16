@@ -35,7 +35,9 @@ describe("curriculum content", () => {
     const report = validateCurriculum(readCurriculumFiles(root), {
       fileExists: curriculumFileExists(root),
     });
-    const [maths] = buildCatalog(report.content, { includeUnreviewed: true });
+    const maths = buildCatalog(report.content, {
+      includeUnreviewed: true,
+    }).find((subject) => subject.id === "mathematics");
 
     expect(maths?.id).toBe("mathematics");
     expect(maths?.topics[0]?.id).toBe("algebra");
@@ -43,9 +45,17 @@ describe("curriculum content", () => {
       const ids = topic.lessons.map((lesson) => lesson.id);
       expect(ids).toEqual([...ids].sort());
     }
+    const mathsObjectives = new Set(
+      report.content.topics
+        .filter((topic) => topic.subjectId === "mathematics")
+        .flatMap((topic) => topic.objectives.map((objective) => objective.id)),
+    );
+    const mathsLessons = report.content.lessons.filter((lesson) =>
+      lesson.objectiveIds.some((id) => mathsObjectives.has(id)),
+    ).length;
     expect(
       maths?.topics.reduce((sum, topic) => sum + topic.lessons.length, 0),
-    ).toBe(report.counts.lessons);
+    ).toBe(mathsLessons);
   });
 
   it("writes every lesson in the supported Markdown subset", () => {
