@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ACD-001-L01",
+  "title": "The pH scale",
+  "objectiveIds": ["ACD-001"],
+  "contentFile": "ph-scale.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

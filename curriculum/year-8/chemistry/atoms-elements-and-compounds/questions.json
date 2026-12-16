@@ -1,0 +1,335 @@
+{
+  "kind": "question-bank",
+  "topicId": "atoms-elements-and-compounds",
+  "questions": [
+    {
+      "id": "ELM-001-Q001",
+      "objectiveId": "ELM-001",
+      "difficulty": "core",
+      "prompt": "Which of these is a compound?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Oxygen", "Iron", "Water", "Carbon"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Water is made of hydrogen and oxygen chemically joined, so it is a compound. The others are elements.",
+      "hints": [
+        "A compound has two or more different elements joined.",
+        "Which substance has more than one element in it?"
+      ],
+      "misconceptions": ["Thinks any molecule is a compound"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-001-Q002",
+      "objectiveId": "ELM-001",
+      "difficulty": "apply",
+      "prompt": "A particle diagram shows separate single atoms, all of the same type. What is it?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "A compound",
+          "An element",
+          "A mixture of elements",
+          "A mixture of compounds"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Only one type of atom is present, so it is an element.",
+      "hints": [
+        "How many types of atom are there?",
+        "One type means an element."
+      ],
+      "misconceptions": ["Thinks an element must be made of molecules"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-001-Q003",
+      "objectiveId": "ELM-001",
+      "difficulty": "challenge",
+      "prompt": "Which statement about O₂ is correct?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It is a compound, because its atoms are joined.",
+          "It is a molecule of an element.",
+          "It is a mixture of two oxygen atoms.",
+          "It is a single atom."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "O₂ is two oxygen atoms chemically joined: a molecule. Both atoms are oxygen, so it is an element, not a compound.",
+      "hints": [
+        "How many different elements are in O₂?",
+        "Joined atoms make a molecule, but a compound needs different elements."
+      ],
+      "misconceptions": ["Thinks every molecule is a compound"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-002-Q001",
+      "objectiveId": "ELM-002",
+      "difficulty": "core",
+      "prompt": "What is the symbol for sodium?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["S", "So", "Na", "Sd"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Sodium's symbol is Na, from its Latin name natrium. S is sulfur.",
+      "hints": ["It does not start with S.", "It comes from the Latin name."],
+      "misconceptions": [
+        "Assumes a symbol always starts with the element's first letter"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-002-Q002",
+      "objectiveId": "ELM-002",
+      "difficulty": "apply",
+      "prompt": "How many atoms in total are in one molecule of H₂O?",
+      "answer": {
+        "type": "numeric",
+        "value": 3
+      },
+      "explanation": "H₂ means two hydrogen atoms. O means one oxygen atom. 2 + 1 = 3 atoms.",
+      "hints": [
+        "Count the hydrogen atoms, then the oxygen.",
+        "No number after a symbol means one."
+      ],
+      "misconceptions": ["Ignores symbols with no number after them"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-002-Q003",
+      "objectiveId": "ELM-002",
+      "difficulty": "challenge",
+      "prompt": "How many atoms in total are in one unit of CaCO₃?",
+      "answer": {
+        "type": "numeric",
+        "value": 5
+      },
+      "explanation": "Ca: 1 calcium atom. C: 1 carbon atom. O₃: 3 oxygen atoms. 1 + 1 + 3 = 5.",
+      "hints": [
+        "Ca is one element, because the second letter is lower case.",
+        "Count each element: Ca, C, then O₃."
+      ],
+      "misconceptions": ["Reads Ca as two elements, C and a"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-003-Q001",
+      "objectiveId": "ELM-003",
+      "difficulty": "core",
+      "prompt": "Which method separates sand from water?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Filtration",
+          "Distillation",
+          "Chromatography",
+          "Evaporation"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Sand does not dissolve, so filter paper catches it while the water passes through.",
+      "hints": [
+        "Does sand dissolve?",
+        "An insoluble solid can be caught in filter paper."
+      ],
+      "misconceptions": ["Chooses evaporation for an insoluble solid"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-003-Q002",
+      "objectiveId": "ELM-003",
+      "difficulty": "apply",
+      "prompt": "How can you get pure water from sea water?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Filtration", "Chromatography", "Distillation", "Sieving"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Distillation boils the water and condenses the steam, leaving the salt behind.",
+      "hints": [
+        "The salt is dissolved, so filtering will not remove it.",
+        "Which method collects the liquid?"
+      ],
+      "misconceptions": ["Thinks filtering removes dissolved substances"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-003-Q003",
+      "objectiveId": "ELM-003",
+      "difficulty": "challenge",
+      "prompt": "Which is true of a compound but not of a mixture?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Its parts can be separated by filtering.",
+          "Its elements are chemically joined in a fixed ratio.",
+          "It can contain more than one substance.",
+          "Its amounts can vary."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "In a compound the elements are chemically joined in a fixed ratio. A mixture's parts are not joined and can vary.",
+      "hints": [
+        "Which word describes how compound elements are held together?",
+        "Can you change the ratio of hydrogen to oxygen in water?"
+      ],
+      "misconceptions": ["Thinks salt water is a compound"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-004-Q001",
+      "objectiveId": "ELM-004",
+      "difficulty": "core",
+      "prompt": "What is a column of the periodic table called?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["A period", "A group", "A series", "A block"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Columns are groups. Rows are periods.",
+      "hints": [
+        "Groups go down; periods go across.",
+        "Elements in the same column have similar properties."
+      ],
+      "misconceptions": ["Mixes up groups and periods"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-004-Q002",
+      "objectiveId": "ELM-004",
+      "difficulty": "apply",
+      "prompt": "An element is dull, brittle and does not conduct electricity. What is it most likely to be?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["A metal", "A non-metal", "An alloy", "A compound"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Dull, brittle and not conducting are properties of non-metals.",
+      "hints": ["Are metals shiny or dull?", "Metals conduct electricity."],
+      "misconceptions": ["Thinks all solids are metals"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-004-Q003",
+      "objectiveId": "ELM-004",
+      "difficulty": "challenge",
+      "prompt": "Where are the metals in the periodic table?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "On the right",
+          "On the left and in the middle",
+          "Only in the top row",
+          "Only at the bottom"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Metals are on the left and in the middle. Non-metals are on the right, past the zig-zag line.",
+      "hints": [
+        "Where is sodium? Where is oxygen?",
+        "There is a zig-zag line between metals and non-metals."
+      ],
+      "misconceptions": ["Thinks metals are on the right"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-005-Q001",
+      "objectiveId": "ELM-005",
+      "difficulty": "core",
+      "prompt": "How does the reactivity of Group 1 metals change going down the group?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It decreases.",
+          "It increases.",
+          "It stays the same.",
+          "It increases, then decreases."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Group 1 metals become more reactive going down: potassium reacts more violently with water than sodium.",
+      "hints": [
+        "Which reacts more violently: lithium or potassium?",
+        "Potassium is lower down."
+      ],
+      "misconceptions": ["Applies the Group 7 trend to Group 1"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-005-Q002",
+      "objectiveId": "ELM-005",
+      "difficulty": "apply",
+      "prompt": "Why are the noble gases used in balloons and light bulbs?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "They are very reactive.",
+          "They are very unreactive.",
+          "They are metals.",
+          "They are coloured."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Noble gases are very unreactive, so they are safe in balloons (helium) and do not react with hot filaments in bulbs (argon).",
+      "hints": [
+        "What group are the noble gases in?",
+        "Would a reactive gas be safe in a hot bulb?"
+      ],
+      "misconceptions": ["Thinks unreactive means useless"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ELM-005-Q003",
+      "objectiveId": "ELM-005",
+      "difficulty": "challenge",
+      "prompt": "Fluorine, chlorine, bromine and iodine are in Group 7, in that order. Which is the most reactive?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Iodine", "Bromine", "Chlorine", "Fluorine"],
+        "correctOptionIndex": 3
+      },
+      "explanation": "Group 7 gets less reactive going down, so fluorine, at the top, is the most reactive.",
+      "hints": [
+        "Which is at the top of Group 7?",
+        "Group 7 reactivity decreases going down."
+      ],
+      "misconceptions": ["Applies the Group 1 trend to Group 7"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ACD-005-L01",
+  "title": "Conservation of mass",
+  "objectiveIds": ["ACD-005"],
+  "contentFile": "conservation-of-mass.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

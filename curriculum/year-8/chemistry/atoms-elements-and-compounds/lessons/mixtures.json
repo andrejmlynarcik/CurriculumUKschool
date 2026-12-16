@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ELM-003-L01",
+  "title": "Mixtures and separating them",
+  "objectiveIds": ["ELM-003"],
+  "contentFile": "mixtures.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
