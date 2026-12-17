@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { AiTutorSwitch } from "@/components/ai-tutor/ai-tutor-switch";
 import { RecentAssessmentsList } from "@/components/assessment/recent-assessments-list";
 import { DeleteStudentForm } from "@/components/parent/delete-student-form";
+import { DownloadStudentData } from "@/components/parent/download-student-data";
 import { ResetPinForm } from "@/components/parent/reset-pin-form";
 import {
   AddExamForm,
@@ -324,6 +325,10 @@ async function StudentDetails({
           Account
         </h2>
         <ResetPinForm
+          studentId={student.id}
+          displayName={student.displayName}
+        />
+        <DownloadStudentData
           studentId={student.id}
           displayName={student.displayName}
         />

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import {
   addStudent,
   expect,
@@ -122,6 +124,59 @@ test("a parent deletes a student's account and data", async ({
   await expect(page).toHaveURL("/student/sign-in");
   await signInStudent(page, username, "2749");
   await expect(formAlert(page)).toHaveText(/username and PIN don't match/);
+});
+
+test("a parent downloads everything held about a student", async ({
+  browser,
+  page,
+}) => {
+  const parent = await newParentPage(browser);
+  const username = uniqueUsername();
+  await addStudent(parent, { username, displayName: "Ria", pin: "2749" });
+  await expect(parent.getByText("Ria can now sign in.")).toBeVisible();
+
+  await page.goto("/student/sign-in");
+  await signInStudent(page, username, "2749");
+  await expect(page).toHaveURL("/student");
+  const answered = await page.request.post(
+    "/api/v1/practice/questions/ALG-004-Q001/attempts",
+    {
+      headers: { origin: new URL(page.url()).origin },
+      data: { response: { type: "text", text: "x = 6" } },
+    },
+  );
+  expect(answered.status()).toBe(200);
+
+  await parent.reload();
+  await parent.getByRole("link", { name: /^Ria\b/ }).click();
+  const downloading = parent.waitForEvent("download");
+  await parent.getByRole("button", { name: "Download data" }).click();
+  const download = await downloading;
+  expect(download.suggestedFilename()).toMatch(
+    new RegExp(`^${username}-data-\\d{4}-\\d{2}-\\d{2}\\.json$`),
+  );
+  const file = await download.path();
+  const data = JSON.parse(readFileSync(file, "utf8")) as {
+    format: string;
+    student: { username: string; displayName: string };
+    practiceAttempts: { questionId: string }[];
+    questionProgress: unknown[];
+    examSchedules: unknown[];
+    aiTutorSettings: { tutorOn: boolean };
+    aiUsage: { requests: number }[];
+  };
+  expect(data.format).toBe("year8-student-export/1");
+  expect(data.student).toMatchObject({ username, displayName: "Ria" });
+  expect(data.practiceAttempts.map((a) => a.questionId)).toEqual([
+    "ALG-004-Q001",
+  ]);
+  expect(data.questionProgress).toHaveLength(1);
+  expect(data.examSchedules).toEqual([]);
+  expect(data.aiTutorSettings.tutorOn).toBe(false);
+  expect(data.aiUsage.map((day) => day.requests)).toEqual([0, 0]);
+  await expect(
+    parent.getByRole("status").filter({ hasText: /^Downloaded / }),
+  ).toHaveText(`Downloaded ${download.suggestedFilename()}.`);
 });
 
 test("a parent can show their password and get a reset link", async ({

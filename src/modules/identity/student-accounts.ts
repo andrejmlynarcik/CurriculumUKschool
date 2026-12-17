@@ -24,6 +24,27 @@ export interface StudentAccountDeps {
    * evidence). Run when the student's account is deleted.
    */
   eraseStudentData?: readonly ((studentId: string) => Promise<void>)[];
+  /**
+   * Read a student's data held by other modules, for a parent's data
+   * export (right of access). Each returns named sections.
+   */
+  exportStudentData?: readonly StudentDataExporter[];
+}
+
+export type StudentDataExporter = (
+  studentId: string,
+  now: Date,
+) => Promise<Record<string, unknown>>;
+
+/** Version of the export's layout, so later changes can be told apart. */
+export const studentExportFormat = "year8-student-export/1";
+
+export interface StudentDataExport {
+  format: typeof studentExportFormat;
+  exportedAt: Date;
+  student: StudentProfile;
+  notIncluded: string[];
+  [section: string]: unknown;
 }
 
 export type StudentAccountErrorCode =
@@ -133,6 +154,39 @@ export async function deleteStudentAccount(
   for (const erase of eraseStudentData) await erase(studentId);
   // 3. Profile, username, PIN and finally the parent link.
   await repos.studentProfiles.delete(studentId);
+}
+
+/**
+ * Everything the app holds about a student, for their linked parent to
+ * download (UK GDPR right of access). The PIN hash and sign-in
+ * throttling are left out: they are security data, not about learning,
+ * and a hash could help someone guess the PIN.
+ */
+export async function exportStudentAccountData(
+  parent: SessionUser | null,
+  studentId: string,
+  { repos, now = () => new Date(), exportStudentData = [] }: StudentAccountDeps,
+): Promise<StudentDataExport> {
+  const user = requireParent(parent);
+  if (!(await canAccessStudent(user, studentId, repos.parentStudentLinks))) {
+    throw new StudentAccountError("not_found");
+  }
+  const student = await repos.studentProfiles.getById(studentId);
+  if (!student) throw new StudentAccountError("not_found");
+  const at = now();
+  const sections = await Promise.all(
+    exportStudentData.map((read) => read(studentId, at)),
+  );
+  return {
+    ...Object.assign({}, ...sections),
+    format: studentExportFormat,
+    exportedAt: at,
+    student,
+    notIncluded: [
+      "The PIN, which is stored only as a hash, and sign-in lockouts: security data.",
+      "Rate-limit counters: kept per device (a hash of the IP address), not per student, and they expire.",
+    ],
+  };
 }
 
 /** Students linked to this parent, in display-name order. */

@@ -8,6 +8,7 @@ import {
   StudentAccountError,
   createStudentAccount,
   deleteStudentAccount,
+  exportStudentAccountData,
   listParentStudents,
   resetStudentPin,
   signInStudent,
@@ -320,5 +321,68 @@ describe("deleteStudentAccount", () => {
     );
     expect(erased).toEqual([studentId]);
     expect(await listParentStudents(parent, deps)).toEqual([]);
+  });
+});
+
+describe("exportStudentAccountData", () => {
+  let studentId: string;
+  beforeEach(async () => {
+    studentId = (await createStudentAccount(parent, newStudent, deps)).id;
+  });
+
+  it("gives the linked parent the profile and every module's sections", async () => {
+    const asked: [string, Date][] = [];
+    deps.exportStudentData = [
+      async (id, at) => {
+        asked.push([id, at]);
+        return { practiceAttempts: [{ questionId: "ALG-001-Q001" }] };
+      },
+      async () => ({ examSchedules: [] }),
+    ];
+
+    const data = await exportStudentAccountData(parent, studentId, deps);
+
+    expect(asked).toEqual([[studentId, clock]]);
+    expect(data).toMatchObject({
+      format: "year8-student-export/1",
+      exportedAt: clock,
+      student: { id: studentId, username: "alex_8", displayName: "Alex" },
+      practiceAttempts: [{ questionId: "ALG-001-Q001" }],
+      examSchedules: [],
+    });
+    expect(data.notIncluded.join(" ")).toContain("PIN");
+  });
+
+  it("never includes the PIN hash", async () => {
+    const data = await exportStudentAccountData(parent, studentId, deps);
+    expect(JSON.stringify(data)).not.toContain("hashed:2749");
+  });
+
+  it("cannot be overwritten by a module's section names", async () => {
+    deps.exportStudentData = [
+      async () => ({ student: { id: "someone-else" }, format: "other" }),
+    ];
+    const data = await exportStudentAccountData(parent, studentId, deps);
+    expect(data.student.id).toBe(studentId);
+    expect(data.format).toBe("year8-student-export/1");
+  });
+
+  it("is only for the student's own parent", async () => {
+    await expectCode(
+      exportStudentAccountData(otherParent, studentId, deps),
+      "not_found",
+    );
+    await expectCode(
+      exportStudentAccountData(
+        { uid: studentId, role: "student" },
+        studentId,
+        deps,
+      ),
+      "forbidden",
+    );
+    await expectCode(
+      exportStudentAccountData(null, studentId, deps),
+      "forbidden",
+    );
   });
 });
