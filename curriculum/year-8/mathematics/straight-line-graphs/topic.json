@@ -1,0 +1,53 @@
+{
+  "kind": "topic",
+  "id": "straight-line-graphs",
+  "subjectId": "mathematics",
+  "name": "Straight-Line Graphs",
+  "order": 8,
+  "objectives": [
+    {
+      "id": "GRA-001",
+      "statement": "Plot and read coordinates in all four quadrants.",
+      "masteryCriteria": "Plots and reads points with negative coordinates, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-002",
+      "statement": "Recognise and draw the lines x = a, y = b, y = x and y = -x.",
+      "prerequisiteIds": ["GRA-001"],
+      "masteryCriteria": "Matches these equations to their lines and draws them, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-003",
+      "statement": "Draw a straight-line graph from its equation, using a table of values.",
+      "prerequisiteIds": ["GRA-001", "EXP-004"],
+      "masteryCriteria": "Completes a table of values and draws the line for equations such as y = 2x - 3, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-004",
+      "statement": "Find the gradient and y-intercept of a line, and use the form y = mx + c.",
+      "prerequisiteIds": ["GRA-003"],
+      "masteryCriteria": "Reads m and c from equations and graphs, and writes the equation of a line, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-005",
+      "statement": "Read and interpret real-life graphs, including conversion and distance-time graphs.",
+      "prerequisiteIds": ["GRA-001"],
+      "masteryCriteria": "Reads values from real-life graphs and explains what the gradient means in context, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}
