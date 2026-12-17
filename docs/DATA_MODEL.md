@@ -233,6 +233,24 @@ try again. Nothing is kept or archived. Per-client rate-limit counters
 are keyed by an HMAC of the IP address, not by student, and expire on
 their own.
 
+### Downloading a student's data
+
+A linked parent can download everything held about a student from the
+student's page, as one JSON file (UK GDPR right of access;
+`POST /api/v1/parent/students/{id}/export` with `{}`,
+`exportStudentAccountData` in `src/modules/identity/student-accounts.ts`).
+POST, not GET, so the same-origin check applies. At most 10 downloads
+an hour per client (`studentDataExports`).
+
+The file (`format: "year8-student-export/1"`) holds the profile,
+`questionProgress`, `practiceAttempts`, `examSchedules`, `examSettings`,
+`assessments`, `aiTutorSettings` and the `aiUsage` counts for yesterday
+and today. Each module adds its sections through an exporter registered
+next to its eraser (`src/infrastructure/auth/index.ts`), so a new
+student collection needs both. Left out, and said so in the file: the
+PIN hash and sign-in lockouts (security data), and rate-limit counters
+(per device, not per student).
+
 ## 5. Validation
 
 Input is validated with Zod in the domain model

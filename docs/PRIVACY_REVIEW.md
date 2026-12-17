@@ -1,8 +1,8 @@
 # Privacy Review
 
-Version: 0.5
+Version: 0.6
 Status: Draft for the product owner. Not signed off.
-Date: 2026-12-15
+Date: 2026-12-17
 Scope: the application as built up to M7 (commit `edaecd5`), with
 emphasis on the M7 data: exam dates, assessment results and extra time.
 
@@ -111,7 +111,7 @@ product owner prefers not to hold it, the setting can be removed.
 | 12  | Profiling                         | Mastery, readiness and recommendations are profiling for the core service; deterministic and explained (ADR-010 to ADR-016) | Mention in the privacy notice; document as core-service profiling in the DPIA                                  |
 | 13  | Nudge techniques                  | Achievements include a 3-day streak; no notifications or rewards for time spent                                             | Review in the DPIA that streaks do not pressure students; consider wording that never punishes a broken streak |
 | 14  | Connected toys and devices        | Not applicable                                                                                                              | None                                                                                                           |
-| 15  | Online tools                      | Students can ask their parent to reset a PIN; parents can delete a student                                                  | **Needed:** a way for a parent to export a student's data and to delete their own account (section 8)          |
+| 15  | Online tools                      | Students can ask their parent to reset a PIN; parents can delete a student and download their data                          | **Needed:** a way for a parent to delete their own account (section 8)                                         |
 
 ## 6. Processors and transfers
 
@@ -152,8 +152,9 @@ product owner prefers not to hold it, the setting can be removed.
    inactivity (for example 12 months), then build it.
 6. **Parent account deletion**, which also deletes their students. This
    is listed in DATA_MODEL section 8 and not built yet.
-7. **Data export** for a parent (right of access), for example a JSON
-   download of one student's records.
+7. ~~Data export~~ (done in version 0.6): a linked parent downloads a
+   student's records as a JSON file from the student's page
+   (DATA_MODEL section 4).
 8. **Rate-limit TTL policy** on `rateLimits.expiresAt` in the real
    Firebase project.
 9. **Processor terms:** confirm the Google and Vercel data processing
@@ -172,8 +173,8 @@ product owner prefers not to hold it, the setting can be removed.
     conditions and sends only the lesson's title, objectives and text:
     no student data at all.
 
-Items 6, 7 and 8 are engineering work and need no legal advice; 3 and
-10 are done.
+Items 6, 7 and 8 are engineering work and need no legal advice; 3, 7
+and 10 are done.
 Items 1, 2, 4, 5 and 9 need product owner decisions, and possibly
 qualified advice.
 

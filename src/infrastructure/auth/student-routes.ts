@@ -7,7 +7,9 @@ import type { AuthGateway } from "@/modules/identity/session";
 import {
   createStudentAccount,
   deleteStudentAccount,
+  exportStudentAccountData,
   resetStudentPin,
+  type StudentDataExporter,
   signInStudent,
 } from "@/modules/identity/student-accounts";
 
@@ -29,6 +31,8 @@ export interface StudentRouteOptions extends RateLimitOptions {
   now?: () => Date;
   /** Erasers for a student's data in other modules. */
   eraseStudentData?: () => readonly ((studentId: string) => Promise<void>)[];
+  /** Readers for a student's data in other modules, for exports. */
+  exportStudentData?: () => readonly StudentDataExporter[];
 }
 
 /** Route handlers for student sign-in and parent-managed students. */
@@ -39,6 +43,7 @@ export function createStudentRoutes(options: StudentRouteOptions) {
     hasher: options.hasher(),
     now: options.now,
     eraseStudentData: options.eraseStudentData?.() ?? [],
+    exportStudentData: options.exportStudentData?.() ?? [],
   });
 
   return {
@@ -87,6 +92,31 @@ export function createStudentRoutes(options: StudentRouteOptions) {
           deps(gateway),
         );
         return new NextResponse(null, { status: 204 });
+      }),
+
+    /**
+     * POST /api/v1/parent/students/{studentId}/export — {} → a JSON file
+     * of everything held about the student. POST, not GET, so the
+     * same-origin check applies (browsers omit Origin on GET).
+     */
+    exportStudent: (request: NextRequest, studentId: string) =>
+      guarded(request, options, true, async (gateway) => {
+        const parent = await sessionUserFrom(request, gateway);
+        if (!parent) return error(401, "signed_out");
+        await limitClient(request, options, rateLimits.studentDataExports);
+        const data = await exportStudentAccountData(
+          parent,
+          studentId,
+          deps(gateway),
+        );
+        const day = data.exportedAt.toISOString().slice(0, 10);
+        return new NextResponse(JSON.stringify(data, null, 2), {
+          headers: {
+            "content-type": "application/json; charset=utf-8",
+            "content-disposition": `attachment; filename="${data.student.username}-data-${day}.json"`,
+            "cache-control": "no-store",
+          },
+        });
       }),
 
     /**

@@ -10,6 +10,7 @@ import {
   isFirebaseConfigured,
 } from "@/infrastructure/firebase/admin";
 import { createFirestoreRateLimiter } from "@/infrastructure/rate-limit/firestore-rate-limiter";
+import { usageDayOf } from "@/modules/ai-tutor/usage";
 import type { PinHasher } from "@/modules/identity/pin";
 import type { RateLimiter } from "@/modules/identity/rate-limit";
 import {
@@ -92,6 +93,42 @@ export function getStudentRoutes() {
       (studentId) => getAssessments().deleteForStudent(studentId),
       (studentId) => getAiUsage().deleteForStudent(studentId),
       (studentId) => getAiTutorSettings().deleteForStudent(studentId),
+    ],
+    exportStudentData: () => [
+      async (studentId) => ({
+        questionProgress: await getPracticeProgress().listForStudent(studentId),
+        practiceAttempts:
+          await getPracticeProgress().listAttemptsForStudent(studentId),
+      }),
+      async (studentId) => ({
+        examSchedules: await getExamSchedules().listForStudent(studentId),
+        examSettings: await getExamSchedules().getSettings(studentId),
+      }),
+      async (studentId) => ({
+        assessments: await getAssessments().listForStudent(
+          studentId,
+          Number.POSITIVE_INFINITY,
+        ),
+      }),
+      async (studentId) => ({
+        aiTutorSettings: await getAiTutorSettings().get(studentId),
+      }),
+      async (studentId, now) => {
+        // Counts are kept for two days only (ADR-019).
+        const days = [
+          usageDayOf(new Date(now.getTime() - 24 * 60 * 60_000)),
+          usageDayOf(now),
+        ];
+        const usage = getAiUsage();
+        return {
+          aiUsage: await Promise.all(
+            days.map(async (day) => ({
+              day,
+              requests: await usage.usedOn(studentId, day),
+            })),
+          ),
+        };
+      },
     ],
   });
 }

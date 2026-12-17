@@ -21,6 +21,12 @@ export const rateLimits = {
     limit: 20,
     windowMs: 60 * 60_000,
   },
+  /** A parent downloading a student's data, per client. */
+  studentDataExports: {
+    bucket: "student-data-exports",
+    limit: 10,
+    windowMs: 60 * 60_000,
+  },
   /** Adding, changing and removing exams, per client (ADR-017). */
   examChanges: {
     bucket: "exam-changes",

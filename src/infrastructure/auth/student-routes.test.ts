@@ -51,6 +51,9 @@ describe("student routes", () => {
       repos: () => repos,
       hasher: () => hasher,
       now: () => now,
+      exportStudentData: () => [
+        async () => ({ examSchedules: [{ subjectId: "mathematics" }] }),
+      ],
     });
   });
 
@@ -229,5 +232,73 @@ describe("student routes", () => {
     expect((await signIn({ username: "alex_8", pin: "2749" })).status).toBe(
       401,
     );
+  });
+
+  it("sends a linked parent their student's data as a file", async () => {
+    const created = (await (
+      await create({ username: "alex_8", displayName: "Alex", pin: "2749" })
+    ).json()) as { student: { id: string } };
+    const id = created.student.id;
+    gateway.addAccount("parent-2", {
+      role: "parent",
+      signInProvider: "password",
+      authTime: now,
+    });
+    const download = (cookie: string, origin?: string) =>
+      routes.exportStudent(
+        request(
+          "POST",
+          `/api/v1/parent/students/${id}/export`,
+          {},
+          {
+            cookie,
+            origin,
+          },
+        ),
+        id,
+      );
+
+    expect((await download("")).status).toBe(401);
+    expect((await download("session:parent-2")).status).toBe(404);
+    expect(
+      (await download("session:parent-1", "https://evil.example")).status,
+    ).toBe(403);
+
+    const response = await download("session:parent-1");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-disposition")).toBe(
+      'attachment; filename="alex_8-data-2026-12-04.json"',
+    );
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    const text = await response.text();
+    expect(JSON.parse(text)).toMatchObject({
+      format: "year8-student-export/1",
+      student: { id, username: "alex_8" },
+      examSchedules: [{ subjectId: "mathematics" }],
+    });
+    expect(text).not.toContain("hashed:2749");
+  });
+
+  it("limits data downloads from one client", async () => {
+    const created = (await (
+      await create({ username: "alex_8", displayName: "Alex", pin: "2749" })
+    ).json()) as { student: { id: string } };
+    const id = created.student.id;
+    const download = () =>
+      routes.exportStudent(
+        request(
+          "POST",
+          `/api/v1/parent/students/${id}/export`,
+          {},
+          {
+            cookie: "session:parent-1",
+          },
+        ),
+        id,
+      );
+    for (let i = 0; i < rateLimits.studentDataExports.limit; i++) {
+      expect((await download()).status).toBe(200);
+    }
+    expect((await download()).status).toBe(429);
   });
 });
