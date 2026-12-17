@@ -1,0 +1,350 @@
+{
+  "kind": "question-bank",
+  "topicId": "nutrition-and-digestion",
+  "questions": [
+    {
+      "id": "DIG-001-Q001",
+      "objectiveId": "DIG-001",
+      "difficulty": "core",
+      "prompt": "Which food component is mainly needed for growth and repair?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Carbohydrate", "Protein", "Fibre", "Water"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Proteins are used to build new cells, for growth and repair.",
+      "hints": [
+        "Which component builds new cells?",
+        "Meat, fish, eggs and beans are rich in it."
+      ],
+      "misconceptions": ["Thinks carbohydrate is needed for growth"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-001-Q002",
+      "objectiveId": "DIG-001",
+      "difficulty": "apply",
+      "prompt": "A meal is pasta with butter. Which component is it most lacking?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Carbohydrate", "Lipid", "Vitamins", "Energy"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Pasta gives carbohydrate and butter gives lipid. There are no fruit or vegetables, so vitamins are lacking.",
+      "hints": [
+        "What does pasta give? What does butter give?",
+        "Which of the seven components come from fruit and vegetables?"
+      ],
+      "misconceptions": ["Counts energy as a food component"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-001-Q003",
+      "objectiveId": "DIG-001",
+      "difficulty": "challenge",
+      "prompt": "Fibre releases no energy. Why is it still part of a balanced diet?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It builds muscle.",
+          "It keeps food moving through the gut and prevents constipation.",
+          "It is stored as fat for insulation.",
+          "It carries oxygen in the blood."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Fibre adds bulk, which helps the intestine muscles push food along, so it prevents constipation.",
+      "hints": [
+        "Where in the body does fibre help?",
+        "Think about what happens to food in the intestines."
+      ],
+      "misconceptions": ["Thinks every food component must release energy"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-002-Q001",
+      "objectiveId": "DIG-002",
+      "difficulty": "core",
+      "prompt": "Which disease is caused by a lack of vitamin C?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Rickets", "Anaemia", "Scurvy", "Obesity"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "A lack of vitamin C causes scurvy, with bleeding gums and slow healing.",
+      "hints": [
+        "Sailors without fresh fruit got this disease.",
+        "Rickets is linked to vitamin D, anaemia to iron."
+      ],
+      "misconceptions": [
+        "Mixes up which nutrient causes which deficiency disease"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-002-Q002",
+      "objectiveId": "DIG-002",
+      "difficulty": "apply",
+      "prompt": "A child has weak, bent leg bones. Which nutrients are most likely lacking?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Iron", "Vitamin D or calcium", "Vitamin C", "Protein"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Soft, bending bones are rickets, caused by a lack of vitamin D or calcium.",
+      "hints": [
+        "Which disease affects the bones?",
+        "Calcium builds bones, and vitamin D helps the body use it."
+      ],
+      "misconceptions": ["Links all deficiency diseases to protein"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-002-Q003",
+      "objectiveId": "DIG-002",
+      "difficulty": "challenge",
+      "prompt": "Someone takes in more energy than they use, every day for a year. What is most likely to happen?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "They will get scurvy.",
+          "They will store the extra as fat and may become obese.",
+          "Nothing, because the body gets rid of extra energy.",
+          "They will starve."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Extra energy is stored as fat. Over time this can lead to obesity.",
+      "hints": [
+        "Where does spare energy go in the body?",
+        "Starvation is the opposite situation."
+      ],
+      "misconceptions": ["Thinks extra energy is simply removed by the body"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-003-Q001",
+      "objectiveId": "DIG-003",
+      "difficulty": "core",
+      "prompt": "Which person probably needs the most energy each day?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "A 70-year-old who mostly sits",
+          "A 14-year-old who plays a lot of sport",
+          "A 5-year-old",
+          "A 30-year-old office worker who does no exercise"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Energy needs are highest for people who are growing and very active, like a sporty teenager.",
+      "hints": [
+        "Which person is growing and active?",
+        "Age, activity and size all affect energy needs."
+      ],
+      "misconceptions": [
+        "Thinks adults always need more energy than teenagers"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-003-Q002",
+      "objectiveId": "DIG-003",
+      "difficulty": "apply",
+      "prompt": "A cereal contains 1 600 kJ per 100 g. How many kJ are in a 50 g portion?",
+      "answer": {
+        "type": "numeric",
+        "value": 800
+      },
+      "explanation": "50 g is half of 100 g, so the energy is half of 1 600 kJ: 800 kJ.",
+      "hints": [
+        "How does 50 g compare with 100 g?",
+        "Divide 1 600 by 100, then multiply by 50."
+      ],
+      "misconceptions": ["Uses the per-100 g figure as the portion figure"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-003-Q003",
+      "objectiveId": "DIG-003",
+      "difficulty": "challenge",
+      "prompt": "A student needs 9 500 kJ today. Breakfast gave 2 100 kJ and lunch gave 3 400 kJ. How many more kJ do they need today?",
+      "answer": {
+        "type": "numeric",
+        "value": 4000
+      },
+      "explanation": "So far: 2 100 + 3 400 = 5 500 kJ. Still needed: 9 500 − 5 500 = 4 000 kJ.",
+      "hints": [
+        "Add up what has been eaten first.",
+        "Then subtract that from the daily need."
+      ],
+      "misconceptions": ["Subtracts only one meal from the daily need"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-004-Q001",
+      "objectiveId": "DIG-004",
+      "difficulty": "core",
+      "prompt": "Where are most small food molecules absorbed into the blood?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Stomach",
+          "Small intestine",
+          "Large intestine",
+          "Oesophagus"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "The small intestine is lined with villi, which give a huge surface area for absorbing small food molecules.",
+      "hints": [
+        "Which organ has villi?",
+        "The large intestine mainly absorbs water."
+      ],
+      "misconceptions": ["Thinks food is absorbed in the stomach"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-004-Q002",
+      "objectiveId": "DIG-004",
+      "difficulty": "apply",
+      "prompt": "What is the main job of the large intestine?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Chewing food",
+          "Making bile",
+          "Absorbing water",
+          "Killing bacteria with acid"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "The large intestine absorbs water back into the body, leaving faeces.",
+      "hints": [
+        "What is left to take back after the small intestine?",
+        "Acid is in the stomach and bile comes from the liver."
+      ],
+      "misconceptions": ["Confuses the jobs of the small and large intestine"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-004-Q003",
+      "objectiveId": "DIG-004",
+      "difficulty": "challenge",
+      "prompt": "Food never passes through the liver. How does the liver still help digestion?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It chews food.",
+          "It makes bile, which helps digest fats.",
+          "It absorbs water.",
+          "It stores faeces."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "The liver makes bile. Bile flows into the small intestine and helps break up fats so lipase can digest them.",
+      "hints": [
+        "What does the liver make?",
+        "It flows into the small intestine."
+      ],
+      "misconceptions": [
+        "Thinks every organ in digestion has food passing through it"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-005-Q001",
+      "objectiveId": "DIG-005",
+      "difficulty": "core",
+      "prompt": "Which enzyme breaks down proteins?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Lipase", "Amylase", "Protease", "Carbohydrase"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Protease breaks proteins into amino acids.",
+      "hints": [
+        "The enzyme's name sounds like what it breaks down.",
+        "Prote-ase breaks down prote-ins."
+      ],
+      "misconceptions": ["Mixes up enzyme names and their substrates"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-005-Q002",
+      "objectiveId": "DIG-005",
+      "difficulty": "apply",
+      "prompt": "Bread tastes sweet after you chew it for a long time. Why?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Saliva adds sugar.",
+          "Amylase in saliva breaks starch into sugars.",
+          "Teeth turn bread into protein.",
+          "Bacteria in the mouth make fat."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Saliva contains amylase, a carbohydrase. It breaks the starch in bread into sugars, which taste sweet.",
+      "hints": [
+        "Which enzyme is in saliva?",
+        "Starch is made of many sugar molecules joined together."
+      ],
+      "misconceptions": ["Thinks saliva contains sugar"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "DIG-005-Q003",
+      "objectiveId": "DIG-005",
+      "difficulty": "challenge",
+      "prompt": "How do bacteria in the large intestine help us?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "They absorb all our food.",
+          "They break down some fibre and make some vitamins.",
+          "They make stomach acid.",
+          "They turn fat into protein."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Gut bacteria break down some fibre our enzymes cannot, make some vitamins such as vitamin K, and help keep harmful bacteria out.",
+      "hints": [
+        "Think about what our own enzymes cannot digest.",
+        "Gut bacteria make a vitamin."
+      ],
+      "misconceptions": ["Thinks all bacteria are harmful"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

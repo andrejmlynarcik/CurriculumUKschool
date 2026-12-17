@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "DIG-001-L01",
+  "title": "A balanced diet",
+  "objectiveIds": ["DIG-001"],
+  "contentFile": "balanced-diet.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

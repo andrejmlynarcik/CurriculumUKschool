@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "RSP-001-L01",
+  "title": "Aerobic respiration",
+  "objectiveIds": ["RSP-001"],
+  "contentFile": "aerobic-respiration.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

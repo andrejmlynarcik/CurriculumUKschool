@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "RSP-002-L01",
+  "title": "Anaerobic respiration",
+  "objectiveIds": ["RSP-002"],
+  "contentFile": "anaerobic-respiration.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

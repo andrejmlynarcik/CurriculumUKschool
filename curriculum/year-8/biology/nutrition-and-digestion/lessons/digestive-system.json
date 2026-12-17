@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "DIG-004-L01",
+  "title": "The digestive system",
+  "objectiveIds": ["DIG-004"],
+  "contentFile": "digestive-system.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

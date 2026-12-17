@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "RSP-005-L01",
+  "title": "Food chains and webs",
+  "objectiveIds": ["RSP-005"],
+  "contentFile": "food-chains-and-webs.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

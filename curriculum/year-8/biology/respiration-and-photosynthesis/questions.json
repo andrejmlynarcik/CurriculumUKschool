@@ -1,0 +1,364 @@
+{
+  "kind": "question-bank",
+  "topicId": "respiration-and-photosynthesis",
+  "questions": [
+    {
+      "id": "RSP-001-Q001",
+      "objectiveId": "RSP-001",
+      "difficulty": "core",
+      "prompt": "What is the word equation for aerobic respiration?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "carbon dioxide + water → glucose + oxygen",
+          "glucose + oxygen → carbon dioxide + water",
+          "glucose → lactic acid",
+          "oxygen + water → glucose + carbon dioxide"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Aerobic respiration uses glucose and oxygen and makes carbon dioxide and water, releasing energy.",
+      "hints": [
+        "Aerobic means with oxygen: oxygen is a reactant.",
+        "It is the reverse of photosynthesis."
+      ],
+      "misconceptions": ["Confuses respiration with photosynthesis"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RSP-001-Q002",
+      "objectiveId": "RSP-001",
+      "difficulty": "apply",
+      "prompt": "In which part of a cell does aerobic respiration happen?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Nucleus", "Cell membrane", "Mitochondria", "Cell wall"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Aerobic respiration happens in the mitochondria.",
+      "hints": [
+        "Which part is called the powerhouse of the cell?",
+        "The nucleus controls the cell; it does not release energy."
+      ],
+      "misconceptions": ["Thinks respiration happens only in the lungs"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RSP-001-Q003",
+      "objectiveId": "RSP-001",
+      "difficulty": "challenge",
+      "prompt": "Which statement about respiration and breathing is correct?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "They are the same thing.",
+          "Respiration happens in every living cell; breathing moves air in and out of the lungs.",
+          "Only animals respire.",
+          "Respiration only happens during exercise."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Breathing is a physical process in the lungs. Respiration is a chemical reaction in all living cells, all the time, including plant cells.",
+      "hints": [
+        "Where does each process happen?",
+        "Do plant cells release energy?"
+      ],
+      "misconceptions": ["Thinks respiration means breathing"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RSP-002-Q001",
+      "objectiveId": "RSP-002",
+      "difficulty": "core",
+      "prompt": "What do human muscles make during anaerobic respiration?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Ethanol and carbon dioxide",
+          "Lactic acid",
+          "Carbon dioxide and water",
+          "Oxygen"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "In humans: glucose → lactic acid. No oxygen is used.",
+      "hints": [
+        "Anaerobic in humans has only one product.",
+        "It makes muscles ache."
+      ],
+      "misconceptions": ["Thinks humans make ethanol"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RSP-002-Q002",
+      "objectiveId": "RSP-002",
+      "difficulty": "apply",
+      "prompt": "Why does bread dough rise when yeast is added?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Yeast makes oxygen.",
+          "Yeast makes lactic acid.",
+          "Yeast respires and makes carbon dioxide gas.",
+          "Yeast photosynthesises."
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Yeast respires anaerobically, making ethanol and carbon dioxide. The carbon dioxide forms bubbles in the dough.",
+      "hints": [
+        "Which gas does fermentation make?",
+        "Bubbles of gas make the dough rise."
+      ],
+      "misconceptions": ["Thinks yeast photosynthesises"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RSP-002-Q003",
+      "objectiveId": "RSP-002",
+      "difficulty": "challenge",
+      "prompt": "Why do you keep breathing hard after a sprint has ended?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "To take in oxygen to break down lactic acid",
+          "To cool the lungs",
+          "To release ethanol",
+          "Because the heart has stopped"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "During the sprint muscles made lactic acid. Extra oxygen afterwards is needed to break it down: the oxygen debt.",
+      "hints": [
+        "What built up in the muscles during the sprint?",
+        "What is needed to break it down?"
+      ],
+      "misconceptions": ["Thinks breathing hard only cools the body"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RSP-003-Q001",
+      "objectiveId": "RSP-003",
+      "difficulty": "core",
+      "prompt": "What is the word equation for photosynthesis?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "glucose + oxygen → carbon dioxide + water",
+          "carbon dioxide + water → glucose + oxygen",
+          "carbon dioxide + oxygen → glucose + water",
+          "glucose → ethanol + carbon dioxide"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Plants use light energy to turn carbon dioxide and water into glucose, and release oxygen.",
+      "hints": [
+        "What does a plant take in from the air and the soil?",
+        "It is the reverse of aerobic respiration."
+      ],
+      "misconceptions": ["Thinks plants take in oxygen for photosynthesis"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RSP-003-Q002",
+      "objectiveId": "RSP-003",
+      "difficulty": "apply",
+      "prompt": "In which part of a plant cell does photosynthesis happen?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Mitochondria", "Nucleus", "Chloroplast", "Vacuole"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Chloroplasts contain chlorophyll, which absorbs light energy for photosynthesis.",
+      "hints": ["Which part contains chlorophyll?", "It is green."],
+      "misconceptions": ["Confuses chloroplasts with mitochondria"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RSP-003-Q003",
+      "objectiveId": "RSP-003",
+      "difficulty": "challenge",
+      "prompt": "A plant is kept in the dark for two days. Which statement is correct?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It photosynthesises and respires.",
+          "It neither photosynthesises nor respires.",
+          "It respires but does not photosynthesise.",
+          "It photosynthesises but does not respire."
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Photosynthesis needs light, so it stops. Respiration happens all the time in living cells, so it carries on.",
+      "hints": [
+        "Which process needs light?",
+        "Do living cells ever stop respiring?"
+      ],
+      "misconceptions": ["Thinks plants only respire at night, or not at all"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RSP-004-Q001",
+      "objectiveId": "RSP-004",
+      "difficulty": "core",
+      "prompt": "How does carbon dioxide get into a leaf?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Through the roots",
+          "Through stomata",
+          "Through the xylem",
+          "Through the flowers"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Carbon dioxide diffuses into the leaf through tiny holes called stomata, mostly on the underside.",
+      "hints": [
+        "What are the tiny holes in a leaf called?",
+        "Roots take in water, not carbon dioxide."
+      ],
+      "misconceptions": [
+        "Thinks plants take in carbon dioxide through their roots"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RSP-004-Q002",
+      "objectiveId": "RSP-004",
+      "difficulty": "apply",
+      "prompt": "Why are most leaves thin?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "So they weigh less",
+          "So gases do not have far to diffuse",
+          "So they can store more water",
+          "So insects cannot eat them"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "A thin leaf means carbon dioxide only has a short distance to diffuse to the cells that photosynthesise.",
+      "hints": [
+        "Think about how gases reach the cells.",
+        "Shorter distance means faster diffusion."
+      ],
+      "misconceptions": [
+        "Gives an adaptation without linking it to photosynthesis"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RSP-004-Q003",
+      "objectiveId": "RSP-004",
+      "difficulty": "challenge",
+      "prompt": "A plant has yellow leaves and grows poorly. Which mineral is it most likely lacking?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Magnesium", "Oxygen", "Sodium", "Carbon"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Magnesium is needed to make chlorophyll. Without it leaves turn yellow, and the plant cannot photosynthesise well.",
+      "hints": [
+        "Which mineral is needed to make chlorophyll?",
+        "Chlorophyll makes leaves green."
+      ],
+      "misconceptions": ["Thinks plants get their food from the soil"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RSP-005-Q001",
+      "objectiveId": "RSP-005",
+      "difficulty": "core",
+      "prompt": "In the food chain grass → rabbit → fox, what does the arrow show?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "What each animal is eaten by",
+          "The direction energy moves",
+          "Which animal is biggest",
+          "Where each animal lives"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "The arrows show energy moving from the food into the animal that eats it.",
+      "hints": [
+        "Point the arrow at the eater.",
+        "Energy goes from the grass into the rabbit."
+      ],
+      "misconceptions": ["Reads the arrow as \"is eaten by\""],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RSP-005-Q002",
+      "objectiveId": "RSP-005",
+      "difficulty": "apply",
+      "prompt": "In grass → rabbit → fox, which organism is the producer?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Fox", "Rabbit", "Grass", "None of them"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Grass makes its own food by photosynthesis, so it is the producer.",
+      "hints": [
+        "Which organism makes its own food?",
+        "Producers photosynthesise."
+      ],
+      "misconceptions": ["Thinks the top predator is the producer"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "RSP-005-Q003",
+      "objectiveId": "RSP-005",
+      "difficulty": "challenge",
+      "prompt": "In a food web, a disease kills most of the rabbits. What is most likely to happen to the grass?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It decreases, because foxes eat it.",
+          "It increases, because fewer rabbits eat it.",
+          "It stays exactly the same.",
+          "It dies, because it needs rabbits."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "With fewer rabbits eating it, more grass survives, so the grass grows more.",
+      "hints": [
+        "What eats the grass?",
+        "If fewer animals eat it, what happens to it?"
+      ],
+      "misconceptions": [
+        "Thinks a change affects only the next organism in the chain"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}
