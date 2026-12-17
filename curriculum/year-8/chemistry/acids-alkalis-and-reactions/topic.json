@@ -9,44 +9,69 @@
       "id": "ACD-001",
       "statement": "Use the pH scale and indicators to classify solutions as acidic, neutral or alkaline.",
       "masteryCriteria": "Classifies solutions from pH values and indicator colours, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "ACD-002",
       "statement": "Explain neutralisation and name the salt formed when an acid reacts with an alkali or a base.",
       "prerequisiteIds": ["ACD-001"],
       "masteryCriteria": "Names the salt from the acid and base, for hydrochloric, sulfuric and nitric acids, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "ACD-003",
       "statement": "Write word equations for the reactions of acids with metals and with carbonates, and name the gas made.",
       "prerequisiteIds": ["ACD-002"],
       "masteryCriteria": "Completes word equations and names the test for each gas, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "ACD-004",
       "statement": "Tell physical and chemical changes apart, and recognise signs of a chemical reaction.",
       "masteryCriteria": "Classifies changes and identifies evidence of a reaction, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     },
     {
       "id": "ACD-005",
       "statement": "Explain conservation of mass in reactions and calculate a missing mass.",
       "prerequisiteIds": ["ACD-004"],
       "masteryCriteria": "Calculates the missing mass, including when a gas escapes, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-16",
+        "notes": "Approved in a Claude Code session: \"i do approve them\" (the 40 objectives drafted in PR #76)."
+      }
     }
   ]
 }
