@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ELM-004-L01",
+  "title": "The periodic table",
+  "objectiveIds": ["ELM-004"],
+  "contentFile": "periodic-table.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

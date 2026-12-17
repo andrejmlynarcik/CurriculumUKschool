@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ELM-005-L01",
+  "title": "Groups 1, 7 and 0",
+  "objectiveIds": ["ELM-005"],
+  "contentFile": "groups-1-7-0.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

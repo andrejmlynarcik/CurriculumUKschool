@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ACD-004-L01",
+  "title": "Physical and chemical changes",
+  "objectiveIds": ["ACD-004"],
+  "contentFile": "physical-and-chemical-changes.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

@@ -1,0 +1,353 @@
+{
+  "kind": "question-bank",
+  "topicId": "acids-alkalis-and-reactions",
+  "questions": [
+    {
+      "id": "ACD-001-Q001",
+      "objectiveId": "ACD-001",
+      "difficulty": "core",
+      "prompt": "A solution has pH 7. What is it?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Strongly acidic", "Weakly acidic", "Neutral", "Alkaline"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "pH 7 is neutral, like pure water.",
+      "hints": [
+        "Below 7 is acidic, above 7 is alkaline.",
+        "What is exactly in the middle?"
+      ],
+      "misconceptions": ["Thinks pH 7 is acidic"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ACD-001-Q002",
+      "objectiveId": "ACD-001",
+      "difficulty": "apply",
+      "prompt": "Which pH is the strongest acid?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["pH 1", "pH 5", "pH 7", "pH 13"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "The lower the pH below 7, the stronger the acid. pH 1 is strongly acidic.",
+      "hints": ["Acids are below 7.", "The further from 7, the stronger."],
+      "misconceptions": ["Thinks a bigger pH number means a stronger acid"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ACD-001-Q003",
+      "objectiveId": "ACD-001",
+      "difficulty": "challenge",
+      "prompt": "Why use universal indicator instead of litmus to test a solution?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Litmus does not work in acids.",
+          "Universal indicator shows how acidic or alkaline, not only which.",
+          "Universal indicator only works on neutral solutions.",
+          "Litmus is a type of acid."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Litmus only shows acid (red) or alkali (blue). Universal indicator gives a range of colours that match pH numbers.",
+      "hints": [
+        "What does litmus tell you?",
+        "What extra information do you get from a range of colours?"
+      ],
+      "misconceptions": ["Thinks litmus gives a pH number"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ACD-002-Q001",
+      "objectiveId": "ACD-002",
+      "difficulty": "core",
+      "prompt": "What is made when an acid reacts with an alkali?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "A salt and water",
+          "A salt and hydrogen",
+          "Only water",
+          "Carbon dioxide"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "acid + alkali → salt + water. This is neutralisation.",
+      "hints": [
+        "This reaction is called neutralisation.",
+        "Two products: one is water."
+      ],
+      "misconceptions": [
+        "Confuses neutralisation with the acid and metal reaction"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ACD-002-Q002",
+      "objectiveId": "ACD-002",
+      "difficulty": "apply",
+      "prompt": "Potassium hydroxide reacts with nitric acid. Which salt is made?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Potassium chloride",
+          "Potassium sulfate",
+          "Potassium nitrate",
+          "Potassium hydroxide"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "The metal is potassium. Nitric acid makes nitrates. So the salt is potassium nitrate.",
+      "hints": [
+        "The first name comes from the metal.",
+        "Nitric acid makes ...?"
+      ],
+      "misconceptions": ["Names the salt after the wrong acid"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ACD-002-Q003",
+      "objectiveId": "ACD-002",
+      "difficulty": "challenge",
+      "prompt": "Why might someone take an indigestion tablet?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "To make their stomach more acidic",
+          "To neutralise extra stomach acid",
+          "To make carbon dioxide in the blood",
+          "To kill bacteria with acid"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Indigestion is caused by too much stomach acid. The tablet contains a base that neutralises it.",
+      "hints": [
+        "Is stomach acid acidic or alkaline?",
+        "What does a base do to an acid?"
+      ],
+      "misconceptions": ["Thinks indigestion tablets are acids"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ACD-003-Q001",
+      "objectiveId": "ACD-003",
+      "difficulty": "core",
+      "prompt": "Which gas is made when a metal reacts with an acid?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Oxygen", "Carbon dioxide", "Hydrogen", "Chlorine"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "metal + acid → salt + hydrogen.",
+      "hints": [
+        "The gas burns with a squeaky pop.",
+        "Carbonates give carbon dioxide; metals give something else."
+      ],
+      "misconceptions": ["Thinks metals and acids make carbon dioxide"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ACD-003-Q002",
+      "objectiveId": "ACD-003",
+      "difficulty": "apply",
+      "prompt": "A gas turns limewater cloudy. Which gas is it?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Hydrogen", "Oxygen", "Carbon dioxide", "Nitrogen"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Carbon dioxide turns limewater cloudy (milky).",
+      "hints": [
+        "This is the test for one particular gas.",
+        "Hydrogen's test is a squeaky pop."
+      ],
+      "misconceptions": ["Mixes up the hydrogen and carbon dioxide tests"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ACD-003-Q003",
+      "objectiveId": "ACD-003",
+      "difficulty": "challenge",
+      "prompt": "Which is the word equation for zinc reacting with sulfuric acid?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "zinc + sulfuric acid → zinc sulfate + water",
+          "zinc + sulfuric acid → zinc sulfate + hydrogen",
+          "zinc + sulfuric acid → zinc chloride + hydrogen",
+          "zinc + sulfuric acid → zinc sulfate + carbon dioxide"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Metal + acid gives a salt and hydrogen. Sulfuric acid makes sulfates, so the salt is zinc sulfate.",
+      "hints": [
+        "What gas do metals give with acids?",
+        "Sulfuric acid makes which kind of salt?"
+      ],
+      "misconceptions": ["Uses the neutralisation products for a metal"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ACD-004-Q001",
+      "objectiveId": "ACD-004",
+      "difficulty": "core",
+      "prompt": "Which of these is a chemical change?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Ice melting",
+          "Sugar dissolving",
+          "Wood burning",
+          "Water boiling"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Burning makes new substances, such as carbon dioxide and ash, so it is a chemical change.",
+      "hints": [
+        "Which one makes a new substance?",
+        "Can you turn ash back into wood?"
+      ],
+      "misconceptions": ["Thinks dissolving is a chemical change"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ACD-004-Q002",
+      "objectiveId": "ACD-004",
+      "difficulty": "apply",
+      "prompt": "Which observation is the best sign that a chemical reaction has happened?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "A solid melts.",
+          "A colour change and fizzing when two solutions mix",
+          "A liquid evaporates.",
+          "Salt disappears into water."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "A colour change and a gas being given off show a new substance has formed.",
+      "hints": [
+        "Which observation suggests a new substance?",
+        "Melting and evaporating are changes of state."
+      ],
+      "misconceptions": ["Counts changes of state as reactions"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ACD-004-Q003",
+      "objectiveId": "ACD-004",
+      "difficulty": "challenge",
+      "prompt": "Water bubbles when it boils. Why is this not a chemical reaction?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The bubbles are hydrogen.",
+          "No new substance is made: the bubbles are water vapour.",
+          "Boiling is always chemical.",
+          "The water gets hotter."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "The bubbles are steam, which is still water. No new substance is made, so it is a physical change.",
+      "hints": ["What are the bubbles made of?", "Is steam a new substance?"],
+      "misconceptions": [
+        "Thinks all bubbles mean a gas has been made in a reaction"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ACD-005-Q001",
+      "objectiveId": "ACD-005",
+      "difficulty": "core",
+      "prompt": "In a chemical reaction, what happens to the total mass?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It increases.",
+          "It decreases.",
+          "It stays the same.",
+          "It always doubles."
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Atoms are rearranged, not made or destroyed, so total mass is conserved.",
+      "hints": [
+        "Are any atoms destroyed in a reaction?",
+        "This is the law of conservation of mass."
+      ],
+      "misconceptions": ["Thinks mass is lost in reactions"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ACD-005-Q002",
+      "objectiveId": "ACD-005",
+      "difficulty": "apply",
+      "prompt": "48 g of magnesium burns completely to make 80 g of magnesium oxide. What mass of oxygen reacted, in grams?",
+      "answer": {
+        "type": "numeric",
+        "value": 32
+      },
+      "explanation": "Mass of reactants = mass of products. 48 + oxygen = 80, so oxygen = 80 − 48 = 32 g.",
+      "hints": [
+        "Total mass before = total mass after.",
+        "Subtract the magnesium from the magnesium oxide."
+      ],
+      "misconceptions": ["Adds the masses instead of subtracting"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ACD-005-Q003",
+      "objectiveId": "ACD-005",
+      "difficulty": "challenge",
+      "prompt": "Marble chips react with acid in an open flask on a balance. The reading goes down. Why?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Mass is destroyed in the reaction.",
+          "Carbon dioxide gas escapes into the air.",
+          "The acid evaporates instantly.",
+          "The marble chips become lighter atoms."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Carbonates make carbon dioxide gas with acids. It escapes from the open flask, so the balance reads less. No mass is destroyed.",
+      "hints": [
+        "What gas do carbonates make with acid?",
+        "Where does the gas go in an open flask?"
+      ],
+      "misconceptions": ["Thinks mass is destroyed when a reading goes down"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

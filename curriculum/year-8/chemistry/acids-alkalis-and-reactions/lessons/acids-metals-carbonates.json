@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ACD-003-L01",
+  "title": "Acids with metals and carbonates",
+  "objectiveIds": ["ACD-003"],
+  "contentFile": "acids-metals-carbonates.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

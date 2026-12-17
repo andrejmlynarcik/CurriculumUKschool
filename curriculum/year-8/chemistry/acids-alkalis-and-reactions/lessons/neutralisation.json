@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ACD-002-L01",
+  "title": "Neutralisation",
+  "objectiveIds": ["ACD-002"],
+  "contentFile": "neutralisation.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
