@@ -21,6 +21,12 @@ export const rateLimits = {
     limit: 20,
     windowMs: 60 * 60_000,
   },
+  /** Attempts to delete a parent account, per client. */
+  parentDeletions: {
+    bucket: "parent-deletions",
+    limit: 10,
+    windowMs: 60 * 60_000,
+  },
   /** A parent downloading a student's data, per client. */
   studentDataExports: {
     bucket: "student-data-exports",

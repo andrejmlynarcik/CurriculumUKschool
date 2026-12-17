@@ -301,4 +301,43 @@ describe("student routes", () => {
     }
     expect((await download()).status).toBe(429);
   });
+
+  it("deletes a parent and their students after a fresh sign-in", async () => {
+    await create({ username: "alex_8", displayName: "Alex", pin: "2749" });
+    const remove = (idToken: unknown, cookie = "session:parent-1") =>
+      routes.deleteParent(
+        request("DELETE", "/api/v1/parent/account", { idToken }, { cookie }),
+      );
+
+    expect((await remove("parent-1", "")).status).toBe(401);
+    expect((await remove(42)).status).toBe(400);
+    const stale = gateway.accounts.get("parent-1");
+    if (stale) stale.authTime = new Date(now.getTime() - 10 * 60_000);
+    expect((await remove("parent-1")).status).toBe(401);
+    if (stale) stale.authTime = now;
+
+    const response = await remove("parent-1");
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ studentsDeleted: 1 });
+    expect(response.headers.get("set-cookie")).toMatch(
+      new RegExp(`^${sessionCookieName}=;.*Max-Age=0`, "i"),
+    );
+    expect(gateway.accounts.has("parent-1")).toBe(false);
+    expect((await signIn({ username: "alex_8", pin: "2749" })).status).toBe(
+      401,
+    );
+  });
+
+  it("refuses cross-site parent deletion", async () => {
+    const response = await routes.deleteParent(
+      request(
+        "DELETE",
+        "/api/v1/parent/account",
+        { idToken: "parent-1" },
+        { cookie: "session:parent-1", origin: "https://evil.example" },
+      ),
+    );
+    expect(response.status).toBe(403);
+    expect(gateway.accounts.has("parent-1")).toBe(true);
+  });
 });

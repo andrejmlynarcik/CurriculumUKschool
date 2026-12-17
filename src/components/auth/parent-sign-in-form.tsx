@@ -28,6 +28,11 @@ const resetSent =
 
 const messages: Record<string, string> = {
   "auth/invalid-credential": "That email and password don't match.",
+  // Older codes, still sent by the Auth emulator and by projects without
+  // email enumeration protection: the same message, so neither reveals
+  // whether an account exists.
+  "auth/wrong-password": "That email and password don't match.",
+  "auth/user-not-found": "That email and password don't match.",
   "auth/invalid-email": "Enter a valid email address.",
   "auth/email-already-in-use":
     "An account with this email already exists. Sign in instead.",

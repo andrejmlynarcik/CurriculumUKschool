@@ -7,6 +7,7 @@ import type { PinHasher } from "./pin";
 import {
   StudentAccountError,
   createStudentAccount,
+  deleteParentAccount,
   deleteStudentAccount,
   exportStudentAccountData,
   listParentStudents,
@@ -384,5 +385,115 @@ describe("exportStudentAccountData", () => {
       exportStudentAccountData(null, studentId, deps),
       "forbidden",
     );
+  });
+});
+
+describe("deleteParentAccount", () => {
+  let erased: string[];
+  let studentIds: string[];
+  beforeEach(async () => {
+    // The parent has just signed in again: the ID token is their UID.
+    deps.gateway.addAccount(parent.uid, {
+      role: "parent",
+      signInProvider: "password",
+      authTime: clock,
+    });
+    deps.gateway.addAccount(otherParent.uid, {
+      role: "parent",
+      signInProvider: "password",
+      authTime: clock,
+    });
+    studentIds = [
+      (await createStudentAccount(parent, newStudent, deps)).id,
+      (
+        await createStudentAccount(
+          parent,
+          { username: "sam_8", displayName: "Sam", pin: "5081" },
+          deps,
+        )
+      ).id,
+    ];
+    await signInStudent({ username: "alex_8", pin: "2749" }, deps);
+    erased = [];
+    deps.eraseStudentData = [async (id) => void erased.push(id)];
+  });
+
+  it("deletes the parent, every linked student and their data", async () => {
+    const other = await createStudentAccount(
+      otherParent,
+      { username: "kim_8", displayName: "Kim", pin: "3816" },
+      deps,
+    );
+
+    expect(
+      await deleteParentAccount(parent, { idToken: parent.uid }, deps),
+    ).toEqual({ studentsDeleted: 2 });
+
+    expect(deps.gateway.accounts.has(parent.uid)).toBe(false);
+    expect(erased.sort()).toEqual([...studentIds].sort());
+    for (const id of studentIds) {
+      expect(deps.gateway.accounts.has(id)).toBe(false);
+      expect(await deps.repos.studentProfiles.getById(id)).toBeNull();
+    }
+    await expectCode(
+      signInStudent({ username: "alex_8", pin: "2749" }, deps),
+      "invalid_credentials",
+    );
+    // Another family is untouched.
+    expect(await deps.repos.studentProfiles.getById(other.id)).not.toBeNull();
+    expect(deps.gateway.accounts.has(otherParent.uid)).toBe(true);
+  });
+
+  it("needs the parent to have just signed in again", async () => {
+    clock = new Date(clock.getTime() + 6 * 60_000);
+    await expect(
+      deleteParentAccount(parent, { idToken: parent.uid }, deps),
+    ).rejects.toMatchObject({ code: "stale_sign_in" });
+    expect(deps.gateway.accounts.has(parent.uid)).toBe(true);
+    expect(erased).toEqual([]);
+  });
+
+  it("refuses a sign-in for a different account", async () => {
+    await expect(
+      deleteParentAccount(parent, { idToken: otherParent.uid }, deps),
+    ).rejects.toMatchObject({ code: "invalid_token" });
+    await expect(
+      deleteParentAccount(parent, { idToken: "" }, deps),
+    ).rejects.toMatchObject({ code: "invalid_token" });
+    await expectCode(deleteParentAccount(parent, {}, deps), "invalid_input");
+    expect(deps.gateway.accounts.has(parent.uid)).toBe(true);
+    expect(erased).toEqual([]);
+  });
+
+  it("is only for parents", async () => {
+    await expectCode(
+      deleteParentAccount(
+        { uid: studentIds[0] ?? "", role: "student" },
+        { idToken: studentIds[0] },
+        deps,
+      ),
+      "forbidden",
+    );
+    await expectCode(deleteParentAccount(null, {}, deps), "forbidden");
+  });
+
+  it("can be retried after a failure part-way", async () => {
+    deps.eraseStudentData = [
+      async () => {
+        throw new Error("Firestore unavailable");
+      },
+    ];
+    await expect(
+      deleteParentAccount(parent, { idToken: parent.uid }, deps),
+    ).rejects.toThrow("Firestore unavailable");
+    // The parent can still sign in, so they can try again.
+    expect(deps.gateway.accounts.has(parent.uid)).toBe(true);
+    expect(await listParentStudents(parent, deps)).toHaveLength(2);
+
+    deps.eraseStudentData = [async (id) => void erased.push(id)];
+    expect(
+      await deleteParentAccount(parent, { idToken: parent.uid }, deps),
+    ).toEqual({ studentsDeleted: 2 });
+    expect(deps.gateway.accounts.has(parent.uid)).toBe(false);
   });
 });

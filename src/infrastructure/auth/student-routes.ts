@@ -6,6 +6,7 @@ import type { IdentityRepositories } from "@/modules/identity/repositories";
 import type { AuthGateway } from "@/modules/identity/session";
 import {
   createStudentAccount,
+  deleteParentAccount,
   deleteStudentAccount,
   exportStudentAccountData,
   resetStudentPin,
@@ -20,6 +21,7 @@ import {
   guarded,
   limitClient,
   readJson,
+  sessionCookieName,
   sessionUserFrom,
   type RateLimitOptions,
 } from "./route-handlers";
@@ -134,6 +136,31 @@ export function createStudentRoutes(options: StudentRouteOptions) {
           deps(gateway),
         );
         return new NextResponse(null, { status: 204 });
+      }),
+
+    /**
+     * DELETE /api/v1/parent/account — { idToken } from signing in again.
+     * Deletes the parent, every linked student and all their data, then
+     * clears the session cookie.
+     */
+    deleteParent: (request: NextRequest) =>
+      guarded(request, options, true, async (gateway) => {
+        const parent = await sessionUserFrom(request, gateway);
+        if (!parent) return error(401, "signed_out");
+        await limitClient(request, options, rateLimits.parentDeletions);
+        const { studentsDeleted } = await deleteParentAccount(
+          parent,
+          await readJson(request),
+          deps(gateway),
+        );
+        const response = NextResponse.json({ studentsDeleted });
+        response.cookies.set(sessionCookieName, "", {
+          httpOnly: true,
+          sameSite: "strict",
+          path: "/",
+          maxAge: 0,
+        });
+        return response;
       }),
   };
 }
