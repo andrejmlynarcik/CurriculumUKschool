@@ -11,7 +11,7 @@ import {
  * rate-limit counters, as separate devices would. Only the local server
  * trusts this header; on Vercel it is overwritten.
  */
-function newClientContext(browser: Browser): Promise<BrowserContext> {
+export function newClientContext(browser: Browser): Promise<BrowserContext> {
   return browser.newContext({
     extraHTTPHeaders: { "x-real-ip": `e2e-${crypto.randomUUID()}` },
   });
@@ -33,16 +33,22 @@ export function uniqueUsername(): string {
   return `s${Math.random().toString(36).slice(2, 10)}`;
 }
 
-export async function signUpParent(page: Page): Promise<void> {
+/** The password every test parent uses. */
+export const parentPassword = "correct-horse-42";
+
+/** Signs up a new parent; returns their email. */
+export async function signUpParent(page: Page): Promise<string> {
+  const email = `${uniqueUsername()}@example.test`;
   await page.goto("/parent/sign-in");
   await page.getByRole("button", { name: /create a parent account/i }).click();
-  await page.getByLabel("Email").fill(`${uniqueUsername()}@example.test`);
-  await page.getByLabel("Password", { exact: true }).fill("correct-horse-42");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(parentPassword);
   await page.getByRole("button", { name: "Create account" }).click();
   // Sign-up creates the account, registers the parent, sets role claims
   // and starts a session. The first ones after the server starts run
   // cold and have taken over 5 s in CI, so allow longer than the default.
   await expect(page).toHaveURL("/parent", { timeout: 15_000 });
+  return email;
 }
 
 export async function newParentPage(browser: Browser): Promise<Page> {

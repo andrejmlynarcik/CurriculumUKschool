@@ -1,6 +1,6 @@
 # Privacy Review
 
-Version: 0.6
+Version: 0.7
 Status: Draft for the product owner. Not signed off.
 Date: 2026-12-17
 Scope: the application as built up to M7 (commit `edaecd5`), with
@@ -37,7 +37,7 @@ server-only unless stated. No client can write to Firestore
 
 | Data                                   | About             | Fields                                                                                             | Why                                                               | Who sees it                                                     | Kept until                                                                      |
 | -------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Parent account (Firebase Auth)         | Parent            | Email, password hash (held by Firebase), role claim                                                | Sign-in                                                           | The parent                                                      | Account deleted (no self-service deletion yet, section 8)                       |
+| Parent account (Firebase Auth)         | Parent            | Email, password hash (held by Firebase), role claim                                                | Sign-in                                                           | The parent                                                      | The parent deletes their account (DATA_MODEL section 4)                         |
 | `studentProfiles`                      | Student           | Username, display name, year group, created date                                                   | Identify the student to them and their parent                     | The student; linked parents                                     | Student deleted                                                                 |
 | `usernames`, `parentStudentLinks`      | Student, parent   | Username reservation; parent and student IDs                                                       | Unique usernames; access control                                  | Server; the linked parent                                       | Student deleted                                                                 |
 | `studentCredentials`                   | Student           | PIN hash (peppered scrypt), failed attempts, lockouts                                              | Sign-in, brute-force protection                                   | Server only                                                     | Student deleted                                                                 |
@@ -95,23 +95,23 @@ product owner prefers not to hold it, the setting can be removed.
 
 ## 5. Children's code: the 15 standards
 
-| #   | Standard                          | Where the app stands                                                                                                        | Gap                                                                                                            |
-| --- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| 1   | Best interests of the child       | Learning comes first (CLAUDE.md section 2); no ads, no engagement metrics                                                   | Record the assessment in the DPIA (standard 2)                                                                 |
-| 2   | Data protection impact assessment | Not done                                                                                                                    | **Needed before real data.** This review is input to it                                                        |
-| 3   | Age-appropriate application       | All students are Year 8; parent-managed accounts                                                                            | None for this audience                                                                                         |
-| 4   | Transparency                      | No privacy notice for parents or students                                                                                   | **Needed:** a parent privacy notice, plus a short notice students can understand                               |
-| 5   | Detrimental use of data           | Data is used only for learning features                                                                                     | None found                                                                                                     |
-| 6   | Policies and community standards  | No published terms                                                                                                          | Needed with the privacy notice                                                                                 |
-| 7   | Default settings                  | Student editing of exams off by default; extra time none; no sharing                                                        | None found                                                                                                     |
-| 8   | Data minimisation                 | Minimal identity data; answers not stored, only results                                                                     | None found                                                                                                     |
-| 9   | Data sharing                      | No sharing beyond processors (section 6)                                                                                    | None found                                                                                                     |
-| 10  | Geolocation                       | None collected                                                                                                              | None                                                                                                           |
-| 11  | Parental controls                 | Parents see progress, results and exams                                                                                     | Done: the student dashboard says what the parent can see                                                       |
-| 12  | Profiling                         | Mastery, readiness and recommendations are profiling for the core service; deterministic and explained (ADR-010 to ADR-016) | Mention in the privacy notice; document as core-service profiling in the DPIA                                  |
-| 13  | Nudge techniques                  | Achievements include a 3-day streak; no notifications or rewards for time spent                                             | Review in the DPIA that streaks do not pressure students; consider wording that never punishes a broken streak |
-| 14  | Connected toys and devices        | Not applicable                                                                                                              | None                                                                                                           |
-| 15  | Online tools                      | Students can ask their parent to reset a PIN; parents can delete a student and download their data                          | **Needed:** a way for a parent to delete their own account (section 8)                                         |
+| #   | Standard                          | Where the app stands                                                                                                         | Gap                                                                                                            |
+| --- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| 1   | Best interests of the child       | Learning comes first (CLAUDE.md section 2); no ads, no engagement metrics                                                    | Record the assessment in the DPIA (standard 2)                                                                 |
+| 2   | Data protection impact assessment | Not done                                                                                                                     | **Needed before real data.** This review is input to it                                                        |
+| 3   | Age-appropriate application       | All students are Year 8; parent-managed accounts                                                                             | None for this audience                                                                                         |
+| 4   | Transparency                      | No privacy notice for parents or students                                                                                    | **Needed:** a parent privacy notice, plus a short notice students can understand                               |
+| 5   | Detrimental use of data           | Data is used only for learning features                                                                                      | None found                                                                                                     |
+| 6   | Policies and community standards  | No published terms                                                                                                           | Needed with the privacy notice                                                                                 |
+| 7   | Default settings                  | Student editing of exams off by default; extra time none; no sharing                                                         | None found                                                                                                     |
+| 8   | Data minimisation                 | Minimal identity data; answers not stored, only results                                                                      | None found                                                                                                     |
+| 9   | Data sharing                      | No sharing beyond processors (section 6)                                                                                     | None found                                                                                                     |
+| 10  | Geolocation                       | None collected                                                                                                               | None                                                                                                           |
+| 11  | Parental controls                 | Parents see progress, results and exams                                                                                      | Done: the student dashboard says what the parent can see                                                       |
+| 12  | Profiling                         | Mastery, readiness and recommendations are profiling for the core service; deterministic and explained (ADR-010 to ADR-016)  | Mention in the privacy notice; document as core-service profiling in the DPIA                                  |
+| 13  | Nudge techniques                  | Achievements include a 3-day streak; no notifications or rewards for time spent                                              | Review in the DPIA that streaks do not pressure students; consider wording that never punishes a broken streak |
+| 14  | Connected toys and devices        | Not applicable                                                                                                               | None                                                                                                           |
+| 15  | Online tools                      | Students can ask their parent to reset a PIN; parents can delete a student, download their data and delete their own account | None                                                                                                           |
 
 ## 6. Processors and transfers
 
@@ -150,8 +150,9 @@ product owner prefers not to hold it, the setting can be removed.
 5. **Retention:** today, student data is kept until a parent deletes the
    student. Decide whether to delete accounts after a period of
    inactivity (for example 12 months), then build it.
-6. **Parent account deletion**, which also deletes their students. This
-   is listed in DATA_MODEL section 8 and not built yet.
+6. ~~Parent account deletion~~ (done in version 0.7): a parent deletes
+   their account, and with it their students, after entering their
+   password again (DATA_MODEL section 4).
 7. ~~Data export~~ (done in version 0.6): a linked parent downloads a
    student's records as a JSON file from the student's page
    (DATA_MODEL section 4).
@@ -173,8 +174,8 @@ product owner prefers not to hold it, the setting can be removed.
     conditions and sends only the lesson's title, objectives and text:
     no student data at all.
 
-Items 6, 7 and 8 are engineering work and need no legal advice; 3, 7
-and 10 are done.
+Item 8 is engineering work (a setting in the real Firebase project)
+and needs no legal advice; 3, 6, 7 and 10 are done.
 Items 1, 2, 4, 5 and 9 need product owner decisions, and possibly
 qualified advice.
 

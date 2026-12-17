@@ -8,6 +8,7 @@ import {
   DashboardGrid,
 } from "@/components/dashboard/dashboard-card";
 import { AddStudentForm } from "@/components/parent/add-student-form";
+import { DeleteParentAccountForm } from "@/components/parent/delete-parent-account-form";
 import { StudentSummaryText } from "@/components/parent/student-summary-card";
 import { getStudentSummary } from "@/infrastructure/assessment/progress-overview";
 import { requireRole } from "@/infrastructure/auth/access";
@@ -34,6 +35,7 @@ async function ParentDashboard() {
   const students = await listParentStudents(user, {
     repos: getIdentityRepositories(),
   });
+  const config = getPublicFirebaseConfig();
   const summaries = await Promise.all(
     students.map((student) => getStudentSummary(student.id)),
   );
@@ -76,10 +78,22 @@ async function ParentDashboard() {
         <AddStudentForm />
       </section>
 
-      <SignOutButton
-        config={getPublicFirebaseConfig()}
-        redirectTo="/parent/sign-in"
-      />
+      <SignOutButton config={config} redirectTo="/parent/sign-in" />
+
+      {config ? (
+        <section
+          aria-labelledby="your-account-heading"
+          className="flex flex-col gap-4"
+        >
+          <h2 id="your-account-heading" className="text-2xl font-semibold">
+            Your account
+          </h2>
+          <DeleteParentAccountForm
+            config={config}
+            studentNames={students.map((student) => student.displayName)}
+          />
+        </section>
+      ) : null}
     </>
   );
 }

@@ -4,8 +4,11 @@ import {
   addStudent,
   expect,
   formAlert,
+  newClientContext,
   newParentPage,
+  parentPassword,
   signInStudent,
+  signUpParent,
   test,
   uniqueUsername,
 } from "./helpers";
@@ -177,6 +180,53 @@ test("a parent downloads everything held about a student", async ({
   await expect(
     parent.getByRole("status").filter({ hasText: /^Downloaded / }),
   ).toHaveText(`Downloaded ${download.suggestedFilename()}.`);
+});
+
+test("a parent deletes their own account and their students", async ({
+  browser,
+  page,
+}) => {
+  const parent = await (await newClientContext(browser)).newPage();
+  const email = await signUpParent(parent);
+  const username = uniqueUsername();
+  await addStudent(parent, { username, displayName: "Lou", pin: "2749" });
+  await expect(parent.getByText("Lou can now sign in.")).toBeVisible();
+  await parent.reload();
+
+  const form = parent.getByRole("form", { name: "Delete your account" });
+  await expect(form).toContainText("the student account for Lou");
+  const remove = form.getByRole("button", { name: "Delete my account" });
+
+  // A wrong password deletes nothing.
+  await form.getByLabel("Email").fill(email);
+  await form.getByLabel("Password", { exact: true }).fill("wrong-password-1");
+  await remove.click();
+  await expect(form.getByRole("alert")).toHaveText(
+    "That email and password don't match. Nothing was deleted.",
+  );
+
+  await form.getByLabel("Password", { exact: true }).fill(parentPassword);
+  await remove.click();
+  await expect(parent).toHaveURL("/parent/sign-in?deleted=1", {
+    timeout: 15_000,
+  });
+  await expect(
+    parent.getByRole("status").filter({ hasText: "have been deleted" }),
+  ).toBeVisible();
+
+  // The parent's session has ended, and neither account signs in again.
+  await parent.goto("/parent");
+  await expect(parent).toHaveURL(/\/parent\/sign-in/);
+  await parent.getByLabel("Email").fill(email);
+  await parent.getByLabel("Password", { exact: true }).fill(parentPassword);
+  await parent.getByRole("button", { name: "Sign in" }).click();
+  await expect(formAlert(parent)).toHaveText(
+    "That email and password don't match.",
+  );
+
+  await page.goto("/student/sign-in");
+  await signInStudent(page, username, "2749");
+  await expect(formAlert(page)).toHaveText(/username and PIN don't match/);
 });
 
 test("a parent can show their password and get a reset link", async ({

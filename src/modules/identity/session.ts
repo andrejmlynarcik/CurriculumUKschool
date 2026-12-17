@@ -174,6 +174,24 @@ export async function startSession(
   };
 }
 
+/**
+ * Proves the signed-in user has just entered their password again, for
+ * actions that cannot be undone. The ID token must be for the same
+ * account as the session, from a sign-in in the last few minutes.
+ */
+export async function verifyRecentSignIn(
+  gateway: AuthGateway,
+  idToken: unknown,
+  uid: string,
+  now: Date = new Date(),
+): Promise<void> {
+  const { verified } = await verify(gateway, idToken);
+  if (verified.uid !== uid) throw new AuthError("invalid_token");
+  if (now.getTime() - verified.authTime.getTime() > maxSignInAgeMs) {
+    throw new AuthError("stale_sign_in");
+  }
+}
+
 /** Parses the claims of a verified token or cookie into a session user. */
 export function toSessionUser(claims: {
   uid: unknown;

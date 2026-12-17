@@ -5,6 +5,7 @@ import { decideAttempt, pinSchema, type PinHasher } from "./pin";
 import type { IdentityRepositories } from "./repositories";
 import {
   canAccessStudent,
+  verifyRecentSignIn,
   type AuthGateway,
   type SessionUser,
 } from "./session";
@@ -187,6 +188,39 @@ export async function exportStudentAccountData(
       "Rate-limit counters: kept per device (a hash of the IP address), not per student, and they expire.",
     ],
   };
+}
+
+const deleteParentInput = z.object({ idToken: z.string() });
+
+/**
+ * A parent deletes their own account, and with it every student linked
+ * to them and all those students' data. The parent proves it is them by
+ * signing in again just before (a fresh ID token for the same account).
+ * Each student goes first, in the same retryable order as
+ * deleteStudentAccount; the parent's own sign-in account goes last, so
+ * after a failure part-way the parent can sign in and try again.
+ */
+export async function deleteParentAccount(
+  parent: SessionUser | null,
+  input: unknown,
+  {
+    repos,
+    gateway,
+    now = () => new Date(),
+    eraseStudentData = [],
+  }: StudentAccountDeps,
+): Promise<{ studentsDeleted: number }> {
+  const user = requireParent(parent);
+  const { idToken } = parseOrThrow(deleteParentInput, input);
+  await verifyRecentSignIn(gateway, idToken, user.uid, now());
+  const links = await repos.parentStudentLinks.listForParent(user.uid);
+  for (const { studentId } of links) {
+    await gateway.deleteUser(studentId);
+    for (const erase of eraseStudentData) await erase(studentId);
+    await repos.studentProfiles.delete(studentId);
+  }
+  await gateway.deleteUser(user.uid);
+  return { studentsDeleted: links.length };
 }
 
 /** Students linked to this parent, in display-name order. */

@@ -233,6 +233,24 @@ try again. Nothing is kept or archived. Per-client rate-limit counters
 are keyed by an HMAC of the IP address, not by student, and expire on
 their own.
 
+### Deleting a parent account
+
+A parent deletes their own account from the parent dashboard
+(`DELETE /api/v1/parent/account` with `{ idToken }`,
+`deleteParentAccount` in `src/modules/identity/student-accounts.ts`).
+They enter their email and password again; the browser signs in and
+sends the fresh ID token, and the server checks it is for the same
+account as the session and from the last 5 minutes
+(`verifyRecentSignIn`). At most 10 attempts an hour per client
+(`parentDeletions`).
+
+Every student linked to the parent is deleted first, each exactly as
+above. Today a student has exactly one parent. If a second parent can
+ever be linked, this must change so that a student who still has
+another parent is kept. The parent's own Firebase Auth account goes
+last, so after a failure part-way the parent can sign in and try again.
+The response clears the session cookie.
+
 ### Downloading a student's data
 
 A linked parent can download everything held about a student from the
@@ -283,4 +301,3 @@ interface must pass. They run against the in-memory implementation in
 ## 8. Still to come
 
 - Mastery records, revision scheduling and XP (M4).
-- Deleting a parent's own account (and, with it, their students).
