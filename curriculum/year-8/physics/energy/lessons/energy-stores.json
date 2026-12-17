@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ENR-001-L01",
+  "title": "Energy stores and transfers",
+  "objectiveIds": ["ENR-001"],
+  "contentFile": "energy-stores.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

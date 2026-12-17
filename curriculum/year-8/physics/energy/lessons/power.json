@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ENR-004-L01",
+  "title": "Power",
+  "objectiveIds": ["ENR-004"],
+  "contentFile": "power.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

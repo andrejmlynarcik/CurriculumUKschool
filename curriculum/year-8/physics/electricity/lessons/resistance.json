@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ELC-004-L01",
+  "title": "Resistance",
+  "objectiveIds": ["ELC-004"],
+  "contentFile": "resistance.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

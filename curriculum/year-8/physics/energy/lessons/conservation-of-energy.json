@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ENR-002-L01",
+  "title": "Conservation of energy",
+  "objectiveIds": ["ENR-002"],
+  "contentFile": "conservation-of-energy.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

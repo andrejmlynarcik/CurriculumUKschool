@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ELC-002-L01",
+  "title": "Current in series and parallel",
+  "objectiveIds": ["ELC-002"],
+  "contentFile": "current.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

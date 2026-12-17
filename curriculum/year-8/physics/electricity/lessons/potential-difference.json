@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ELC-003-L01",
+  "title": "Potential difference",
+  "objectiveIds": ["ELC-003"],
+  "contentFile": "potential-difference.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
