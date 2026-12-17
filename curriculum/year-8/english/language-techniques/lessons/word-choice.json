@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "LNG-003-L01",
+  "title": "The effect of word choice",
+  "objectiveIds": ["LNG-003"],
+  "contentFile": "word-choice.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

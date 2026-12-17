@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "LNG-002-L01",
+  "title": "Sound techniques",
+  "objectiveIds": ["LNG-002"],
+  "contentFile": "sound-techniques.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

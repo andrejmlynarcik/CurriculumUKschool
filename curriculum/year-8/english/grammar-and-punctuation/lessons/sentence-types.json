@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "GRP-002-L01",
+  "title": "Simple, compound and complex sentences",
+  "objectiveIds": ["GRP-002"],
+  "contentFile": "sentence-types.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

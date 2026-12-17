@@ -1,0 +1,354 @@
+{
+  "kind": "question-bank",
+  "topicId": "grammar-and-punctuation",
+  "questions": [
+    {
+      "id": "GRP-001-Q001",
+      "objectiveId": "GRP-001",
+      "difficulty": "core",
+      "prompt": "In \"The tired runner crossed the line\", which word is an adjective?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["runner", "tired", "crossed", "line"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "\"Tired\" describes the runner, a noun, so it is an adjective.",
+      "hints": [
+        "Which word describes a noun?",
+        "Look at the word just before \"runner\"."
+      ],
+      "misconceptions": ["Confuses adjectives with nouns"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRP-001-Q002",
+      "objectiveId": "GRP-001",
+      "difficulty": "apply",
+      "prompt": "In \"She spoke softly to the frightened puppy\", which word is an adverb?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["frightened", "spoke", "softly", "puppy"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "\"Softly\" describes how she spoke, a verb, so it is an adverb.",
+      "hints": [
+        "Which word tells you how something was done?",
+        "Adverbs often end in -ly."
+      ],
+      "misconceptions": [
+        "Thinks every -ly word or describing word is an adverb"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRP-001-Q003",
+      "objectiveId": "GRP-001",
+      "difficulty": "challenge",
+      "prompt": "In \"We watched the light fade\", what word class is \"light\"?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Adjective", "Verb", "Adverb", "Noun"],
+        "correctOptionIndex": 3
+      },
+      "explanation": "Here \"light\" names the thing that fades, so it is a noun. In \"a light bag\" it would be an adjective.",
+      "hints": [
+        "What job does \"light\" do in this sentence?",
+        "Is it the thing that fades, or a word describing something?"
+      ],
+      "misconceptions": [
+        "Decides word class from the word alone, not its job in the sentence"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRP-002-Q001",
+      "objectiveId": "GRP-002",
+      "difficulty": "core",
+      "prompt": "Which of these is a compound sentence?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The cat slept.",
+          "The cat slept, but the dog barked.",
+          "While the cat slept, the dog barked.",
+          "The sleepy cat lay on the warm mat."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "\"The cat slept\" and \"the dog barked\" are both main clauses, joined by \"but\". That makes a compound sentence.",
+      "hints": [
+        "A compound sentence has two main clauses.",
+        "Look for and, but, or, so joining two clauses that each make sense alone."
+      ],
+      "misconceptions": ["Thinks long sentences are compound"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRP-002-Q002",
+      "objectiveId": "GRP-002",
+      "difficulty": "apply",
+      "prompt": "What is the main clause in \"Because it was snowing, school closed early\"?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Because it was snowing",
+          "school closed early",
+          "it was snowing",
+          "closed early"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "\"School closed early\" makes sense on its own. \"Because it was snowing\" does not, so it is the subordinate clause.",
+      "hints": [
+        "Which part makes sense on its own?",
+        "Words like \"because\" start subordinate clauses."
+      ],
+      "misconceptions": ["Picks the first clause as the main clause"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRP-002-Q003",
+      "objectiveId": "GRP-002",
+      "difficulty": "challenge",
+      "prompt": "What type of sentence is \"Leo ran, jumped and climbed all afternoon\"?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Simple", "Compound", "Complex", "It is not a sentence"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "It has one subject, Leo, and one main clause with three verbs. Nothing joins two clauses, so it is simple.",
+      "hints": [
+        "How many clauses are there, each with its own subject?",
+        "Several verbs can share one subject."
+      ],
+      "misconceptions": ["Counts verbs instead of clauses"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRP-003-Q001",
+      "objectiveId": "GRP-003",
+      "difficulty": "core",
+      "prompt": "Which sentence uses commas correctly in a list?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "I bought eggs flour, and milk.",
+          "I bought, eggs, flour and milk.",
+          "I bought eggs, flour and milk.",
+          "I bought eggs flour and, milk."
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Commas separate the items in a list. No comma is needed straight after \"bought\", or before the final \"and\".",
+      "hints": [
+        "Commas go between the items.",
+        "Is \"bought\" one of the items?"
+      ],
+      "misconceptions": ["Puts a comma before the list begins"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRP-003-Q002",
+      "objectiveId": "GRP-003",
+      "difficulty": "apply",
+      "prompt": "Which sentence is a comma splice?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Although it was late, we kept going.",
+          "It was late, we kept going.",
+          "It was late, so we kept going.",
+          "It was late. We kept going."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "\"It was late\" and \"we kept going\" are both main clauses joined only by a comma. That is a comma splice.",
+      "hints": [
+        "A comma splice joins two main clauses with only a comma.",
+        "Which sentence has no joining word and no full stop between two main clauses?"
+      ],
+      "misconceptions": ["Thinks any comma between clauses is wrong"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRP-003-Q003",
+      "objectiveId": "GRP-003",
+      "difficulty": "challenge",
+      "prompt": "Where should the comma go? \"After the match ended the crowd went home.\"",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "After the match, ended the crowd went home.",
+          "After the match ended, the crowd went home.",
+          "After, the match ended the crowd went home.",
+          "After the match ended the crowd, went home."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "\"After the match ended\" is a subordinate clause at the start, so a comma follows it, before the main clause.",
+      "hints": [
+        "Find where the opening clause ends.",
+        "The main clause is \"the crowd went home\"."
+      ],
+      "misconceptions": ["Places the comma after the first noun"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRP-004-Q001",
+      "objectiveId": "GRP-004",
+      "difficulty": "core",
+      "prompt": "Which is correct for \"the toy belonging to one baby\"?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "the babys toy",
+          "the babies' toy",
+          "the baby's toy",
+          "the babys' toy"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "There is one owner, the baby, so add 's: the baby's toy.",
+      "hints": ["How many babies own the toy?", "One owner: add 's."],
+      "misconceptions": ["Adds s' for a single owner"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRP-004-Q002",
+      "objectiveId": "GRP-004",
+      "difficulty": "apply",
+      "prompt": "Which sentence is correct?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The team won it's match.",
+          "The team won its match.",
+          "The team won its' match.",
+          "The team won their's match."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "\"Its\" means belonging to it, with no apostrophe. \"It's\" means \"it is\" or \"it has\".",
+      "hints": [
+        "Try reading \"it is\" in place of \"it's\".",
+        "Does \"The team won it is match\" make sense?"
+      ],
+      "misconceptions": ["Uses it's for possession"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRP-004-Q003",
+      "objectiveId": "GRP-004",
+      "difficulty": "challenge",
+      "prompt": "Which is correct for \"the coats belonging to the children\"?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "the childrens coats",
+          "the childrens' coats",
+          "the children's coats",
+          "the childrens's coats"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "\"Children\" is plural but does not end in s, so add 's: the children's coats.",
+      "hints": ["Does the plural end in s?", "Plurals not ending in s add 's."],
+      "misconceptions": ["Adds s' to every plural"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRP-005-Q001",
+      "objectiveId": "GRP-005",
+      "difficulty": "core",
+      "prompt": "Which sentence uses a semicolon correctly?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "I love football; and tennis.",
+          "The lights went out; everyone screamed.",
+          "We need; eggs, milk and bread.",
+          "Because it rained; we stayed in."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "\"The lights went out\" and \"everyone screamed\" are both main clauses and closely linked, so a semicolon can join them.",
+      "hints": [
+        "Each side of a semicolon must make sense on its own.",
+        "Check both sides are full sentences."
+      ],
+      "misconceptions": ["Uses a semicolon in place of a comma"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRP-005-Q002",
+      "objectiveId": "GRP-005",
+      "difficulty": "apply",
+      "prompt": "Which sentence uses a colon correctly?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Bring: a pen and a ruler.",
+          "There is one thing I hate: being late.",
+          "I was tired: and hungry.",
+          "My friends: are kind."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "\"There is one thing I hate\" is a main clause, and the colon introduces what that thing is.",
+      "hints": [
+        "The words before a colon must make a full sentence.",
+        "Does the part after explain or list something?"
+      ],
+      "misconceptions": ["Puts a colon after an incomplete clause"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRP-005-Q003",
+      "objectiveId": "GRP-005",
+      "difficulty": "challenge",
+      "prompt": "Which mark fits best? \"She knew the answer ___ the key was under the mat.\"",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["a comma", "a colon", "an apostrophe", "a question mark"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "\"She knew the answer\" is a main clause, and what follows explains what the answer was. A colon introduces an explanation. A comma here would make a comma splice.",
+      "hints": [
+        "Is the second part an explanation of the first?",
+        "A comma alone cannot join two main clauses."
+      ],
+      "misconceptions": ["Uses a comma to join two main clauses"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

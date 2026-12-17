@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "GRP-005-L01",
+  "title": "Semicolons and colons",
+  "objectiveIds": ["GRP-005"],
+  "contentFile": "semicolons-and-colons.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

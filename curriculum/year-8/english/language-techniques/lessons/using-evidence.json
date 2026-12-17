@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "LNG-005-L01",
+  "title": "Using evidence",
+  "objectiveIds": ["LNG-005"],
+  "contentFile": "using-evidence.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
