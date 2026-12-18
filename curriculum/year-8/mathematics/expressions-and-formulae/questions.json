@@ -1,0 +1,331 @@
+{
+  "kind": "question-bank",
+  "topicId": "expressions-and-formulae",
+  "questions": [
+    {
+      "id": "EXP-001-Q001",
+      "objectiveId": "EXP-001",
+      "difficulty": "core",
+      "prompt": "Expand 4(3x - 2).",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["12x - 2", "12x - 8", "7x - 6", "12x + 8"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Multiply every term inside the bracket by 4: 4 × 3x = 12x and 4 × -2 = -8. So 4(3x - 2) = 12x - 8.",
+      "hints": [
+        "Multiply each term inside the bracket by 4.",
+        "What is 4 × -2?"
+      ],
+      "misconceptions": [
+        "Multiplies only the first term in the bracket",
+        "Adds the number outside instead of multiplying"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "EXP-001-Q002",
+      "objectiveId": "EXP-001",
+      "difficulty": "core",
+      "prompt": "Expand x(x + 7).",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["x² + 7", "2x + 7x", "x² + 7x", "x + 7x"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "x × x = x² and x × 7 = 7x. So x(x + 7) = x² + 7x.",
+      "hints": [
+        "Multiply x by each term inside the bracket.",
+        "What is x × x?"
+      ],
+      "misconceptions": [
+        "Writes x × x as 2x",
+        "Multiplies only the first term"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "EXP-001-Q003",
+      "objectiveId": "EXP-001",
+      "difficulty": "apply",
+      "prompt": "Expand and simplify 3(x + 4) + 2(x - 5).",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["5x + 2", "5x - 2", "5x + 22", "6x + 2"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "3(x + 4) = 3x + 12 and 2(x - 5) = 2x - 10. Collect like terms: 3x + 2x = 5x and 12 - 10 = 2. The answer is 5x + 2.",
+      "hints": [
+        "Expand each bracket on its own first.",
+        "You get 3x + 12 + 2x - 10. Now collect the x terms and the numbers."
+      ],
+      "misconceptions": [
+        "Adds 10 instead of subtracting it",
+        "Multiplies the x terms together"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "EXP-002-Q001",
+      "objectiveId": "EXP-002",
+      "difficulty": "core",
+      "prompt": "Factorise 5x + 20 fully.",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["5(x + 20)", "5(x + 4)", "x(5 + 20)", "10(x + 2)"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "The highest common factor of 5x and 20 is 5. 5x ÷ 5 = x and 20 ÷ 5 = 4, so 5x + 20 = 5(x + 4).",
+      "hints": [
+        "What is the biggest number that divides into both 5 and 20?",
+        "Divide each term by 5 to see what goes in the bracket."
+      ],
+      "misconceptions": [
+        "Takes out the factor but leaves the term inside unchanged",
+        "Uses a number that is not a factor of both terms"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "EXP-002-Q002",
+      "objectiveId": "EXP-002",
+      "difficulty": "core",
+      "prompt": "Factorise x² - 9x.",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["x(x - 9)", "x²(1 - 9x)", "9(x² - x)", "x(x - 9x)"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Both terms contain x, so take out x. x² ÷ x = x and 9x ÷ x = 9, so x² - 9x = x(x - 9).",
+      "hints": ["What do x² and 9x both contain?", "Divide each term by x."],
+      "misconceptions": ["Divides only one of the terms by the common factor"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "EXP-002-Q003",
+      "objectiveId": "EXP-002",
+      "difficulty": "apply",
+      "prompt": "Which is 12y² + 18y factorised fully?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["2(6y² + 9y)", "6(2y² + 3y)", "6y(2y + 3)", "3y(4y + 6)"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "The highest common factor of 12 and 18 is 6, and both terms contain y, so the HCF is 6y. 12y² ÷ 6y = 2y and 18y ÷ 6y = 3. The answer is 6y(2y + 3). The other answers are factorised, but not fully.",
+      "hints": [
+        "Find the HCF of the numbers and of the letters.",
+        "The HCF is 6y. Divide each term by 6y."
+      ],
+      "misconceptions": [
+        "Takes out a common factor that is not the highest",
+        "Forgets to take out the common letter"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "EXP-003-Q001",
+      "objectiveId": "EXP-003",
+      "difficulty": "core",
+      "prompt": "Simplify x⁵ × x³.",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["x¹⁵", "x⁸", "x²", "2x⁸"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "When you multiply powers of the same letter, add the indices: 5 + 3 = 8. So x⁵ × x³ = x⁸.",
+      "hints": [
+        "Do you add or multiply the indices when multiplying?",
+        "Write it out: five x's multiplied by three more x's."
+      ],
+      "misconceptions": ["Multiplies the indices, getting x¹⁵"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "EXP-003-Q002",
+      "objectiveId": "EXP-003",
+      "difficulty": "core",
+      "prompt": "Simplify y⁹ ÷ y³.",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["y³", "y¹²", "y⁶", "y²⁷"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "When you divide powers of the same letter, subtract the indices: 9 - 3 = 6. So y⁹ ÷ y³ = y⁶.",
+      "hints": [
+        "Do you add or subtract the indices when dividing?",
+        "9 - 3 = ?"
+      ],
+      "misconceptions": ["Divides the indices, getting y³"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "EXP-003-Q003",
+      "objectiveId": "EXP-003",
+      "difficulty": "apply",
+      "prompt": "Simplify 20a⁷ ÷ 4a².",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["5a⁵", "16a⁵", "5a⁹", "80a⁵"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Divide the numbers: 20 ÷ 4 = 5. Subtract the indices: 7 - 2 = 5. The answer is 5a⁵.",
+      "hints": [
+        "Deal with the numbers and the letters separately.",
+        "20 ÷ 4 = 5. Now use the index law for dividing."
+      ],
+      "misconceptions": [
+        "Subtracts the numbers instead of dividing them",
+        "Adds the indices when dividing"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "EXP-004-Q001",
+      "objectiveId": "EXP-004",
+      "difficulty": "core",
+      "prompt": "Work out 5x - 2y when x = 3 and y = 4.",
+      "answer": {
+        "type": "numeric",
+        "value": 7
+      },
+      "explanation": "5 × 3 = 15 and 2 × 4 = 8. So 5x - 2y = 15 - 8 = 7.",
+      "hints": ["5x means 5 × x.", "Work out 5 × 3 and 2 × 4 first."],
+      "misconceptions": ["Writes the digits side by side, treating 5x as 53"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "EXP-004-Q002",
+      "objectiveId": "EXP-004",
+      "difficulty": "core",
+      "prompt": "Work out a² - 2a when a = -3.",
+      "answer": {
+        "type": "numeric",
+        "value": 15
+      },
+      "explanation": "(-3)² = 9, because a negative times a negative is positive. 2 × (-3) = -6. So 9 - (-6) = 9 + 6 = 15.",
+      "hints": [
+        "Put -3 in brackets: (-3)² - 2 × (-3).",
+        "(-3)² = 9. Subtracting -6 is the same as adding 6."
+      ],
+      "misconceptions": [
+        "Works out (-3)² as -9",
+        "Subtracts 6 instead of adding it"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "EXP-004-Q003",
+      "objectiveId": "EXP-004",
+      "difficulty": "apply",
+      "prompt": "Use the formula v = u + at to find v when u = 12, a = -3 and t = 5. Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": -3
+      },
+      "explanation": "at = -3 × 5 = -15. So v = 12 + (-15) = -3.",
+      "hints": ["at means a × t.", "Work out -3 × 5, then add it to 12."],
+      "misconceptions": [
+        "Ignores the negative sign on a, getting 27",
+        "Adds u and a before multiplying by t"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "EXP-005-Q001",
+      "objectiveId": "EXP-005",
+      "difficulty": "core",
+      "prompt": "Make w the subject of A = lw.",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["w = A - l", "w = A/l", "w = l/A", "w = Al"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "w is multiplied by l, so divide both sides by l: w = A/l.",
+      "hints": [
+        "What is being done to w?",
+        "The inverse of multiplying by l is dividing by l."
+      ],
+      "misconceptions": [
+        "Subtracts instead of dividing",
+        "Divides the wrong way round"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "EXP-005-Q002",
+      "objectiveId": "EXP-005",
+      "difficulty": "core",
+      "prompt": "Make x the subject of y = x - 7.",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["x = y - 7", "x = 7 - y", "x = y + 7", "x = 7y"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "7 is subtracted from x, so add 7 to both sides: x = y + 7.",
+      "hints": [
+        "What is being done to x?",
+        "The inverse of subtracting 7 is adding 7."
+      ],
+      "misconceptions": [
+        "Keeps the same operation instead of using the inverse"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "EXP-005-Q003",
+      "objectiveId": "EXP-005",
+      "difficulty": "apply",
+      "prompt": "Make x the subject of y = 5x + 3.",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "x = (y - 3)/5",
+          "x = y/5 - 3",
+          "x = (y + 3)/5",
+          "x = 5y - 3"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "First subtract 3 from both sides: y - 3 = 5x. Then divide both sides by 5: x = (y - 3)/5.",
+      "hints": [
+        "Undo the operations in reverse order: the + 3 first.",
+        "After subtracting 3, you have y - 3 = 5x. What next?"
+      ],
+      "misconceptions": [
+        "Divides before subtracting, so only part of the expression is divided",
+        "Adds 3 instead of subtracting it"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

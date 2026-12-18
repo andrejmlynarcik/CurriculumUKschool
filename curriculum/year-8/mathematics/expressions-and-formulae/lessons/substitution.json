@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "EXP-004-L01",
+  "title": "Substituting into expressions and formulae",
+  "objectiveIds": ["EXP-004"],
+  "contentFile": "substitution.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
