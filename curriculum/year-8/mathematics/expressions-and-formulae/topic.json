@@ -1,0 +1,79 @@
+{
+  "kind": "topic",
+  "id": "expressions-and-formulae",
+  "subjectId": "mathematics",
+  "name": "Expressions and Formulae",
+  "order": 7,
+  "objectives": [
+    {
+      "id": "EXP-001",
+      "statement": "Expand a single bracket and simplify the result.",
+      "prerequisiteIds": ["ALG-002"],
+      "masteryCriteria": "Expands expressions such as 3(2x - 5) and simplifies sums of expanded brackets, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
+    },
+    {
+      "id": "EXP-002",
+      "statement": "Factorise expressions by taking out the highest common factor.",
+      "prerequisiteIds": ["EXP-001", "NUM-004"],
+      "masteryCriteria": "Fully factorises expressions such as 6x + 15 and x² + 4x, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
+    },
+    {
+      "id": "EXP-003",
+      "statement": "Use the index laws to multiply and divide powers of the same letter.",
+      "prerequisiteIds": ["NUM-002"],
+      "masteryCriteria": "Simplifies expressions such as x³ × x⁴ and 12y⁵ ÷ 3y², without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
+    },
+    {
+      "id": "EXP-004",
+      "statement": "Substitute positive and negative values into expressions and formulae.",
+      "prerequisiteIds": ["ALG-001", "NUM-001"],
+      "masteryCriteria": "Evaluates formulae with negative values and powers correctly, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
+    },
+    {
+      "id": "EXP-005",
+      "statement": "Rearrange simple formulae to change the subject.",
+      "prerequisiteIds": ["ALG-004"],
+      "masteryCriteria": "Changes the subject of one- and two-step formulae, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
+    }
+  ]
+}

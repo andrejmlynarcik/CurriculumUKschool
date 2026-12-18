@@ -1,0 +1,75 @@
+{
+  "kind": "topic",
+  "id": "number-skills",
+  "subjectId": "mathematics",
+  "name": "Number Skills",
+  "order": 6,
+  "objectives": [
+    {
+      "id": "NUM-001",
+      "statement": "Add, subtract, multiply and divide with negative numbers.",
+      "masteryCriteria": "Calculates with negative numbers in all four operations, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
+    },
+    {
+      "id": "NUM-002",
+      "statement": "Use powers, square roots and cube roots, and apply the order of operations including indices.",
+      "masteryCriteria": "Evaluates powers and roots and multi-step calculations in the correct order, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
+    },
+    {
+      "id": "NUM-003",
+      "statement": "Find factors, multiples and primes, and write a number as a product of its prime factors.",
+      "masteryCriteria": "Writes numbers up to 200 as products of prime factors, in index form, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
+    },
+    {
+      "id": "NUM-004",
+      "statement": "Find the highest common factor and lowest common multiple of two numbers.",
+      "prerequisiteIds": ["NUM-003"],
+      "masteryCriteria": "Finds the HCF and LCM, including in word problems, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
+    },
+    {
+      "id": "NUM-005",
+      "statement": "Round to decimal places and significant figures, and estimate answers to calculations.",
+      "masteryCriteria": "Rounds correctly to a given accuracy and estimates by rounding to 1 significant figure, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
+    }
+  ]
+}

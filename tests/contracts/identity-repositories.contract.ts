@@ -82,16 +82,21 @@ export function describeIdentityRepositoryContract(
       ).toEqual([]);
     });
 
-    it("lets only one of two simultaneous creates claim a username", async () => {
-      const results = await Promise.allSettled([
-        repos.studentProfiles.create(newStudent),
-        repos.studentProfiles.create({ ...newStudent, displayName: "Sam" }),
-      ]);
+    // Firestore retries contending transactions; the emulator is slow at it.
+    it(
+      "lets only one of two simultaneous creates claim a username",
+      { timeout: 60_000 },
+      async () => {
+        const results = await Promise.allSettled([
+          repos.studentProfiles.create(newStudent),
+          repos.studentProfiles.create({ ...newStudent, displayName: "Sam" }),
+        ]);
 
-      expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
-      const rejected = results.find((r) => r.status === "rejected");
-      expect(rejected?.reason).toBeInstanceOf(UsernameTakenError);
-    });
+        expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+        const rejected = results.find((r) => r.status === "rejected");
+        expect(rejected?.reason).toBeInstanceOf(UsernameTakenError);
+      },
+    );
 
     it("links the new student to the parent who created it", async () => {
       const profile = await repos.studentProfiles.create(newStudent);

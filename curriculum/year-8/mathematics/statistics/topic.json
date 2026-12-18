@@ -1,0 +1,77 @@
+{
+  "kind": "topic",
+  "id": "statistics",
+  "subjectId": "mathematics",
+  "name": "Statistics",
+  "order": 10,
+  "objectives": [
+    {
+      "id": "STA-001",
+      "statement": "Calculate the mean, median, mode and range of a set of data.",
+      "masteryCriteria": "Finds all four measures for a list of data, including an even number of values, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
+    },
+    {
+      "id": "STA-002",
+      "statement": "Find the mean, median and mode from a frequency table.",
+      "prerequisiteIds": ["STA-001"],
+      "masteryCriteria": "Calculates averages from ungrouped frequency tables, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
+    },
+    {
+      "id": "STA-003",
+      "statement": "Draw and interpret bar charts, pie charts and stem-and-leaf diagrams.",
+      "masteryCriteria": "Chooses a suitable chart, draws it accurately and reads values from it, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
+    },
+    {
+      "id": "STA-004",
+      "statement": "Draw and interpret scatter graphs, and describe correlation.",
+      "prerequisiteIds": ["GRA-001"],
+      "masteryCriteria": "Plots scatter graphs, describes the correlation and uses a line of best fit to estimate, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
+    },
+    {
+      "id": "STA-005",
+      "statement": "Compare two sets of data using an average and the range.",
+      "prerequisiteIds": ["STA-001"],
+      "masteryCriteria": "Makes two comparisons, one about an average and one about the range, in context, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
+    }
+  ]
+}
