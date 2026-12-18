@@ -52,7 +52,7 @@ export function whyWrongMessages(input: WhyWrongInput): ChatMessage[] {
       role: "user",
       content: [
         `Learning objective: ${cleanText(input.objective, 300)}`,
-        `Question: ${cleanText(input.question, 500)}`,
+        `Question: ${cleanText(input.question, 900)}`,
         `Correct answer: ${cleanText(input.correctAnswer, 100)}`,
         `Worked explanation: ${cleanText(input.explanation, 800)}`,
         `Student's answer: """${cleanText(input.studentAnswer, whyWrongRules.maxStudentAnswer).replaceAll('"""', "'''")}"""`,

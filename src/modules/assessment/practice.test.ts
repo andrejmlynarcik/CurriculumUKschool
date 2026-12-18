@@ -38,6 +38,26 @@ describe("toPracticeQuestion", () => {
     expect(JSON.stringify(view)).not.toContain("Undo");
   });
 
+  it("passes on a question's graph", () => {
+    const figure = {
+      kind: "coordinate" as const,
+      description: "The line y = x.",
+      x: { min: -2, max: 2, step: 1 },
+      y: { min: -2, max: 2, step: 1 },
+      lines: [
+        {
+          points: [
+            [-2, -2],
+            [2, 2],
+          ] as [number, number][],
+        },
+      ],
+      points: [],
+    };
+    expect(toPracticeQuestion({ ...question, figure }).figure).toEqual(figure);
+    expect(toPracticeQuestion(question)).not.toHaveProperty("figure");
+  });
+
   it("offers options for multiple choice without marking the right one", () => {
     const view = toPracticeQuestion({
       ...question,

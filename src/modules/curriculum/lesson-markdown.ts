@@ -1,13 +1,16 @@
 /**
  * The Markdown subset lessons may use (docs/CURRICULUM_FORMAT.md):
  * headings (## and ###), paragraphs, bulleted and numbered lists,
- * tables, **bold** and `maths or code`. A leading "# Title" line is
+ * tables, **bold**, `maths or code`, and graphs: a ```graph block
+ * holding a graph as JSON (graph.ts). A leading "# Title" line is
  * dropped: the page shows the lesson title itself.
  *
  * Anything else (links, images, HTML, quotes, code blocks, deeper
  * headings) is reported as an issue, so content tests catch it, and is
  * shown as plain text, never as markup.
  */
+
+import { graphSchema, type Graph } from "./graph";
 
 export type Inline =
   | { type: "text"; text: string }
@@ -18,7 +21,8 @@ export type LessonBlock =
   | { type: "heading"; level: 2 | 3; content: Inline[] }
   | { type: "paragraph"; content: Inline[] }
   | { type: "list"; ordered: boolean; items: Inline[][] }
-  | { type: "table"; header: Inline[][]; rows: Inline[][][] };
+  | { type: "table"; header: Inline[][]; rows: Inline[][][] }
+  | { type: "graph"; graph: Graph };
 
 export interface LessonMarkdown {
   blocks: LessonBlock[];
@@ -70,6 +74,29 @@ function tableCells(line: string): string[] {
     .map((cell) => cell.trim());
 }
 
+function parseGraph(
+  source: string,
+  line: number,
+  issues: string[],
+): Graph | null {
+  let data: unknown;
+  try {
+    data = JSON.parse(source);
+  } catch {
+    issues.push(`line ${line}: graph is not valid JSON`);
+    return null;
+  }
+  const result = graphSchema.safeParse(data);
+  if (!result.success) {
+    for (const issue of result.error.issues) {
+      const where = issue.path.length > 0 ? ` ${issue.path.join(".")}` : "";
+      issues.push(`line ${line}: graph${where}: ${issue.message}`);
+    }
+    return null;
+  }
+  return result.data;
+}
+
 export function parseLessonMarkdown(source: string): LessonMarkdown {
   const lines = source.replace(/\r\n?/g, "\n").split("\n");
   const blocks: LessonBlock[] = [];
@@ -107,6 +134,24 @@ export function parseLessonMarkdown(source: string): LessonMarkdown {
         });
       }
       index++;
+      continue;
+    }
+
+    if (line === "```graph") {
+      const start = index;
+      index++;
+      const json: string[] = [];
+      while (index < lines.length && (lines[index] ?? "").trim() !== "```") {
+        json.push(lines[index] ?? "");
+        index++;
+      }
+      if (index >= lines.length) {
+        issues.push(`line ${lineNumber}: graph block has no closing \`\`\``);
+        continue;
+      }
+      index++; // the closing ```
+      const graph = parseGraph(json.join("\n"), start + 1, issues);
+      if (graph) blocks.push({ type: "graph", graph });
       continue;
     }
 
@@ -177,6 +222,7 @@ export function parseLessonMarkdown(source: string): LessonMarkdown {
         current === "" ||
         /^#{1,6}\s/.test(current) ||
         current.startsWith("|") ||
+        (current.startsWith("```") && text.length > 0) ||
         listItem.test(current)
       ) {
         break;

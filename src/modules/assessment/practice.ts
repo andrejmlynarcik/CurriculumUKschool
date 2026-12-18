@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import type { Graph } from "@/modules/curriculum/graph";
 import type { Question } from "@/modules/curriculum/schema";
 
 import type { StudentResponse } from "./marking";
@@ -14,6 +15,8 @@ import type { StudentResponse } from "./marking";
 export interface PracticeQuestion {
   id: string;
   prompt: string;
+  /** A graph that goes with the prompt. It never shows the answer. */
+  figure?: Graph;
   difficulty: Question["difficulty"];
   hintCount: number;
   /** Already answered correctly without help: practised again (ADR-013). */
@@ -32,6 +35,7 @@ export function toPracticeQuestion(
   return {
     id: question.id,
     prompt: question.prompt,
+    ...(question.figure ? { figure: question.figure } : {}),
     difficulty: question.difficulty,
     hintCount: question.hints.length,
     review,

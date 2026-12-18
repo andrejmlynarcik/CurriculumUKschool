@@ -112,6 +112,7 @@ export async function getAssessmentPage(
       return {
         id: entry.questionId,
         prompt: question?.prompt ?? "This question is no longer available.",
+        figure: question?.figure ?? null,
         result: assessment.results[entry.questionId]?.result ?? null,
         answer: question ? describeAnswer(question.answer) : null,
         explanation: question?.explanation ?? null,

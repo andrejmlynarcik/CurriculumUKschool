@@ -1,3 +1,4 @@
+import { GraphFigure } from "@/components/curriculum/graph-figure";
 import type { AssessmentPage } from "@/infrastructure/exams/assessment-view";
 
 type Finished = Extract<AssessmentPage, { status: "finished" }>;
@@ -51,6 +52,7 @@ export function AssessmentResults({ page }: { page: Finished }) {
                 <span className="text-slate-600">Question {index + 1}: </span>
                 {question.prompt}
               </h3>
+              {question.figure ? <GraphFigure graph={question.figure} /> : null}
               <p
                 className={
                   question.result === "correct"

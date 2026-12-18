@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { graphSchema } from "./graph";
+
 /**
  * Curriculum content schemas (docs/CURRICULUM_STRATEGY.md, ADR-002).
  *
@@ -171,6 +173,8 @@ export const questionSchema = z
     objectiveId,
     difficulty: z.enum(difficulties),
     prompt: z.string().min(1),
+    /** A graph shown with the prompt (graph.ts). */
+    figure: graphSchema.optional(),
     answer: questionAnswerSchema,
     /** Worked explanation shown after answering. */
     explanation: z.string().min(1),

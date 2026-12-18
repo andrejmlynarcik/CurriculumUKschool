@@ -62,6 +62,7 @@ Rules enforced by the validator:
 | `objectiveId`    | The objective the question assesses                     |
 | `difficulty`     | `core`, `apply` or `challenge`                          |
 | `prompt`         | Question text                                           |
+| `figure`         | Optional graph shown with the prompt (section 10)       |
 | `answer`         | One of the answer types below, marked deterministically |
 | `explanation`    | Worked explanation shown after answering                |
 | `hints`          | Up to 3 progressive hints                               |
@@ -150,8 +151,9 @@ never inject HTML.
 | Tables with a header row         | `\| a \| b \|` then `\|---\|---\|` |
 | Bold                             | `**variable**`                     |
 | Maths and code                   | `` `3x + 5 = 20` ``                |
+| Graphs (section 10)              | a ` ```graph ` block of JSON       |
 
-Not allowed: links, images, HTML, quotes, code blocks, italics, and
+Not allowed: links, images, HTML, quotes, other code blocks, italics, and
 `#` or `####`+ headings in the body. `npm test` reports any of these
 with a file and line number, and the app refuses to serve them.
 
@@ -185,3 +187,45 @@ progress tracking.
 A content test checks that every typed answer marks as correct when
 entered as written in `describeAnswer` form, and the equation test checks
 each stored solution against its prompt.
+
+## 10. Graphs (ADR-020)
+
+Lessons and questions can show a graph. Content describes the graph as
+data, and the app draws it as SVG (`src/modules/curriculum/graph.ts` and
+`src/components/curriculum/graph-figure.tsx`). Content never contains
+SVG, HTML, images or URLs.
+
+In a lesson, put the graph's JSON in a fenced block:
+
+````markdown
+```graph
+{
+  "kind": "coordinate",
+  "description": "The line y = 2x - 1. It crosses the y-axis at -1.",
+  "x": { "min": -3, "max": 3, "step": 1, "label": "x" },
+  "y": { "min": -7, "max": 5, "step": 1, "label": "y" },
+  "lines": [{ "points": [[-3, -7], [3, 5]], "label": "y = 2x - 1" }]
+}
+```
+````
+
+In a question, put the same JSON in the `figure` field.
+
+Two kinds:
+
+- **`coordinate`**: axes `x` and `y` (`min`, `max`, `step`, optional
+  `label`), up to 4 `lines` (each joins 2 to 20 points in order, with an
+  optional `label`) and up to 60 marked `points` (`at` and an optional
+  short `label`). Use it for straight-line graphs, real-life graphs and
+  scatter graphs.
+- **`bar`**: a `y` axis that starts at 0, up to 12 `bars` (`label` and
+  `value`) and an optional `categoryLabel`.
+
+Rules, checked by `npm test` and on import:
+
+- Every graph has a **`description`** (up to 400 characters). Screen
+  readers read it instead of the picture, and the AI tutor gets it
+  instead of the data. It must give the same information as the picture.
+  In a question, it must not give away the answer.
+- Each axis has at most 40 steps, and every point lies inside the axes.
+- A coordinate graph has at least one line or point.

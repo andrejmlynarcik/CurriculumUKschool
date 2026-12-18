@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
+import { GraphFigure } from "@/components/curriculum/graph-figure";
+
 import {
   SessionRequestError,
   sendJson,
@@ -242,6 +244,7 @@ export function PracticeSession({
       <h2 id="question" className="text-xl font-semibold">
         {question.prompt}
       </h2>
+      {question.figure ? <GraphFigure graph={question.figure} /> : null}
 
       {/* key: a fresh, empty form for every question. */}
       <form
