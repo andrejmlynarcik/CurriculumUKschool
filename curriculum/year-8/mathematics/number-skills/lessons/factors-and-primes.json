@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "NUM-003-L01",
+  "title": "Factors, multiples, primes and prime factors",
+  "objectiveIds": ["NUM-003"],
+  "contentFile": "factors-and-primes.md",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "NUM-002-L01",
+  "title": "Powers, roots and the order of operations",
+  "objectiveIds": ["NUM-002"],
+  "contentFile": "powers-roots-and-order.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
