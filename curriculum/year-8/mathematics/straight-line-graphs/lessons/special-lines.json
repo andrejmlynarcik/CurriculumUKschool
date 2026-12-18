@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "GRA-002-L01",
+  "title": "Horizontal, vertical and diagonal lines",
+  "objectiveIds": ["GRA-002"],
+  "contentFile": "special-lines.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

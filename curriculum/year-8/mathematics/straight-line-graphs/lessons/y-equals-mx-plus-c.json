@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "GRA-004-L01",
+  "title": "Gradient, intercept and y = mx + c",
+  "objectiveIds": ["GRA-004"],
+  "contentFile": "y-equals-mx-plus-c.md",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

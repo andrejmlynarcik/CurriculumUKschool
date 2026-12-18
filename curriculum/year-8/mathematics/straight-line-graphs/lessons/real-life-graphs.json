@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "GRA-005-L01",
+  "title": "Real-life graphs",
+  "objectiveIds": ["GRA-005"],
+  "contentFile": "real-life-graphs.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

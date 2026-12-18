@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "GRA-003-L01",
+  "title": "Drawing graphs from a table of values",
+  "objectiveIds": ["GRA-003"],
+  "contentFile": "table-of-values.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
