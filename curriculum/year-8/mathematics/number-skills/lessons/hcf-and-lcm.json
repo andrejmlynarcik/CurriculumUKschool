@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "NUM-004-L01",
+  "title": "Highest common factor and lowest common multiple",
+  "objectiveIds": ["NUM-004"],
+  "contentFile": "hcf-and-lcm.md",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

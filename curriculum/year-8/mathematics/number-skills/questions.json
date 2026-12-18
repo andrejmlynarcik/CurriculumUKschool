@@ -1,0 +1,326 @@
+{
+  "kind": "question-bank",
+  "topicId": "number-skills",
+  "questions": [
+    {
+      "id": "NUM-001-Q001",
+      "objectiveId": "NUM-001",
+      "difficulty": "core",
+      "prompt": "Work out -7 + 12.",
+      "answer": {
+        "type": "numeric",
+        "value": 5
+      },
+      "explanation": "Start at -7 on the number line and move 12 to the right. You pass 0 after 7 steps and go 5 more: 5.",
+      "hints": [
+        "Adding a positive number moves you right on the number line.",
+        "From -7, it takes 7 steps to reach 0. How many steps are left?"
+      ],
+      "misconceptions": [
+        "Adds the numbers as if both were positive, getting 19",
+        "Gives -5 by subtracting the wrong way round"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NUM-001-Q002",
+      "objectiveId": "NUM-001",
+      "difficulty": "core",
+      "prompt": "Work out 3 - (-8).",
+      "answer": {
+        "type": "numeric",
+        "value": 11
+      },
+      "explanation": "Subtracting a negative number is the same as adding. 3 - (-8) = 3 + 8 = 11.",
+      "hints": [
+        "What happens when you subtract a negative number?",
+        "3 - (-8) is the same as 3 + 8."
+      ],
+      "misconceptions": [
+        "Treats subtracting a negative as subtracting, getting -5"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NUM-001-Q003",
+      "objectiveId": "NUM-001",
+      "difficulty": "apply",
+      "prompt": "Work out -6 × -7 ÷ 3.",
+      "answer": {
+        "type": "numeric",
+        "value": 14
+      },
+      "explanation": "-6 × -7 = 42, because the signs are the same. Then 42 ÷ 3 = 14.",
+      "hints": [
+        "Work left to right: multiply first.",
+        "Two negatives multiplied give a positive. What is 42 ÷ 3?"
+      ],
+      "misconceptions": [
+        "Gives a negative answer because both numbers in the first step are negative"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NUM-002-Q001",
+      "objectiveId": "NUM-002",
+      "difficulty": "core",
+      "prompt": "Work out 4³.",
+      "answer": {
+        "type": "numeric",
+        "value": 64
+      },
+      "explanation": "4³ means 4 × 4 × 4. 4 × 4 = 16, and 16 × 4 = 64.",
+      "hints": [
+        "4³ means 4 multiplied by itself three times.",
+        "4 × 4 = 16. Now multiply by 4 again."
+      ],
+      "misconceptions": ["Multiplies the base by the power, getting 12"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NUM-002-Q002",
+      "objectiveId": "NUM-002",
+      "difficulty": "core",
+      "prompt": "Work out 2 + 3 × 5².",
+      "answer": {
+        "type": "numeric",
+        "value": 77
+      },
+      "explanation": "Indices first: 5² = 25. Then multiply: 3 × 25 = 75. Then add: 2 + 75 = 77.",
+      "hints": [
+        "Use BIDMAS: indices come before multiplication and addition.",
+        "5² = 25. What is 3 × 25?"
+      ],
+      "misconceptions": [
+        "Works left to right, getting (2 + 3) × 25 = 125",
+        "Works out 3 × 5 before squaring"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NUM-002-Q003",
+      "objectiveId": "NUM-002",
+      "difficulty": "apply",
+      "prompt": "Work out √81 + ∛27.",
+      "answer": {
+        "type": "numeric",
+        "value": 12
+      },
+      "explanation": "√81 = 9, because 9² = 81. ∛27 = 3, because 3³ = 27. So 9 + 3 = 12.",
+      "hints": [
+        "Which number squared gives 81?",
+        "Which number cubed gives 27?"
+      ],
+      "misconceptions": [
+        "Divides by 2 for a square root and by 3 for a cube root"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NUM-003-Q001",
+      "objectiveId": "NUM-003",
+      "difficulty": "core",
+      "prompt": "Which of these numbers is prime?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["21", "27", "29", "33"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "29 has only two factors, 1 and 29. 21 = 3 × 7, 27 = 3 × 9 and 33 = 3 × 11.",
+      "hints": [
+        "A prime number has exactly two factors.",
+        "Try dividing each number by 3."
+      ],
+      "misconceptions": ["Thinks every odd number is prime"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NUM-003-Q002",
+      "objectiveId": "NUM-003",
+      "difficulty": "core",
+      "prompt": "How many factors does 24 have?",
+      "answer": {
+        "type": "numeric",
+        "value": 8
+      },
+      "explanation": "The factor pairs of 24 are 1 × 24, 2 × 12, 3 × 8 and 4 × 6. That gives 8 factors: 1, 2, 3, 4, 6, 8, 12, 24.",
+      "hints": [
+        "Find pairs of numbers that multiply to 24.",
+        "Start with 1 × 24, then 2 × 12. Keep going until the pairs meet."
+      ],
+      "misconceptions": [
+        "Leaves out 1 or the number itself",
+        "Lists multiples instead of factors"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NUM-003-Q003",
+      "objectiveId": "NUM-003",
+      "difficulty": "apply",
+      "prompt": "Which is 72 written as a product of its prime factors?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["2³ × 3²", "2² × 3³", "8 × 9", "2 × 36"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "72 = 8 × 9 = (2 × 2 × 2) × (3 × 3) = 2³ × 3². 8 × 9 and 2 × 36 are correct products, but 8, 9 and 36 are not prime.",
+      "hints": [
+        "Use a factor tree and keep going until every branch is prime.",
+        "72 = 8 × 9. Now split 8 and 9 into primes."
+      ],
+      "misconceptions": [
+        "Stops the factor tree before every factor is prime",
+        "Mixes up the powers of 2 and 3"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NUM-004-Q001",
+      "objectiveId": "NUM-004",
+      "difficulty": "core",
+      "prompt": "What is the highest common factor of 24 and 36?",
+      "answer": {
+        "type": "numeric",
+        "value": 12
+      },
+      "explanation": "Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. Factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36. The biggest in both lists is 12.",
+      "hints": [
+        "List the factors of each number.",
+        "Find the biggest number that is in both lists."
+      ],
+      "misconceptions": [
+        "Gives the lowest common multiple instead",
+        "Gives a common factor that is not the highest, such as 6"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NUM-004-Q002",
+      "objectiveId": "NUM-004",
+      "difficulty": "core",
+      "prompt": "What is the lowest common multiple of 6 and 8?",
+      "answer": {
+        "type": "numeric",
+        "value": 24
+      },
+      "explanation": "Multiples of 6: 6, 12, 18, 24, … Multiples of 8: 8, 16, 24, … The first number in both lists is 24.",
+      "hints": [
+        "List the multiples of each number.",
+        "Find the first number in both lists."
+      ],
+      "misconceptions": [
+        "Multiplies the two numbers, getting 48, which is a common multiple but not the lowest"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NUM-004-Q003",
+      "objectiveId": "NUM-004",
+      "difficulty": "apply",
+      "prompt": "One light flashes every 15 seconds and another every 25 seconds. They flash together now. After how many seconds will they next flash together? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 75
+      },
+      "explanation": "This is the lowest common multiple of 15 and 25. Multiples of 25: 25, 50, 75. 75 is also a multiple of 15 (15 × 5), so the answer is 75 seconds.",
+      "hints": [
+        "\"Next happen together\" is a lowest common multiple question.",
+        "List the multiples of 25 and check which is also a multiple of 15."
+      ],
+      "misconceptions": [
+        "Uses the highest common factor, getting 5",
+        "Multiplies the numbers, getting 375"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NUM-005-Q001",
+      "objectiveId": "NUM-005",
+      "difficulty": "core",
+      "prompt": "Round 6.2849 to 2 decimal places.",
+      "answer": {
+        "type": "numeric",
+        "value": 6.28
+      },
+      "explanation": "The second decimal place is 8. The next digit is 4, so the 8 stays: 6.28.",
+      "hints": [
+        "Count two digits after the decimal point.",
+        "Look at the next digit. Is it 5 or more?"
+      ],
+      "misconceptions": [
+        "Rounds each digit in turn from the end, getting 6.29"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NUM-005-Q002",
+      "objectiveId": "NUM-005",
+      "difficulty": "core",
+      "prompt": "Round 0.04736 to 2 significant figures.",
+      "answer": {
+        "type": "numeric",
+        "value": 0.047
+      },
+      "explanation": "The first significant figure is 4, the first digit that is not zero. The second is 7. The next digit is 3, so the 7 stays: 0.047.",
+      "hints": [
+        "Zeros at the start of a decimal are not significant.",
+        "The first two significant figures are 4 and 7. What comes after them?"
+      ],
+      "misconceptions": [
+        "Counts the leading zeros as significant figures, getting 0.05"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NUM-005-Q003",
+      "objectiveId": "NUM-005",
+      "difficulty": "apply",
+      "prompt": "Estimate 61.3 × 4.82 ÷ 0.49 by rounding each number to 1 significant figure. Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 600
+      },
+      "explanation": "Round to 60 × 5 ÷ 0.5. 60 × 5 = 300, and 300 ÷ 0.5 = 600, because dividing by a half doubles a number.",
+      "hints": [
+        "Round each number to 1 significant figure first.",
+        "60 × 5 = 300. What is 300 ÷ 0.5?"
+      ],
+      "misconceptions": [
+        "Halves when dividing by 0.5, getting 150",
+        "Rounds 0.49 to 0, then cannot divide"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

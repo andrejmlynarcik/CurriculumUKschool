@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "NUM-001-L01",
+  "title": "Calculating with negative numbers",
+  "objectiveIds": ["NUM-001"],
+  "contentFile": "negative-numbers.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
