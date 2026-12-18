@@ -1,0 +1,317 @@
+{
+  "kind": "question-bank",
+  "topicId": "straight-line-graphs",
+  "questions": [
+    {
+      "id": "GRA-001-Q001",
+      "objectiveId": "GRA-001",
+      "difficulty": "core",
+      "prompt": "Which point is 3 to the left of the origin and 4 up?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["(3, 4)", "(-3, 4)", "(4, -3)", "(3, -4)"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Left of the origin is a negative x-coordinate, so x = -3. Up is a positive y-coordinate, so y = 4. The point is (-3, 4).",
+      "hints": [
+        "Moving left makes the x-coordinate negative.",
+        "Write the x-coordinate first, then the y-coordinate."
+      ],
+      "misconceptions": [
+        "Writes the coordinates the wrong way round",
+        "Forgets that left of the origin is negative"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-001-Q002",
+      "objectiveId": "GRA-001",
+      "difficulty": "core",
+      "prompt": "In which quadrant is the point (5, -2)?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["top right", "top left", "bottom left", "bottom right"],
+        "correctOptionIndex": 3
+      },
+      "explanation": "x = 5 is positive, so the point is to the right. y = -2 is negative, so it is below the x-axis. That is the bottom right quadrant.",
+      "hints": [
+        "Is x positive or negative? That tells you left or right.",
+        "Is y positive or negative? That tells you up or down."
+      ],
+      "misconceptions": ["Reads the y-coordinate as the across direction"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-001-Q003",
+      "objectiveId": "GRA-001",
+      "difficulty": "apply",
+      "prompt": "A, B and C are three corners of a square: A(-2, 3), B(2, 3) and C(2, -1). What is the y-coordinate of the fourth corner, D? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": -1
+      },
+      "explanation": "AB is horizontal, 4 units long, and BC is vertical, 4 units long. D must be below A, level with C, so D is (-2, -1). Its y-coordinate is -1.",
+      "hints": [
+        "Sketch the three points on a grid.",
+        "D is directly below A and level with C."
+      ],
+      "misconceptions": [
+        "Gives the x-coordinate instead of the y-coordinate",
+        "Mixes up the signs of the coordinates"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-002-Q001",
+      "objectiveId": "GRA-002",
+      "difficulty": "core",
+      "prompt": "Which line is vertical?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["y = 4", "x = 4", "y = x", "y = -x"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Every point on x = 4 has x-coordinate 4, such as (4, 0) and (4, 5). Those points are one above another, so the line is vertical.",
+      "hints": [
+        "List some points on each line.",
+        "For x = 4, every point has x-coordinate 4."
+      ],
+      "misconceptions": [
+        "Thinks x = a is horizontal because the x-axis is horizontal"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-002-Q002",
+      "objectiveId": "GRA-002",
+      "difficulty": "core",
+      "prompt": "Which point lies on the line y = -x?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["(3, 3)", "(-3, -3)", "(3, -3)", "(0, 3)"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "On y = -x, the y-coordinate is the negative of the x-coordinate. For (3, -3), y = -3 = -(3). ✓",
+      "hints": [
+        "On y = -x, y is the negative of x.",
+        "Check each point: is y equal to minus x?"
+      ],
+      "misconceptions": ["Confuses y = -x with y = x"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-002-Q003",
+      "objectiveId": "GRA-002",
+      "difficulty": "apply",
+      "prompt": "The lines x = -2 and y = 5 cross at a point. What are its coordinates?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["(-2, 5)", "(5, -2)", "(-2, -5)", "(2, 5)"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Every point on x = -2 has x-coordinate -2, and every point on y = 5 has y-coordinate 5. The point on both lines is (-2, 5).",
+      "hints": [
+        "Which x-coordinate do all points on x = -2 have?",
+        "Which y-coordinate do all points on y = 5 have?"
+      ],
+      "misconceptions": ["Writes the coordinates the wrong way round"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-003-Q001",
+      "objectiveId": "GRA-003",
+      "difficulty": "core",
+      "prompt": "For y = 3x + 1, what is y when x = 2? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 7
+      },
+      "explanation": "Substitute x = 2: y = 3 × 2 + 1 = 6 + 1 = 7.",
+      "hints": ["Replace x with 2.", "3 × 2 = 6. Now add 1."],
+      "misconceptions": ["Adds before multiplying, getting 9"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-003-Q002",
+      "objectiveId": "GRA-003",
+      "difficulty": "core",
+      "prompt": "For y = 2x - 5, what is y when x = -1? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": -7
+      },
+      "explanation": "Substitute x = -1: y = 2 × (-1) - 5 = -2 - 5 = -7.",
+      "hints": [
+        "Put -1 in brackets: 2 × (-1) - 5.",
+        "2 × (-1) = -2. What is -2 - 5?"
+      ],
+      "misconceptions": ["Gets -3 by treating -2 - 5 as -2 + 5"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-003-Q003",
+      "objectiveId": "GRA-003",
+      "difficulty": "apply",
+      "prompt": "A table of values for y = 4 - x has x values 0, 1, 2 and 3. Which row of y values is correct?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["4, 5, 6, 7", "4, 3, 2, 1", "-4, -3, -2, -1", "3, 2, 1, 0"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "y = 4 - 0 = 4, 4 - 1 = 3, 4 - 2 = 2 and 4 - 3 = 1. The y values go down by 1 each time.",
+      "hints": [
+        "Substitute each x value into 4 - x.",
+        "When x = 0, y = 4 - 0 = 4."
+      ],
+      "misconceptions": [
+        "Adds x instead of subtracting it",
+        "Works out x - 4 instead of 4 - x"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-004-Q001",
+      "objectiveId": "GRA-004",
+      "difficulty": "core",
+      "prompt": "What is the gradient of the line y = 5x - 2? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 5
+      },
+      "explanation": "In y = mx + c, m is the gradient. Here m = 5.",
+      "hints": [
+        "Compare with y = mx + c.",
+        "The gradient is the number multiplying x."
+      ],
+      "misconceptions": ["Gives the y-intercept, -2, instead of the gradient"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-004-Q002",
+      "objectiveId": "GRA-004",
+      "difficulty": "core",
+      "prompt": "A line passes through (1, 3) and (4, 9). What is its gradient? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 2
+      },
+      "explanation": "Change in y = 9 - 3 = 6. Change in x = 4 - 1 = 3. Gradient = 6 ÷ 3 = 2.",
+      "hints": [
+        "Gradient = change in y ÷ change in x.",
+        "The change in y is 6. What is the change in x?"
+      ],
+      "misconceptions": [
+        "Divides the change in x by the change in y, getting 0.5"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-004-Q003",
+      "objectiveId": "GRA-004",
+      "difficulty": "apply",
+      "prompt": "A line has gradient -3 and crosses the y-axis at (0, 7). What is its equation?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["y = 7x - 3", "y = -3x + 7", "y = 3x + 7", "y = -3x - 7"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "In y = mx + c, m is the gradient and c is the y-intercept. m = -3 and c = 7, so y = -3x + 7.",
+      "hints": [
+        "Use y = mx + c.",
+        "m is the gradient and c is where the line crosses the y-axis."
+      ],
+      "misconceptions": [
+        "Swaps the gradient and the y-intercept",
+        "Drops the negative sign of the gradient"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-005-Q001",
+      "objectiveId": "GRA-005",
+      "difficulty": "core",
+      "prompt": "A conversion graph shows that £20 = €24. How many euros is £5? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 6
+      },
+      "explanation": "£5 is a quarter of £20, so it is a quarter of €24. €24 ÷ 4 = €6.",
+      "hints": ["How many £5s make £20?", "Divide €24 by the same number."],
+      "misconceptions": ["Subtracts 15 from both amounts instead of scaling"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-005-Q002",
+      "objectiveId": "GRA-005",
+      "difficulty": "core",
+      "prompt": "On a distance–time graph, what does a horizontal section show?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Moving at a steady speed",
+          "Speeding up",
+          "Stopped",
+          "Going back to the start"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "A horizontal section means time is passing but the distance from the start isn't changing. So the person or object is stopped.",
+      "hints": [
+        "What changes along a horizontal line, and what stays the same?",
+        "If the distance stays the same, is the person moving?"
+      ],
+      "misconceptions": ["Thinks a flat line means moving at a steady speed"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "GRA-005-Q003",
+      "objectiveId": "GRA-005",
+      "difficulty": "apply",
+      "prompt": "A distance–time graph is a straight line from (0, 0) to (3, 12), with time in hours across and distance in km up. What is the speed in km per hour? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 4
+      },
+      "explanation": "The gradient is the speed. Speed = distance ÷ time = 12 ÷ 3 = 4 km per hour.",
+      "hints": [
+        "The gradient of a distance–time graph is the speed.",
+        "Speed = distance ÷ time."
+      ],
+      "misconceptions": [
+        "Divides time by distance, getting 0.25",
+        "Gives the distance, 12, as the speed"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

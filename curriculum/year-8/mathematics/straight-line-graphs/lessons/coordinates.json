@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "GRA-001-L01",
+  "title": "Coordinates in four quadrants",
+  "objectiveIds": ["GRA-001"],
+  "contentFile": "coordinates.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
