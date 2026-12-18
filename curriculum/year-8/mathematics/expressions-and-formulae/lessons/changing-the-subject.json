@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "EXP-005-L01",
+  "title": "Changing the subject of a formula",
+  "objectiveIds": ["EXP-005"],
+  "contentFile": "changing-the-subject.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

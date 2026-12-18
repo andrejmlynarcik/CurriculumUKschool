@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "EXP-003-L01",
+  "title": "The index laws",
+  "objectiveIds": ["EXP-003"],
+  "contentFile": "index-laws.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
