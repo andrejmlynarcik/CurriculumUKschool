@@ -9,45 +9,70 @@
       "id": "ARV-001",
       "statement": "Find the perimeter and area of rectangles, triangles, parallelograms and trapezia.",
       "masteryCriteria": "Chooses the correct formula and finds areas and perimeters with units, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
     },
     {
       "id": "ARV-002",
       "statement": "Find the circumference and area of a circle.",
       "prerequisiteIds": ["ARV-001"],
       "masteryCriteria": "Uses C = πd and A = πr², rounding sensibly, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
     },
     {
       "id": "ARV-003",
       "statement": "Find the area and perimeter of compound shapes.",
       "prerequisiteIds": ["ARV-001"],
       "masteryCriteria": "Splits compound shapes into simple shapes and finds missing lengths, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
     },
     {
       "id": "ARV-004",
       "statement": "Find the volume and surface area of cuboids.",
       "prerequisiteIds": ["ARV-001"],
       "masteryCriteria": "Finds volumes and surface areas of cuboids with correct units, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
     },
     {
       "id": "ARV-005",
       "statement": "Find the volume of prisms, including cylinders.",
       "prerequisiteIds": ["ARV-002", "ARV-004"],
       "masteryCriteria": "Uses volume = area of cross-section × length for prisms and cylinders, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
     }
   ]
 }

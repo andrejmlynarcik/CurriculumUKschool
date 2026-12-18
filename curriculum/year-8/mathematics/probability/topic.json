@@ -9,45 +9,70 @@
       "id": "PRB-001",
       "statement": "Use the probability scale from 0 to 1 and the language of likelihood.",
       "masteryCriteria": "Places events on the probability scale and describes them with the correct words, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
     },
     {
       "id": "PRB-002",
       "statement": "Calculate probabilities for equally likely outcomes, including the probability of an event not happening.",
       "prerequisiteIds": ["PRB-001"],
       "masteryCriteria": "Writes probabilities as fractions, decimals or percentages and uses P(not A) = 1 - P(A), without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
     },
     {
       "id": "PRB-003",
       "statement": "List outcomes systematically using lists, two-way tables and sample space diagrams.",
       "prerequisiteIds": ["PRB-002"],
       "masteryCriteria": "Lists all outcomes of two events and uses them to find probabilities, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
     },
     {
       "id": "PRB-004",
       "statement": "Estimate probabilities from experiments using relative frequency, and predict expected outcomes.",
       "prerequisiteIds": ["PRB-002"],
       "masteryCriteria": "Calculates relative frequency and expected numbers of outcomes, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
     },
     {
       "id": "PRB-005",
       "statement": "Use Venn diagrams to sort data and find probabilities.",
       "prerequisiteIds": ["PRB-003"],
       "masteryCriteria": "Completes Venn diagrams for two sets and finds probabilities from them, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-18",
+        "notes": "Approved in a Claude Code session: \"yes\" (the 30 objectives drafted in PR #86)."
+      }
     }
   ]
 }
