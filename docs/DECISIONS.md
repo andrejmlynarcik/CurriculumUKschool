@@ -1147,3 +1147,50 @@ default.
 
 Date:
 2026-12-14
+
+### ADR-020: Graphs as Data, Drawn by the App (M6)
+
+Status:
+Approved by the product owner on 2026-12-18 (see Approval).
+
+Context:
+Lessons and questions could only use text and tables. Straight-Line
+Graphs (PR #89) had to describe every graph in words, and Statistics
+needs bar charts and scatter graphs. Lesson Markdown deliberately
+refuses images and HTML (CURRICULUM_FORMAT section 8), so content
+cannot inject markup.
+
+Decision:
+
+- A graph is **data**, validated with Zod (`graph.ts`): a `coordinate`
+  graph (axes, lines, points) or a `bar` chart.
+- The app draws it as **SVG with React**, placing every value as an
+  attribute or text, never as markup. No new dependency.
+- Lessons use a fenced ` ```graph ` block; questions use an optional
+  `figure` field. Existing content stays valid, so this is a compatible
+  schema change.
+- Every graph has a required `description`, used as the picture's
+  accessible name and as what the AI tutor receives.
+- More kinds (such as pie charts) are added the same way when content
+  needs them.
+
+Rationale:
+Data keeps the security rule (no markup from content), lets validation
+catch mistakes such as points off the axes, and makes graphs readable
+by screen readers and the AI tutor. Drawing in React needs no charting
+library.
+
+Consequences:
+
+- Graph content is reviewed like any other content: a graph in a draft
+  question is draft.
+- The AI tutor sees a graph's description, not the picture, so the
+  description must be complete.
+
+Approval:
+Approved by Andrej Mlynarcik (product owner) on 2026-12-18 in a Claude
+Code session: "yes", in answer to "Should I add generated graph pictures
+to lessons and questions before writing the Statistics topic?"
+
+Date:
+2026-12-18

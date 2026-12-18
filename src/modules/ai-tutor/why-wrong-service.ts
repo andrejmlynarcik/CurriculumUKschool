@@ -102,7 +102,9 @@ export async function explainWrongAnswer(
 
   const input: WhyWrongInput = {
     objective: await objectiveStatement(deps.catalog, question.objectiveId),
-    question: question.prompt,
+    question: question.figure
+      ? `${question.prompt} (Graph: ${question.figure.description})`
+      : question.prompt,
     correctAnswer: describeAnswer(question.answer),
     correctNumber: correctNumber(question),
     explanation: question.explanation,

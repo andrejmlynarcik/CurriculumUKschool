@@ -137,3 +137,61 @@ describe("parseLessonMarkdown", () => {
     });
   });
 });
+
+describe("parseLessonMarkdown graphs", () => {
+  const graph = [
+    "```graph",
+    "{",
+    '  "kind": "coordinate",',
+    '  "description": "The point (2, 3).",',
+    '  "x": { "min": -4, "max": 4, "step": 1 },',
+    '  "y": { "min": -4, "max": 4, "step": 1 },',
+    '  "points": [{ "at": [2, 3], "label": "A" }]',
+    "}",
+    "```",
+  ];
+
+  it("parses a graph block, even straight after a paragraph", () => {
+    const { blocks, issues } = parseLessonMarkdown(
+      ["Plot the point:", ...graph, "Then read it back."].join("\n"),
+    );
+
+    expect(issues).toEqual([]);
+    expect(blocks.map((block) => block.type)).toEqual([
+      "paragraph",
+      "graph",
+      "paragraph",
+    ]);
+    expect(blocks[1]).toMatchObject({
+      type: "graph",
+      graph: { kind: "coordinate", points: [{ at: [2, 3], label: "A" }] },
+    });
+  });
+
+  it("reports a graph that is not valid JSON or not a valid graph", () => {
+    expect(
+      parseLessonMarkdown(["```graph", "{ nope", "```"].join("\n")).issues,
+    ).toEqual(["line 1: graph is not valid JSON"]);
+
+    const invalid = parseLessonMarkdown(
+      graph.map((line) => line.replace("[2, 3]", "[9, 3]")).join("\n"),
+    );
+    expect(invalid.blocks).toEqual([]);
+    expect(invalid.issues).toEqual([
+      "line 1: graph points.0.at: must be inside the axes",
+    ]);
+  });
+
+  it("reports a graph block with no closing fence", () => {
+    expect(parseLessonMarkdown(graph.slice(0, -1).join("\n")).issues).toEqual([
+      "line 1: graph block has no closing ```",
+    ]);
+  });
+
+  it("still refuses other code blocks", () => {
+    const { issues } = parseLessonMarkdown(
+      ["Some text", "```js", "alert(1)", "```"].join("\n"),
+    );
+    expect(issues).toContain("line 2: code blocks are not supported");
+  });
+});

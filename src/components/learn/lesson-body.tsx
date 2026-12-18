@@ -1,3 +1,4 @@
+import { GraphFigure } from "@/components/curriculum/graph-figure";
 import type { Inline, LessonBlock } from "@/modules/curriculum/lesson-markdown";
 
 /**
@@ -84,6 +85,8 @@ function Block({ block }: { block: LessonBlock }) {
           </table>
         </div>
       );
+    case "graph":
+      return <GraphFigure graph={block.graph} />;
   }
 }
 

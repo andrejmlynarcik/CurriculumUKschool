@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
+import { GraphFigure } from "@/components/curriculum/graph-figure";
+
 import {
   SessionRequestError,
   sendJson,
@@ -207,6 +209,7 @@ export function AssessmentSession({
         <h2 id="question" className="text-xl font-semibold">
           {question.prompt}
         </h2>
+        {question.figure ? <GraphFigure graph={question.figure} /> : null}
 
         {/* key: each question keeps its own form. */}
         <form

@@ -134,4 +134,19 @@ describe("lessonPlainText", () => {
       ]),
     ).toBe("A\n- b\nx | y\n1 | 2");
   });
+  it("gives the AI a graph's description, not its data", () => {
+    expect(
+      lessonPlainText([
+        {
+          type: "graph",
+          graph: {
+            kind: "bar",
+            description: "12 dogs and 9 cats.",
+            y: { min: 0, max: 12, step: 2 },
+            bars: [{ label: "Dog", value: 12 }],
+          },
+        },
+      ]),
+    ).toBe("Graph: 12 dogs and 9 cats.");
+  });
 });

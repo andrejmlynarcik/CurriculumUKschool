@@ -42,6 +42,8 @@ export function lessonPlainText(blocks: readonly LessonBlock[]): string {
           return [block.header, ...block.rows]
             .map((row) => row.map(inline).join(" | "))
             .join("\n");
+        case "graph":
+          return `Graph: ${block.graph.description}`;
       }
     })
     .join("\n");
