@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "STA-003-L01",
+  "title": "Bar charts, pie charts and stem-and-leaf diagrams",
+  "objectiveIds": ["STA-003"],
+  "contentFile": "charts.md",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
