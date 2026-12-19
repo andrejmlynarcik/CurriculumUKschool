@@ -109,3 +109,24 @@ test("unknown subjects, topics and lessons are not found", async ({
     ).toBeVisible();
   }
 });
+
+test("a lesson shows its graph, named for screen readers", async ({
+  browser,
+  page,
+}) => {
+  const parent = await newParentPage(browser);
+  const username = uniqueUsername();
+  await addStudent(parent, { username, displayName: "Kit", pin: "3816" });
+  await expect(parent.getByText("Kit can now sign in.")).toBeVisible();
+
+  await page.goto("/student/sign-in");
+  await signInStudent(page, username, "3816");
+  await expect(page).toHaveURL("/student");
+
+  await page.goto(
+    "/student/learn/mathematics/straight-line-graphs/GRA-002-L01",
+  );
+  await expect(
+    page.getByRole("img", { name: /^Four lines on a grid from -5 to 5/ }),
+  ).toBeVisible();
+});

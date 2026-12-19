@@ -17,6 +17,62 @@ For `x = -1`: `y = 2 × (-1) - 3 = -2 - 3 = -5`.
 
 Plot `(-1, -5)`, `(0, -3)`, `(1, -1)`, `(2, 1)` and `(3, 3)`, and join them.
 
+```graph
+{
+  "kind": "coordinate",
+  "description": "The graph of y = 2x - 3: the points (-1, -5), (0, -3), (1, -1), (2, 1) and (3, 3) joined by a straight line.",
+  "x": {
+    "min": -2,
+    "max": 4,
+    "step": 1,
+    "label": "x"
+  },
+  "y": {
+    "min": -7,
+    "max": 5,
+    "step": 1,
+    "label": "y"
+  },
+  "lines": [
+    {
+      "points": [
+        {
+          "x": -1,
+          "y": -5
+        },
+        {
+          "x": 3,
+          "y": 3
+        }
+      ],
+      "label": "y = 2x - 3"
+    }
+  ],
+  "points": [
+    {
+      "x": -1,
+      "y": -5
+    },
+    {
+      "x": 0,
+      "y": -3
+    },
+    {
+      "x": 1,
+      "y": -1
+    },
+    {
+      "x": 2,
+      "y": 1
+    },
+    {
+      "x": 3,
+      "y": 3
+    }
+  ]
+}
+```
+
 ## Check your table
 
 For a straight line, the y values go up (or down) by the **same amount** each time. Here they go up by 2 each time. If one value breaks the pattern, check it again.
