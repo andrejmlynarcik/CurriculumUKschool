@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "STA-002-L01",
+  "title": "Averages from a frequency table",
+  "objectiveIds": ["STA-002"],
+  "contentFile": "frequency-tables.md",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

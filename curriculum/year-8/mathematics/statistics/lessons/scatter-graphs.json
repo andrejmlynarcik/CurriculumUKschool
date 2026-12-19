@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "STA-004-L01",
+  "title": "Scatter graphs and correlation",
+  "objectiveIds": ["STA-004"],
+  "contentFile": "scatter-graphs.md",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "STA-001-L01",
+  "title": "Mean, median, mode and range",
+  "objectiveIds": ["STA-001"],
+  "contentFile": "averages-and-range.md",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

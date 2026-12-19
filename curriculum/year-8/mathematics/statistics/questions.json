@@ -1,0 +1,563 @@
+{
+  "kind": "question-bank",
+  "topicId": "statistics",
+  "questions": [
+    {
+      "id": "STA-001-Q001",
+      "objectiveId": "STA-001",
+      "difficulty": "core",
+      "prompt": "Find the mean of 4, 7, 8, 9 and 12. Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 8
+      },
+      "explanation": "Add the values: 4 + 7 + 8 + 9 + 12 = 40. There are 5 values, so the mean is 40 ÷ 5 = 8.",
+      "hints": [
+        "Add all the values first.",
+        "The total is 40. How many values are there?"
+      ],
+      "misconceptions": [
+        "Gives the middle value (the median) instead of the mean"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "STA-001-Q002",
+      "objectiveId": "STA-001",
+      "difficulty": "core",
+      "prompt": "Find the median of 3, 8, 5, 12, 10 and 6. Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 7
+      },
+      "explanation": "In order: 3, 5, 6, 8, 10, 12. There are 6 values, so the median is halfway between the 3rd and 4th: (6 + 8) ÷ 2 = 7.",
+      "hints": [
+        "Put the values in order first.",
+        "With 6 values, the median is halfway between the two middle values."
+      ],
+      "misconceptions": [
+        "Takes the middle of the list without putting it in order",
+        "Gives one of the two middle values instead of halfway between them"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "STA-001-Q003",
+      "objectiveId": "STA-001",
+      "difficulty": "apply",
+      "prompt": "The mean of four numbers is 6. Three of the numbers are 4, 5 and 10. What is the fourth number? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 5
+      },
+      "explanation": "If the mean of four numbers is 6, their total is 4 × 6 = 24. The three known numbers add up to 4 + 5 + 10 = 19. So the fourth is 24 - 19 = 5.",
+      "hints": [
+        "Mean × how many numbers = the total.",
+        "The total must be 24. What do the other three add up to?"
+      ],
+      "misconceptions": ["Gives the mean of the three known numbers instead"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "STA-002-Q001",
+      "objectiveId": "STA-002",
+      "difficulty": "core",
+      "prompt": "The bar chart shows the goals a team scored in 10 matches. What is the mode? Type the number only.",
+      "figure": {
+        "kind": "bar",
+        "description": "A bar chart of goals scored in 10 matches: 0 goals in 2 matches, 1 goal in 4 matches, 2 goals in 3 matches and 3 goals in 1 match.",
+        "categoryLabel": "Goals scored",
+        "y": {
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "Number of matches"
+        },
+        "bars": [
+          {
+            "label": "0",
+            "value": 2
+          },
+          {
+            "label": "1",
+            "value": 4
+          },
+          {
+            "label": "2",
+            "value": 3
+          },
+          {
+            "label": "3",
+            "value": 1
+          }
+        ]
+      },
+      "answer": {
+        "type": "numeric",
+        "value": 1
+      },
+      "explanation": "The tallest bar is for 1 goal (4 matches). The mode is the value, 1 goal, not its frequency, 4.",
+      "hints": [
+        "The mode is the value that happens most often.",
+        "Which number of goals has the tallest bar?"
+      ],
+      "misconceptions": ["Gives the frequency, 4, instead of the value"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "STA-002-Q002",
+      "objectiveId": "STA-002",
+      "difficulty": "core",
+      "prompt": "The bar chart shows the goals a team scored in 10 matches. How many goals did the team score altogether? Type the number only.",
+      "figure": {
+        "kind": "bar",
+        "description": "A bar chart of goals scored in 10 matches: 0 goals in 2 matches, 1 goal in 4 matches, 2 goals in 3 matches and 3 goals in 1 match.",
+        "categoryLabel": "Goals scored",
+        "y": {
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "Number of matches"
+        },
+        "bars": [
+          {
+            "label": "0",
+            "value": 2
+          },
+          {
+            "label": "1",
+            "value": 4
+          },
+          {
+            "label": "2",
+            "value": 3
+          },
+          {
+            "label": "3",
+            "value": 1
+          }
+        ]
+      },
+      "answer": {
+        "type": "numeric",
+        "value": 13
+      },
+      "explanation": "Multiply each number of goals by its frequency: 0 × 2 + 1 × 4 + 2 × 3 + 3 × 1 = 0 + 4 + 6 + 3 = 13 goals.",
+      "hints": [
+        "Multiply each number of goals by how many matches it happened in.",
+        "0 × 2 + 1 × 4 + 2 × 3 + 3 × 1 = ?"
+      ],
+      "misconceptions": [
+        "Adds the frequencies, getting 10 matches",
+        "Adds the goal values, getting 6"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "STA-002-Q003",
+      "objectiveId": "STA-002",
+      "difficulty": "apply",
+      "prompt": "The bar chart shows the goals a team scored in 10 matches. What was the mean number of goals per match? Type the number only.",
+      "figure": {
+        "kind": "bar",
+        "description": "A bar chart of goals scored in 10 matches: 0 goals in 2 matches, 1 goal in 4 matches, 2 goals in 3 matches and 3 goals in 1 match.",
+        "categoryLabel": "Goals scored",
+        "y": {
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "Number of matches"
+        },
+        "bars": [
+          {
+            "label": "0",
+            "value": 2
+          },
+          {
+            "label": "1",
+            "value": 4
+          },
+          {
+            "label": "2",
+            "value": 3
+          },
+          {
+            "label": "3",
+            "value": 1
+          }
+        ]
+      },
+      "answer": {
+        "type": "numeric",
+        "value": 1.3
+      },
+      "explanation": "Total goals = 0 × 2 + 1 × 4 + 2 × 3 + 3 × 1 = 13. There were 10 matches, so the mean is 13 ÷ 10 = 1.3 goals.",
+      "hints": [
+        "First find the total number of goals.",
+        "Divide the total goals by the number of matches, 10."
+      ],
+      "misconceptions": [
+        "Divides by the number of bars (4) instead of the number of matches (10)",
+        "Finds the mean of the frequencies, getting 2.5"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "STA-003-Q001",
+      "objectiveId": "STA-003",
+      "difficulty": "core",
+      "prompt": "The bar chart shows the favourite pets of 30 pupils. How many more pupils chose a dog than a fish? Type the number only.",
+      "figure": {
+        "kind": "bar",
+        "description": "A bar chart of the favourite pets of 30 pupils: dog 12, cat 9, fish 3, rabbit 6.",
+        "categoryLabel": "Favourite pet",
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 2,
+          "label": "Number of pupils"
+        },
+        "bars": [
+          {
+            "label": "Dog",
+            "value": 12
+          },
+          {
+            "label": "Cat",
+            "value": 9
+          },
+          {
+            "label": "Fish",
+            "value": 3
+          },
+          {
+            "label": "Rabbit",
+            "value": 6
+          }
+        ]
+      },
+      "answer": {
+        "type": "numeric",
+        "value": 9
+      },
+      "explanation": "12 pupils chose a dog and 3 chose a fish. 12 - 3 = 9.",
+      "hints": [
+        "Read the heights of the dog and fish bars.",
+        "Find the difference between them."
+      ],
+      "misconceptions": ["Adds the two bars instead of finding the difference"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "STA-003-Q002",
+      "objectiveId": "STA-003",
+      "difficulty": "core",
+      "prompt": "A pie chart shows the favourite sports of 40 pupils. 10 pupils chose tennis. What angle is the tennis sector? Type the number of degrees only.",
+      "answer": {
+        "type": "numeric",
+        "value": 90
+      },
+      "explanation": "Each pupil gets 360° ÷ 40 = 9°. Tennis: 10 × 9° = 90°. (Or: 10 is a quarter of 40, and a quarter of 360° is 90°.)",
+      "hints": [
+        "The whole circle is 360°. How many degrees for one pupil?",
+        "360 ÷ 40 = 9. Multiply by 10."
+      ],
+      "misconceptions": [
+        "Uses 100 instead of 360, as for a percentage, getting 25"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "STA-003-Q003",
+      "objectiveId": "STA-003",
+      "difficulty": "apply",
+      "prompt": "A stem-and-leaf diagram has stem 1 with leaves 4 6 8 8, stem 2 with leaves 1 3 7, and stem 3 with leaves 0 5. The key is 1 | 4 means 14. What is the median? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 21
+      },
+      "explanation": "The values in order are 14, 16, 18, 18, 21, 23, 27, 30, 35. There are 9 values, so the median is the 5th: 21.",
+      "hints": [
+        "Write out all the values using the key.",
+        "There are 9 values. Which one is in the middle?"
+      ],
+      "misconceptions": [
+        "Gives the mode, 18, instead of the median",
+        "Reads a leaf on its own, getting 1"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "STA-004-Q001",
+      "objectiveId": "STA-004",
+      "difficulty": "core",
+      "prompt": "What type of correlation does the scatter graph show?",
+      "figure": {
+        "kind": "coordinate",
+        "description": "A scatter graph of temperature in °C (across) against ice creams sold (up) on 8 days: (12, 20), (14, 28), (16, 30), (18, 41), (20, 45), (22, 56), (24, 60) and (26, 70).",
+        "x": {
+          "min": 10,
+          "max": 28,
+          "step": 2,
+          "label": "Temperature (°C)"
+        },
+        "y": {
+          "min": 0,
+          "max": 80,
+          "step": 10,
+          "label": "Ice creams sold"
+        },
+        "points": [
+          {
+            "x": 12,
+            "y": 20
+          },
+          {
+            "x": 14,
+            "y": 28
+          },
+          {
+            "x": 16,
+            "y": 30
+          },
+          {
+            "x": 18,
+            "y": 41
+          },
+          {
+            "x": 20,
+            "y": 45
+          },
+          {
+            "x": 22,
+            "y": 56
+          },
+          {
+            "x": 24,
+            "y": 60
+          },
+          {
+            "x": 26,
+            "y": 70
+          }
+        ]
+      },
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Positive", "Negative", "No correlation"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "As the temperature goes up, the number of ice creams sold goes up. The points go up from left to right, so this is positive correlation.",
+      "hints": [
+        "Do the points go up or down from left to right?",
+        "As temperature increases, what happens to ice cream sales?"
+      ],
+      "misconceptions": ["Mixes up positive and negative correlation"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "STA-004-Q002",
+      "objectiveId": "STA-004",
+      "difficulty": "core",
+      "prompt": "Which pair of quantities would most likely show negative correlation?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The height and shoe size of pupils",
+          "The age of a car and its value",
+          "A pupil's house number and their test score",
+          "Hours of sunshine and ice creams sold"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "As a car gets older, its value usually goes down. One goes up while the other goes down, so that is negative correlation. Height and shoe size, and sunshine and ice creams, are positive. House number and test score have no correlation.",
+      "hints": [
+        "Negative correlation: as one goes up, the other goes down.",
+        "Which pair has one quantity falling as the other rises?"
+      ],
+      "misconceptions": ["Thinks negative correlation means no link at all"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "STA-004-Q003",
+      "objectiveId": "STA-004",
+      "difficulty": "apply",
+      "prompt": "Use the line of best fit to estimate the test score of a pupil who revised for 5 hours. Type the number only.",
+      "figure": {
+        "kind": "coordinate",
+        "description": "A scatter graph of hours of revision (across) against test score (up), with a line of best fit drawn from (0, 20) to (10, 100). The points lie close to the line.",
+        "x": {
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "label": "Hours of revision"
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "label": "Test score"
+        },
+        "lines": [
+          {
+            "points": [
+              {
+                "x": 0,
+                "y": 20
+              },
+              {
+                "x": 10,
+                "y": 100
+              }
+            ],
+            "label": "best fit"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 26
+          },
+          {
+            "x": 2,
+            "y": 38
+          },
+          {
+            "x": 3,
+            "y": 42
+          },
+          {
+            "x": 4,
+            "y": 54
+          },
+          {
+            "x": 6,
+            "y": 70
+          },
+          {
+            "x": 7,
+            "y": 74
+          },
+          {
+            "x": 8,
+            "y": 86
+          },
+          {
+            "x": 9,
+            "y": 90
+          }
+        ]
+      },
+      "answer": {
+        "type": "numeric",
+        "value": 60,
+        "tolerance": 2
+      },
+      "explanation": "Go up from 5 hours to the line of best fit, then across to the score axis. The line goes from (0, 20) to (10, 100), so at 5 hours it is halfway: 60.",
+      "hints": [
+        "Find 5 on the hours axis and go straight up to the line.",
+        "From the line, go across to read the test score."
+      ],
+      "misconceptions": [
+        "Reads the nearest point instead of the line of best fit"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "STA-005-Q001",
+      "objectiveId": "STA-005",
+      "difficulty": "core",
+      "prompt": "Set A is 4, 9, 12, 15. Set B is 7, 8, 10, 11. How much bigger is the range of set A than the range of set B? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 7
+      },
+      "explanation": "Range of A = 15 - 4 = 11. Range of B = 11 - 7 = 4. 11 - 4 = 7.",
+      "hints": [
+        "Range = largest value - smallest value.",
+        "Find both ranges, then the difference."
+      ],
+      "misconceptions": ["Compares the means instead of the ranges"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "STA-005-Q002",
+      "objectiveId": "STA-005",
+      "difficulty": "core",
+      "prompt": "Team X scored a median of 15 points with a range of 8. Team Y scored a median of 15 points with a range of 20. Which statement is correct?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Team Y's scores were more consistent, because its range is bigger.",
+          "Team X's scores were more consistent, because its range is smaller.",
+          "Team Y did better on average, because its range is bigger.",
+          "Team X did better on average, because its range is smaller."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "A smaller range means the scores were closer together, so Team X was more consistent. The medians are the same, so neither did better on average.",
+      "hints": [
+        "What does the range tell you?",
+        "A smaller range means the values are closer together."
+      ],
+      "misconceptions": [
+        "Thinks a bigger range is better",
+        "Uses the range to compare averages"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "STA-005-Q003",
+      "objectiveId": "STA-005",
+      "difficulty": "apply",
+      "prompt": "Class A had a mean test score of 62 and a range of 30. Class B had a mean of 70 and a range of 12. Which comparison is correct?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Class A did better on average and was more consistent.",
+          "Class B did better on average and was more consistent.",
+          "Class B did better on average, but Class A was more consistent.",
+          "Class A did better on average, but Class B was more consistent."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Class B's mean (70) is higher than Class A's (62), so Class B did better on average. Class B's range (12) is smaller than Class A's (30), so Class B's scores were also more consistent.",
+      "hints": [
+        "Compare the means to see which did better on average.",
+        "Compare the ranges: the smaller range is more consistent."
+      ],
+      "misconceptions": ["Thinks a bigger range means more consistent"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}
