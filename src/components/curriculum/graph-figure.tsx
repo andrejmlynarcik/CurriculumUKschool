@@ -99,7 +99,15 @@ function CoordinateSvg({ graph }: { graph: CoordinateGraph }) {
           y2={margin.top + plotHeight}
         />
       </g>
-      <g fontSize={11} fill="currentColor" aria-hidden="true">
+      <g
+        fontSize={11}
+        fill="currentColor"
+        stroke="white"
+        strokeWidth={4}
+        strokeLinejoin="round"
+        paintOrder="stroke"
+        aria-hidden="true"
+      >
         {xTicks.map((value, index) =>
           index % xEvery === 0 ? (
             <text
@@ -155,7 +163,16 @@ function CoordinateSvg({ graph }: { graph: CoordinateGraph }) {
           />
         ))}
       </g>
-      <g fontSize={12} fill="currentColor" aria-hidden="true">
+      {/* A white outline keeps labels readable where they cross lines. */}
+      <g
+        fontSize={12}
+        fill="currentColor"
+        stroke="white"
+        strokeWidth={4}
+        strokeLinejoin="round"
+        paintOrder="stroke"
+        aria-hidden="true"
+      >
         {graph.lines.map((line, index) => {
           const last = line.points[line.points.length - 1];
           return line.label && last ? (
@@ -180,6 +197,10 @@ function CoordinateSvg({ graph }: { graph: CoordinateGraph }) {
                 x={sx(point.x) + 7}
                 y={sy(point.y) - 7}
                 fontSize={12}
+                stroke="white"
+                strokeWidth={4}
+                strokeLinejoin="round"
+                paintOrder="stroke"
                 aria-hidden="true"
               >
                 {point.label}
@@ -244,7 +265,15 @@ function BarSvg({ chart }: { chart: BarChart }) {
           y2={margin.top + plotHeight}
         />
       </g>
-      <g fontSize={11} fill="currentColor" aria-hidden="true">
+      <g
+        fontSize={11}
+        fill="currentColor"
+        stroke="white"
+        strokeWidth={4}
+        strokeLinejoin="round"
+        paintOrder="stroke"
+        aria-hidden="true"
+      >
         {yTicks.map((value, index) =>
           index % yEvery === 0 ? (
             <text
