@@ -146,7 +146,7 @@ describe("parseLessonMarkdown graphs", () => {
     '  "description": "The point (2, 3).",',
     '  "x": { "min": -4, "max": 4, "step": 1 },',
     '  "y": { "min": -4, "max": 4, "step": 1 },',
-    '  "points": [{ "at": [2, 3], "label": "A" }]',
+    '  "points": [{ "x": 2, "y": 3, "label": "A" }]',
     "}",
     "```",
   ];
@@ -164,7 +164,7 @@ describe("parseLessonMarkdown graphs", () => {
     ]);
     expect(blocks[1]).toMatchObject({
       type: "graph",
-      graph: { kind: "coordinate", points: [{ at: [2, 3], label: "A" }] },
+      graph: { kind: "coordinate", points: [{ x: 2, y: 3, label: "A" }] },
     });
   });
 
@@ -174,11 +174,11 @@ describe("parseLessonMarkdown graphs", () => {
     ).toEqual(["line 1: graph is not valid JSON"]);
 
     const invalid = parseLessonMarkdown(
-      graph.map((line) => line.replace("[2, 3]", "[9, 3]")).join("\n"),
+      graph.map((line) => line.replace('"x": 2', '"x": 9')).join("\n"),
     );
     expect(invalid.blocks).toEqual([]);
     expect(invalid.issues).toEqual([
-      "line 1: graph points.0.at: must be inside the axes",
+      "line 1: graph points.0: must be inside the axes",
     ]);
   });
 

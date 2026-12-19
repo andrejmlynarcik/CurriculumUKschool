@@ -204,7 +204,12 @@ In a lesson, put the graph's JSON in a fenced block:
   "description": "The line y = 2x - 1. It crosses the y-axis at -1.",
   "x": { "min": -3, "max": 3, "step": 1, "label": "x" },
   "y": { "min": -7, "max": 5, "step": 1, "label": "y" },
-  "lines": [{ "points": [[-3, -7], [3, 5]], "label": "y = 2x - 1" }]
+  "lines": [
+    {
+      "points": [{ "x": -3, "y": -7 }, { "x": 3, "y": 5 }],
+      "label": "y = 2x - 1"
+    }
+  ]
 }
 ```
 ````
@@ -214,10 +219,11 @@ In a question, put the same JSON in the `figure` field.
 Two kinds:
 
 - **`coordinate`**: axes `x` and `y` (`min`, `max`, `step`, optional
-  `label`), up to 4 `lines` (each joins 2 to 20 points in order, with an
-  optional `label`) and up to 60 marked `points` (`at` and an optional
-  short `label`). Use it for straight-line graphs, real-life graphs and
-  scatter graphs.
+  `label`), up to 4 `lines` (each joins 2 to 20 `points` in order, with
+  an optional `label`) and up to 60 marked `points` (each with an
+  optional short `label`). Use it for straight-line graphs, real-life
+  graphs and scatter graphs. Every point is written `{ "x": 2, "y": 3 }`,
+  never `[2, 3]`: Firestore cannot store an array inside an array.
 - **`bar`**: a `y` axis that starts at 0, up to 12 `bars` (`label` and
   `value`) and an optional `categoryLabel`.
 
