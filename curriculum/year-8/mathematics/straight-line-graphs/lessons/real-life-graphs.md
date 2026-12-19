@@ -11,6 +11,46 @@ A conversion graph changes one unit into another, such as pounds to euros. It is
 - £10 = €12.
 - To convert £25, notice that £5 = €6, so £25 = 5 × €6 = **€30**.
 
+```graph
+{
+  "kind": "coordinate",
+  "description": "A conversion graph from pounds to euros: a straight line from (0, 0) to (50, 60), with pounds across and euros up. It passes through (10, 12), so £10 = €12.",
+  "x": {
+    "min": 0,
+    "max": 50,
+    "step": 5,
+    "label": "Pounds (£)"
+  },
+  "y": {
+    "min": 0,
+    "max": 60,
+    "step": 5,
+    "label": "Euros (€)"
+  },
+  "lines": [
+    {
+      "points": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 50,
+          "y": 60
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "x": 10,
+      "y": 12,
+      "label": "(10, 12)"
+    }
+  ]
+}
+```
+
 ## Distance–time graphs
 
 Time is across and distance from the start is up.
@@ -23,6 +63,47 @@ Time is across and distance from the start is up.
 
 - They travel 30 km in 2 hours.
 - Speed = `30 ÷ 2 = 15` km per hour.
+
+```graph
+{
+  "kind": "coordinate",
+  "description": "A cyclist's distance–time graph, with hours across and kilometres up. A straight line from (0, 0) to (2, 30), then level from (2, 30) to (3, 30) while the cyclist stops, then a straight line to (5, 60).",
+  "x": {
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "label": "Time (hours)"
+  },
+  "y": {
+    "min": 0,
+    "max": 60,
+    "step": 10,
+    "label": "Distance (km)"
+  },
+  "lines": [
+    {
+      "points": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 30
+        },
+        {
+          "x": 3,
+          "y": 30
+        },
+        {
+          "x": 5,
+          "y": 60
+        }
+      ]
+    }
+  ]
+}
+```
 
 ## What the gradient means
 
