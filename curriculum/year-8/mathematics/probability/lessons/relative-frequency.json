@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "PRB-004-L01",
+  "title": "Relative frequency and expected outcomes",
+  "objectiveIds": ["PRB-004"],
+  "contentFile": "relative-frequency.md",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
