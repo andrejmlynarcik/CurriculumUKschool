@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ARV-004-L01",
+  "title": "Volume and surface area of cuboids",
+  "objectiveIds": ["ARV-004"],
+  "contentFile": "cuboids.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

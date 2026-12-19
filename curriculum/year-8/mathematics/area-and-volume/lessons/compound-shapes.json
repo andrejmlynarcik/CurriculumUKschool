@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ARV-003-L01",
+  "title": "Compound shapes",
+  "objectiveIds": ["ARV-003"],
+  "contentFile": "compound-shapes.md",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

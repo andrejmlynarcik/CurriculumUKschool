@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ARV-002-L01",
+  "title": "Circles: circumference and area",
+  "objectiveIds": ["ARV-002"],
+  "contentFile": "circles.md",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
