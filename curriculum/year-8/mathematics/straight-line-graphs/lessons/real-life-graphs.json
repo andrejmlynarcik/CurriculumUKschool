@@ -5,7 +5,7 @@
   "objectiveIds": ["GRA-005"],
   "contentFile": "real-life-graphs.md",
   "estimatedMinutes": 20,
-  "version": 1,
+  "version": 2,
   "status": "draft",
   "origin": "ai_assisted"
 }

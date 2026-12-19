@@ -50,6 +50,57 @@
       "objectiveId": "GRA-001",
       "difficulty": "apply",
       "prompt": "A, B and C are three corners of a square: A(-2, 3), B(2, 3) and C(2, -1). What is the y-coordinate of the fourth corner, D? Type the number only.",
+      "figure": {
+        "kind": "coordinate",
+        "description": "A grid from -4 to 4 on both axes, with three corners of a square marked: A at (-2, 3), B at (2, 3) and C at (2, -1).",
+        "x": {
+          "min": -4,
+          "max": 4,
+          "step": 1,
+          "label": "x"
+        },
+        "y": {
+          "min": -4,
+          "max": 4,
+          "step": 1,
+          "label": "y"
+        },
+        "lines": [
+          {
+            "points": [
+              {
+                "x": -2,
+                "y": 3
+              },
+              {
+                "x": 2,
+                "y": 3
+              },
+              {
+                "x": 2,
+                "y": -1
+              }
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": -2,
+            "y": 3,
+            "label": "A"
+          },
+          {
+            "x": 2,
+            "y": 3,
+            "label": "B"
+          },
+          {
+            "x": 2,
+            "y": -1,
+            "label": "C"
+          }
+        ]
+      },
       "answer": {
         "type": "numeric",
         "value": -1
@@ -63,7 +114,7 @@
         "Gives the x-coordinate instead of the y-coordinate",
         "Mixes up the signs of the coordinates"
       ],
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     },
@@ -211,6 +262,48 @@
       "objectiveId": "GRA-004",
       "difficulty": "core",
       "prompt": "A line passes through (1, 3) and (4, 9). What is its gradient? Type the number only.",
+      "figure": {
+        "kind": "coordinate",
+        "description": "A straight line through the marked points (1, 3) and (4, 9).",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "x"
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1,
+          "label": "y"
+        },
+        "lines": [
+          {
+            "points": [
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 5,
+                "y": 11
+              }
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 3,
+            "label": "(1, 3)"
+          },
+          {
+            "x": 4,
+            "y": 9,
+            "label": "(4, 9)"
+          }
+        ]
+      },
       "answer": {
         "type": "numeric",
         "value": 2
@@ -223,7 +316,7 @@
       "misconceptions": [
         "Divides the change in x by the change in y, getting 0.5"
       ],
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     },
@@ -254,7 +347,44 @@
       "id": "GRA-005-Q001",
       "objectiveId": "GRA-005",
       "difficulty": "core",
-      "prompt": "A conversion graph shows that £20 = €24. How many euros is £5? Type the number only.",
+      "prompt": "This conversion graph shows that £20 = €24. How many euros is £5? Type the number only.",
+      "figure": {
+        "kind": "coordinate",
+        "description": "A conversion graph from pounds to euros: a straight line from (0, 0) through (20, 24), with pounds across and euros up.",
+        "x": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Pounds (£)"
+        },
+        "y": {
+          "min": 0,
+          "max": 30,
+          "step": 2,
+          "label": "Euros (€)"
+        },
+        "lines": [
+          {
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 25,
+                "y": 30
+              }
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": 20,
+            "y": 24,
+            "label": "(20, 24)"
+          }
+        ]
+      },
       "answer": {
         "type": "numeric",
         "value": 6
@@ -262,7 +392,7 @@
       "explanation": "£5 is a quarter of £20, so it is a quarter of €24. €24 ÷ 4 = €6.",
       "hints": ["How many £5s make £20?", "Divide €24 by the same number."],
       "misconceptions": ["Subtracts 15 from both amounts instead of scaling"],
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     },
@@ -270,24 +400,62 @@
       "id": "GRA-005-Q002",
       "objectiveId": "GRA-005",
       "difficulty": "core",
-      "prompt": "On a distance–time graph, what does a horizontal section show?",
+      "prompt": "This distance–time graph shows a walk. What is happening between 1 and 2 hours?",
+      "figure": {
+        "kind": "coordinate",
+        "description": "A distance–time graph of a walk, with hours across and kilometres up. A straight line from (0, 0) to (1, 4), then a level line from (1, 4) to (2, 4), then a straight line to (3, 8).",
+        "x": {
+          "min": 0,
+          "max": 3,
+          "step": 1,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 8,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "lines": [
+          {
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 4
+              },
+              {
+                "x": 2,
+                "y": 4
+              },
+              {
+                "x": 3,
+                "y": 8
+              }
+            ]
+          }
+        ]
+      },
       "answer": {
         "type": "multiple_choice",
         "options": [
-          "Moving at a steady speed",
+          "Walking at a steady speed",
           "Speeding up",
           "Stopped",
-          "Going back to the start"
+          "Walking back to the start"
         ],
         "correctOptionIndex": 2
       },
-      "explanation": "A horizontal section means time is passing but the distance from the start isn't changing. So the person or object is stopped.",
+      "explanation": "Between 1 and 2 hours the line is level: time passes but the distance from the start stays at 4 km. So the walker has stopped.",
       "hints": [
-        "What changes along a horizontal line, and what stays the same?",
-        "If the distance stays the same, is the person moving?"
+        "What happens to the distance between 1 and 2 hours?",
+        "If the distance stays the same, is the walker moving?"
       ],
       "misconceptions": ["Thinks a flat line means moving at a steady speed"],
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     },
@@ -295,7 +463,37 @@
       "id": "GRA-005-Q003",
       "objectiveId": "GRA-005",
       "difficulty": "apply",
-      "prompt": "A distance–time graph is a straight line from (0, 0) to (3, 12), with time in hours across and distance in km up. What is the speed in km per hour? Type the number only.",
+      "prompt": "This distance–time graph is a straight line from (0, 0) to (3, 12). What is the speed in km per hour? Type the number only.",
+      "figure": {
+        "kind": "coordinate",
+        "description": "A distance–time graph, with hours across and kilometres up: a straight line from (0, 0) to (3, 12).",
+        "x": {
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 2,
+          "label": "Distance (km)"
+        },
+        "lines": [
+          {
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 12
+              }
+            ]
+          }
+        ]
+      },
       "answer": {
         "type": "numeric",
         "value": 4
@@ -309,7 +507,7 @@
         "Divides time by distance, getting 0.25",
         "Gives the distance, 12, as the speed"
       ],
-      "version": 1,
+      "version": 2,
       "status": "draft",
       "origin": "ai_assisted"
     }

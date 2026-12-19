@@ -14,6 +14,51 @@ The **gradient** measures how steep a line is.
 
 A line going **up** from left to right has a **positive** gradient. A line going **down** has a **negative** gradient.
 
+```graph
+{
+  "kind": "coordinate",
+  "description": "A straight line through (1, 2) and (3, 8). From (1, 2) to (3, 8), y goes up by 6 while x goes up by 2, so the gradient is 3.",
+  "x": {
+    "min": -1,
+    "max": 4,
+    "step": 1,
+    "label": "x"
+  },
+  "y": {
+    "min": -4,
+    "max": 11,
+    "step": 1,
+    "label": "y"
+  },
+  "lines": [
+    {
+      "points": [
+        {
+          "x": -1,
+          "y": -4
+        },
+        {
+          "x": 4,
+          "y": 11
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "x": 1,
+      "y": 2,
+      "label": "(1, 2)"
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "label": "(3, 8)"
+    }
+  ]
+}
+```
+
 ## y-intercept
 
 The **y-intercept** is where the line crosses the y-axis, where `x = 0`.

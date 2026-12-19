@@ -5,7 +5,7 @@
   "objectiveIds": ["GRA-002"],
   "contentFile": "special-lines.md",
   "estimatedMinutes": 15,
-  "version": 1,
+  "version": 2,
   "status": "draft",
   "origin": "ai_assisted"
 }
