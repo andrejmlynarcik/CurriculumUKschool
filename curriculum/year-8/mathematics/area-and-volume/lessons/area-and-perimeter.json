@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ARV-001-L01",
+  "title": "Area and perimeter of 2D shapes",
+  "objectiveIds": ["ARV-001"],
+  "contentFile": "area-and-perimeter.md",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

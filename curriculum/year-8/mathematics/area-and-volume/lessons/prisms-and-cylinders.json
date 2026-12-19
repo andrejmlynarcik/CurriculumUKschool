@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ARV-005-L01",
+  "title": "Volume of prisms and cylinders",
+  "objectiveIds": ["ARV-005"],
+  "contentFile": "prisms-and-cylinders.md",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
