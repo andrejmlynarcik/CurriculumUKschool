@@ -17,14 +17,14 @@ describe("GraphFigure", () => {
           lines: [
             {
               points: [
-                [-5, -5],
-                [5, 5],
+                { x: -5, y: -5 },
+                { x: 5, y: 5 },
               ],
             },
           ],
           points: [
-            { at: [1, 2], label: "A" },
-            { at: [-3, 4], label: "<b>B</b>" },
+            { x: 1, y: 2, label: "A" },
+            { x: -3, y: 4, label: "<b>B</b>" },
           ],
         })}
       />,

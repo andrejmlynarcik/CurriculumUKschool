@@ -1186,6 +1186,11 @@ Consequences:
   question is draft.
 - The AI tutor sees a graph's description, not the picture, so the
   description must be complete.
+- Points are objects (`{ "x": 2, "y": 3 }`), not pairs (`[2, 3]`):
+  Firestore cannot store an array inside an array, which a line's points
+  would be. The first version used pairs; the import into the emulator
+  refused the first question with a figure, before any content used
+  them (PR #91).
 
 Approval:
 Approved by Andrej Mlynarcik (product owner) on 2026-12-18 in a Claude

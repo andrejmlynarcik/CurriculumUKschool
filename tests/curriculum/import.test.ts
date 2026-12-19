@@ -55,6 +55,35 @@ async function catalogSnapshot(source: CurriculumSource) {
 }
 
 describe("curriculum import", () => {
+  it("refuses data Firestore cannot store, such as an array inside an array", async () => {
+    const store = createInMemoryCurriculumStore();
+    await expect(
+      store.save(
+        [
+          {
+            kind: "question",
+            id: "GRA-004-Q001",
+            version: 1,
+            data: {
+              figure: {
+                lines: [
+                  {
+                    points: [
+                      [0, 0],
+                      [1, 1],
+                    ],
+                  },
+                ],
+              },
+            },
+            contentHash: "0".repeat(64),
+          },
+        ],
+        now,
+      ),
+    ).rejects.toThrow("array inside an array");
+  });
+
   it("imports everything once, then finds nothing changed", async () => {
     const store = createInMemoryCurriculumStore();
     const first = await importCurriculum(fileCurriculumSource(root), store, {

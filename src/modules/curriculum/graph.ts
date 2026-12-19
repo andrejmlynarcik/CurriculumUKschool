@@ -29,7 +29,13 @@ const axisSchema = z
     message: `must have at most ${maxTicks} steps from min to max`,
   });
 
-const pointSchema = z.tuple([finite, finite]);
+/**
+ * A point is { "x": 2, "y": 3 }, never [2, 3]: Firestore cannot store
+ * an array directly inside another array, and a line's points would be
+ * one.
+ */
+const position = { x: finite, y: finite };
+const pointSchema = z.strictObject(position);
 
 const coordinateGraphSchema = z
   .strictObject({
@@ -51,7 +57,7 @@ const coordinateGraphSchema = z
     points: z
       .array(
         z.strictObject({
-          at: pointSchema,
+          ...position,
           label: text(12).optional(),
         }),
       )
@@ -59,11 +65,11 @@ const coordinateGraphSchema = z
       .default([]),
   })
   .superRefine((graph, context) => {
-    const inside = ([px, py]: [number, number]) =>
-      px >= graph.x.min &&
-      px <= graph.x.max &&
-      py >= graph.y.min &&
-      py <= graph.y.max;
+    const inside = (point: { x: number; y: number }) =>
+      point.x >= graph.x.min &&
+      point.x <= graph.x.max &&
+      point.y >= graph.y.min &&
+      point.y <= graph.y.max;
     graph.lines.forEach((line, lineIndex) =>
       line.points.forEach((point, index) => {
         if (!inside(point)) {
@@ -76,10 +82,10 @@ const coordinateGraphSchema = z
       }),
     );
     graph.points.forEach((point, index) => {
-      if (!inside(point.at)) {
+      if (!inside(point)) {
         context.addIssue({
           code: "custom",
-          path: ["points", index, "at"],
+          path: ["points", index],
           message: "must be inside the axes",
         });
       }

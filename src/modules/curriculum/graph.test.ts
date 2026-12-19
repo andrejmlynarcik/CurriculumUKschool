@@ -10,8 +10,8 @@ const line = {
   lines: [
     {
       points: [
-        [-3, -7],
-        [3, 5],
+        { x: -3, y: -7 },
+        { x: 3, y: 5 },
       ],
       label: "y = 2x - 1",
     },
@@ -43,9 +43,30 @@ describe("graphSchema", () => {
       graphSchema.parse({
         ...line,
         lines: undefined,
-        points: [{ at: [1, 1] }],
+        points: [{ x: 1, y: 1 }],
       }),
-    ).toMatchObject({ lines: [], points: [{ at: [1, 1] }] });
+    ).toMatchObject({ lines: [], points: [{ x: 1, y: 1 }] });
+  });
+
+  it("never stores an array inside an array, which Firestore refuses", () => {
+    const parsed = JSON.stringify([
+      graphSchema.parse(line),
+      graphSchema.parse(bars),
+    ]);
+    expect(parsed.slice(1, -1)).not.toMatch(/\[\s*\[/);
+    expect(
+      messages({
+        ...line,
+        lines: [
+          {
+            points: [
+              [-3, -7],
+              [3, 5],
+            ],
+          },
+        ],
+      }),
+    ).not.toEqual([]);
   });
 
   it("needs a description, so screen readers get the information", () => {
@@ -67,15 +88,15 @@ describe("graphSchema", () => {
         lines: [
           {
             points: [
-              [-3, -7],
-              [4, 7],
+              { x: -3, y: -7 },
+              { x: 4, y: 7 },
             ],
           },
         ],
       }),
     ).toContain("must be inside the axes");
     expect(
-      messages({ ...line, lines: [], points: [{ at: [0, 9] }] }),
+      messages({ ...line, lines: [], points: [{ x: 0, y: 9 }] }),
     ).toContain("must be inside the axes");
     expect(messages({ ...line, lines: [], points: [] })).toContain(
       "a graph needs at least one line or point",

@@ -47,9 +47,9 @@ describe("toPracticeQuestion", () => {
       lines: [
         {
           points: [
-            [-2, -2],
-            [2, 2],
-          ] as [number, number][],
+            { x: -2, y: -2 },
+            { x: 2, y: 2 },
+          ],
         },
       ],
       points: [],

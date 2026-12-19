@@ -150,7 +150,7 @@ function CoordinateSvg({ graph }: { graph: CoordinateGraph }) {
             key={index}
             strokeWidth={2.5}
             points={line.points
-              .map(([px, py]) => `${sx(px)},${sy(py)}`)
+              .map((point) => `${sx(point.x)},${sy(point.y)}`)
               .join(" ")}
           />
         ))}
@@ -161,8 +161,8 @@ function CoordinateSvg({ graph }: { graph: CoordinateGraph }) {
           return line.label && last ? (
             <text
               key={index}
-              x={Math.min(sx(last[0]) + 4, size - margin.right)}
-              y={Math.max(sy(last[1]) - 6, margin.top + 10)}
+              x={Math.min(sx(last.x) + 4, size - margin.right)}
+              y={Math.max(sy(last.y) - 6, margin.top + 10)}
               textAnchor="end"
               className="text-blue-800"
             >
@@ -174,11 +174,11 @@ function CoordinateSvg({ graph }: { graph: CoordinateGraph }) {
       <g className="text-rose-700" fill="currentColor">
         {graph.points.map((point, index) => (
           <g key={index}>
-            <circle cx={sx(point.at[0])} cy={sy(point.at[1])} r={4} />
+            <circle cx={sx(point.x)} cy={sy(point.y)} r={4} />
             {point.label ? (
               <text
-                x={sx(point.at[0]) + 7}
-                y={sy(point.at[1]) - 7}
+                x={sx(point.x) + 7}
+                y={sy(point.y) - 7}
                 fontSize={12}
                 aria-hidden="true"
               >
