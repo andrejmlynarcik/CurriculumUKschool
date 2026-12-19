@@ -1,0 +1,336 @@
+{
+  "kind": "question-bank",
+  "topicId": "probability",
+  "questions": [
+    {
+      "id": "PRB-001-Q001",
+      "objectiveId": "PRB-001",
+      "difficulty": "core",
+      "prompt": "Which word describes the probability of rolling a 7 on an ordinary six-sided dice?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Impossible", "Unlikely", "Even chance", "Certain"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "An ordinary dice only has the numbers 1 to 6, so a 7 can never happen. Its probability is 0: impossible.",
+      "hints": [
+        "Which numbers are on an ordinary dice?",
+        "Can a 7 ever come up?"
+      ],
+      "misconceptions": ["Confuses unlikely with impossible"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "PRB-001-Q002",
+      "objectiveId": "PRB-001",
+      "difficulty": "core",
+      "prompt": "A fair coin is flipped. What is the probability of getting heads?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["0", "0.25", "0.5", "1"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Heads and tails are equally likely, so heads has an even chance: 0.5, or 1/2.",
+      "hints": [
+        "How many sides does a coin have?",
+        "Heads and tails are equally likely."
+      ],
+      "misconceptions": ["Thinks an even chance is 1"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "PRB-001-Q003",
+      "objectiveId": "PRB-001",
+      "difficulty": "apply",
+      "prompt": "Which of these cannot be a probability?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["0.7", "3/4", "0", "1.2"],
+        "correctOptionIndex": 3
+      },
+      "explanation": "Every probability is between 0 and 1. 1.2 is more than 1, so it cannot be a probability. 0 is allowed: it means impossible.",
+      "hints": [
+        "What are the smallest and largest possible probabilities?",
+        "Look for a number outside 0 to 1."
+      ],
+      "misconceptions": ["Thinks a probability of 0 is not allowed"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "PRB-002-Q001",
+      "objectiveId": "PRB-002",
+      "difficulty": "core",
+      "prompt": "A bag has 3 red counters and 5 blue counters. One is taken without looking. What is the probability it is red? Give your answer as a fraction or a decimal.",
+      "answer": {
+        "type": "numeric",
+        "value": 0.375
+      },
+      "explanation": "There are 3 + 5 = 8 counters and 3 are red, so P(red) = 3/8 = 0.375.",
+      "hints": [
+        "How many counters are there altogether?",
+        "Red counters ÷ total counters."
+      ],
+      "misconceptions": ["Divides by the number of blue counters, giving 3/5"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "PRB-002-Q002",
+      "objectiveId": "PRB-002",
+      "difficulty": "core",
+      "prompt": "The probability that it rains tomorrow is 0.3. What is the probability that it does not rain? Give your answer as a fraction or a decimal.",
+      "answer": {
+        "type": "numeric",
+        "value": 0.7
+      },
+      "explanation": "P(not rain) = 1 - P(rain) = 1 - 0.3 = 0.7.",
+      "hints": [
+        "It either rains or it does not.",
+        "The two probabilities add up to 1."
+      ],
+      "misconceptions": [
+        "Thinks the probability of not happening is the same as happening"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "PRB-002-Q003",
+      "objectiveId": "PRB-002",
+      "difficulty": "apply",
+      "prompt": "A fair spinner has 10 equal sections numbered 1 to 10. What is the probability of not getting a multiple of 4? Give your answer as a fraction or a decimal.",
+      "answer": {
+        "type": "numeric",
+        "value": 0.8
+      },
+      "explanation": "The multiples of 4 are 4 and 8, so P(multiple of 4) = 2/10. P(not a multiple of 4) = 1 - 2/10 = 8/10 = 0.8.",
+      "hints": [
+        "List the multiples of 4 from 1 to 10.",
+        "Use P(not A) = 1 - P(A)."
+      ],
+      "misconceptions": [
+        "Gives the probability of getting a multiple of 4 instead",
+        "Counts 1 as a multiple of 4"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "PRB-003-Q001",
+      "objectiveId": "PRB-003",
+      "difficulty": "core",
+      "prompt": "A coin is flipped and a spinner coloured red, green and blue is spun. How many different outcomes are there? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 6
+      },
+      "explanation": "Heads with red, green or blue, and tails with red, green or blue: H-red, H-green, H-blue, T-red, T-green, T-blue. That is 2 × 3 = 6.",
+      "hints": [
+        "List the outcomes with heads first, then with tails.",
+        "2 coin results, each with 3 colours."
+      ],
+      "misconceptions": ["Adds 2 + 3 instead of multiplying"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "PRB-003-Q002",
+      "objectiveId": "PRB-003",
+      "difficulty": "core",
+      "prompt": "Two fair spinners, each numbered 1 to 4, are spun and the scores are added. What is the probability of a total of 5? Give your answer as a fraction or a decimal.",
+      "answer": {
+        "type": "numeric",
+        "value": 0.25
+      },
+      "explanation": "There are 4 × 4 = 16 outcomes. A total of 5 comes from 1+4, 2+3, 3+2 and 4+1: 4 ways. P(5) = 4/16 = 1/4 = 0.25.",
+      "hints": [
+        "Draw a sample space diagram with 16 squares.",
+        "Count the squares with a total of 5."
+      ],
+      "misconceptions": [
+        "Counts 2+3 and 3+2 as the same outcome",
+        "Divides by the 7 different totals instead of 16 outcomes"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "PRB-003-Q003",
+      "objectiveId": "PRB-003",
+      "difficulty": "apply",
+      "prompt": "Two fair spinners, each numbered 1 to 4, are spun and the scores are added. What is the probability of a total greater than 6? Give your answer as a fraction or a decimal.",
+      "answer": {
+        "type": "numeric",
+        "value": 0.1875
+      },
+      "explanation": "Totals greater than 6 are 7 (from 3+4 and 4+3) and 8 (from 4+4): 3 outcomes out of 16. P = 3/16 = 0.1875.",
+      "hints": [
+        "Which totals are greater than 6?",
+        "Count every square in the sample space diagram with a total of 7 or 8."
+      ],
+      "misconceptions": ["Includes a total of 6", "Counts 3+4 and 4+3 once"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "PRB-004-Q001",
+      "objectiveId": "PRB-004",
+      "difficulty": "core",
+      "prompt": "The bar chart shows the results of spinning a spinner 50 times. What is the relative frequency of blue? Give your answer as a fraction or a decimal.",
+      "figure": {
+        "kind": "bar",
+        "description": "A bar chart of the results of spinning a spinner 50 times: red 18 times, blue 22 times and green 10 times.",
+        "categoryLabel": "Colour",
+        "y": {
+          "min": 0,
+          "max": 24,
+          "step": 2,
+          "label": "Frequency"
+        },
+        "bars": [
+          {
+            "label": "Red",
+            "value": 18
+          },
+          {
+            "label": "Blue",
+            "value": 22
+          },
+          {
+            "label": "Green",
+            "value": 10
+          }
+        ]
+      },
+      "answer": {
+        "type": "numeric",
+        "value": 0.44
+      },
+      "explanation": "Blue came up 22 times in 50 spins. Relative frequency = 22 ÷ 50 = 0.44.",
+      "hints": [
+        "Read the height of the blue bar.",
+        "Divide by the total number of spins, 50."
+      ],
+      "misconceptions": [
+        "Divides by the number of colours",
+        "Gives the frequency, 22, not the relative frequency"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "PRB-004-Q002",
+      "objectiveId": "PRB-004",
+      "difficulty": "core",
+      "prompt": "The probability that a footballer scores a penalty is 0.8. She takes 150 penalties. How many would you expect her to score? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 120
+      },
+      "explanation": "Expected number = probability × number of trials = 0.8 × 150 = 120.",
+      "hints": [
+        "Expected number = probability × number of trials.",
+        "Work out 0.8 × 150."
+      ],
+      "misconceptions": ["Divides instead of multiplying"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "PRB-004-Q003",
+      "objectiveId": "PRB-004",
+      "difficulty": "apply",
+      "prompt": "Ali rolls a dice 12 times and gets 5 sixes. Beth rolls the same dice 600 times and gets 102 sixes. Which gives the better estimate of the probability of a six, and why?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Ali's, because he got more sixes compared with his rolls",
+          "Beth's, because she rolled the dice many more times",
+          "Ali's, because fewer rolls means fewer mistakes",
+          "They are equally good, because it is the same dice"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "The more trials there are, the more reliable the relative frequency. Beth did 600 trials and Ali only 12, so Beth's estimate (102 ÷ 600 = 0.17) is better.",
+      "hints": [
+        "Which experiment had more trials?",
+        "More trials give a more reliable relative frequency."
+      ],
+      "misconceptions": ["Thinks a higher relative frequency is more reliable"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "PRB-005-Q001",
+      "objectiveId": "PRB-005",
+      "difficulty": "core",
+      "prompt": "In a group of 20 pupils, 12 have a dog, 8 have a cat and 3 have both. On a Venn diagram, how many pupils go in the dog-only region? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 9
+      },
+      "explanation": "The 12 dog owners include the 3 who have both, so dog only = 12 - 3 = 9.",
+      "hints": [
+        "Put the 3 who have both in the overlap first.",
+        "Take them away from the 12 dog owners."
+      ],
+      "misconceptions": ["Puts 12 in the dog-only region"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "PRB-005-Q002",
+      "objectiveId": "PRB-005",
+      "difficulty": "core",
+      "prompt": "In a group of 20 pupils, 12 have a dog, 8 have a cat and 3 have both. How many pupils have neither a dog nor a cat? Type the number only.",
+      "answer": {
+        "type": "numeric",
+        "value": 3
+      },
+      "explanation": "Dog only = 12 - 3 = 9, cat only = 8 - 3 = 5 and both = 3. That is 9 + 5 + 3 = 17 pupils with a pet, so 20 - 17 = 3 have neither.",
+      "hints": [
+        "Fill in both, dog only and cat only first.",
+        "Take the total inside the circles away from 20."
+      ],
+      "misconceptions": ["Adds 12 + 8 without removing the overlap, getting 0"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "PRB-005-Q003",
+      "objectiveId": "PRB-005",
+      "difficulty": "apply",
+      "prompt": "In a group of 20 pupils, 12 have a dog, 8 have a cat and 3 have both. A pupil is chosen at random. What is the probability they have both a dog and a cat? Give your answer as a fraction or a decimal.",
+      "answer": {
+        "type": "numeric",
+        "value": 0.15
+      },
+      "explanation": "3 of the 20 pupils have both, so P(both) = 3/20 = 0.15.",
+      "hints": [
+        "How many pupils are in the overlap?",
+        "Divide by the total number of pupils."
+      ],
+      "misconceptions": ["Divides by the number of pet owners, 17, not by 20"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

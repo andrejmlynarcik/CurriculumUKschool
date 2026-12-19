@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "PRB-002-L01",
+  "title": "Calculating probabilities",
+  "objectiveIds": ["PRB-002"],
+  "contentFile": "calculating-probabilities.md",
+  "estimatedMinutes": 25,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "PRB-001-L01",
+  "title": "The probability scale",
+  "objectiveIds": ["PRB-001"],
+  "contentFile": "probability-scale.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
