@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { StudentSignInForm } from "@/components/auth/student-sign-in-form";
 import { getPublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
@@ -21,6 +22,11 @@ export default function StudentSignInPage() {
           Sign-in isn&apos;t available in this environment yet.
         </p>
       )}
+      <p className="max-w-prose">
+        <Link href="/privacy/students" className="underline">
+          What we keep about you, and why
+        </Link>
+      </p>
     </>
   );
 }

@@ -126,6 +126,8 @@ for (const colorScheme of ["light", "dark"] as const) {
     const lesson = "/student/learn/mathematics/algebra/ALG-004-L01";
     const pages: [Page, string][] = [
       [page, "/"],
+      [page, "/privacy"],
+      [page, "/privacy/students"],
       [page, "/student"],
       [page, "/student/learn"],
       [page, "/student/learn/mathematics/algebra"],
