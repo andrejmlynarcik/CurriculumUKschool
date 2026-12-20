@@ -19,6 +19,79 @@ So `y = -2` is a **horizontal** line through -2 on the y-axis.
 
 Both pass through the origin.
 
+```graph
+{
+  "kind": "coordinate",
+  "description": "Four lines on a grid from -5 to 5: the vertical line x = 3, the horizontal line y = -2, the line y = x going up from left to right through the origin, and the line y = -x going down from left to right through the origin.",
+  "x": {
+    "min": -5,
+    "max": 5,
+    "step": 1,
+    "label": "x"
+  },
+  "y": {
+    "min": -5,
+    "max": 5,
+    "step": 1,
+    "label": "y"
+  },
+  "lines": [
+    {
+      "points": [
+        {
+          "x": 3,
+          "y": -5
+        },
+        {
+          "x": 3,
+          "y": 5
+        }
+      ],
+      "label": "x = 3"
+    },
+    {
+      "points": [
+        {
+          "x": -5,
+          "y": -2
+        },
+        {
+          "x": 5,
+          "y": -2
+        }
+      ],
+      "label": "y = -2"
+    },
+    {
+      "points": [
+        {
+          "x": -5,
+          "y": -5
+        },
+        {
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "label": "y = x"
+    },
+    {
+      "points": [
+        {
+          "x": -5,
+          "y": 5
+        },
+        {
+          "x": 5,
+          "y": -5
+        }
+      ],
+      "label": "y = -x"
+    }
+  ]
+}
+```
+
 ## Special cases
 
 - The **x-axis** is the line `y = 0`.

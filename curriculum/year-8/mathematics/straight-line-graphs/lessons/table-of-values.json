@@ -5,7 +5,7 @@
   "objectiveIds": ["GRA-003"],
   "contentFile": "table-of-values.md",
   "estimatedMinutes": 20,
-  "version": 1,
+  "version": 2,
   "status": "draft",
   "origin": "ai_assisted"
 }
