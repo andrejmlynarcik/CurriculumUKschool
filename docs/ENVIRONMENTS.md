@@ -258,3 +258,23 @@ account. To retire one (for example after it leaked): Project settings
 `firebase-adminsdk-…` → **Keys**, and delete only the key whose ID
 matches that key file's `private_key_id`. Deleting the key Vercel uses
 stops sign-in on the Preview.
+
+## 12. Deleting inactive students (ADR-021)
+
+The **Student retention** workflow (`.github/workflows/student-retention.yml`)
+runs every day at 03:17 UTC. It deletes every student who has not signed
+in for 12 months, with all their data, in the Firebase project of the
+`FIREBASE_SERVICE_ACCOUNT_KEY` repository secret (the same key the
+curriculum import uses; section 11). The log shows counts only.
+
+- To see what it would do: GitHub → **Actions** → **Student retention**
+  → **Run workflow**, with **Dry run** ticked (the default).
+- From your own computer: `npm run student:retention -- --dry-run`,
+  with the key in `.env.local` as in section 11; to delete for real, add
+  `--project <project id>` instead of `--dry-run`.
+- Against the emulators: `FIREBASE_USE_EMULATORS=true npm run student:retention`.
+
+The secret holds the **test** project's key, so today the job only ever
+deletes test students. Before real student data, the production project
+needs its own key and its own run, and the privacy review must be signed
+off (docs/PRIVACY_REVIEW.md).

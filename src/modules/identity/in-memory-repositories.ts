@@ -42,6 +42,7 @@ export function createInMemoryIdentityRepositories({
           displayName: data.displayName,
           yearGroup: data.yearGroup,
           createdAt,
+          activeAt: createdAt,
         };
         profiles.set(profile.id, profile);
         usernames.set(profile.username, profile.id);
@@ -76,6 +77,19 @@ export function createInMemoryIdentityRepositories({
         for (const [id, link] of links) {
           if (link.studentId === studentId) links.delete(id);
         }
+      },
+
+      async markActive(studentId, at) {
+        const profile = profiles.get(studentId);
+        if (profile) profiles.set(studentId, { ...profile, activeAt: at });
+      },
+
+      async listInactiveSince(before, limit) {
+        return [...profiles.values()]
+          .filter((profile) => profile.activeAt < before)
+          .sort((a, b) => a.activeAt.getTime() - b.activeAt.getTime())
+          .slice(0, limit)
+          .map(copy);
       },
     },
 

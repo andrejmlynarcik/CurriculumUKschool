@@ -46,6 +46,12 @@ export interface StudentProfile {
   displayName: string;
   yearGroup: number;
   createdAt: Date;
+  /**
+   * When the student last signed in, or a linked parent chose to keep
+   * the account; the creation time until then. A student inactive for
+   * 12 months is deleted (ADR-021, retention.ts).
+   */
+  activeAt: Date;
 }
 
 export interface ParentStudentLink {

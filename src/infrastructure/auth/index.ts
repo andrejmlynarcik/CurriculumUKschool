@@ -34,6 +34,7 @@ import { withTimeout } from "@/shared/utilities/with-timeout";
 import { createFirebaseAuthGateway } from "./firebase-auth-gateway";
 import { createSessionRoutes, sessionCookieName } from "./route-handlers";
 import { createScryptPinHasher } from "./scrypt-pin-hasher";
+import { studentDataErasers } from "./student-data";
 import { createStudentRoutes } from "./student-routes";
 
 /** Null when no Firebase backend (emulators or test project) is set up. */
@@ -87,13 +88,14 @@ export function getStudentRoutes() {
     gateway: getAuthGateway,
     repos: getIdentityRepositories,
     hasher: getPinHasher,
-    eraseStudentData: () => [
-      (studentId) => getPracticeProgress().deleteForStudent(studentId),
-      (studentId) => getExamSchedules().deleteForStudent(studentId),
-      (studentId) => getAssessments().deleteForStudent(studentId),
-      (studentId) => getAiUsage().deleteForStudent(studentId),
-      (studentId) => getAiTutorSettings().deleteForStudent(studentId),
-    ],
+    eraseStudentData: () =>
+      studentDataErasers({
+        practice: getPracticeProgress,
+        exams: getExamSchedules,
+        assessments: getAssessments,
+        aiUsage: getAiUsage,
+        aiTutorSettings: getAiTutorSettings,
+      }),
     exportStudentData: () => [
       async (studentId) => ({
         questionProgress: await getPracticeProgress().listForStudent(studentId),
