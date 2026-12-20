@@ -1229,11 +1229,12 @@ Decision:
     lockouts, session cookies and logs.
   - Consent of the parent, 6(1)(a), for the optional AI tutor (it is
     off until the parent turns it on, ADR-019).
-- **Retention**: a student who has not been used for **12 months** (no
-  sign-in by the student, and no sign-in by a linked parent) is deleted
-  with all their data, as when a parent deletes them. From 11 months
-  the parent's dashboard says which students will be deleted and when;
-  any sign-in resets the clock. A daily **GitHub Actions** workflow runs
+- **Retention**: a student who has not signed in for **12 months** is
+  deleted with all their data, as when a parent deletes them. Only the
+  student's own sign-ins count: a parent signing in does not keep an
+  unused child's data. From 11 months, a linked parent's dashboard says
+  which students will be deleted and when, with a "Keep" button that
+  restarts the 12 months. A daily **GitHub Actions** workflow runs
   the deletion with the Firebase key already saved in GitHub, as the
   curriculum import does. No email is sent: the app has no email
   provider, and adding one needs a separate decision.
@@ -1247,7 +1248,7 @@ needs nothing new in Vercel and costs nothing at this scale.
 
 Consequences:
 
-- A parent who never signs in gets no warning before deletion; the
+- A parent who never signs in sees no warning before deletion; the
   privacy notice must say so.
 - Deletion cannot be undone. The daily job deletes only students
   inactive for 12 months, and reports how many it deleted.
@@ -1259,8 +1260,8 @@ Approval:
 Approved by Andrej Mlynarcik (product owner) on 2026-12-20 in a Claude
 Code session, choosing "Keep, explicit consent" (extra time),
 "Contract + LI + consent" (lawful basis), "Delete after 12 months"
-(retention), then "GitHub Actions" (scheduler) and "In-app notice"
-(warning).
+(retention), "GitHub Actions" (scheduler), "In-app notice" (warning),
+then "Student use + Keep button" (what counts as use).
 
 Date:
 2026-12-20

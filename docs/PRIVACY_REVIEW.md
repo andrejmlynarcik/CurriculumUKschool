@@ -150,8 +150,9 @@ time saved earlier without consent is never applied.
 4. ~~Lawful basis~~ (decided in version 0.8, ADR-021): see section 9.
    The Article 9 consent for extra time is built (section 4).
 5. **Retention** (decided in version 0.8, ADR-021): delete a student,
-   with all their data, after 12 months with no sign-in by the student
-   or a linked parent; warn on the parent's dashboard from 11 months.
+   with all their data, after 12 months without the student signing
+   in; from 11 months, warn on the parent's dashboard with a "Keep"
+   button that restarts the 12 months.
    To build: a daily GitHub Actions job.
 6. ~~Parent account deletion~~ (done in version 0.7): a parent deletes
    their account, and with it their students, after entering their
@@ -197,8 +198,8 @@ records the decision here.
     logs;
   - the parent's consent, 6(1)(a): the optional AI tutor.
     A qualified adviser should confirm these before real student data.
-- Retention period: **12 months** without any sign-in by the student
-  or a linked parent, warned on the parent's dashboard from 11 months
-  (ADR-021, 2026-12-20).
+- Retention period: **12 months** without the student signing in;
+  warned on the parent's dashboard from 11 months, where the parent can
+  keep the account for 12 more months (ADR-021, 2026-12-20).
 - Signed off by: _not signed off_ (items 1, 2 and 9 in section 8 are
   still open)
