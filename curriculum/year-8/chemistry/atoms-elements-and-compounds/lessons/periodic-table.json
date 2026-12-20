@@ -5,7 +5,12 @@
   "objectiveIds": ["ELM-004"],
   "contentFile": "periodic-table.md",
   "estimatedMinutes": 15,
-  "version": 1,
-  "status": "draft",
-  "origin": "ai_assisted"
+  "version": 2,
+  "status": "approved",
+  "origin": "ai_assisted",
+  "review": {
+    "reviewedBy": "Andrej Mlynarcik (product owner)",
+    "reviewedOn": "2026-12-20",
+    "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+  }
 }
