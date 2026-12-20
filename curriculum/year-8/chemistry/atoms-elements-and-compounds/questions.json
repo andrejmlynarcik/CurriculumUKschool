@@ -18,9 +18,14 @@
         "Which substance has more than one element in it?"
       ],
       "misconceptions": ["Thinks any molecule is a compound"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ELM-001-Q002",
@@ -43,9 +48,14 @@
         "One type means an element."
       ],
       "misconceptions": ["Thinks an element must be made of molecules"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ELM-001-Q003",
@@ -68,9 +78,14 @@
         "Joined atoms make a molecule, but a compound needs different elements."
       ],
       "misconceptions": ["Thinks every molecule is a compound"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ELM-002-Q001",
@@ -87,9 +102,14 @@
       "misconceptions": [
         "Assumes a symbol always starts with the element's first letter"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ELM-002-Q002",
@@ -106,9 +126,14 @@
         "No number after a symbol means one."
       ],
       "misconceptions": ["Ignores symbols with no number after them"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ELM-002-Q003",
@@ -125,9 +150,14 @@
         "Count each element: Ca, C, then O₃."
       ],
       "misconceptions": ["Reads Ca as two elements, C and a"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ELM-003-Q001",
@@ -150,9 +180,14 @@
         "An insoluble solid can be caught in filter paper."
       ],
       "misconceptions": ["Chooses evaporation for an insoluble solid"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ELM-003-Q002",
@@ -170,9 +205,14 @@
         "Which method collects the liquid?"
       ],
       "misconceptions": ["Thinks filtering removes dissolved substances"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ELM-003-Q003",
@@ -195,9 +235,14 @@
         "Can you change the ratio of hydrogen to oxygen in water?"
       ],
       "misconceptions": ["Thinks salt water is a compound"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ELM-004-Q001",
@@ -215,9 +260,14 @@
         "Elements in the same column have similar properties."
       ],
       "misconceptions": ["Mixes up groups and periods"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ELM-004-Q002",
@@ -232,9 +282,14 @@
       "explanation": "Dull, brittle and not conducting are properties of non-metals.",
       "hints": ["Are metals shiny or dull?", "Metals conduct electricity."],
       "misconceptions": ["Thinks all solids are metals"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ELM-004-Q003",
@@ -257,9 +312,14 @@
         "There is a zig-zag line between metals and non-metals."
       ],
       "misconceptions": ["Thinks metals are on the right"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ELM-005-Q001",
@@ -282,9 +342,14 @@
         "Potassium is lower down."
       ],
       "misconceptions": ["Applies the Group 7 trend to Group 1"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ELM-005-Q002",
@@ -307,9 +372,14 @@
         "Would a reactive gas be safe in a hot bulb?"
       ],
       "misconceptions": ["Thinks unreactive means useless"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ELM-005-Q003",
@@ -327,9 +397,14 @@
         "Group 7 reactivity decreases going down."
       ],
       "misconceptions": ["Applies the Group 1 trend to Group 7"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     }
   ]
 }
