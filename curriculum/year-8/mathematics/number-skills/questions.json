@@ -20,9 +20,14 @@
         "Adds the numbers as if both were positive, getting 19",
         "Gives -5 by subtracting the wrong way round"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "NUM-001-Q002",
@@ -41,9 +46,14 @@
       "misconceptions": [
         "Treats subtracting a negative as subtracting, getting -5"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "NUM-001-Q003",
@@ -62,9 +72,14 @@
       "misconceptions": [
         "Gives a negative answer because both numbers in the first step are negative"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "NUM-002-Q001",
@@ -81,9 +96,14 @@
         "4 × 4 = 16. Now multiply by 4 again."
       ],
       "misconceptions": ["Multiplies the base by the power, getting 12"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "NUM-002-Q002",
@@ -103,9 +123,14 @@
         "Works left to right, getting (2 + 3) × 25 = 125",
         "Works out 3 × 5 before squaring"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "NUM-002-Q003",
@@ -124,9 +149,14 @@
       "misconceptions": [
         "Divides by 2 for a square root and by 3 for a cube root"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "NUM-003-Q001",
@@ -144,9 +174,14 @@
         "Try dividing each number by 3."
       ],
       "misconceptions": ["Thinks every odd number is prime"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "NUM-003-Q002",
@@ -166,9 +201,14 @@
         "Leaves out 1 or the number itself",
         "Lists multiples instead of factors"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "NUM-003-Q003",
@@ -189,9 +229,14 @@
         "Stops the factor tree before every factor is prime",
         "Mixes up the powers of 2 and 3"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "NUM-004-Q001",
@@ -211,9 +256,14 @@
         "Gives the lowest common multiple instead",
         "Gives a common factor that is not the highest, such as 6"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "NUM-004-Q002",
@@ -232,9 +282,14 @@
       "misconceptions": [
         "Multiplies the two numbers, getting 48, which is a common multiple but not the lowest"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "NUM-004-Q003",
@@ -254,9 +309,14 @@
         "Uses the highest common factor, getting 5",
         "Multiplies the numbers, getting 375"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "NUM-005-Q001",
@@ -275,9 +335,14 @@
       "misconceptions": [
         "Rounds each digit in turn from the end, getting 6.29"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "NUM-005-Q002",
@@ -296,9 +361,14 @@
       "misconceptions": [
         "Counts the leading zeros as significant figures, getting 0.05"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "NUM-005-Q003",
@@ -318,9 +388,14 @@
         "Halves when dividing by 0.5, getting 150",
         "Rounds 0.49 to 0, then cannot divide"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     }
   ]
 }

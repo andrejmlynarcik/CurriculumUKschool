@@ -19,9 +19,14 @@
       "misconceptions": [
         "Gives the middle value (the median) instead of the mean"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "STA-001-Q002",
@@ -41,9 +46,14 @@
         "Takes the middle of the list without putting it in order",
         "Gives one of the two middle values instead of halfway between them"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "STA-001-Q003",
@@ -60,9 +70,14 @@
         "The total must be 24. What do the other three add up to?"
       ],
       "misconceptions": ["Gives the mean of the three known numbers instead"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "STA-002-Q001",
@@ -108,9 +123,14 @@
         "Which number of goals has the tallest bar?"
       ],
       "misconceptions": ["Gives the frequency, 4, instead of the value"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "STA-002-Q002",
@@ -159,9 +179,14 @@
         "Adds the frequencies, getting 10 matches",
         "Adds the goal values, getting 6"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "STA-002-Q003",
@@ -210,9 +235,14 @@
         "Divides by the number of bars (4) instead of the number of matches (10)",
         "Finds the mean of the frequencies, getting 2.5"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "STA-003-Q001",
@@ -258,9 +288,14 @@
         "Find the difference between them."
       ],
       "misconceptions": ["Adds the two bars instead of finding the difference"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "STA-003-Q002",
@@ -279,9 +314,14 @@
       "misconceptions": [
         "Uses 100 instead of 360, as for a percentage, getting 25"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "STA-003-Q003",
@@ -301,9 +341,14 @@
         "Gives the mode, 18, instead of the median",
         "Reads a leaf on its own, getting 1"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "STA-004-Q001",
@@ -371,9 +416,14 @@
         "As temperature increases, what happens to ice cream sales?"
       ],
       "misconceptions": ["Mixes up positive and negative correlation"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "STA-004-Q002",
@@ -396,9 +446,14 @@
         "Which pair has one quantity falling as the other rises?"
       ],
       "misconceptions": ["Thinks negative correlation means no link at all"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "STA-004-Q003",
@@ -483,9 +538,14 @@
       "misconceptions": [
         "Reads the nearest point instead of the line of best fit"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "STA-005-Q001",
@@ -502,9 +562,14 @@
         "Find both ranges, then the difference."
       ],
       "misconceptions": ["Compares the means instead of the ranges"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "STA-005-Q002",
@@ -530,9 +595,14 @@
         "Thinks a bigger range is better",
         "Uses the range to compare averages"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "STA-005-Q003",
@@ -555,9 +625,14 @@
         "Compare the ranges: the smaller range is more consistent."
       ],
       "misconceptions": ["Thinks a bigger range means more consistent"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     }
   ]
 }

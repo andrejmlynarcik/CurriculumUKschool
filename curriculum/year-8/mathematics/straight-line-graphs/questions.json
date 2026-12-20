@@ -21,9 +21,14 @@
         "Writes the coordinates the wrong way round",
         "Forgets that left of the origin is negative"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "GRA-001-Q002",
@@ -41,9 +46,14 @@
         "Is y positive or negative? That tells you up or down."
       ],
       "misconceptions": ["Reads the y-coordinate as the across direction"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "GRA-001-Q003",
@@ -114,9 +124,14 @@
         "Gives the x-coordinate instead of the y-coordinate",
         "Mixes up the signs of the coordinates"
       ],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "GRA-002-Q001",
@@ -136,9 +151,14 @@
       "misconceptions": [
         "Thinks x = a is horizontal because the x-axis is horizontal"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "GRA-002-Q002",
@@ -156,9 +176,14 @@
         "Check each point: is y equal to minus x?"
       ],
       "misconceptions": ["Confuses y = -x with y = x"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "GRA-002-Q003",
@@ -176,9 +201,14 @@
         "Which y-coordinate do all points on y = 5 have?"
       ],
       "misconceptions": ["Writes the coordinates the wrong way round"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "GRA-003-Q001",
@@ -192,9 +222,14 @@
       "explanation": "Substitute x = 2: y = 3 × 2 + 1 = 6 + 1 = 7.",
       "hints": ["Replace x with 2.", "3 × 2 = 6. Now add 1."],
       "misconceptions": ["Adds before multiplying, getting 9"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "GRA-003-Q002",
@@ -211,9 +246,14 @@
         "2 × (-1) = -2. What is -2 - 5?"
       ],
       "misconceptions": ["Gets -3 by treating -2 - 5 as -2 + 5"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "GRA-003-Q003",
@@ -234,9 +274,14 @@
         "Adds x instead of subtracting it",
         "Works out x - 4 instead of 4 - x"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "GRA-004-Q001",
@@ -253,9 +298,14 @@
         "The gradient is the number multiplying x."
       ],
       "misconceptions": ["Gives the y-intercept, -2, instead of the gradient"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "GRA-004-Q002",
@@ -316,9 +366,14 @@
       "misconceptions": [
         "Divides the change in x by the change in y, getting 0.5"
       ],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "GRA-004-Q003",
@@ -339,9 +394,14 @@
         "Swaps the gradient and the y-intercept",
         "Drops the negative sign of the gradient"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "GRA-005-Q001",
@@ -392,9 +452,14 @@
       "explanation": "£5 is a quarter of £20, so it is a quarter of €24. €24 ÷ 4 = €6.",
       "hints": ["How many £5s make £20?", "Divide €24 by the same number."],
       "misconceptions": ["Subtracts 15 from both amounts instead of scaling"],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "GRA-005-Q002",
@@ -455,9 +520,14 @@
         "If the distance stays the same, is the walker moving?"
       ],
       "misconceptions": ["Thinks a flat line means moving at a steady speed"],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "GRA-005-Q003",
@@ -507,9 +577,14 @@
         "Divides time by distance, getting 0.25",
         "Gives the distance, 12, as the speed"
       ],
-      "version": 2,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 3,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     }
   ]
 }
