@@ -29,6 +29,15 @@ export interface StudentProfileRepository {
    * student does not exist.
    */
   delete(studentId: string): Promise<void>;
+
+  /** Sets activeAt (ADR-021). No error if the student does not exist. */
+  markActive(studentId: string, at: Date): Promise<void>;
+
+  /**
+   * Students whose activeAt is before `before`, oldest first, at most
+   * `limit` of them (ADR-021).
+   */
+  listInactiveSince(before: Date, limit: number): Promise<StudentProfile[]>;
 }
 
 export interface ParentStudentLinkRepository {

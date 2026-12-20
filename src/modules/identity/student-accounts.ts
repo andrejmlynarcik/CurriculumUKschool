@@ -3,6 +3,7 @@ import { z } from "zod";
 import { displayName, username, type StudentProfile } from "./model";
 import { decideAttempt, pinSchema, type PinHasher } from "./pin";
 import type { IdentityRepositories } from "./repositories";
+import { inactiveBefore, retentionStatus } from "./retention";
 import {
   canAccessStudent,
   verifyRecentSignIn,
@@ -223,6 +224,61 @@ export async function deleteParentAccount(
   return { studentsDeleted: links.length };
 }
 
+/**
+ * A linked parent keeps a student's account for 12 more months, after
+ * being warned that it will be deleted (ADR-021).
+ */
+export async function keepStudentAccount(
+  parent: SessionUser | null,
+  studentId: string,
+  { repos, now = () => new Date() }: Pick<StudentAccountDeps, "repos" | "now">,
+): Promise<{ deleteOn: Date }> {
+  const user = requireParent(parent);
+  if (!(await canAccessStudent(user, studentId, repos.parentStudentLinks))) {
+    throw new StudentAccountError("not_found");
+  }
+  const at = now();
+  await repos.studentProfiles.markActive(studentId, at);
+  return { deleteOn: retentionStatus(at, at).deleteOn };
+}
+
+/** Largest number of students one run of the retention job deletes. */
+export const retentionBatchSize = 200;
+
+/**
+ * Deletes every student inactive for 12 months, with all their data, in
+ * the same retryable order as deleteStudentAccount (ADR-021). Run daily
+ * by scripts/student-retention-job.ts, never from a request. Each student
+ * is read again just before deletion, so one kept meanwhile survives.
+ * With dryRun, nothing is deleted.
+ */
+export async function deleteInactiveStudents(
+  {
+    repos,
+    gateway,
+    now = () => new Date(),
+    eraseStudentData = [],
+  }: Pick<StudentAccountDeps, "repos" | "gateway" | "now" | "eraseStudentData">,
+  { dryRun = false }: { dryRun?: boolean } = {},
+): Promise<{ due: number; deleted: number }> {
+  const before = inactiveBefore(now());
+  const due = await repos.studentProfiles.listInactiveSince(
+    before,
+    retentionBatchSize,
+  );
+  let deleted = 0;
+  for (const { id } of due) {
+    const current = await repos.studentProfiles.getById(id);
+    if (!current || current.activeAt >= before) continue;
+    if (dryRun) continue;
+    await gateway.deleteUser(id);
+    for (const erase of eraseStudentData) await erase(id);
+    await repos.studentProfiles.delete(id);
+    deleted += 1;
+  }
+  return { due: due.length, deleted };
+}
+
 /** Students linked to this parent, in display-name order. */
 export async function listParentStudents(
   parent: SessionUser | null,
@@ -291,6 +347,8 @@ export async function signInStudent(
   }
 
   await repos.studentCredentials.recordSuccess(profile.id);
+  // Signing in keeps the account (ADR-021).
+  await repos.studentProfiles.markActive(profile.id, now());
   await gateway.ensureRole(profile.id, "student");
   return {
     customToken: await gateway.createCustomToken(profile.id),

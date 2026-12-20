@@ -1,6 +1,6 @@
 # Privacy Review
 
-Version: 0.8
+Version: 0.9
 Status: Draft for the product owner. Not signed off.
 Date: 2026-12-20
 Scope: the application as built up to M7 (commit `edaecd5`), with
@@ -38,7 +38,7 @@ server-only unless stated. No client can write to Firestore
 | Data                                   | About             | Fields                                                                                             | Why                                                               | Who sees it                                                     | Kept until                                                                      |
 | -------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | Parent account (Firebase Auth)         | Parent            | Email, password hash (held by Firebase), role claim                                                | Sign-in                                                           | The parent                                                      | The parent deletes their account (DATA_MODEL section 4)                         |
-| `studentProfiles`                      | Student           | Username, display name, year group, created date                                                   | Identify the student to them and their parent                     | The student; linked parents                                     | Student deleted                                                                 |
+| `studentProfiles`                      | Student           | Username, display name, year group, created date, last active date                                 | Identify the student to them and their parent; retention          | The student; linked parents                                     | Student deleted, or 12 months without signing in (ADR-021)                      |
 | `usernames`, `parentStudentLinks`      | Student, parent   | Username reservation; parent and student IDs                                                       | Unique usernames; access control                                  | Server; the linked parent                                       | Student deleted                                                                 |
 | `studentCredentials`                   | Student           | PIN hash (peppered scrypt), failed attempts, lockouts                                              | Sign-in, brute-force protection                                   | Server only                                                     | Student deleted                                                                 |
 | Student account (Firebase Auth)        | Student           | UID only, role claim; no email or name                                                             | Sessions                                                          | Server only                                                     | Student deleted                                                                 |
@@ -149,11 +149,12 @@ time saved earlier without consent is never applied.
    that their parent can see their progress and results.
 4. ~~Lawful basis~~ (decided in version 0.8, ADR-021): see section 9.
    The Article 9 consent for extra time is built (section 4).
-5. **Retention** (decided in version 0.8, ADR-021): delete a student,
+5. ~~Retention~~ (decided in version 0.8 and built in 0.9, ADR-021):
+   delete a student,
    with all their data, after 12 months without the student signing
    in; from 11 months, warn on the parent's dashboard with a "Keep"
-   button that restarts the 12 months.
-   To build: a daily GitHub Actions job.
+   button that restarts the 12 months. A daily GitHub Actions job
+   deletes (docs/ENVIRONMENTS.md section 12).
 6. ~~Parent account deletion~~ (done in version 0.7): a parent deletes
    their account, and with it their students, after entering their
    password again (DATA_MODEL section 4).

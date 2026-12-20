@@ -177,6 +177,52 @@ export function describeIdentityRepositoryContract(
       await repos.studentProfiles.delete("unknown-student");
     });
 
+    it("starts a profile active from its creation (ADR-021)", async () => {
+      const profile = await repos.studentProfiles.create(newStudent);
+      expect(profile.activeAt).toEqual(profile.createdAt);
+    });
+
+    it("records activity and lists students inactive before a date", async () => {
+      const old = await repos.studentProfiles.create(newStudent);
+      const older = await repos.studentProfiles.create({
+        ...newStudent,
+        username: "science_star",
+      });
+      const recent = await repos.studentProfiles.create({
+        ...newStudent,
+        username: "word_wizard",
+      });
+      await repos.studentProfiles.markActive(
+        old.id,
+        new Date("2025-06-01T10:00:00Z"),
+      );
+      await repos.studentProfiles.markActive(
+        older.id,
+        new Date("2025-01-01T10:00:00Z"),
+      );
+      await repos.studentProfiles.markActive(
+        recent.id,
+        new Date("2026-11-01T10:00:00Z"),
+      );
+      expect((await repos.studentProfiles.getById(old.id))?.activeAt).toEqual(
+        new Date("2025-06-01T10:00:00Z"),
+      );
+
+      const cutoff = new Date("2025-12-01T00:00:00Z");
+      const inactive = await repos.studentProfiles.listInactiveSince(
+        cutoff,
+        10,
+      );
+      expect(inactive.map((profile) => profile.id)).toEqual([older.id, old.id]);
+      expect(
+        (await repos.studentProfiles.listInactiveSince(cutoff, 1)).map(
+          (profile) => profile.id,
+        ),
+      ).toEqual([older.id]);
+      // An unknown student is not an error.
+      await repos.studentProfiles.markActive("unknown-student", cutoff);
+    });
+
     describe("student credentials", () => {
       const now = new Date("2026-12-04T12:00:00Z");
       const decide = (state: Parameters<typeof decideAttempt>[0]) =>

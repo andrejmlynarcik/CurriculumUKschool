@@ -32,12 +32,19 @@ export const identityCollections = {
 // Stored documents are validated on read rather than trusted.
 const timestamp = z.instanceof(Timestamp).transform((t) => t.toDate());
 
-const storedProfile = z.object({
-  username,
-  displayName,
-  yearGroup,
-  createdAt: timestamp,
-});
+const storedProfile = z
+  .object({
+    username,
+    displayName,
+    yearGroup,
+    createdAt: timestamp,
+    // Absent in profiles saved before ADR-021: active since creation.
+    activeAt: timestamp.optional(),
+  })
+  .transform(({ activeAt, ...profile }) => ({
+    ...profile,
+    activeAt: activeAt ?? profile.createdAt,
+  }));
 
 const storedUsername = z.object({ studentId: entityId });
 
@@ -108,6 +115,7 @@ export function createFirestoreIdentityRepositories(
             displayName: data.displayName,
             yearGroup: data.yearGroup,
             createdAt,
+            activeAt: createdAt,
           });
           tx.create(linkRef, {
             parentUid: data.parentUid,
@@ -153,6 +161,45 @@ export function createFirestoreIdentityRepositories(
           tx.delete(credentialRef(studentId));
           for (const link of studentLinks.docs) tx.delete(link.ref);
         });
+      },
+
+      async markActive(studentId, at) {
+        if (!entityId.safeParse(studentId).success) return;
+        await profiles
+          .doc(studentId)
+          .update({ activeAt: Timestamp.fromDate(at) })
+          .catch((caught: unknown) => {
+            // NOT_FOUND: the student was deleted meanwhile.
+            if ((caught as { code?: number }).code !== 5) throw caught;
+          });
+      },
+
+      async listInactiveSince(before, limit) {
+        const cutoff = Timestamp.fromDate(before);
+        // Single-field queries only, so no composite index is needed.
+        // Profiles saved before ADR-021 have no activeAt: their
+        // creation time counts.
+        const [active, legacy] = await Promise.all([
+          profiles
+            .where("activeAt", "<", cutoff)
+            .orderBy("activeAt")
+            .limit(limit)
+            .get(),
+          profiles
+            .where("createdAt", "<", cutoff)
+            .orderBy("createdAt")
+            .limit(limit)
+            .get(),
+        ]);
+        const found = new Map<string, StudentProfile>();
+        for (const doc of [...active.docs, ...legacy.docs]) {
+          const profile = toProfile(doc);
+          if (profile && profile.activeAt < before)
+            found.set(profile.id, profile);
+        }
+        return [...found.values()]
+          .sort((a, b) => a.activeAt.getTime() - b.activeAt.getTime())
+          .slice(0, limit);
       },
     },
 

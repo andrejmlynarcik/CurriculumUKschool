@@ -12,7 +12,7 @@ section 4).
 
 | Collection           | Document ID               | Fields                                                              | Client reads (ADR-006)      |
 | -------------------- | ------------------------- | ------------------------------------------------------------------- | --------------------------- |
-| `studentProfiles`    | Student's Auth UID        | `username`, `displayName`, `yearGroup`, `createdAt`                 | The student; linked parents |
+| `studentProfiles`    | Student's Auth UID        | `username`, `displayName`, `yearGroup`, `createdAt`, `activeAt`     | The student; linked parents |
 | `usernames`          | Lower-case username       | `studentId`                                                         | Never (server only)         |
 | `parentStudentLinks` | `{parentUid}_{studentId}` | `parentUid`, `studentId`, `createdAt`                               | The parent in the link      |
 | `studentCredentials` | Student ID                | `pinHash`, `failedAttempts`, `lockedUntil`, `lockouts`, `updatedAt` | Never (server only)         |
@@ -39,6 +39,9 @@ Rules:
   old windows (set up with the real project).
 - Student Firebase Auth accounts use the student ID as UID and hold no
   email, name or other personal data.
+- `activeAt` is when the student last signed in, or a linked parent
+  chose to keep the account; the creation time until then, and for
+  profiles saved before ADR-021. It drives retention (section 4).
 
 ## 2. Practice evidence
 
@@ -238,6 +241,24 @@ The parent link is deleted last: if a step fails, the parent can simply
 try again. Nothing is kept or archived. Per-client rate-limit counters
 are keyed by an HMAC of the IP address, not by student, and expire on
 their own.
+
+### Deleting inactive students (ADR-021)
+
+A student who has not signed in for 12 months is deleted, exactly as
+above, by the daily "Student retention" GitHub workflow
+(`npm run student:retention`, `deleteInactiveStudents` in
+`src/modules/identity/student-accounts.ts`; docs/ENVIRONMENTS.md
+section 12). Only the student's own sign-ins count.
+
+- From 11 months, each linked parent's dashboard shows "Accounts to be
+  deleted", with the date, and a "Keep …'s account" button
+  (`POST /api/v1/parent/students/{id}/keep` with `{}`) that sets
+  `activeAt` to now: 12 more months.
+- The job reads each student again just before deleting, so an account
+  kept or used meanwhile survives. It deletes at most 200 a run and logs
+  counts only, never names or IDs.
+- Months are calendar months (`retention.ts`); a student is deleted
+  only after the full 12 months, not on the day.
 
 ### Deleting a parent account
 

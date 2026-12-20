@@ -1,0 +1,64 @@
+name: Student retention
+
+# Deletes students who have not signed in for 12 months, with all their
+# data (ADR-021, docs/ENVIRONMENTS.md section 12). Runs daily against
+# the Firebase project of the FIREBASE_SERVICE_ACCOUNT_KEY secret, and
+# can be started by hand: Actions → Student retention → Run workflow.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Dry run (count the students due, delete nothing)
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: student-retention
+  cancel-in-progress: false
+
+jobs:
+  retention:
+    name: Delete students inactive for 12 months
+    # Only the reviewed code on main ever deletes data.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Delete inactive students
+        env:
+          FIREBASE_SERVICE_ACCOUNT_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KEY }}
+          # Inputs go through the environment, never into the script text.
+          # A scheduled run has no inputs: it deletes for real.
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT_KEY" ]; then
+            echo "::error::The repository secret FIREBASE_SERVICE_ACCOUNT_KEY is missing (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            npm run student:retention -- --dry-run
+          else
+            # The project the key belongs to, as the confirmation.
+            PROJECT=$(node -e 'const k = process.env.FIREBASE_SERVICE_ACCOUNT_KEY.trim(); const json = k.startsWith("{") ? k : Buffer.from(k, "base64").toString("utf8"); console.log(JSON.parse(json).project_id)')
+            npm run student:retention -- --project "$PROJECT"
+          fi

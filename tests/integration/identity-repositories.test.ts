@@ -43,6 +43,7 @@ describe("Firestore identity documents", () => {
       .doc(profile.id)
       .get();
     expect(Object.keys(stored.data() ?? {}).sort()).toEqual([
+      "activeAt",
       "createdAt",
       "displayName",
       "username",

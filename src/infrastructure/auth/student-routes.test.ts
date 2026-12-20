@@ -200,6 +200,28 @@ describe("student routes", () => {
     );
   });
 
+  it("keeps a student's account only for a linked parent (ADR-021)", async () => {
+    const created = (await (
+      await create({ username: "alex_8", displayName: "Alex", pin: "2749" })
+    ).json()) as { student: { id: string } };
+    const id = created.student.id;
+    gateway.addAccount("parent-2", {
+      role: "parent",
+      signInProvider: "password",
+      authTime: now,
+    });
+    const keep = (cookie: string) =>
+      routes.keepStudent(
+        request("POST", `/api/v1/parent/students/${id}/keep`, {}, { cookie }),
+        id,
+      );
+
+    expect((await keep("session:parent-2")).status).toBe(404);
+    const kept = await keep("session:parent-1");
+    expect(kept.status).toBe(200);
+    expect(await kept.json()).toEqual({ deleteOn: expect.any(String) });
+  });
+
   it("deletes a student for their parent, after confirmation", async () => {
     const created = (await (
       await create({ username: "alex_8", displayName: "Alex", pin: "2749" })

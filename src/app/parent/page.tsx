@@ -9,14 +9,23 @@ import {
 } from "@/components/dashboard/dashboard-card";
 import { AddStudentForm } from "@/components/parent/add-student-form";
 import { DeleteParentAccountForm } from "@/components/parent/delete-parent-account-form";
+import { KeepStudentAccount } from "@/components/parent/keep-student-account";
 import { StudentSummaryText } from "@/components/parent/student-summary-card";
 import { getStudentSummary } from "@/infrastructure/assessment/progress-overview";
 import { requireRole } from "@/infrastructure/auth/access";
 import { getPublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
 import { getIdentityRepositories } from "@/infrastructure/repositories";
+import { retentionStatus } from "@/modules/identity/retention";
 import { listParentStudents } from "@/modules/identity/student-accounts";
 
 export const metadata: Metadata = { title: "Parent dashboard" };
+
+const dayFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Europe/London",
+});
 
 export default function ParentDashboardPage() {
   return (
@@ -39,6 +48,12 @@ async function ParentDashboard() {
   const summaries = await Promise.all(
     students.map((student) => getStudentSummary(student.id)),
   );
+  // Students not signed in for 11 months (ADR-021).
+  const now = new Date();
+  const dueForDeletion = students.flatMap((student) => {
+    const status = retentionStatus(student.activeAt, now);
+    return status.warn ? [{ student, deleteOn: status.deleteOn }] : [];
+  });
 
   return (
     <>
@@ -49,6 +64,30 @@ async function ParentDashboard() {
         </Link>{" "}
         with the username and PIN you set here.
       </p>
+
+      {dueForDeletion.length > 0 ? (
+        <section
+          aria-labelledby="inactive-heading"
+          className="flex flex-col gap-4"
+        >
+          <h2 id="inactive-heading" className="text-2xl font-semibold">
+            Accounts to be deleted
+          </h2>
+          <p className="max-w-prose">
+            To protect children&apos;s data, a student who has not signed in for
+            12 months is deleted.
+          </p>
+          {dueForDeletion.map(({ student, deleteOn }) => (
+            <KeepStudentAccount
+              key={student.id}
+              studentId={student.id}
+              displayName={student.displayName}
+              lastActiveOn={dayFormat.format(student.activeAt)}
+              deleteOn={dayFormat.format(deleteOn)}
+            />
+          ))}
+        </section>
+      ) : null}
 
       <section
         aria-labelledby="students-heading"

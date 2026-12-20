@@ -15,6 +15,7 @@
     "test:watch": "vitest",
     "curriculum:validate": "vitest run tests/curriculum",
     "curriculum:import": "node scripts/curriculum-import.mjs",
+    "student:retention": "node scripts/student-retention.mjs",
     "emulators": "firebase emulators:start --project demo-year8-learning",
     "test:emulators": "firebase emulators:exec --only auth,firestore --project demo-year8-learning \"vitest run --config vitest.integration.config.mts\"",
     "test:e2e": "firebase emulators:exec --only auth,firestore --project demo-year8-learning \"playwright test\""

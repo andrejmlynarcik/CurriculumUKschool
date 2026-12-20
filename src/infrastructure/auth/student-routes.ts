@@ -9,6 +9,7 @@ import {
   deleteParentAccount,
   deleteStudentAccount,
   exportStudentAccountData,
+  keepStudentAccount,
   resetStudentPin,
   type StudentDataExporter,
   signInStudent,
@@ -94,6 +95,22 @@ export function createStudentRoutes(options: StudentRouteOptions) {
           deps(gateway),
         );
         return new NextResponse(null, { status: 204 });
+      }),
+
+    /**
+     * POST /api/v1/parent/students/{studentId}/keep — {}. Keeps an
+     * inactive student's account for 12 more months (ADR-021).
+     */
+    keepStudent: (request: NextRequest, studentId: string) =>
+      guarded(request, options, true, async (gateway) => {
+        const parent = await sessionUserFrom(request, gateway);
+        if (!parent) return error(401, "signed_out");
+        const { deleteOn } = await keepStudentAccount(
+          parent,
+          studentId,
+          deps(gateway),
+        );
+        return NextResponse.json({ deleteOn: deleteOn.toISOString() });
       }),
 
     /**
