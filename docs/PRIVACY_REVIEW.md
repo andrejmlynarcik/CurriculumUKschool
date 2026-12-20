@@ -1,6 +1,6 @@
 # Privacy Review
 
-Version: 0.9
+Version: 0.10
 Status: Draft for the product owner. Not signed off.
 Date: 2026-12-20
 Scope: the application as built up to M7 (commit `edaecd5`), with
@@ -100,9 +100,9 @@ time saved earlier without consent is never applied.
 | #   | Standard                          | Where the app stands                                                                                                         | Gap                                                                                                            |
 | --- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | 1   | Best interests of the child       | Learning comes first (CLAUDE.md section 2); no ads, no engagement metrics                                                    | Record the assessment in the DPIA (standard 2)                                                                 |
-| 2   | Data protection impact assessment | Not done                                                                                                                     | **Needed before real data.** This review is input to it                                                        |
+| 2   | Data protection impact assessment | Drafted (`docs/DPIA.md`), not signed off                                                                                     | **Needed before real data.** This review is input to it                                                        |
 | 3   | Age-appropriate application       | All students are Year 8; parent-managed accounts                                                                             | None for this audience                                                                                         |
-| 4   | Transparency                      | No privacy notice for parents or students                                                                                    | **Needed:** a parent privacy notice, plus a short notice students can understand                               |
+| 4   | Transparency                      | Draft notices at `/privacy` and `/privacy/students`                                                                          | **Needed:** a parent privacy notice, plus a short notice students can understand                               |
 | 5   | Detrimental use of data           | Data is used only for learning features                                                                                      | None found                                                                                                     |
 | 6   | Policies and community standards  | No published terms                                                                                                           | Needed with the privacy notice                                                                                 |
 | 7   | Default settings                  | Student editing of exams off by default; extra time none; no sharing                                                         | None found                                                                                                     |
@@ -143,8 +143,14 @@ time saved earlier without consent is never applied.
 ## 8. Gaps to close before real student data
 
 1. **DPIA** (Children's code standard 2), drawing on this review.
+   _Drafted in version 0.10:_ `docs/DPIA.md`, waiting for the product
+   owner's review and sign-off.
 2. **Privacy notice and terms:** one for parents and a short one for
-   students, both linked from the sign-in pages.
+   students, both linked from the sign-in pages. _Drafted in version
+   0.10:_ `/privacy` and `/privacy/students`, linked from both sign-in
+   pages and the footer, each marked as a draft. Still needed: the
+   product owner's review, contact details, and terms of use
+   (standard 6).
 3. ~~Monitoring notice for students~~ (done in version 0.2): say on the student dashboard
    that their parent can see their progress and results.
 4. ~~Lawful basis~~ (decided in version 0.8, ADR-021): see section 9.
@@ -164,7 +170,9 @@ time saved earlier without consent is never applied.
 8. **Rate-limit TTL policy** on `rateLimits.expiresAt` in the real
    Firebase project.
 9. **Processor terms:** confirm the Google and Vercel data processing
-   terms, and the Firebase Authentication transfer (section 6).
+   terms, and the Firebase Authentication transfer (section 6). _Version
+   0.10:_ the checks to do are listed in `docs/PROCESSOR_CHECKLIST.md`;
+   only the account owner can do them.
 10. ~~Exam name hint~~: already in place (section 4).
 11. **Before AI tutoring reaches students** (ADR-019, approved): a
     separate review of what student data reaches an AI provider

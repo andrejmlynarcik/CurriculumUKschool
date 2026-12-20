@@ -1,0 +1,153 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { DraftNotice } from "@/components/privacy/draft-notice";
+
+export const metadata: Metadata = { title: "Privacy notice for parents" };
+
+/**
+ * The parent privacy notice (Children's code standard 4; PRIVACY_REVIEW
+ * section 8 item 2). Keep it in step with PRIVACY_REVIEW section 3 and
+ * docs/DPIA.md.
+ */
+export default function ParentPrivacyPage() {
+  return (
+    <article className="flex max-w-prose flex-col gap-4">
+      <h1 className="text-3xl font-bold">Privacy notice for parents</h1>
+      <DraftNotice />
+      <p className="text-lg">
+        This notice explains what Year 8 Learning Adventure keeps about you and
+        your child, why, who can see it, how long it stays, and your rights.
+        There is also a{" "}
+        <Link href="/privacy/students" className="underline">
+          short notice written for students
+        </Link>
+        .
+      </p>
+
+      <h2 className="text-2xl font-semibold">Who is responsible</h2>
+      <p>
+        Andrej Mlynarcik runs Year 8 Learning Adventure and is the data
+        controller. Contact details will be added here before the service opens.
+      </p>
+
+      <h2 className="text-2xl font-semibold">What we keep</h2>
+      <ul className="list-disc space-y-1 pl-6">
+        <li>
+          <strong>About you:</strong> your email address and password (Firebase
+          stores the password securely; we never see it).
+        </li>
+        <li>
+          <strong>About your child:</strong> the username and display name you
+          choose, their year group, and when the account was created and when
+          they last signed in. We do not ask for a surname, date of birth,
+          school, email address, photo or location.
+        </li>
+        <li>
+          <strong>Their PIN</strong>, stored only as a scrambled hash, with
+          failed sign-in attempts so we can block guessing.
+        </li>
+        <li>
+          <strong>Learning records:</strong> which questions they answered,
+          whether each answer was right, and whether they used a hint or a
+          worked solution. We keep the result, not what they typed.
+        </li>
+        <li>
+          <strong>Exams and assessments:</strong> exam dates, subjects and
+          optional names; timed checks and mock exam scores.
+        </li>
+        <li>
+          <strong>Extra time,</strong> only if you choose it and tick the
+          consent box (see below).
+        </li>
+        <li>
+          <strong>AI tutor:</strong> whether you turned it on, and a count of
+          how many times your child used it each day.
+        </li>
+        <li>
+          <strong>Security records:</strong> a scrambled form of the device’s
+          internet address, kept for a short time to stop abuse.
+        </li>
+      </ul>
+
+      <h2 className="text-2xl font-semibold">Why, and our lawful basis</h2>
+      <ul className="list-disc space-y-1 pl-6">
+        <li>
+          <strong>To provide the service you asked for</strong> (contract with
+          you): accounts, lessons, practice, progress, revision plans, exams,
+          assessments and your view of your child’s learning.
+        </li>
+        <li>
+          <strong>To keep the service safe</strong> (legitimate interests):
+          sign-in limits, lockouts, sessions and short-lived security records.
+        </li>
+        <li>
+          <strong>With your consent:</strong> the AI tutor, which is off until
+          you turn it on, and extra time.
+        </li>
+      </ul>
+      <p>
+        The app works out mastery, readiness and suggestions from your child’s
+        answers using fixed, explained rules. That helps decide what to practise
+        next; it never has legal or similar effects.
+      </p>
+
+      <h2 className="text-2xl font-semibold">Extra time</h2>
+      <p>
+        Extra time in exams can show that a child has a special educational need
+        or disability, which the law treats as especially sensitive. We store
+        only the percentage, never a reason, and only after you tick the consent
+        box. Choose “None” at any time to withdraw consent; the setting is
+        removed straight away.
+      </p>
+
+      <h2 className="text-2xl font-semibold">The AI tutor</h2>
+      <p>
+        The AI tutor is off unless you turn it on. When your child asks for
+        help, we send the question, the correct answer and explanation, and your
+        child’s answer to an AI provider (Groq, Cloudflare or Google Gemini). We
+        never send their name, username or anything that says who they are, and
+        we do not keep the AI’s reply. Google’s free Gemini service may use what
+        is sent to improve its products. You can turn the tutor off at any time.
+      </p>
+
+      <h2 className="text-2xl font-semibold">Who can see it</h2>
+      <p>
+        Your child sees their own learning. You, and any other parent linked to
+        your child, see their progress, scores and exams. Nobody else can. We do
+        not sell data, show adverts or use tracking or analytics tools.
+      </p>
+      <p>
+        Companies that run the service for us: Google Firebase (storage in
+        London, and sign-in), Vercel (hosting, with servers in London) and, only
+        if you turn the AI tutor on, the AI providers named above. Some of them
+        may handle data outside the UK, under the safeguards in their data
+        processing terms.
+      </p>
+
+      <h2 className="text-2xl font-semibold">How long we keep it</h2>
+      <ul className="list-disc space-y-1 pl-6">
+        <li>
+          If your child does not sign in for 12 months, we delete their account
+          and all their learning data. From 11 months, your dashboard warns you
+          and offers a “Keep” button that restarts the 12 months.
+        </li>
+        <li>
+          You can delete your child’s account, or your own account and your
+          children’s, at any time. Deletion is immediate and cannot be undone.
+        </li>
+        <li>Security records and daily AI counts expire within days.</li>
+      </ul>
+
+      <h2 className="text-2xl font-semibold">Your rights</h2>
+      <p>
+        You can ask to see, correct or delete the data we hold, to restrict or
+        object to how we use it, and to receive it in a portable form. You can
+        download your child’s records yourself from their page. You can withdraw
+        consent at any time without affecting what happened before. If you are
+        unhappy with how we use data, you can complain to the Information
+        Commissioner’s Office (ico.org.uk).
+      </p>
+    </article>
+  );
+}

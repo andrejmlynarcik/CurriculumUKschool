@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 
 import { ParentSignInForm } from "@/components/auth/parent-sign-in-form";
@@ -28,6 +29,13 @@ export default function ParentSignInPage({
           Sign-in isn&apos;t available in this environment yet.
         </p>
       )}
+      <p className="max-w-prose">
+        Read how we look after your and your child&apos;s data in the{" "}
+        <Link href="/privacy" className="underline">
+          privacy notice for parents
+        </Link>
+        .
+      </p>
     </>
   );
 }

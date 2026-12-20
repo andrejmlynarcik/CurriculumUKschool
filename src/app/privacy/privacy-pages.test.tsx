@@ -1,0 +1,41 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+
+import ParentPrivacyPage from "./page";
+import StudentPrivacyPage from "./students/page";
+
+describe("privacy notices", () => {
+  it("tells parents the lawful bases, retention and their rights, marked as a draft", () => {
+    render(<ParentPrivacyPage />);
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Privacy notice for parents",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("note")).toHaveTextContent(/^Draft:/);
+    expect(screen.getByText(/contract with/)).toBeInTheDocument();
+    expect(screen.getByText(/legitimate interests/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/does not sign in for 12 months/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/ico\.org\.uk/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "short notice written for students" }),
+    ).toHaveAttribute("href", "/privacy/students");
+  });
+
+  it("gives students a short notice that links to the parents' one", () => {
+    render(<StudentPrivacyPage />);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Your privacy" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("note")).toHaveTextContent(/^Draft:/);
+    expect(screen.getByText(/never your name/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "longer notice for parents" }),
+    ).toHaveAttribute("href", "/privacy");
+  });
+});
