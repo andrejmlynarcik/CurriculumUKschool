@@ -37,15 +37,25 @@ const storedExam = z.object({
   updatedAt: timestamp,
 });
 
-const storedSettings = z.object({
-  studentId: z.string().min(1),
-  // Absent in settings saved before ADR-018.
-  studentMayEdit: z.boolean().default(false),
-  extraTimePercent: z
-    .union(assessmentRules.extraTimeOptions.map((n) => z.literal(n)))
-    .default(0),
-  updatedAt: timestamp,
-});
+const storedSettings = z
+  .object({
+    studentId: z.string().min(1),
+    // Absent in settings saved before ADR-018.
+    studentMayEdit: z.boolean().default(false),
+    extraTimePercent: z
+      .union(assessmentRules.extraTimeOptions.map((n) => z.literal(n)))
+      .default(0),
+    // Absent in settings saved before ADR-021.
+    extraTimeConsentAt: timestamp.nullable().default(null),
+    updatedAt: timestamp,
+  })
+  // Extra time saved without the parent's consent is never applied
+  // (ADR-021): it reads as none until a parent sets it again.
+  .transform((settings) =>
+    settings.extraTimePercent > 0 && settings.extraTimeConsentAt === null
+      ? { ...settings, extraTimePercent: 0 as const }
+      : settings,
+  );
 
 function parseExam(id: string, data: unknown): ExamSchedule {
   return { id, ...storedExam.parse(data) };
@@ -65,6 +75,7 @@ export function createFirestoreExamSchedules(
           studentId,
           studentMayEdit: false,
           extraTimePercent: 0,
+          extraTimeConsentAt: null,
           updatedAt: null,
         };
   }
@@ -72,7 +83,9 @@ export function createFirestoreExamSchedules(
   /** Merges one setting into the document, keeping the others. */
   async function change(
     studentId: string,
-    changes: Partial<Pick<ExamSettings, "studentMayEdit" | "extraTimePercent">>,
+    changes:
+      | { studentMayEdit: boolean }
+      | { extraTimePercent: number; extraTimeConsentAt: Timestamp | null },
     at: Date,
   ) {
     await settings
@@ -137,8 +150,15 @@ export function createFirestoreExamSchedules(
     async setStudentMayEdit(studentId, studentMayEdit, at) {
       return change(studentId, { studentMayEdit }, at);
     },
-    async setExtraTime(studentId, extraTimePercent, at) {
-      return change(studentId, { extraTimePercent }, at);
+    async setExtraTime(studentId, extraTimePercent, consentAt, at) {
+      return change(
+        studentId,
+        {
+          extraTimePercent,
+          extraTimeConsentAt: consentAt && Timestamp.fromDate(consentAt),
+        },
+        at,
+      );
     },
     async deleteForStudent(studentId) {
       // A query per batch, until none are left (500 writes per batch).

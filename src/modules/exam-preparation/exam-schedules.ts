@@ -183,21 +183,31 @@ export async function setStudentMayEdit(
 /**
  * Sets the extra time on the student's timed checks and mock exams
  * (ADR-018). Only a parent may: it is an access arrangement, not a
- * student preference.
+ * student preference. Extra time can reveal a special educational
+ * need, so it is stored only with the parent's explicit consent
+ * (ADR-021). Choosing no extra time withdraws the consent and removes
+ * the setting.
  */
 export async function setExtraTime(
   deps: ExamDeps,
   actor: ExamAuthor,
   studentId: string,
   extraTimePercent: ExtraTimePercent,
+  consent = false,
 ): Promise<
-  { ok: true; settings: ExamSettings } | { ok: false; error: "forbidden" }
+  | { ok: true; settings: ExamSettings }
+  | { ok: false; error: "forbidden" | "consent_required" }
 > {
   if (actor.role !== "parent") return { ok: false, error: "forbidden" };
+  if (extraTimePercent > 0 && !consent) {
+    return { ok: false, error: "consent_required" };
+  }
+  const now = deps.now?.() ?? new Date();
   const settings = await deps.exams.setExtraTime(
     studentId,
     extraTimePercent,
-    deps.now?.() ?? new Date(),
+    extraTimePercent > 0 ? now : null,
+    now,
   );
   return { ok: true, settings };
 }

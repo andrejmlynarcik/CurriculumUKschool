@@ -89,7 +89,7 @@ Rules:
 | Collection      | Document ID   | Fields                                                                                                      | Client reads        |
 | --------------- | ------------- | ----------------------------------------------------------------------------------------------------------- | ------------------- |
 | `examSchedules` | Generated     | `studentId`, `subjectId`, `topicIds`, `date`, `name`, `createdBy` (`role`, `uid`), `createdAt`, `updatedAt` | Never (server only) |
-| `examSettings`  | `{studentId}` | `studentId`, `studentMayEdit`, `extraTimePercent`, `updatedAt`                                              | Never (server only) |
+| `examSettings`  | `{studentId}` | `studentId`, `studentMayEdit`, `extraTimePercent`, `extraTimeConsentAt`, `updatedAt`                        | Never (server only) |
 
 - Written only through the exam service
   (`src/modules/exam-preparation/exam-schedules.ts`), after
@@ -98,15 +98,19 @@ Rules:
   `studentMayEdit` is on. Only a parent sets `studentMayEdit` and
   `extraTimePercent` (ADR-018); a missing document or field means off
   and none. Each setting is merged into the document, so changing one
-  keeps the other.
+  keeps the other. Extra time above 0 needs the parent's explicit
+  consent; `extraTimeConsentAt` records when it was given, and is null
+  with no extra time (ADR-021).
 - `date` is a London calendar date (`YYYY-MM-DD`), from today to 366
   days ahead; `name` is optional plain text, up to 60 characters; the
   subject and topics must exist in the catalogue. At most 20 upcoming
   exams per student.
 - API: parents use `POST /api/v1/parent/students/{studentId}/exams`,
   `PATCH` and `DELETE .../exams/{examId}`, and
-  `PUT .../exam-settings` (`{ studentMayEdit?, extraTimePercent? }`,
-  at least one; answers with both); students use
+  `PUT .../exam-settings` (`{ studentMayEdit?, extraTimePercent?,
+consent? }`, at least one of the first two; extra time above 0 needs
+  `consent: true`, or it answers 400 `consent_required` and changes
+  nothing; answers with the settings and `extraTimeConsentAt`); students use
   `POST /api/v1/student/exams`, `PATCH` and `DELETE .../exams/{examId}`,
   with their ID taken from the session. Unlinked or unknown students
   and other students' exams answer 404. Changes are limited to 60 an
@@ -136,8 +140,10 @@ Rules:
   practice, so existing attempts stay valid.
 - `examSettings` has an optional `extraTimePercent` (0, 25 or 50;
   missing means 0), set only by a linked parent on the student page
-  ("Extra time for …" under "Exams"). It applies to assessments started
-  after it changes; the start request cannot set it.
+  ("Extra time for …" under "Exams"), with their explicit consent
+  (ADR-021). It applies to assessments started after it changes; the
+  start request cannot set it. Extra time stored without a consent date
+  (saved before ADR-021) reads as 0.
 - Written only through the assessment service
   (`src/modules/exam-preparation/assessment-service.ts`) for the
   signed-in student. Results are saved, and an assessment finished, in

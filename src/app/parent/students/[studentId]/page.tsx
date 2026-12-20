@@ -41,6 +41,13 @@ import {
   revisionInsights,
 } from "@/modules/exam-preparation/revision-insights";
 
+const consentDateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Europe/London",
+});
+
 export const metadata: Metadata = { title: "Student details" };
 
 /** How many recent answers the history shows. */
@@ -186,6 +193,10 @@ async function StudentDetails({
           url={settingsUrl}
           displayName={student.displayName}
           initial={plan.extraTimePercent}
+          consentGivenOn={
+            plan.extraTimeConsentAt &&
+            consentDateFormat.format(plan.extraTimeConsentAt)
+          }
         />
         {plan.past.length > 0 ? (
           <details className="flex flex-col gap-2">

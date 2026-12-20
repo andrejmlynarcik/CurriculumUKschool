@@ -202,6 +202,7 @@ describe("exam routes", () => {
     expect(await turnedOn.json()).toEqual({
       studentMayEdit: true,
       extraTimePercent: 0,
+      extraTimeConsentAt: null,
     });
 
     const added = await studentAdd();
@@ -221,16 +222,26 @@ describe("exam routes", () => {
     expect((await put({})).status).toBe(400);
     expect((await put({ extraTimePercent: 25, other: 1 })).status).toBe(400);
 
+    expect((await put({ extraTimePercent: 25, consent: false })).status).toBe(
+      400,
+    );
+
     await put({ studentMayEdit: true });
-    const set = await put({ extraTimePercent: 50 });
+    // Without consent nothing changes, not even the other setting.
+    const refused = await put({ studentMayEdit: false, extraTimePercent: 50 });
+    expect(refused.status).toBe(400);
+    expect(await refused.json()).toMatchObject({ error: "consent_required" });
+    const set = await put({ extraTimePercent: 50, consent: true });
     expect(await set.json()).toEqual({
       studentMayEdit: true,
       extraTimePercent: 50,
+      extraTimeConsentAt: expect.any(String),
     });
     const both = await put({ studentMayEdit: false, extraTimePercent: 0 });
     expect(await both.json()).toEqual({
       studentMayEdit: false,
       extraTimePercent: 0,
+      extraTimeConsentAt: null,
     });
   });
 

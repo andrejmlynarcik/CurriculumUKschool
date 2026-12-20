@@ -1,3 +1,6 @@
+import { Timestamp } from "firebase-admin/firestore";
+import { describe, expect, it } from "vitest";
+
 import { getAdminFirestore } from "@/infrastructure/firebase/admin";
 import {
   createFirestoreExamSchedules,
@@ -19,4 +22,26 @@ describeExamSchedulesContract("Firestore", async () => {
     await db().recursiveDelete(db().collection(name));
   }
   return createFirestoreExamSchedules(db());
+});
+
+describe("Firestore exam settings saved before ADR-021", () => {
+  it("never applies extra time saved without the parent's consent", async () => {
+    await db().recursiveDelete(db().collection(examCollections.examSettings));
+    await db()
+      .collection(examCollections.examSettings)
+      .doc("student-1")
+      .set({
+        studentId: "student-1",
+        studentMayEdit: true,
+        extraTimePercent: 50,
+        updatedAt: Timestamp.fromDate(new Date("2026-12-01T10:00:00Z")),
+      });
+    expect(
+      await createFirestoreExamSchedules(db()).getSettings("student-1"),
+    ).toMatchObject({
+      studentMayEdit: true,
+      extraTimePercent: 0,
+      extraTimeConsentAt: null,
+    });
+  });
 });

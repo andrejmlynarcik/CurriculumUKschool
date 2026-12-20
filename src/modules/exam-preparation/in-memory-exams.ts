@@ -21,11 +21,14 @@ export function createInMemoryExamSchedules(): ExamScheduleRepository {
       studentId,
       studentMayEdit: false,
       extraTimePercent: 0,
+      extraTimeConsentAt: null,
       updatedAt: null,
     };
   const save = (stored: ExamSettings) => {
     const copied = {
       ...stored,
+      extraTimeConsentAt:
+        stored.extraTimeConsentAt && new Date(stored.extraTimeConsentAt),
       updatedAt: stored.updatedAt && new Date(stored.updatedAt),
     };
     settings.set(stored.studentId, copied);
@@ -74,8 +77,13 @@ export function createInMemoryExamSchedules(): ExamScheduleRepository {
     async setStudentMayEdit(studentId, studentMayEdit, at) {
       return save({ ...current(studentId), studentMayEdit, updatedAt: at });
     },
-    async setExtraTime(studentId, extraTimePercent, at) {
-      return save({ ...current(studentId), extraTimePercent, updatedAt: at });
+    async setExtraTime(studentId, extraTimePercent, consentAt, at) {
+      return save({
+        ...current(studentId),
+        extraTimePercent,
+        extraTimeConsentAt: consentAt,
+        updatedAt: at,
+      });
     },
     async deleteForStudent(studentId) {
       for (const [id, exam] of exams) {

@@ -195,9 +195,31 @@ describe("a student", () => {
       ok: false,
       error: "forbidden",
     });
-    expect(await setExtraTime(deps, parent, "student-1", 25)).toMatchObject({
+    expect(
+      await setExtraTime(deps, parent, "student-1", 25, true),
+    ).toMatchObject({
       ok: true,
       settings: { extraTimePercent: 25 },
+    });
+  });
+
+  it("stores extra time only with the parent's explicit consent (ADR-021)", async () => {
+    expect(await setExtraTime(deps, parent, "student-1", 25)).toEqual({
+      ok: false,
+      error: "consent_required",
+    });
+    expect((await deps.exams.getSettings("student-1")).extraTimePercent).toBe(
+      0,
+    );
+    const given = await setExtraTime(deps, parent, "student-1", 50, true);
+    expect(given).toMatchObject({
+      ok: true,
+      settings: { extraTimePercent: 50, extraTimeConsentAt: expect.any(Date) },
+    });
+    // No extra time needs no consent, and withdraws the one given.
+    expect(await setExtraTime(deps, parent, "student-1", 0)).toMatchObject({
+      ok: true,
+      settings: { extraTimePercent: 0, extraTimeConsentAt: null },
     });
   });
 
