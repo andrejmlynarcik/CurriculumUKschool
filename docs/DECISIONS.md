@@ -1199,3 +1199,68 @@ to lessons and questions before writing the Statistics topic?"
 
 Date:
 2026-12-18
+
+### ADR-021: Privacy decisions: extra time consent, lawful basis and retention
+
+Status:
+Approved
+
+Context:
+The privacy review (docs/PRIVACY_REVIEW.md, section 9) left three
+decisions to the product owner before real student data may be
+processed: whether extra time is special category data, the lawful
+basis for each purpose, and how long student data is kept.
+
+Decision:
+
+- **Extra time** is treated as possible special category data (UK GDPR
+  Article 9: it can reveal a special educational need). The Article 9
+  condition is the parent's **explicit consent**. Extra time above 0 is
+  stored only when the parent ticks a consent box; the server refuses it
+  otherwise (`consent_required`) and records when consent was given
+  (`examSettings.extraTimeConsentAt`). Choosing "None" withdraws consent
+  and removes the setting. Extra time saved before this decision,
+  without consent, is never applied.
+- **Lawful basis** (Article 6):
+  - Contract with the parent, 6(1)(b), for the service itself: the
+    parent and student accounts, lessons, practice, progress, exams,
+    assessments and the parent's view of them.
+  - Legitimate interests, 6(1)(f), for security: rate limits, sign-in
+    lockouts, session cookies and logs.
+  - Consent of the parent, 6(1)(a), for the optional AI tutor (it is
+    off until the parent turns it on, ADR-019).
+- **Retention**: a student who has not been used for **12 months** (no
+  sign-in by the student, and no sign-in by a linked parent) is deleted
+  with all their data, as when a parent deletes them. From 11 months
+  the parent's dashboard says which students will be deleted and when;
+  any sign-in resets the clock. A daily **GitHub Actions** workflow runs
+  the deletion with the Firebase key already saved in GitHub, as the
+  curriculum import does. No email is sent: the app has no email
+  provider, and adding one needs a separate decision.
+
+Rationale:
+Explicit consent fits a setting the parent chooses and can remove at
+any time. A contract is the natural basis for the service a parent
+signs up for, so withdrawing consent for the AI tutor does not stop the
+rest. Twelve months covers a school year with holidays. GitHub Actions
+needs nothing new in Vercel and costs nothing at this scale.
+
+Consequences:
+
+- A parent who never signs in gets no warning before deletion; the
+  privacy notice must say so.
+- Deletion cannot be undone. The daily job deletes only students
+  inactive for 12 months, and reports how many it deleted.
+- These choices are the product owner's; a qualified adviser should
+  confirm the lawful basis before real student data is processed. The
+  privacy review is still not signed off.
+
+Approval:
+Approved by Andrej Mlynarcik (product owner) on 2026-12-20 in a Claude
+Code session, choosing "Keep, explicit consent" (extra time),
+"Contract + LI + consent" (lawful basis), "Delete after 12 months"
+(retention), then "GitHub Actions" (scheduler) and "In-app notice"
+(warning).
+
+Date:
+2026-12-20

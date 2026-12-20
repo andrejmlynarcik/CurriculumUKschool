@@ -90,6 +90,8 @@ const settingsInput = z
     extraTimePercent: z
       .union(assessmentRules.extraTimeOptions.map((n) => z.literal(n)))
       .optional(),
+    // The parent's explicit consent to store extra time (ADR-021).
+    consent: z.literal(true).optional(),
   })
   .strict()
   .refine(
@@ -186,7 +188,8 @@ export function createExamRoutes(options: ExamRouteOptions) {
 
     /**
      * PUT /api/v1/parent/students/{studentId}/exam-settings —
-     * { studentMayEdit?, extraTimePercent? }, at least one.
+     * { studentMayEdit?, extraTimePercent?, consent? }, at least one of
+     * the first two. Extra time above 0 needs consent: true (ADR-021).
      */
     parentSettings: (request: NextRequest, studentId: string) =>
       guarded(request, options, true, async (gateway) => {
@@ -194,8 +197,18 @@ export function createExamRoutes(options: ExamRouteOptions) {
         if ("response" in who) return who.response;
         const parsed = settingsInput.safeParse(await readJson(request));
         if (!parsed.success) return error(400, "invalid_input");
-        const { studentMayEdit, extraTimePercent } = parsed.data;
-        let result: Awaited<ReturnType<typeof setStudentMayEdit>> | undefined;
+        const { studentMayEdit, extraTimePercent, consent } = parsed.data;
+        if (
+          extraTimePercent !== undefined &&
+          extraTimePercent > 0 &&
+          !consent
+        ) {
+          return error(400, "consent_required");
+        }
+        let result:
+          | Awaited<ReturnType<typeof setStudentMayEdit>>
+          | Awaited<ReturnType<typeof setExtraTime>>
+          | undefined;
         if (studentMayEdit !== undefined) {
           result = await setStudentMayEdit(
             deps(),
@@ -211,12 +224,15 @@ export function createExamRoutes(options: ExamRouteOptions) {
             who.actor,
             who.studentId,
             extraTimePercent,
+            consent,
           );
         }
         return result?.ok
           ? NextResponse.json({
               studentMayEdit: result.settings.studentMayEdit,
               extraTimePercent: result.settings.extraTimePercent,
+              extraTimeConsentAt:
+                result.settings.extraTimeConsentAt?.toISOString() ?? null,
             })
           : error(403, "forbidden");
       }),

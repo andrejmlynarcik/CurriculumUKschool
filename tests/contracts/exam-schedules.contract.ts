@@ -39,6 +39,7 @@ export function describeExamSchedulesContract(
         studentId: "student-1",
         studentMayEdit: false,
         extraTimePercent: 0,
+        extraTimeConsentAt: null,
         updatedAt: null,
       });
     });
@@ -113,6 +114,7 @@ export function describeExamSchedulesContract(
           studentId: "student-1",
           studentMayEdit: true,
           extraTimePercent: 0,
+          extraTimeConsentAt: null,
           updatedAt: at,
         },
       );
@@ -131,10 +133,13 @@ export function describeExamSchedulesContract(
     it("sets extra time without changing student editing (ADR-018)", async () => {
       const later = new Date(at.getTime() + 60_000);
       await repository.setStudentMayEdit("student-1", true, at);
-      expect(await repository.setExtraTime("student-1", 25, later)).toEqual({
+      expect(
+        await repository.setExtraTime("student-1", 25, later, later),
+      ).toEqual({
         studentId: "student-1",
         studentMayEdit: true,
         extraTimePercent: 25,
+        extraTimeConsentAt: later,
         updatedAt: later,
       });
       await repository.setStudentMayEdit("student-1", false, later);
@@ -145,6 +150,16 @@ export function describeExamSchedulesContract(
       expect((await repository.getSettings("student-2")).extraTimePercent).toBe(
         0,
       );
+    });
+
+    it("withdraws the consent with the extra time (ADR-021)", async () => {
+      await repository.setExtraTime("student-1", 50, at, at);
+      expect(
+        await repository.setExtraTime("student-1", 0, null, at),
+      ).toMatchObject({
+        extraTimePercent: 0,
+        extraTimeConsentAt: null,
+      });
     });
 
     it("deletes every exam and setting of one student only", async () => {

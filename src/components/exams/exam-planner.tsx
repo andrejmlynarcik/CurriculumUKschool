@@ -400,37 +400,58 @@ const extraTimeLabels: Record<ExtraTimePercent, string> = {
 
 /**
  * The parent's choice of extra time on timed checks and mock exams, as
- * an access arrangement (ADR-018). Saved as soon as it changes.
+ * an access arrangement (ADR-018). Saved as soon as it changes. Extra
+ * time can reveal a special educational need, so it is stored only
+ * with the parent's explicit consent, and choosing None withdraws it
+ * (ADR-021).
  */
 export function ExtraTimeSelect({
   url,
   displayName,
   initial,
+  consentGivenOn,
 }: {
   url: string;
   displayName: string;
   initial: ExtraTimePercent;
+  /** When consent was given, as a London date; null with no extra time. */
+  consentGivenOn: string | null;
 }) {
   const router = useRouter();
   const id = useId();
   const [value, setValue] = useState<ExtraTimePercent>(initial);
+  const [consented, setConsented] = useState(initial > 0);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(
     null,
   );
 
   async function change(next: ExtraTimePercent) {
+    if (next > 0 && !consented) {
+      setMessage({
+        ok: false,
+        text: `Tick the consent box first, then choose the extra time for ${displayName}.`,
+      });
+      return;
+    }
     const previous = value;
     setValue(next);
     setBusy(true);
     setMessage(null);
     try {
-      await sendJson(url, { extraTimePercent: next }, "PUT");
+      await sendJson(
+        url,
+        next > 0
+          ? { extraTimePercent: next, consent: true }
+          : { extraTimePercent: next },
+        "PUT",
+      );
+      if (next === 0) setConsented(false);
       setMessage({
         ok: true,
         text:
           next === 0
-            ? `${displayName} now has no extra time.`
+            ? `${displayName} now has no extra time. The setting and your consent have been removed.`
             : `${displayName} now has ${next}% extra time on timed checks and mock exams.`,
       });
       router.refresh();
@@ -467,6 +488,29 @@ export function ExtraTimeSelect({
         For timed checks and mock exams started from now on, for example if{" "}
         {displayName} has extra time in school exams.
       </p>
+      {value > 0 && consentGivenOn ? (
+        <p className="text-sm text-slate-600">
+          You gave consent on {consentGivenOn}. Choose None to withdraw it: the
+          setting is then deleted.
+        </p>
+      ) : (
+        <label className="flex items-start gap-2 text-sm">
+          <input
+            type="checkbox"
+            checked={consented}
+            disabled={busy}
+            onChange={(event) => setConsented(event.target.checked)}
+            className="mt-1 size-5"
+          />
+          <span>
+            I consent to Year 8 Learning Adventure storing that {displayName}{" "}
+            has extra time. This may show a special educational need. It is used
+            only to time {displayName}&apos;s checks and exams, is seen only by
+            you and {displayName}, and I can withdraw consent at any time by
+            choosing None.
+          </span>
+        </label>
+      )}
       {message ? (
         <p
           role={message.ok ? "status" : "alert"}

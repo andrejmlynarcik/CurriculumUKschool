@@ -183,6 +183,14 @@ test("a parent sets extra time and sees the results (ADR-018)", async ({
   );
   const exams = parent.getByRole("region", { name: "Exams", exact: true });
   await expect(exams.getByLabel("Extra time for Cal")).toHaveValue("0");
+  // Extra time may show a special educational need: it needs the
+  // parent's explicit consent (ADR-021).
+  await exams.getByLabel("Extra time for Cal").selectOption("50% extra time");
+  await expect(exams.getByRole("alert")).toHaveText(
+    "Tick the consent box first, then choose the extra time for Cal.",
+  );
+  await expect(exams.getByLabel("Extra time for Cal")).toHaveValue("0");
+  await exams.getByRole("checkbox", { name: /^I consent/ }).check();
   await exams.getByLabel("Extra time for Cal").selectOption("50% extra time");
   await expect(
     exams.getByRole("status").filter({ hasText: "50% extra time" }),
@@ -224,4 +232,7 @@ test("a parent sets extra time and sees the results (ADR-018)", async ({
       .getByRole("region", { name: "Exams", exact: true })
       .getByLabel("Extra time for Cal"),
   ).toHaveValue("50");
+  await expect(
+    parent.getByText(/^You gave consent on \d{1,2} \w+ \d{4}\./),
+  ).toBeVisible();
 });

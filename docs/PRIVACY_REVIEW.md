@@ -1,8 +1,8 @@
 # Privacy Review
 
-Version: 0.7
+Version: 0.8
 Status: Draft for the product owner. Not signed off.
-Date: 2026-12-17
+Date: 2026-12-20
 Scope: the application as built up to M7 (commit `edaecd5`), with
 emphasis on the M7 data: exam dates, assessment results and extra time.
 
@@ -44,7 +44,7 @@ server-only unless stated. No client can write to Firestore
 | Student account (Firebase Auth)        | Student           | UID only, role claim; no email or name                                                             | Sessions                                                          | Server only                                                     | Student deleted                                                                 |
 | `practiceAttempts`, `questionProgress` | Student           | Question, objective, right or wrong, help used (hints, worked solution), times                     | Feedback, mastery, revision, recommendations (ADR-010 to ADR-016) | Student; linked parents (as summaries)                          | Student deleted                                                                 |
 | `examSchedules` (M7)                   | Student           | Subject, topics, date, optional name (60 characters), who added it                                 | Exam readiness and revision (ADR-017)                             | Student; linked parents                                         | Student deleted                                                                 |
-| `examSettings` (M7)                    | Student           | Whether the student may add exams; **extra time** (0, 25 or 50%)                                   | ADR-017, ADR-018                                                  | Student (as minutes); linked parents                            | Student deleted                                                                 |
+| `examSettings` (M7)                    | Student           | Whether the student may add exams; **extra time** (0, 25 or 50%) and when the parent consented     | ADR-017, ADR-018                                                  | Student (as minutes); linked parents                            | Student deleted                                                                 |
 | `assessments` (M7)                     | Student           | Questions asked, right or wrong per question, start, end and finish times; never the answers typed | Timed checks and mock exams (ADR-018)                             | Student (full results); linked parents (titles and scores only) | Student deleted                                                                 |
 | `rateLimits`                           | Device            | HMAC of the IP address, request counts                                                             | Abuse protection                                                  | Server only                                                     | Expires (needs a TTL policy in the real project, section 8)                     |
 | `aiTutorSettings` (ADR-019)            | Student           | Whether the parent turned the AI tutor on, and when                                                | The parent's choice (off by default)                              | Linked parents                                                  | Student deleted                                                                 |
@@ -88,10 +88,12 @@ special category data. The app reduces this risk:
   users or third parties.
 - It is deleted with the student.
 
-_Decision needed (section 9):_ whether the product owner treats extra
-time as special category data. If so, an Article 9 condition must be
-identified, for example explicit consent from the parent. If the
-product owner prefers not to hold it, the setting can be removed.
+_Decided (ADR-021, version 0.8):_ extra time is treated as special
+category data, and the Article 9 condition is the parent's **explicit
+consent**. The parent ticks a consent box before choosing extra time;
+the server refuses extra time without it and records when consent was
+given. Choosing "None" withdraws consent and removes the setting. Extra
+time saved earlier without consent is never applied.
 
 ## 5. Children's code: the 15 standards
 
@@ -145,11 +147,12 @@ product owner prefers not to hold it, the setting can be removed.
    students, both linked from the sign-in pages.
 3. ~~Monitoring notice for students~~ (done in version 0.2): say on the student dashboard
    that their parent can see their progress and results.
-4. **Lawful basis** for each purpose, and the Article 9 decision on
-   extra time (section 4).
-5. **Retention:** today, student data is kept until a parent deletes the
-   student. Decide whether to delete accounts after a period of
-   inactivity (for example 12 months), then build it.
+4. ~~Lawful basis~~ (decided in version 0.8, ADR-021): see section 9.
+   The Article 9 consent for extra time is built (section 4).
+5. **Retention** (decided in version 0.8, ADR-021): delete a student,
+   with all their data, after 12 months with no sign-in by the student
+   or a linked parent; warn on the parent's dashboard from 11 months.
+   To build: a daily GitHub Actions job.
 6. ~~Parent account deletion~~ (done in version 0.7): a parent deletes
    their account, and with it their students, after entering their
    password again (DATA_MODEL section 4).
@@ -176,7 +179,7 @@ product owner prefers not to hold it, the setting can be removed.
 
 Item 8 is engineering work (a setting in the real Firebase project)
 and needs no legal advice; 3, 6, 7 and 10 are done.
-Items 1, 2, 4, 5 and 9 need product owner decisions, and possibly
+Items 1, 2 and 9 need product owner decisions, and possibly
 qualified advice.
 
 ## 9. Sign-off
@@ -185,7 +188,17 @@ Real student data may be processed only after the product owner signs
 off this review, with the gaps in section 8 closed or accepted, and
 records the decision here.
 
-- Extra time, special category data: _not decided_
-- Lawful basis: _not decided_
-- Retention period: _not decided_
-- Signed off by: _not signed off_
+- Extra time, special category data: **yes**; Article 9 condition:
+  the parent's explicit consent (ADR-021, 2026-12-20).
+- Lawful basis (ADR-021, 2026-12-20):
+  - contract with the parent, Article 6(1)(b): accounts, lessons,
+    practice, progress, exams, assessments and the parent's view;
+  - legitimate interests, 6(1)(f): rate limits, lockouts, sessions and
+    logs;
+  - the parent's consent, 6(1)(a): the optional AI tutor.
+    A qualified adviser should confirm these before real student data.
+- Retention period: **12 months** without any sign-in by the student
+  or a linked parent, warned on the parent's dashboard from 11 months
+  (ADR-021, 2026-12-20).
+- Signed off by: _not signed off_ (items 1, 2 and 9 in section 8 are
+  still open)

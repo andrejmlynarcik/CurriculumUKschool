@@ -52,6 +52,13 @@ export interface ExamSettings {
    * (ADR-018). 0 when never set.
    */
   extraTimePercent: ExtraTimePercent;
+  /**
+   * When the parent gave explicit consent to store the extra time: it
+   * can reveal a special educational need, so it may be special
+   * category data (UK GDPR Article 9; ADR-021). Null when there is no
+   * extra time.
+   */
+  extraTimeConsentAt: Date | null;
   updatedAt: Date | null;
 }
 
@@ -86,10 +93,14 @@ export interface ExamScheduleRepository {
     studentMayEdit: boolean,
     at: Date,
   ): Promise<ExamSettings>;
-  /** Changes only this setting; the others are kept (ADR-018). */
+  /**
+   * Changes only the extra time and its consent; the others are kept
+   * (ADR-018, ADR-021).
+   */
   setExtraTime(
     studentId: string,
     extraTimePercent: ExtraTimePercent,
+    consentAt: Date | null,
     at: Date,
   ): Promise<ExamSettings>;
   /** Removes every exam and setting of the student. */

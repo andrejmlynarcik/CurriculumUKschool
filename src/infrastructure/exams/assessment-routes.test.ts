@@ -176,7 +176,7 @@ describe("assessment routes", () => {
     expect((await start({ ...topicCheck, extraTimePercent: 50 })).status).toBe(
       400,
     );
-    await exams.setExtraTime("student-1", 50, now);
+    await exams.setExtraTime("student-1", 50, now, now);
     const stored = await assessments.get("student-1", await startedId());
     const minutes =
       ((stored?.endsAt.getTime() ?? 0) - (stored?.startedAt.getTime() ?? 0)) /
