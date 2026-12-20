@@ -18,9 +18,14 @@
         "Kinetic means to do with motion."
       ],
       "misconceptions": ["Calls movement a transfer rather than a store"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ENR-001-Q002",
@@ -40,9 +45,14 @@
       "explanation": "A raised object has energy in its gravitational potential store. The higher it is, the more energy.",
       "hints": ["The book is not moving.", "Which store depends on height?"],
       "misconceptions": ["Thinks objects at rest have no energy"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ENR-001-Q003",
@@ -65,9 +75,14 @@
         "Light is a transfer, not a store."
       ],
       "misconceptions": ["Calls light a store"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ENR-002-Q001",
@@ -90,9 +105,14 @@
         "This is a scientific law, not advice about saving energy."
       ],
       "misconceptions": ["Thinks energy gets used up"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ENR-002-Q002",
@@ -109,9 +129,14 @@
         "Subtract the useful energy from the total."
       ],
       "misconceptions": ["Adds the energies instead of subtracting"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ENR-002-Q003",
@@ -134,9 +159,14 @@
         "What does oil do to friction?"
       ],
       "misconceptions": ["Thinks lubrication adds energy"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ENR-003-Q001",
@@ -159,9 +189,14 @@
         "Put the smaller, useful energy on top."
       ],
       "misconceptions": ["Divides the wrong way round"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ENR-003-Q002",
@@ -175,9 +210,14 @@
       "explanation": "30 ÷ 200 = 0.15. 0.15 × 100 = 15%.",
       "hints": ["Useful out ÷ total in.", "Then multiply by 100."],
       "misconceptions": ["Forgets to multiply by 100 for a percentage"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ENR-003-Q003",
@@ -194,9 +234,14 @@
         "Useful out = efficiency × total in."
       ],
       "misconceptions": ["Divides by the efficiency instead of multiplying"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ENR-004-Q001",
@@ -214,9 +259,14 @@
         "Light bulbs are labelled with this unit."
       ],
       "misconceptions": ["Confuses power with energy"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ENR-004-Q002",
@@ -230,9 +280,14 @@
       "explanation": "power = energy ÷ time = 3 000 ÷ 60 = 50 W.",
       "hints": ["power = energy ÷ time", "Divide 3 000 by 60."],
       "misconceptions": ["Multiplies energy by time"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ENR-004-Q003",
@@ -246,9 +301,14 @@
       "explanation": "2 minutes = 120 s. energy = power × time = 1 500 × 120 = 180 000 J.",
       "hints": ["Convert minutes to seconds first.", "energy = power × time"],
       "misconceptions": ["Uses minutes instead of seconds"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ENR-005-Q001",
@@ -263,9 +323,14 @@
       "explanation": "A kWh is an amount of energy: what a 1 kW appliance uses in 1 hour.",
       "hints": ["It is power multiplied by time.", "Power × time gives ...?"],
       "misconceptions": ["Thinks kWh is a unit of power"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ENR-005-Q002",
@@ -282,9 +347,14 @@
         "Then multiply by the price per kWh."
       ],
       "misconceptions": ["Multiplies power by price and forgets the time"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     },
     {
       "id": "ENR-005-Q003",
@@ -298,9 +368,14 @@
       "explanation": "500 W = 0.5 kW. energy = 0.5 × 4 = 2 kWh. cost = 2 × 25 = 50p.",
       "hints": ["Convert watts to kilowatts first.", "Divide 500 by 1 000."],
       "misconceptions": ["Uses watts instead of kilowatts"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-20",
+        "notes": "Approved in a Claude Code session: \"approve\", then \"All 14 topics\" when asked which draft lessons and questions it covered."
+      }
     }
   ]
 }
