@@ -163,10 +163,9 @@ One-time setup, done by the product owner:
    npx firebase deploy --only firestore:rules,firestore:indexes --project year8-learning-test
    ```
 
-9. Optional: Firestore → **TTL policies** → collection group
-   `rateLimits`, field `expiresAt`, so old rate-limit counters are
-   deleted. If the console doesn't offer it on the free plan, skip
-   it: the counters are tiny.
+9. No TTL policy is needed: Firestore TTL needs billing, so the daily
+   retention job deletes expired `rateLimits` and `aiUsage` records
+   instead (section 12).
 
 Then redeploy a preview. Sign-in should work, and the Firestore data
 should appear in the console.
@@ -265,7 +264,9 @@ The **Student retention** workflow (`.github/workflows/student-retention.yml`)
 runs every day at 03:17 UTC. It deletes every student who has not signed
 in for 12 months, with all their data, in the Firebase project of the
 `FIREBASE_SERVICE_ACCOUNT_KEY` repository secret (the same key the
-curriculum import uses; section 11). The log shows counts only.
+curriculum import uses; section 11). It then deletes every
+`rateLimits` and `aiUsage` record past its `expiresAt`, in place of a
+Firestore TTL policy, which needs billing. The log shows counts only.
 
 - To see what it would do: GitHub → **Actions** → **Student retention**
   → **Run workflow**, with **Dry run** ticked (the default).

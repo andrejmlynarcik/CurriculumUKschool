@@ -12,6 +12,7 @@ import {
 } from "@/infrastructure/firebase/admin";
 import { createFirestoreAiTutorSettings } from "@/infrastructure/repositories/firestore-ai-tutor-settings";
 import { createFirestoreAiUsage } from "@/infrastructure/repositories/firestore-ai-usage";
+import { deleteExpiredRecords } from "@/infrastructure/repositories/expired-records";
 import { createFirestoreAssessments } from "@/infrastructure/repositories/firestore-assessments";
 import { createFirestoreExamSchedules } from "@/infrastructure/repositories/firestore-exams";
 import { createFirestoreIdentityRepositories } from "@/infrastructure/repositories/firestore-identity";
@@ -22,10 +23,11 @@ import { parseServiceAccount } from "@/shared/config/server-env";
 const usage = `Usage: npm run student:retention -- [--dry-run] [--project <id>]
 
 Deletes every student who has not signed in for 12 months, with all
-their data, as when a parent deletes them (ADR-021). Run daily by the
-"Student retention" GitHub workflow.
+their data, as when a parent deletes them (ADR-021), then deletes
+expired rate-limit and AI-usage records. Run daily by the "Student
+retention" GitHub workflow.
 
-  --dry-run       Count the students due; delete nothing.
+  --dry-run       Count the students and records due; delete nothing.
   --project <id>  Required to delete in a real Firebase project: must
                   match the project of FIREBASE_SERVICE_ACCOUNT_KEY.
 
@@ -122,6 +124,13 @@ export async function main(args: readonly string[]): Promise<number> {
       dryRun
         ? `${due} student(s) due for deletion; nothing deleted.`
         : `${deleted} student(s) deleted (${due} found due).`,
+    );
+    const expired = await deleteExpiredRecords(db, new Date(), { dryRun });
+    const total = expired.found.rateLimits + expired.found.aiUsage;
+    console.log(
+      dryRun
+        ? `${total} expired record(s) due for deletion (${expired.found.rateLimits} rate-limit, ${expired.found.aiUsage} AI usage); nothing deleted.`
+        : `${expired.deleted} expired record(s) deleted (${expired.found.rateLimits} rate-limit, ${expired.found.aiUsage} AI usage).`,
     );
     return 0;
   } catch (error) {
