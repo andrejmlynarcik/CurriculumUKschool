@@ -2,6 +2,7 @@ import {
   addStudent,
   expect,
   newParentPage,
+  openGroups,
   signInStudent,
   test,
   uniqueUsername,
@@ -77,6 +78,11 @@ test("a student practises a lesson and gets feedback", async ({
   const summary = "2 of 2 questions correct, 0 without help";
   await page.goto("/student");
   const progress = page.getByRole("region", { name: "Your progress" });
+  await openGroups(
+    progress,
+    "Mathematics",
+    "Algebra: Solving Linear Equations",
+  );
   await expect(
     progress.getByRole("listitem").filter({ hasText: "Solving two-step" }),
   ).toContainText(summary);
@@ -84,10 +90,9 @@ test("a student practises a lesson and gets feedback", async ({
   // Mastery: answered, but never without help, so still Beginner. The
   // questions are reviewed, so it is not marked as a practice estimate.
   const objective = /Solve two-step linear equations/;
-  const mastery = page
-    .getByRole("region", { name: "What you know" })
-    .getByRole("listitem")
-    .filter({ hasText: objective });
+  const known = page.getByRole("region", { name: "What you know" });
+  await openGroups(known, "Mathematics", "Algebra: Solving Linear Equations");
+  const mastery = known.getByRole("listitem").filter({ hasText: objective });
   await expect(mastery).toContainText("Beginner");
   await expect(mastery).not.toContainText("practice estimate");
   await expect(mastery).toContainText("no question answered without help");
@@ -124,17 +129,25 @@ test("a student practises a lesson and gets feedback", async ({
     "Next: Practise Solving two-step equations again, trying without hints first.",
   );
   await parent.getByRole("link", { name: /^Jo\b/ }).click();
+  const parentProgress = parent.getByRole("region", { name: "Progress" });
+  await openGroups(
+    parentProgress,
+    "Mathematics",
+    "Algebra: Solving Linear Equations",
+  );
+  const parentMastery = parent.getByRole("region", { name: "Mastery" });
+  await openGroups(
+    parentMastery,
+    "Mathematics",
+    "Algebra: Solving Linear Equations",
+  );
   await expect(
-    parent
-      .getByRole("region", { name: "Progress" })
+    parentProgress
       .getByRole("listitem")
       .filter({ hasText: "Solving two-step" }),
   ).toContainText(summary);
   await expect(
-    parent
-      .getByRole("region", { name: "Mastery" })
-      .getByRole("listitem")
-      .filter({ hasText: objective }),
+    parentMastery.getByRole("listitem").filter({ hasText: objective }),
   ).toContainText(/Beginner(?! \(practice estimate\))/);
 
   // Two-step equations is a gap: answered, but never without help. So

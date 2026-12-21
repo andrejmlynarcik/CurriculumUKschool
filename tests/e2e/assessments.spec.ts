@@ -2,6 +2,7 @@ import {
   addStudent,
   expect,
   newParentPage,
+  openGroups,
   signInStudent,
   test,
   uniqueUsername,
@@ -95,9 +96,14 @@ test("a student takes a timed check and sees results at the end (ADR-018)", asyn
   await expect(
     page.getByRole("region", { name: "Timed checks and mock exams" }),
   ).toContainText("1 out of 10");
+  const progress = page.getByRole("region", { name: "Your progress" });
+  await openGroups(
+    progress,
+    "Mathematics",
+    "Algebra: Solving Linear Equations",
+  );
   await expect(
-    page
-      .getByRole("region", { name: "Your progress" })
+    progress
       .getByRole("listitem")
       .filter({ hasText: /variables and expressions/i }),
   ).toContainText(/1 of \d+ questions correct, 1 without help/);

@@ -3,6 +3,7 @@ import {
   expect,
   type Browser,
   type BrowserContext,
+  type Locator,
   type Page,
 } from "@playwright/test";
 
@@ -81,4 +82,20 @@ export async function signInStudent(
 /** The form's own message, not Next.js's route announcer. */
 export function formAlert(page: Page) {
   return page.locator("p[role=alert]");
+}
+
+/**
+ * Opens collapsed subject and topic groups in a progress or mastery list,
+ * outermost first, by clicking their headings as a user would.
+ */
+export async function openGroups(region: Locator, ...titles: string[]) {
+  for (const title of titles) {
+    await region
+      .locator("summary")
+      .filter({
+        has: region.page().getByRole("heading", { name: title, exact: true }),
+      })
+      .first()
+      .click();
+  }
 }
