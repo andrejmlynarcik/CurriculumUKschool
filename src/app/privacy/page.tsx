@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { privacyContactEmail } from "@/components/privacy/contact";
 import { DraftNotice } from "@/components/privacy/draft-notice";
 
 export const metadata: Metadata = { title: "Privacy notice for parents" };
@@ -28,7 +29,12 @@ export default function ParentPrivacyPage() {
       <h2 className="text-2xl font-semibold">Who is responsible</h2>
       <p>
         Andrej Mlynarcik runs Year 8 Learning Adventure and is the data
-        controller. Contact details will be added here before the service opens.
+        controller. To ask about your or your child’s data, or to use any of the
+        rights below, email{" "}
+        <a href={`mailto:${privacyContactEmail}`} className="underline">
+          {privacyContactEmail}
+        </a>
+        .
       </p>
 
       <h2 className="text-2xl font-semibold">What we keep</h2>
@@ -141,7 +147,11 @@ export default function ParentPrivacyPage() {
 
       <h2 className="text-2xl font-semibold">Your rights</h2>
       <p>
-        You can ask to see, correct or delete the data we hold, to restrict or
+        To use them, email{" "}
+        <a href={`mailto:${privacyContactEmail}`} className="underline">
+          {privacyContactEmail}
+        </a>
+        . You can ask to see, correct or delete the data we hold, to restrict or
         object to how we use it, and to receive it in a portable form. You can
         download your child’s records yourself from their page. You can withdraw
         consent at any time without affecting what happened before. If you are

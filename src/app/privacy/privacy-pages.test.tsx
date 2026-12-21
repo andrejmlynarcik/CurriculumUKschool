@@ -21,6 +21,11 @@ describe("privacy notices", () => {
       screen.getByText(/does not sign in for 12 months/),
     ).toBeInTheDocument();
     expect(screen.getByText(/ico\.org\.uk/)).toBeInTheDocument();
+    for (const link of screen.getAllByRole("link", {
+      name: "deeliter@gmail.com",
+    })) {
+      expect(link).toHaveAttribute("href", "mailto:deeliter@gmail.com");
+    }
     expect(
       screen.getByRole("link", { name: "short notice written for students" }),
     ).toHaveAttribute("href", "/privacy/students");
