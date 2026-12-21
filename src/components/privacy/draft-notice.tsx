@@ -9,8 +9,8 @@ export function DraftNotice() {
       role="note"
       className="max-w-prose rounded-md border border-amber-300 bg-amber-50 p-3 font-medium text-amber-900"
     >
-      Draft: this notice has not been reviewed yet. Year 8 Learning Adventure is
-      not yet open to real students.
+      Not in use yet: Year 8 Learning Adventure is not yet open to real
+      students.
     </p>
   );
 }

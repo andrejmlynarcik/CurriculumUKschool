@@ -1,8 +1,9 @@
 # Data Protection Impact Assessment
 
-Version: 0.1
-Status: Draft for the product owner. Not signed off. Not legal advice.
-Date: 2026-12-20
+Version: 0.2
+Status: Accepted by the product owner on 2026-12-21. Not legal advice.
+Real student data still needs PRIVACY_REVIEW section 9 signed off.
+Date: 2026-12-21
 Follows: the ICO's DPIA template (steps 1 to 7). The facts come from
 `docs/PRIVACY_REVIEW.md` (version 0.9), which this assessment relies on
 and does not repeat in full.
@@ -117,18 +118,18 @@ or severe. Overall: low, medium or high.
 | 7   | No notifications; no reward for time spent; a broken streak is not punished. _Proposed:_ confirm the streak wording never scolds                                                   | Reduced    | Low      |          |
 | 8   | Deletion after 12 months without a student sign-in, daily (ADR-021); parents can delete at any time                                                                                | Eliminated | Low      |          |
 | 9   | Warning from 11 months on the parent dashboard with a "Keep" button; the job re-checks each student before deleting; dry runs. _Not built:_ email warnings (need a provider)       | Reduced    | Low      |          |
-| 10  | _To do:_ confirm each processor's terms and transfer safeguards (`docs/PROCESSOR_CHECKLIST.md`)                                                                                    | Open       | Medium   |          |
-| 11  | Draft privacy notices for parents (`/privacy`) and students (`/privacy/students`), linked from sign-in pages and the footer. _To do:_ product owner review, contact details        | Reduced    | Low      |          |
+| 10  | Each processor's terms and transfer safeguards checked by the product owner on 2026-12-21 (`docs/PROCESSOR_CHECKLIST.md`)                                                          | Reduced    | Low      |          |
+| 11  | Draft privacy notices for parents (`/privacy`) and students (`/privacy/students`), linked from sign-in pages and the footer. Accepted 2026-12-21, with a contact address           | Reduced    | Low      |          |
 | 12  | Secrets only in Vercel and GitHub settings, never in the frontend or the repository; separate test and production projects; production not yet in use                              | Reduced    | Low      |          |
 
 ## Step 7. Sign-off
 
-| Item                            | Name / date      | Notes                                                                         |
-| ------------------------------- | ---------------- | ----------------------------------------------------------------------------- |
-| Measures approved by            | _not yet_        | Product owner                                                                 |
-| Residual risks approved by      | _not yet_        | Risk 10 must be closed or accepted                                            |
-| Advice from a qualified adviser | _not yet sought_ | Recommended on lawful bases and Article 9                                     |
-| Decision on proceeding          | _not yet_        | Real student data only after this and PRIVACY_REVIEW section 9 are signed off |
+| Item                            | Name / date                                  | Notes                                                                             |
+| ------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------- |
+| Measures approved by            | Andrej Mlynarcik (product owner), 2026-12-21 | Accepted as written                                                               |
+| Residual risks approved by      | Andrej Mlynarcik (product owner), 2026-12-21 | Accepted as assessed; risk 10 reduced to low by the processor checks (2026-12-21) |
+| Advice from a qualified adviser | _not yet sought_                             | Recommended on lawful bases and Article 9                                         |
+| Decision on proceeding          | _not yet_                                    | Real student data only after this and PRIVACY_REVIEW section 9 are signed off     |
 
 Review this assessment again before AI tutoring reaches students
 (PRIVACY_REVIEW section 8 item 11), and whenever an ADR changes what
