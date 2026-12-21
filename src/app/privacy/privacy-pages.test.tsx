@@ -5,7 +5,7 @@ import ParentPrivacyPage from "./page";
 import StudentPrivacyPage from "./students/page";
 
 describe("privacy notices", () => {
-  it("tells parents the lawful bases, retention and their rights, marked as a draft", () => {
+  it("tells parents the lawful bases, retention and their rights, marked as not in use yet", () => {
     render(<ParentPrivacyPage />);
 
     expect(
@@ -14,7 +14,7 @@ describe("privacy notices", () => {
         name: "Privacy notice for parents",
       }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("note")).toHaveTextContent(/^Draft:/);
+    expect(screen.getByRole("note")).toHaveTextContent(/^Not in use yet:/);
     expect(screen.getByText(/contract with/)).toBeInTheDocument();
     expect(screen.getByText(/legitimate interests/)).toBeInTheDocument();
     expect(
@@ -32,7 +32,7 @@ describe("privacy notices", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "Your privacy" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("note")).toHaveTextContent(/^Draft:/);
+    expect(screen.getByRole("note")).toHaveTextContent(/^Not in use yet:/);
     expect(screen.getByText(/never your name/)).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "longer notice for parents" }),
