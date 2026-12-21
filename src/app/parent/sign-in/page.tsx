@@ -34,6 +34,10 @@ export default function ParentSignInPage({
         <Link href="/privacy" className="underline">
           privacy notice for parents
         </Link>
+        , and the{" "}
+        <Link href="/terms" className="underline">
+          terms of use
+        </Link>
         .
       </p>
     </>

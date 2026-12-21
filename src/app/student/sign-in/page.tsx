@@ -26,6 +26,10 @@ export default function StudentSignInPage() {
         <Link href="/privacy/students" className="underline">
           What we keep about you, and why
         </Link>
+        {" · "}
+        <Link href="/terms/students" className="underline">
+          The rules
+        </Link>
       </p>
     </>
   );

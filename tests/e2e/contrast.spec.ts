@@ -128,6 +128,8 @@ for (const colorScheme of ["light", "dark"] as const) {
       [page, "/"],
       [page, "/privacy"],
       [page, "/privacy/students"],
+      [page, "/terms"],
+      [page, "/terms/students"],
       [page, "/student"],
       [page, "/student/learn"],
       [page, "/student/learn/mathematics/algebra"],
