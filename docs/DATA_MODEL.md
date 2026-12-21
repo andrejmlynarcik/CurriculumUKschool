@@ -35,8 +35,8 @@ Rules:
   emulators) still verify.
 - `rateLimits` counts requests per client to student sign-in and parent
   registration. The client key is an HMAC of the IP address, never the
-  address itself. `expiresAt` is for a Firestore TTL policy that deletes
-  old windows (set up with the real project).
+  address itself. After `expiresAt` the daily retention job deletes old
+  windows (ENVIRONMENTS section 12).
 - Student Firebase Auth accounts use the student ID as UID and hold no
   email, name or other personal data.
 - `activeAt` is when the student last signed in, or a linked parent
@@ -189,8 +189,8 @@ consent? }`, at least one of the first two; extra time above 0 needs
   (`aiUsageRules` in `src/modules/ai-tutor/usage.ts`).
 - Only the count is stored: never the student's answer, the prompt or
   the AI's reply.
-- `expiresAt` is two days after the day ends, for a Firestore TTL
-  policy. The counters are also deleted with the student.
+- `expiresAt` is two days after the day ends; the daily retention
+  job deletes the counter after it (ENVIRONMENTS section 12). The counters are also deleted with the student.
 
 ### AI tutor switch (ADR-019)
 

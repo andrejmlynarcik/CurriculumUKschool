@@ -1,7 +1,8 @@
 name: Student retention
 
 # Deletes students who have not signed in for 12 months, with all their
-# data (ADR-021, docs/ENVIRONMENTS.md section 12). Runs daily against
+# data (ADR-021, docs/ENVIRONMENTS.md section 12), then expired
+# rate-limit and AI-usage records. Runs daily against
 # the Firebase project of the FIREBASE_SERVICE_ACCOUNT_KEY secret, and
 # can be started by hand: Actions → Student retention → Run workflow.
 on:
@@ -10,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Dry run (count the students due, delete nothing)
+        description: Dry run (count the students and records due, delete nothing)
         required: false
         default: true
         type: boolean

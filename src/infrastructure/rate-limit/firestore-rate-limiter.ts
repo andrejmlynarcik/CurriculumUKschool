@@ -13,7 +13,7 @@ export const rateLimitCollection = "rateLimits";
 interface RateLimitDocument {
   windowStart: Timestamp;
   count: number;
-  /** For a Firestore TTL policy, which deletes stale windows. */
+  /** After this, the daily retention job deletes the window. */
   expiresAt: Timestamp;
 }
 

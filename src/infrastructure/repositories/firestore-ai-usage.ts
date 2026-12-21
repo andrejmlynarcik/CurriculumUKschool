@@ -14,7 +14,7 @@ interface AiUsageDocument {
   studentId: string;
   day: string;
   count: number;
-  /** For a Firestore TTL policy, which deletes old counters. */
+  /** After this, the daily retention job deletes the counter. */
   expiresAt: Timestamp;
 }
 
