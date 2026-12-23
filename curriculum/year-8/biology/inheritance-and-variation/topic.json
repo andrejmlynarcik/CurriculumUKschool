@@ -9,44 +9,69 @@
       "id": "INV-001",
       "statement": "Tell inherited from environmental variation, and continuous from discontinuous variation.",
       "masteryCriteria": "Sorts examples by cause and by type, and chooses a suitable graph for each type, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
     },
     {
       "id": "INV-002",
       "statement": "Describe how chromosomes, genes and DNA are related, and how genetic information passes from one generation to the next.",
       "masteryCriteria": "Orders cell, nucleus, chromosome, DNA and gene by size, and gives the number of chromosomes in human body cells and sex cells, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
     },
     {
       "id": "INV-003",
       "statement": "Describe how scientists, including Watson, Crick, Wilkins and Franklin, worked out the structure of DNA.",
       "prerequisiteIds": ["INV-002"],
       "masteryCriteria": "Matches each scientist to their contribution and recognises the double helix, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
     },
     {
       "id": "INV-004",
       "statement": "Explain how variation between individuals leads to natural selection.",
       "prerequisiteIds": ["INV-001"],
       "masteryCriteria": "Puts the steps of natural selection in order and applies them to an unfamiliar species, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
     },
     {
       "id": "INV-005",
       "statement": "Explain why species become extinct, and how biodiversity and gene banks help to protect them.",
       "prerequisiteIds": ["INV-004"],
       "masteryCriteria": "Links changes in the environment to the risk of extinction and explains the use of gene banks, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
     }
   ]
 }

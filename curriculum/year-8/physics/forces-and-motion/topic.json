@@ -9,44 +9,69 @@
       "id": "FRC-001",
       "statement": "Calculate speed, distance or time, using the correct units.",
       "masteryCriteria": "Calculates any one of the three from the other two, converting minutes to seconds or hours where needed, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
     },
     {
       "id": "FRC-002",
       "statement": "Interpret distance-time graphs.",
       "prerequisiteIds": ["FRC-001"],
       "masteryCriteria": "Describes each section of a graph and calculates speed from a straight section, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
     },
     {
       "id": "FRC-003",
       "statement": "Identify forces and use balanced and unbalanced forces to explain changes in motion.",
       "masteryCriteria": "Finds the resultant of forces along a line and predicts its effect on motion, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
     },
     {
       "id": "FRC-004",
       "statement": "Calculate pressure as force divided by area.",
       "prerequisiteIds": ["FRC-003"],
       "masteryCriteria": "Calculates pressure, force or area in N/m² or N/cm² and explains everyday examples, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
     },
     {
       "id": "FRC-005",
       "statement": "Calculate the moment of a force, and use moments to decide whether an object balances.",
       "prerequisiteIds": ["FRC-003"],
       "masteryCriteria": "Calculates moments in N m and finds a missing force or distance for a balanced lever, without hints.",
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
     }
   ]
 }
