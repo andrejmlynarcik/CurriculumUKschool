@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { createInMemoryPracticeProgress } from "@/modules/assessment/in-memory-progress";
+import { buildCatalog, staticCatalog } from "@/modules/curriculum/catalog";
+import type { Question } from "@/modules/curriculum/schema";
 import { createInMemoryAssessments } from "@/modules/exam-preparation/in-memory-assessments";
 
 import {
@@ -19,6 +21,76 @@ const goodReply = JSON.stringify({
   why: "You added 5 instead of taking it away. Subtract 5 from 20 to get 15, then divide by 3.",
   tip: "Undo each step in reverse order.",
 });
+
+const biologyQuestion: Question = {
+  id: "CEL-001-Q001",
+  objectiveId: "CEL-001",
+  difficulty: "core",
+  prompt: "Which part of a cell controls what it does?",
+  answer: {
+    type: "multiple_choice",
+    options: ["The nucleus", "The cell membrane"],
+    correctOptionIndex: 0,
+  },
+  explanation: "The nucleus controls the cell.",
+  hints: ["It holds the genetic material."],
+  misconceptions: [],
+  version: 1,
+  status: "draft",
+  origin: "human",
+};
+
+/** The maths test catalog with a one-lesson Biology subject after it. */
+async function catalogWithBiology() {
+  const meta = { version: 1, status: "draft", origin: "human" } as const;
+  const biology = buildCatalog(
+    {
+      subjects: [
+        {
+          kind: "subject",
+          id: "biology",
+          name: "Biology",
+          keyStage: "KS3",
+          yearGroup: 8,
+        },
+      ],
+      topics: [
+        {
+          kind: "topic",
+          id: "cells",
+          subjectId: "biology",
+          name: "Cells",
+          order: 1,
+          objectives: [
+            {
+              id: "CEL-001",
+              statement: "Name the parts of a cell.",
+              prerequisiteIds: [],
+              ...meta,
+            },
+          ],
+        },
+      ],
+      lessons: [
+        {
+          kind: "lesson",
+          id: "CEL-001-L01",
+          title: "Parts of a cell",
+          objectiveIds: ["CEL-001"],
+          contentFile: "cells.md",
+          estimatedMinutes: 20,
+          ...meta,
+        },
+      ],
+    },
+    { includeUnreviewed: true },
+  );
+  const maths = await tutorTestCatalog().listSubjects();
+  return staticCatalog([...maths, ...biology], new Map(), [
+    question,
+    biologyQuestion,
+  ]);
+}
 
 describe("explainWrongAnswer (ADR-019 step 2)", () => {
   let deps: WhyWrongDeps;
@@ -78,6 +150,19 @@ describe("explainWrongAnswer (ADR-019 step 2)", () => {
     expect(text).toContain("Solve 3x + 5 = 20.");
     expect(text).toContain('"""x = 25"""');
     expect(text).not.toContain("student-1");
+  });
+
+  it("names the question's own subject, taken from the catalog", async () => {
+    deps.catalog = await catalogWithBiology();
+    await explainWrongAnswer(deps, "student-1", question, wrong);
+    await explainWrongAnswer(deps, "student-1", biologyQuestion, {
+      response: { type: "choice", optionIndex: 1 },
+    });
+    const [maths, biology] = sent.map((messages) => messages[0]!.content);
+    expect(maths).toContain("a kind mathematics tutor");
+    expect(biology).toContain("a kind biology tutor");
+    expect(biology).not.toContain("math");
+    expect(sent[1]![1]!.content).toContain("Name the parts of a cell.");
   });
 
   it("falls back to the verified solution when the reply fails the checks", async () => {

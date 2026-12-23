@@ -189,9 +189,9 @@ time saved earlier without consent is never applied.
     wrong?" (`src/modules/ai-tutor/why-wrong-service.ts`) sends a
     request only when the parent has turned the tutor on and AI keys
     are set; neither is true anywhere yet. Each request carries the
-    objective, question, verified answer and explanation, and the
-    student's wrong answer (at most 200 characters), never who the
-    student is, and nothing of the reply is stored. "Explain it another
+    subject name, objective, question, verified answer and explanation,
+    and the student's wrong answer (at most 200 characters), never who
+    the student is, and nothing of the reply is stored. "Explain it another
     way" (`src/modules/ai-tutor/explain-service.ts`) has the same
     conditions and sends only the lesson's title, objectives and text:
     no student data at all.
