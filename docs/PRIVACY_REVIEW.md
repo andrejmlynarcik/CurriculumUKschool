@@ -1,6 +1,6 @@
 # Privacy Review
 
-Version: 0.15
+Version: 0.16
 Status: Draft for the product owner. Not signed off.
 Date: 2026-12-23
 Scope: the application as built up to M7 (commit `edaecd5`), with
@@ -199,17 +199,15 @@ time saved earlier without consent is never applied.
     (ADR-019 amendment). Get Groq's written answer, or use Cloudflare
     only, before real students use the tutor. Google Gemini was removed
     for the same reason.
-12. **Lawful basis for the student's data** (raised in version 0.15, not
-    decided): ADR-021 uses the contract with the parent, but that basis
-    covers people who are party to the contract, which the student is
-    not. _Proposed:_ legitimate interests with a written assessment for
-    the student's learning data, keeping contract for the parent's own.
-    Also ask an adviser whether a parent's consent is enough for a
-    student aged 13. The notices still state ADR-021 until the product
-    owner decides.
+12. ~~Lawful basis for the student's data~~ (decided in version 0.16,
+    ADR-022): legitimate interests, not the contract with the parent.
+    Still needed: the product owner's review of
+    `docs/LEGITIMATE_INTERESTS.md` and the changed notices, and an
+    adviser's view, including whether a parent's consent is enough for a
+    student aged 13.
 
 Items 1, 3 to 8 and 10 are done. Item 9 is open for Groq only,
-and item 12 needs a decision.
+and item 12's wording needs review.
 Item 2 (the terms of use) needs the product owner's review, and possibly
 qualified advice.
 
@@ -221,9 +219,12 @@ records the decision here.
 
 - Extra time, special category data: **yes**; Article 9 condition:
   the parent's explicit consent (ADR-021, 2026-12-20).
-- Lawful basis (ADR-021, 2026-12-20):
-  - contract with the parent, Article 6(1)(b): accounts, lessons,
-    practice, progress, exams, assessments and the parent's view;
+- Lawful basis (ADR-021, 2026-12-20; ADR-022, 2026-12-23):
+  - legitimate interests, Article 6(1)(f): the student's account,
+    lessons, practice, progress, exams, assessments and the parent's
+    view (`docs/LEGITIMATE_INTERESTS.md`);
+  - contract with the parent, 6(1)(b): the parent's own account and
+    agreement to the terms;
   - legitimate interests, 6(1)(f): rate limits, lockouts, sessions and
     logs;
   - the parent's consent, 6(1)(a): the optional AI tutor.
@@ -232,6 +233,7 @@ records the decision here.
   warned on the parent's dashboard from 11 months, where the parent can
   keep the account for 12 more months (ADR-021, 2026-12-20).
 - DPIA and privacy notice wording: accepted by the product owner on
-  2026-12-21. This is not the sign-off of this review.
-- Signed off by: _not signed off_ (in section 8, the review of
-  item 2's terms of use is still open)
+  2026-12-21. The notices and DPIA changed on 2026-12-23 and need
+  accepting again. This is not the sign-off of this review.
+- Signed off by: _not signed off_ (in section 8, items 2,
+  9, 11 and 12 are still open)
