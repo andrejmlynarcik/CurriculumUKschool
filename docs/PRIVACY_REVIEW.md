@@ -1,6 +1,6 @@
 # Privacy Review
 
-Version: 0.12
+Version: 0.13
 Status: Draft for the product owner. Not signed off.
 Date: 2026-12-21
 Scope: the application as built up to M7 (commit `edaecd5`), with
@@ -104,7 +104,7 @@ time saved earlier without consent is never applied.
 | 3   | Age-appropriate application       | All students are Year 8; parent-managed accounts                                                                             | None for this audience                                                                                         |
 | 4   | Transparency                      | Notices at `/privacy` and `/privacy/students`, accepted 2026-12-21, with a contact address                                   | **Needed:** a parent privacy notice, plus a short notice students can understand                               |
 | 5   | Detrimental use of data           | Data is used only for learning features                                                                                      | None found                                                                                                     |
-| 6   | Policies and community standards  | No published terms                                                                                                           | Needed with the privacy notice                                                                                 |
+| 6   | Policies and community standards  | Draft terms at `/terms` and `/terms/students`                                                                                | Needed with the privacy notice                                                                                 |
 | 7   | Default settings                  | Student editing of exams off by default; extra time none; no sharing                                                         | None found                                                                                                     |
 | 8   | Data minimisation                 | Minimal identity data; answers not stored, only results                                                                      | None found                                                                                                     |
 | 9   | Data sharing                      | No sharing beyond processors (section 6)                                                                                     | None found                                                                                                     |
@@ -150,7 +150,9 @@ time saved earlier without consent is never applied.
    0.10:_ `/privacy` and `/privacy/students`, linked from both sign-in
    pages and the footer. The product owner accepted the wording on
    2026-12-21, and gave the contact address shown in the parent notice
-   the same day. Still needed: terms of use (standard 6).
+   the same day. _Drafted in version 0.13:_ terms of use for parents (`/terms`) and
+   students (`/terms/students`), linked from both sign-in pages and the
+   footer. Still needed: the product owner's review of the terms.
 3. ~~Monitoring notice for students~~ (done in version 0.2): say on the student dashboard
    that their parent can see their progress and results.
 4. ~~Lawful basis~~ (decided in version 0.8, ADR-021): see section 9.
@@ -190,7 +192,7 @@ time saved earlier without consent is never applied.
     no student data at all.
 
 Items 1 and 3 to 10 are done.
-Item 2 (terms of use) needs product owner action, and possibly
+Item 2 (the terms of use) needs the product owner's review, and possibly
 qualified advice.
 
 ## 9. Sign-off
@@ -213,5 +215,5 @@ records the decision here.
   keep the account for 12 more months (ADR-021, 2026-12-20).
 - DPIA and privacy notice wording: accepted by the product owner on
   2026-12-21. This is not the sign-off of this review.
-- Signed off by: _not signed off_ (in section 8, item 2's terms of
-  use is still open)
+- Signed off by: _not signed off_ (in section 8, the review of
+  item 2's terms of use is still open)
