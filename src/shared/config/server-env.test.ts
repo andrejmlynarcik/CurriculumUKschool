@@ -30,10 +30,9 @@ describe("parseServerEnv", () => {
       firebaseProject: undefined,
       // No keys: no AI provider is used (ADR-019).
       ai: {
-        enabled: ["groq", "cloudflare", "gemini"],
+        enabled: ["groq", "cloudflare"],
         groq: undefined,
         cloudflare: undefined,
-        gemini: undefined,
       },
     });
   });

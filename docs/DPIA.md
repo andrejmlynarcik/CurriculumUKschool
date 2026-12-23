@@ -1,9 +1,10 @@
 # Data Protection Impact Assessment
 
-Version: 0.2
-Status: Accepted by the product owner on 2026-12-21. Not legal advice.
+Version: 0.3
+Status: Version 0.2 accepted by the product owner on 2026-12-21; risk 10
+changed since. Not legal advice.
 Real student data still needs PRIVACY_REVIEW section 9 signed off.
-Date: 2026-12-21
+Date: 2026-12-23
 Follows: the ICO's DPIA template (steps 1 to 7). The facts come from
 `docs/PRIVACY_REVIEW.md` (version 0.9), which this assessment relies on
 and does not repeat in full.
@@ -113,23 +114,23 @@ or severe. Overall: low, medium or high.
 | 2   | Server-side checks of the parent–student link on every request; client IDs never trusted; Firestore closed to clients; rules and route tests                                       | Reduced    | Low      |          |
 | 3   | Percentage only, no reason; explicit consent with date; visible only to the linked parent and student; withdraw by choosing "None"; deleted with the student                       | Reduced    | Low      |          |
 | 4   | Exam names limited to 60 characters with a "no personal details" hint, visible only in the family; AI answers limited to 200 characters and never linked to the student's identity | Reduced    | Low      |          |
-| 5   | AI off by default; parent consent; no identity sent; replies not stored; Gemini's free-tier terms accepted by the product owner (2026-12-14)                                       | Accepted   | Low      |          |
+| 5   | AI off by default; parent consent; no identity sent; replies not stored; Google Gemini removed (2026-12-23)                                                                        | Accepted   | Low      |          |
 | 6   | Deterministic, explained rules (ADR-010 to ADR-016); XP never counted as mastery; wording that encourages. _Proposed:_ ask the first student how the readiness labels feel         | Reduced    | Low      |          |
 | 7   | No notifications; no reward for time spent; a broken streak is not punished. _Proposed:_ confirm the streak wording never scolds                                                   | Reduced    | Low      |          |
 | 8   | Deletion after 12 months without a student sign-in, daily (ADR-021); parents can delete at any time                                                                                | Eliminated | Low      |          |
 | 9   | Warning from 11 months on the parent dashboard with a "Keep" button; the job re-checks each student before deleting; dry runs. _Not built:_ email warnings (need a provider)       | Reduced    | Low      |          |
-| 10  | Each processor's terms and transfer safeguards checked by the product owner on 2026-12-21 (`docs/PROCESSOR_CHECKLIST.md`)                                                          | Reduced    | Low      |          |
+| 10  | The product owner reported each processor's terms checked on 2026-12-21 (`docs/PROCESSOR_CHECKLIST.md`). _Open:_ Groq's terms say users must be 18 or over                         | Reduced    | Medium   |          |
 | 11  | Draft privacy notices for parents (`/privacy`) and students (`/privacy/students`), linked from sign-in pages and the footer. Accepted 2026-12-21, with a contact address           | Reduced    | Low      |          |
 | 12  | Secrets only in Vercel and GitHub settings, never in the frontend or the repository; separate test and production projects; production not yet in use                              | Reduced    | Low      |          |
 
 ## Step 7. Sign-off
 
-| Item                            | Name / date                                  | Notes                                                                             |
-| ------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------- |
-| Measures approved by            | Andrej Mlynarcik (product owner), 2026-12-21 | Accepted as written                                                               |
-| Residual risks approved by      | Andrej Mlynarcik (product owner), 2026-12-21 | Accepted as assessed; risk 10 reduced to low by the processor checks (2026-12-21) |
-| Advice from a qualified adviser | _not yet sought_                             | Recommended on lawful bases and Article 9                                         |
-| Decision on proceeding          | _not yet_                                    | Real student data only after this and PRIVACY_REVIEW section 9 are signed off     |
+| Item                            | Name / date                                  | Notes                                                                                                      |
+| ------------------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Measures approved by            | Andrej Mlynarcik (product owner), 2026-12-21 | Accepted as written                                                                                        |
+| Residual risks approved by      | Andrej Mlynarcik (product owner), 2026-12-21 | Accepted as assessed; risk 10 is medium again since 2026-12-23 (Groq's age rule) and needs approving again |
+| Advice from a qualified adviser | _not yet sought_                             | Recommended on lawful bases and Article 9                                                                  |
+| Decision on proceeding          | _not yet_                                    | Real student data only after this and PRIVACY_REVIEW section 9 are signed off                              |
 
 Review this assessment again before AI tutoring reaches students
 (PRIVACY_REVIEW section 8 item 11), and whenever an ADR changes what

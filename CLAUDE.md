@@ -83,7 +83,7 @@ Curriculum:
 AI:
 
 - Provider-independent AI gateway
-- Initial evaluation of OpenAI and Gemini
+- Groq and Cloudflare Workers AI, free tiers (ADR-019)
 
 Testing:
 

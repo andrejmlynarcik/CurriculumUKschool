@@ -111,11 +111,9 @@ export default function ParentPrivacyPage() {
         <p>
           The AI tutor is off unless you turn it on. When your child asks for
           help, we send the question, the correct answer and explanation, and
-          your child’s answer to an AI provider (Groq, Cloudflare or Google
-          Gemini). We never send their name, username or anything that says who
-          they are, and we do not keep the AI’s reply. Google’s free Gemini
-          service may use what is sent to improve its products. You can turn the
-          tutor off at any time.
+          your child’s answer to an AI provider (Groq or Cloudflare). We never
+          send their name, username or anything that says who they are, and we
+          do not keep the AI’s reply. You can turn the tutor off at any time.
         </p>
       </NoticeSection>
       <NoticeSection title="Who can see it">

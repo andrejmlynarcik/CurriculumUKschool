@@ -2,8 +2,9 @@ import type { ChatProvider } from "@/modules/ai-tutor/gateway";
 import type { AiProviderName, AiSettings } from "@/shared/config/server-env";
 
 /**
- * The providers ADR-019 approved, in order: Groq, Cloudflare Workers AI,
- * Gemini's free tier, with Lingify's addresses and default models.
+ * The providers ADR-019 approved, in order: Groq, then Cloudflare
+ * Workers AI, with Lingify's addresses and default models. Google Gemini
+ * was removed: its terms bar apps likely to be used by under-18s.
  * Paid providers are not ported; OpenRouter and a custom server stay off
  * until the product owner decides otherwise.
  */
@@ -42,19 +43,6 @@ export function providersFrom(settings: AiSettings): ChatProvider[] {
             models: list(
               settings.cloudflare.models,
               "@cf/google/gemma-4-26b-a4b-it,@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-            ),
-          }
-        : null,
-    // Free tier through Gemini's OpenAI-compatible address.
-    gemini: () =>
-      settings.gemini
-        ? {
-            name: "gemini",
-            url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-            key: settings.gemini.apiKey,
-            models: list(
-              settings.gemini.models,
-              "gemini-3.5-flash-lite,gemini-2.5-flash-lite,gemini-2.5-flash",
             ),
           }
         : null,

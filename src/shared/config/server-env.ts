@@ -25,7 +25,7 @@ export const curriculumSources = ["files", "firestore"] as const;
 export type CurriculumSource = (typeof curriculumSources)[number];
 
 /** AI providers approved in ADR-019, in the order they are tried. */
-export const aiProviderNames = ["groq", "cloudflare", "gemini"] as const;
+export const aiProviderNames = ["groq", "cloudflare"] as const;
 export type AiProviderName = (typeof aiProviderNames)[number];
 
 const secret = z.string().trim().min(1).optional();
@@ -129,8 +129,6 @@ export const serverEnvSchema = z.object({
     .optional(),
   CLOUDFLARE_API_TOKEN: secret,
   CLOUDFLARE_MODEL: modelList,
-  GEMINI_API_KEY: secret,
-  GEMINI_MODEL: modelList,
 });
 
 export interface ServerEnv {
@@ -166,7 +164,6 @@ export interface AiSettings {
   cloudflare:
     | { accountId: string; apiToken: string; models: string | undefined }
     | undefined;
-  gemini: { apiKey: string; models: string | undefined } | undefined;
 }
 
 export interface FirebaseProjectConfig {
@@ -401,9 +398,6 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
               models: parsed.CLOUDFLARE_MODEL,
             }
           : undefined,
-      gemini: parsed.GEMINI_API_KEY
-        ? { apiKey: parsed.GEMINI_API_KEY, models: parsed.GEMINI_MODEL }
-        : undefined,
     },
   };
 }
