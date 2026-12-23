@@ -1,0 +1,77 @@
+{
+  "kind": "topic",
+  "id": "shakespeare-and-drama",
+  "subjectId": "english",
+  "name": "Shakespeare and Drama",
+  "order": 4,
+  "objectives": [
+    {
+      "id": "SHK-001",
+      "statement": "Use the terms for parts of a play, including act, scene, stage directions, dialogue, soliloquy and aside.",
+      "masteryCriteria": "Matches each term to its meaning and to examples from a play, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
+    },
+    {
+      "id": "SHK-002",
+      "statement": "Work out the meaning of common words and phrases in Shakespeare's language.",
+      "masteryCriteria": "Chooses the correct modern meaning of short quotations containing words such as thou, thee, hath and wherefore, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
+    },
+    {
+      "id": "SHK-003",
+      "statement": "Describe the features of comedies, tragedies and histories.",
+      "prerequisiteIds": ["SHK-001"],
+      "masteryCriteria": "Matches plot features to the type of play, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
+    },
+    {
+      "id": "SHK-004",
+      "statement": "Explain what a short extract shows about a character or relationship, using a quotation.",
+      "prerequisiteIds": ["SHK-002"],
+      "masteryCriteria": "Chooses the best interpretation of an unseen extract and the quotation that supports it, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
+    },
+    {
+      "id": "SHK-005",
+      "statement": "Explain how context, including Elizabethan theatre and beliefs about rank and the supernatural, helps us understand a play.",
+      "prerequisiteIds": ["SHK-001"],
+      "masteryCriteria": "Links facts about the period to what happens in short extracts, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
+    }
+  ]
+}

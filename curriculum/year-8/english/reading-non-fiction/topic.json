@@ -1,0 +1,77 @@
+{
+  "kind": "topic",
+  "id": "reading-non-fiction",
+  "subjectId": "english",
+  "name": "Reading Non-Fiction",
+  "order": 3,
+  "objectives": [
+    {
+      "id": "NFR-001",
+      "statement": "Identify the purpose, audience and form of a non-fiction text, such as a speech, article, letter or advert.",
+      "masteryCriteria": "Chooses the purpose, audience and form of unseen short texts, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
+    },
+    {
+      "id": "NFR-002",
+      "statement": "Tell facts from opinions, and recognise bias in a non-fiction text.",
+      "prerequisiteIds": ["NFR-001"],
+      "masteryCriteria": "Sorts statements into fact and opinion and picks out biased wording, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
+    },
+    {
+      "id": "NFR-003",
+      "statement": "Find explicit information in a text and make inferences that the text supports.",
+      "masteryCriteria": "Chooses the inference best supported by a short text and the words that support it, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
+    },
+    {
+      "id": "NFR-004",
+      "statement": "Identify persuasive techniques, including rhetorical questions, groups of three, direct address, statistics and emotive language, and explain their effect.",
+      "prerequisiteIds": ["NFR-001"],
+      "masteryCriteria": "Names the technique in an example and chooses the best explanation of its effect, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
+    },
+    {
+      "id": "NFR-005",
+      "statement": "Compare how two short texts present the same subject.",
+      "prerequisiteIds": ["NFR-002", "NFR-003"],
+      "masteryCriteria": "Chooses accurate similarities and differences in viewpoint and tone between two short texts, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
+    }
+  ]
+}

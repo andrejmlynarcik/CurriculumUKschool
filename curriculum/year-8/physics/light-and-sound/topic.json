@@ -1,0 +1,77 @@
+{
+  "kind": "topic",
+  "id": "light-and-sound",
+  "subjectId": "physics",
+  "name": "Light and Sound",
+  "order": 4,
+  "objectives": [
+    {
+      "id": "WAV-001",
+      "statement": "Describe waves using amplitude, wavelength and frequency, and compare transverse and longitudinal waves.",
+      "masteryCriteria": "Labels a wave diagram and classifies light, water and sound waves, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
+    },
+    {
+      "id": "WAV-002",
+      "statement": "Explain how sound is made and travels, and link its pitch and loudness to its wave.",
+      "prerequisiteIds": ["WAV-001"],
+      "masteryCriteria": "Predicts changes in pitch and loudness from changes in frequency and amplitude, and explains why sound needs a medium, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
+    },
+    {
+      "id": "WAV-003",
+      "statement": "Use the law of reflection to predict the path of light.",
+      "masteryCriteria": "Finds angles of incidence and reflection measured from the normal, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
+    },
+    {
+      "id": "WAV-004",
+      "statement": "Describe how light refracts when it passes between materials, and how a convex lens focuses it.",
+      "prerequisiteIds": ["WAV-003"],
+      "masteryCriteria": "Predicts whether light bends towards or away from the normal, and how a convex lens changes parallel rays, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
+    },
+    {
+      "id": "WAV-005",
+      "statement": "Explain how we see colours, using the spectrum of white light, absorption, reflection and filters.",
+      "prerequisiteIds": ["WAV-003"],
+      "masteryCriteria": "Predicts the colour an object appears in white light and through a coloured filter, without hints.",
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-23",
+        "notes": "Approved in a Claude Code session: \"approve all 40 objectives\" (the 40 objectives drafted in PR #112)."
+      }
+    }
+  ]
+}
