@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "SHK-002-L01",
+  "title": "Shakespeare's language",
+  "objectiveIds": ["SHK-002"],
+  "contentFile": "shakespeares-language.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

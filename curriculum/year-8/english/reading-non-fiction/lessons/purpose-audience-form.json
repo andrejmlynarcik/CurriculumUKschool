@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "NFR-001-L01",
+  "title": "Purpose, audience and form",
+  "objectiveIds": ["NFR-001"],
+  "contentFile": "purpose-audience-form.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

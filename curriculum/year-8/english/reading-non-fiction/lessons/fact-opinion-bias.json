@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "NFR-002-L01",
+  "title": "Fact, opinion and bias",
+  "objectiveIds": ["NFR-002"],
+  "contentFile": "fact-opinion-bias.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

@@ -1,0 +1,393 @@
+{
+  "kind": "question-bank",
+  "topicId": "reading-non-fiction",
+  "questions": [
+    {
+      "id": "NFR-001-Q001",
+      "objectiveId": "NFR-001",
+      "difficulty": "core",
+      "prompt": "\"Preheat the oven to 180°C. Then mix the flour and sugar.\" What is the main purpose of this text?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["To persuade", "To entertain", "To instruct", "To argue"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "It tells the reader what to do, step by step, using commands. Its purpose is to instruct.",
+      "hints": [
+        "What does the writer want you to do?",
+        "Look at the command words, such as \"mix\"."
+      ],
+      "misconceptions": [
+        "Thinks any text that addresses the reader is persuasive"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NFR-001-Q002",
+      "objectiveId": "NFR-001",
+      "difficulty": "apply",
+      "prompt": "\"Dear Councillor Shah, I am writing to ask you to keep our library open.\" Which description fits best?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "A letter to persuade a councillor",
+          "An article to inform library users",
+          "A speech to entertain students",
+          "A review to advise readers"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "\"Dear Councillor Shah\" shows it is a letter, and the writer asks for something, so its purpose is to persuade.",
+      "hints": [
+        "How does the text begin?",
+        "What does the writer want the councillor to do?"
+      ],
+      "misconceptions": ["Confuses who the text is about with who it is for"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NFR-001-Q003",
+      "objectiveId": "NFR-001",
+      "difficulty": "challenge",
+      "prompt": "\"New to running? Don't worry. Start with ten minutes, three times a week, and rest if your knees hurt.\" Who is the most likely audience?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Professional athletes",
+          "Doctors who treat injuries",
+          "Shop managers who want to sell more trainers",
+          "Adults who are starting to exercise"
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "\"New to running?\" and the gentle advice are aimed at beginners, not at experts or businesses.",
+      "hints": [
+        "Who would need to be told \"Don't worry\"?",
+        "Would an expert need to start with ten minutes?"
+      ],
+      "misconceptions": [
+        "Chooses an audience linked to the topic instead of the way the text speaks to the reader"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NFR-002-Q001",
+      "objectiveId": "NFR-002",
+      "difficulty": "core",
+      "prompt": "Which sentence is a fact?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Football is more exciting than tennis.",
+          "Water is made of hydrogen and oxygen.",
+          "Mondays are the worst day of the week.",
+          "This is the finest painting in the gallery."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "What water is made of can be checked. The other sentences say what someone likes or dislikes.",
+      "hints": [
+        "Which sentence could you check?",
+        "Words like \"worst\" and \"finest\" give a judgement."
+      ],
+      "misconceptions": ["Treats a confident opinion as a fact"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NFR-002-Q002",
+      "objectiveId": "NFR-002",
+      "difficulty": "apply",
+      "prompt": "\"The new bus route costs £2 and is a complete waste of money.\" Which part is an opinion?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The new bus route",
+          "costs £2",
+          "is a complete waste of money",
+          "The whole sentence"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "The price can be checked. Whether the route is a waste of money is a judgement.",
+      "hints": [
+        "Which part could you check on a ticket?",
+        "Which part would some passengers disagree with?"
+      ],
+      "misconceptions": ["Thinks a sentence must be all fact or all opinion"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NFR-002-Q003",
+      "objectiveId": "NFR-002",
+      "difficulty": "challenge",
+      "prompt": "Four reports describe the same protest. Which one is the most biased?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "About 200 people marched to the town hall on Saturday.",
+          "The march began at noon, passed the shops and ended at the town hall.",
+          "Marchers and council leaders both spoke to reporters.",
+          "A noisy mob brought misery to innocent shoppers on Saturday."
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "\"Noisy mob\", \"misery\" and \"innocent\" push the reader against the marchers, and their reasons are left out.",
+      "hints": [
+        "Which report uses words that blame someone?",
+        "Look for emotive nouns and adjectives."
+      ],
+      "misconceptions": [
+        "Thinks bias means a report has false facts, not one-sided wording"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NFR-003-Q001",
+      "objectiveId": "NFR-003",
+      "difficulty": "core",
+      "prompt": "\"The museum opens at 10 am and closes at 4 pm. Under-16s go free.\" Which piece of information is explicit?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The museum is popular with families.",
+          "The museum is run by volunteers.",
+          "A 13-year-old can enter without paying.",
+          "Children under 16 do not pay."
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "\"Under-16s go free\" states this directly. That a 13-year-old enters free has to be worked out from it.",
+      "hints": [
+        "Which one is stated directly?",
+        "Explicit means you can point to the words."
+      ],
+      "misconceptions": [
+        "Counts a conclusion worked out from the text as explicit"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NFR-003-Q002",
+      "objectiveId": "NFR-003",
+      "difficulty": "apply",
+      "prompt": "\"Dan read the letter twice, folded it carefully and put it in the drawer where he kept his grandfather's watch.\" Which inference is best supported?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The letter mattered to Dan.",
+          "Dan could not understand the letter.",
+          "The letter was from his grandfather.",
+          "Dan was angry about the letter."
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "He reads it twice, folds it carefully and keeps it with something precious. Together these suggest that it matters to him.",
+      "hints": [
+        "What do people do with things they value?",
+        "Which idea do all the clues support?"
+      ],
+      "misconceptions": [
+        "Makes an inference from one detail and ignores the others"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NFR-003-Q003",
+      "objectiveId": "NFR-003",
+      "difficulty": "challenge",
+      "prompt": "A report says: \"The team smiled for the cameras, but nobody would answer questions about the results.\" Which words best support the inference that the results were disappointing?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "\"The team\"",
+          "\"smiled for the cameras\"",
+          "\"nobody would answer questions\"",
+          "\"A report says\""
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Refusing to answer questions suggests they have something to hide or regret. The smiles would suggest the opposite.",
+      "hints": [
+        "Which words hint that something is wrong?",
+        "Look at what comes after \"but\"."
+      ],
+      "misconceptions": ["Chooses a detail that goes against the inference"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NFR-004-Q001",
+      "objectiveId": "NFR-004",
+      "difficulty": "core",
+      "prompt": "\"Our park is safe, green and free.\" Which technique is this?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Group of three",
+          "Rhetorical question",
+          "Statistics",
+          "Direct address"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Three describing words are listed together: safe, green and free. This is a group of three.",
+      "hints": [
+        "Count the adjectives.",
+        "Is it a question? Does it use numbers?"
+      ],
+      "misconceptions": ["Labels any positive statement as emotive language"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NFR-004-Q002",
+      "objectiveId": "NFR-004",
+      "difficulty": "apply",
+      "prompt": "\"How would you feel if your home was destroyed?\" What is the main effect of this question?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It gives the reader facts about housing.",
+          "It asks the reader to write back with an answer.",
+          "It shows that the writer is unsure what to think about the problem.",
+          "It makes the reader imagine the situation and feel sympathy."
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "No reply is expected. The question puts the reader in the victim's place, which creates sympathy.",
+      "hints": [
+        "Does the writer expect a reply?",
+        "Who does \"you\" make the reader think about?"
+      ],
+      "misconceptions": [
+        "Thinks a rhetorical question is asking for information"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NFR-004-Q003",
+      "objectiveId": "NFR-004",
+      "difficulty": "challenge",
+      "prompt": "\"Nine out of ten dentists recommend Brite.\" Which is the best explanation of the effect?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It makes the reader want to read on.",
+          "It makes the product seem trusted by experts, so the claim is more convincing.",
+          "It uses a number, which is a statistic.",
+          "It makes the reader feel sorry for the one dentist in ten who does not recommend it."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "This says what the reader thinks (experts trust it) and why it persuades. Naming the technique is not the same as explaining its effect.",
+      "hints": [
+        "Which answer explains why the words persuade?",
+        "One answer only names the technique."
+      ],
+      "misconceptions": [
+        "Names the technique instead of explaining its effect"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NFR-005-Q001",
+      "objectiveId": "NFR-005",
+      "difficulty": "core",
+      "prompt": "Text A: \"Zoos protect rare animals.\" Text B: \"Zoos are prisons for animals.\" What do the texts have in common?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Both support zoos.",
+          "Both are against zoos.",
+          "Both are about zoos.",
+          "Both use statistics."
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "They share a subject, zoos, but have opposite viewpoints.",
+      "hints": ["What is each text about?", "Do the writers agree?"],
+      "misconceptions": [
+        "Assumes that texts on the same subject share a viewpoint"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NFR-005-Q002",
+      "objectiveId": "NFR-005",
+      "difficulty": "apply",
+      "prompt": "Text A: \"The so-called festival was three hours of mud and misery.\" Text B: \"Rain fell, but nothing could dampen our spirits.\" How do the viewpoints differ?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "A is negative about the event; B is positive.",
+          "A is positive about the event; B is negative.",
+          "Both are positive.",
+          "Both are negative."
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "\"So-called\" and \"misery\" show dislike. \"Nothing could dampen our spirits\" shows that writer enjoyed it despite the rain.",
+      "hints": [
+        "Look at \"misery\" and at \"our spirits\".",
+        "Did the rain spoil the day for writer B?"
+      ],
+      "misconceptions": [
+        "Sees a negative detail, such as rain, and decides the whole text is negative"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "NFR-005-Q003",
+      "objectiveId": "NFR-005",
+      "difficulty": "challenge",
+      "prompt": "Text A: \"Ban cars from the high street now! Our children cannot breathe.\" Text B: \"Closing the street to cars could improve air quality, and should be considered.\" Which is the best comparison?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Text A is about cars. Text B is about air.",
+          "Text A wants cars banned from the high street, whereas Text B wants more cars to use it.",
+          "Both writers are angry about cars in the high street.",
+          "Both favour fewer cars, but Text A is urgent and emotional, whereas Text B is calm."
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "It gives a true similarity in viewpoint and a true difference in tone, and links them with \"but\" and \"whereas\".",
+      "hints": [
+        "Do the writers disagree, or do they sound different?",
+        "The best answer has a similarity and a difference."
+      ],
+      "misconceptions": [
+        "Thinks a difference in tone means a difference in viewpoint"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

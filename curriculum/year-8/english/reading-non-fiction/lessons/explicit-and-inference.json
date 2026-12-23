@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "NFR-003-L01",
+  "title": "Finding information and making inferences",
+  "objectiveIds": ["NFR-003"],
+  "contentFile": "explicit-and-inference.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
