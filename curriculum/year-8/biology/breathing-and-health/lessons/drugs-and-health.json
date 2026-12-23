@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "BRH-005-L01",
+  "title": "Drugs and health",
+  "objectiveIds": ["BRH-005"],
+  "contentFile": "drugs-and-health.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

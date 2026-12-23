@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "INV-004-L01",
+  "title": "Natural selection",
+  "objectiveIds": ["INV-004"],
+  "contentFile": "natural-selection.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

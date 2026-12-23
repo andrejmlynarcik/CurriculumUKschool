@@ -1,0 +1,371 @@
+{
+  "kind": "question-bank",
+  "topicId": "inheritance-and-variation",
+  "questions": [
+    {
+      "id": "INV-001-Q001",
+      "objectiveId": "INV-001",
+      "difficulty": "core",
+      "prompt": "Which feature is caused only by the environment?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Blood group",
+          "A scar on the knee",
+          "Height",
+          "Natural eye colour"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "A scar comes from an injury. Blood group and natural eye colour are inherited, and height depends on both.",
+      "hints": [
+        "Which one happened after birth?",
+        "Which one could not be passed on in genes?"
+      ],
+      "misconceptions": ["Thinks every feature of the body is inherited"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "INV-001-Q002",
+      "objectiveId": "INV-001",
+      "difficulty": "apply",
+      "prompt": "A class records everyone's blood group. Which type of variation is it, and which graph fits?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Continuous; histogram",
+          "Continuous; bar chart",
+          "Discontinuous; bar chart",
+          "Discontinuous; line graph"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Blood groups are separate groups (A, B, AB and O), so the variation is discontinuous and a bar chart fits.",
+      "hints": [
+        "Can a person be halfway between two blood groups?",
+        "Separate groups need bars with gaps."
+      ],
+      "misconceptions": ["Mixes up continuous and discontinuous variation"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "INV-001-Q003",
+      "objectiveId": "INV-001",
+      "difficulty": "challenge",
+      "prompt": "Identical twins have the same genes. One twin is 4 kg heavier than the other. What does this show?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Body mass is affected by the environment",
+          "Body mass is not affected by genes at all",
+          "The twins are not really identical",
+          "Body mass is discontinuous"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Their genes are the same, so the difference must come from the environment, such as diet and exercise. Genes can still affect body mass too.",
+      "hints": [
+        "What is the same in both twins?",
+        "If the genes match, what else could cause a difference?"
+      ],
+      "misconceptions": [
+        "Concludes that a feature with an environmental cause has no inherited part"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "INV-002-Q001",
+      "objectiveId": "INV-002",
+      "difficulty": "core",
+      "prompt": "Which list goes from largest to smallest?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Gene, chromosome, nucleus, cell",
+          "Cell, chromosome, nucleus, gene",
+          "Nucleus, cell, gene, chromosome",
+          "Cell, nucleus, chromosome, gene"
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "A cell contains a nucleus, the nucleus contains chromosomes, and a gene is a short section of a chromosome.",
+      "hints": [
+        "Which one contains all the others?",
+        "A gene is only part of a chromosome."
+      ],
+      "misconceptions": ["Thinks a gene is larger than a chromosome"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "INV-002-Q002",
+      "objectiveId": "INV-002",
+      "difficulty": "apply",
+      "prompt": "How many chromosomes are in the nucleus of a human egg cell?",
+      "answer": {
+        "type": "numeric",
+        "value": 23
+      },
+      "explanation": "Human body cells have 46 chromosomes. Egg and sperm cells have half: 46 ÷ 2 = 23.",
+      "hints": ["A body cell has 46.", "Sex cells have half the number."],
+      "misconceptions": ["Gives the number for a body cell"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "INV-002-Q003",
+      "objectiveId": "INV-002",
+      "difficulty": "challenge",
+      "prompt": "The body cells of a cat have 38 chromosomes. How many of the chromosomes in a kitten's body cell came from its father?",
+      "answer": {
+        "type": "numeric",
+        "value": 19
+      },
+      "explanation": "The kitten also has 38 chromosomes in each body cell. Half came from the sperm: 38 ÷ 2 = 19.",
+      "hints": [
+        "How many chromosomes does the kitten's body cell have?",
+        "Half come from each parent."
+      ],
+      "misconceptions": ["Thinks a parent passes on all of its chromosomes"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "INV-003-Q001",
+      "objectiveId": "INV-003",
+      "difficulty": "core",
+      "prompt": "What shape is a DNA molecule?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "A double helix",
+          "A flat sheet",
+          "A single straight line",
+          "A hollow ball"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "DNA has two strands twisted around each other. This shape is called a double helix.",
+      "hints": [
+        "Think of a twisted ladder.",
+        "\"Double\" means that there are two strands."
+      ],
+      "misconceptions": [
+        "Knows that DNA is coiled but not that it has two strands"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "INV-003-Q002",
+      "objectiveId": "INV-003",
+      "difficulty": "apply",
+      "prompt": "What was Rosalind Franklin's main contribution?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "She built the first correct model of DNA with Crick",
+          "She discovered that cells have a nucleus",
+          "She produced clear X-ray images of DNA",
+          "She counted the chromosomes in human cells"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Her X-ray images gave key evidence that DNA is a helix. Watson and Crick built the model.",
+      "hints": [
+        "Who took images and who built the model?",
+        "She worked with X-rays."
+      ],
+      "misconceptions": ["Thinks one scientist did all of the work"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "INV-003-Q003",
+      "objectiveId": "INV-003",
+      "difficulty": "challenge",
+      "prompt": "Why did Watson and Crick need X-ray evidence as well as a model?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "A model cannot be made without a photograph",
+          "A model has to be tested against evidence",
+          "X-rays make DNA large enough to see with the eye",
+          "Franklin asked them to use her images"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Anyone can build a model. Scientists accept one when it explains the evidence, such as the X-ray pattern.",
+      "hints": [
+        "How do scientists decide if a model is right?",
+        "What did the correct model have to match?"
+      ],
+      "misconceptions": ["Thinks a model is proof by itself"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "INV-004-Q001",
+      "objectiveId": "INV-004",
+      "difficulty": "core",
+      "prompt": "What must there be in a species before natural selection can happen?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Identical individuals",
+          "A wish to change",
+          "No predators",
+          "Inherited variation"
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "If every individual were the same, none would have an advantage. The difference must also be inherited, so that it can be passed on.",
+      "hints": [
+        "Could one animal do better than another if all were identical?",
+        "The useful feature must be passed on."
+      ],
+      "misconceptions": [
+        "Thinks living things change because they want or need to"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "INV-004-Q002",
+      "objectiveId": "INV-004",
+      "difficulty": "apply",
+      "prompt": "A few beetles on dark soil are brown. Most are bright green, and birds eat more of the green ones. What is likely over many generations?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Green beetles will turn brown during their lives",
+          "Brown beetles will become more common",
+          "All of the beetles will become green",
+          "Nothing, because birds eat beetles of both colours"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Brown beetles are harder to see, so more survive and pass on the genes for brown colour.",
+      "hints": [
+        "Which beetles are more likely to survive and reproduce?",
+        "What do they pass on to their offspring?"
+      ],
+      "misconceptions": [
+        "Thinks individuals change colour to suit the environment"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "INV-004-Q003",
+      "objectiveId": "INV-004",
+      "difficulty": "challenge",
+      "prompt": "These steps explain how hares in a snowy place became mostly white. Which order is correct? P: white hares pass on their genes. Q: some hares are whiter than others. R: white hares are more common. S: more white hares escape from predators.",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Q, S, P, R", "S, Q, P, R", "Q, P, S, R", "P, Q, R, S"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Variation comes first (Q), then survival (S), then passing on genes (P), and then the feature becomes more common (R).",
+      "hints": [
+        "Start with variation.",
+        "A hare must survive before it can pass on its genes."
+      ],
+      "misconceptions": ["Puts passing on genes before survival"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "INV-005-Q001",
+      "objectiveId": "INV-005",
+      "difficulty": "core",
+      "prompt": "What does it mean if a species is extinct?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Only a few individuals are left",
+          "It lives only in zoos",
+          "None of its members are alive anywhere",
+          "All of its members have moved to a new habitat"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Extinct means that no living individuals are left. A species with only a few left is endangered.",
+      "hints": [
+        "How is this different from endangered?",
+        "\"Anywhere\" includes zoos."
+      ],
+      "misconceptions": ["Confuses endangered with extinct"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "INV-005-Q002",
+      "objectiveId": "INV-005",
+      "difficulty": "apply",
+      "prompt": "Why are seeds kept in a seed bank?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "To protect a species' genes in case it dies out in the wild",
+          "To make the seeds grow into faster-growing and larger plants",
+          "To stop wild animals from eating too many seeds",
+          "To sell the seeds to gardeners"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "A seed bank stores genetic material, so that the plants could be grown again if they are lost in the wild.",
+      "hints": [
+        "What information do seeds contain?",
+        "What could you do if the wild plants disappeared?"
+      ],
+      "misconceptions": [
+        "Thinks a gene bank protects living plants in their habitat"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "INV-005-Q003",
+      "objectiveId": "INV-005",
+      "difficulty": "challenge",
+      "prompt": "Koalas eat almost only eucalyptus leaves. Foxes eat many kinds of food. A disease kills most eucalyptus trees. Which statement is best supported?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Foxes are at greater risk because they eat more kinds of food",
+          "Both are at equal risk because both are animals",
+          "Koalas will quickly learn to eat meat",
+          "Koalas are at greater risk because they depend on one food"
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "A species that depends on one food is badly affected when that food disappears. Foxes can switch to other foods.",
+      "hints": [
+        "Which animal has other foods to choose from?",
+        "How does the change affect each animal's food?"
+      ],
+      "misconceptions": ["Thinks any species can quickly adapt to a change"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

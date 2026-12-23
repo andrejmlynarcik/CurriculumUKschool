@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "BRH-004-L01",
+  "title": "Exercise, asthma and smoking",
+  "objectiveIds": ["BRH-004"],
+  "contentFile": "exercise-asthma-smoking.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

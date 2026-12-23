@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "BRH-003-L01",
+  "title": "Alveoli and diffusion",
+  "objectiveIds": ["BRH-003"],
+  "contentFile": "alveoli-and-diffusion.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

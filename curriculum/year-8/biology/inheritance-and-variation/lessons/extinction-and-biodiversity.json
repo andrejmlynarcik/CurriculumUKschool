@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "INV-005-L01",
+  "title": "Extinction and biodiversity",
+  "objectiveIds": ["INV-005"],
+  "contentFile": "extinction-and-biodiversity.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

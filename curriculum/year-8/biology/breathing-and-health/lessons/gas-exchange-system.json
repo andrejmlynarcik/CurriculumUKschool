@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "BRH-001-L01",
+  "title": "The gas exchange system",
+  "objectiveIds": ["BRH-001"],
+  "contentFile": "gas-exchange-system.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
