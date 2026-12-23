@@ -82,9 +82,15 @@ export default function ParentPrivacyPage() {
       <NoticeSection title="Why, and our lawful basis">
         <ul className="list-disc space-y-1 pl-6">
           <li>
-            <strong>To provide the service you asked for</strong> (contract with
-            you): accounts, lessons, practice, progress, revision plans, exams,
-            assessments and your view of your child’s learning.
+            <strong>To run your own account</strong> (contract with you): your
+            sign-in and your agreement to our terms.
+          </li>
+          <li>
+            <strong>To help your child learn</strong> (legitimate interests):
+            their account, lessons, practice, progress, revision plans, exams,
+            assessments and your view of their learning. The interest is your
+            child’s learning and your support for it. You or your child can
+            object at any time.
           </li>
           <li>
             <strong>To keep the service safe</strong> (legitimate interests):

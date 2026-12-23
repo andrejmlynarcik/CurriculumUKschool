@@ -16,7 +16,10 @@ describe("privacy notices", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("note")).toHaveTextContent(/^Not in use yet:/);
     expect(screen.getByText(/contract with/)).toBeInTheDocument();
-    expect(screen.getByText(/legitimate interests/)).toBeInTheDocument();
+    expect(screen.getAllByText(/legitimate interests/)).toHaveLength(2);
+    expect(
+      screen.getByText(/You or your child can object/),
+    ).toBeInTheDocument();
     expect(
       screen.getByText(/does not sign in for 12 months/),
     ).toBeInTheDocument();
@@ -39,6 +42,7 @@ describe("privacy notices", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("note")).toHaveTextContent(/^Not in use yet:/);
     expect(screen.getByText(/never your name/)).toBeInTheDocument();
+    expect(screen.getByText(/ask us to stop/)).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "longer notice for parents" }),
     ).toHaveAttribute("href", "/privacy");

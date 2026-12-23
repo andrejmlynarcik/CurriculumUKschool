@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { privacyContactEmail } from "@/components/privacy/contact";
 import { DraftNotice } from "@/components/privacy/draft-notice";
 import { NoticeSection } from "@/components/privacy/notice-section";
 
@@ -39,6 +40,14 @@ export default function StudentPrivacyPage() {
           So the app can show your progress, choose what to practise next and
           plan your revision. It uses fixed rules to do this, and tells you why
           it suggests something.
+        </p>
+        <p>
+          If you don’t want us to use your data like this, you can ask us to
+          stop. Tell your parent, or email{" "}
+          <a href={`mailto:${privacyContactEmail}`} className="underline">
+            {privacyContactEmail}
+          </a>
+          .
         </p>
       </NoticeSection>
       <NoticeSection title="Who can see it">

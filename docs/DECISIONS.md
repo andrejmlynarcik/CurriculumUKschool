@@ -1246,7 +1246,8 @@ Decision:
   and removes the setting. Extra time saved before this decision,
   without consent, is never applied.
 - **Lawful basis** (Article 6):
-  - Contract with the parent, 6(1)(b), for the service itself: the
+  - _(Replaced for the student's data by ADR-022.)_ Contract with the
+    parent, 6(1)(b), for the service itself: the
     parent and student accounts, lessons, practice, progress, exams,
     assessments and the parent's view of them.
   - Legitimate interests, 6(1)(f), for security: rate limits, sign-in
@@ -1289,3 +1290,42 @@ then "Student use + Keep button" (what counts as use).
 
 Date:
 2026-12-20
+
+### ADR-022: Legitimate interests for the student's data
+
+Status:
+Approved
+
+Context:
+ADR-021 used the contract with the parent as the lawful basis for the
+whole core service, on Claude's recommendation. Article 6(1)(b) covers
+people who are party to the contract. The student is not: the parent
+agrees to the terms.
+
+Decision:
+
+- **Legitimate interests**, 6(1)(f), for the student's data: their
+  account, lessons, practice, progress, exams, assessments and the
+  parent's view of them. The written assessment is
+  `docs/LEGITIMATE_INTERESTS.md`.
+- **Contract with the parent**, 6(1)(b), only for the parent's own
+  account and agreement to the terms.
+- Unchanged from ADR-021: legitimate interests for security, the parent's
+  consent for the AI tutor, explicit consent for extra time, and
+  retention.
+
+Consequences:
+
+- Students and parents have a right to object to this use. The notices
+  say so, and objections go to the contact address.
+- A qualified adviser should confirm this, and whether a parent's consent
+  is enough for a student aged 13, before real student data is processed.
+
+Approval:
+Approved by Andrej Mlynarcik (product owner) on 2026-12-23 in a Claude
+Code session: "Change the legal basis.", in answer to a question
+proposing legitimate interests instead of contract. This approves the
+basis, not the assessment's wording.
+
+Date:
+2026-12-23
