@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "NFR-004-L01",
+  "title": "Persuasive techniques",
+  "objectiveIds": ["NFR-004"],
+  "contentFile": "persuasive-techniques.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

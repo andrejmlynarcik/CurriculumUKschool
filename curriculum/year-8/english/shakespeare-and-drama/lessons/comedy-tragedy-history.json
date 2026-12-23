@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "SHK-003-L01",
+  "title": "Comedies, tragedies and histories",
+  "objectiveIds": ["SHK-003"],
+  "contentFile": "comedy-tragedy-history.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

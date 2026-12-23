@@ -1,0 +1,367 @@
+{
+  "kind": "question-bank",
+  "topicId": "shakespeare-and-drama",
+  "questions": [
+    {
+      "id": "SHK-001-Q001",
+      "objectiveId": "SHK-001",
+      "difficulty": "core",
+      "prompt": "What are stage directions?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The words characters say to each other",
+          "Instructions for the actors and the stage",
+          "A list of the characters",
+          "The main sections of a play"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Stage directions, such as \"Enter Romeo\", say what happens on stage. They are not spoken.",
+      "hints": ["\"Exit\" is an example.", "Are they spoken aloud?"],
+      "misconceptions": ["Thinks stage directions are spoken by the actors"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SHK-001-Q002",
+      "objectiveId": "SHK-001",
+      "difficulty": "apply",
+      "prompt": "During a feast, a character turns to the audience and mutters, \"I do not trust him.\" The other guests do not hear. What is this?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["A soliloquy", "A stage direction", "An aside", "A scene"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "It is a short remark that only the audience hears while others are on stage: an aside.",
+      "hints": [
+        "Is the character alone?",
+        "Is it a long speech or a short remark?"
+      ],
+      "misconceptions": ["Confuses an aside with a soliloquy"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SHK-001-Q003",
+      "objectiveId": "SHK-001",
+      "difficulty": "challenge",
+      "prompt": "Why might a playwright give a villain a soliloquy?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "To let the audience know his plans while other characters do not",
+          "To let the other characters discover his plans before he can carry them out",
+          "To tell the actor where to stand",
+          "To mark the start of a new act"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Only the audience hears a soliloquy. Knowing more than the other characters do creates tension.",
+      "hints": [
+        "Who can hear a soliloquy?",
+        "What does the audience then know that others do not?"
+      ],
+      "misconceptions": ["Thinks other characters hear a soliloquy"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SHK-002-Q001",
+      "objectiveId": "SHK-002",
+      "difficulty": "core",
+      "prompt": "\"Thou art a villain.\" What does this mean?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "You are a villain.",
+          "There was a villain.",
+          "You paint a villain.",
+          "They are villains."
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "\"Thou\" means you, and \"art\" means are.",
+      "hints": [
+        "Replace \"thou\" with a modern word.",
+        "\"Art\" here is a verb."
+      ],
+      "misconceptions": ["Reads \"art\" as the modern noun"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SHK-002-Q002",
+      "objectiveId": "SHK-002",
+      "difficulty": "apply",
+      "prompt": "Juliet asks, \"wherefore art thou Romeo?\" What is she asking?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Where is Romeo?",
+          "Who is Romeo?",
+          "When will Romeo come?",
+          "Why is he Romeo?"
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "\"Wherefore\" means why. She wishes he did not belong to her family's enemies.",
+      "hints": [
+        "\"Wherefore\" does not mean \"where\".",
+        "What is the problem with Romeo's name?"
+      ],
+      "misconceptions": ["Thinks \"wherefore\" means \"where\""],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SHK-002-Q003",
+      "objectiveId": "SHK-002",
+      "difficulty": "challenge",
+      "prompt": "\"She hath a letter for thee. Read it ere thou goest hence.\" What should the person do?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Read the letter after leaving",
+          "Write a letter before leaving",
+          "Read the letter before leaving",
+          "Take the letter to her"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "\"Ere\" means before and \"hence\" means away from here, so: read it before you go.",
+      "hints": [
+        "\"Ere\" means before.",
+        "\"Goest hence\" means go away from here."
+      ],
+      "misconceptions": ["Guesses that \"ere\" means \"here\" or \"after\""],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SHK-003-Q001",
+      "objectiveId": "SHK-003",
+      "difficulty": "core",
+      "prompt": "Which ending is typical of a Shakespeare comedy?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The main character dies",
+          "A wedding",
+          "A king is crowned after a battle",
+          "The hero is sent away for ever"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Comedies usually end happily, often with one or more weddings.",
+      "hints": [
+        "Which ending is happy and about love?",
+        "Think of A Midsummer Night's Dream."
+      ],
+      "misconceptions": ["Thinks \"comedy\" only means that there are jokes"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SHK-003-Q002",
+      "objectiveId": "SHK-003",
+      "difficulty": "apply",
+      "prompt": "A brave general is tempted by power, murders his king, and is killed at the end. What type of play is this?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Comedy", "History", "Pantomime", "Tragedy"],
+        "correctOptionIndex": 3
+      },
+      "explanation": "A great man falls because of his own choices, and the play ends with his death. This is the pattern of a tragedy, as in Macbeth.",
+      "hints": [
+        "How does it end for the main character?",
+        "He starts in a high position and falls."
+      ],
+      "misconceptions": ["Chooses history because the story has a king in it"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SHK-003-Q003",
+      "objectiveId": "SHK-003",
+      "difficulty": "challenge",
+      "prompt": "A play has jokes in several scenes, but its two young lovers die at the end because of their families' quarrel. Why is it a tragedy?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Because it has young characters",
+          "Because it is about love, and love stories are always tragedies",
+          "Because the main characters are destroyed and it ends in death",
+          "Because the families are rich"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "The ending decides it. Some jokes or a love story do not make it a comedy.",
+      "hints": [
+        "Which clue matters most: the jokes or the ending?",
+        "Compare how a comedy ends."
+      ],
+      "misconceptions": [
+        "Decides the type from single scenes instead of the ending"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SHK-004-Q001",
+      "objectiveId": "SHK-004",
+      "difficulty": "core",
+      "prompt": "In A Midsummer Night's Dream, Helena says of Hermia, \"though she be but little, she is fierce.\" What does this suggest about Hermia?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "She is small but has a strong spirit.",
+          "She is small and shy.",
+          "She is tall and frightening.",
+          "She is kind to everyone."
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "\"But little\" means only small, and \"fierce\" means strong or aggressive. \"Though\" sets the two against each other.",
+      "hints": ["\"But\" here means \"only\".", "What does \"fierce\" mean?"],
+      "misconceptions": ["Notices \"little\" and ignores \"fierce\""],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SHK-004-Q002",
+      "objectiveId": "SHK-004",
+      "difficulty": "apply",
+      "prompt": "Juliet tells Romeo, \"My bounty is as boundless as the sea, / My love as deep.\" Which words best support the point that her love has no limits?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "\"My\"",
+          "\"boundless as the sea\"",
+          "\"bounty\"",
+          "\"tells Romeo\""
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "\"Boundless\" means without limits, and the sea seems endless.",
+      "hints": [
+        "Which word means \"without limits\"?",
+        "Look inside \"boundless\": bound + less."
+      ],
+      "misconceptions": ["Chooses a word near the idea that does not prove it"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SHK-004-Q003",
+      "objectiveId": "SHK-004",
+      "difficulty": "challenge",
+      "prompt": "A lord says, \"Your Majesty is wise in all things\", then whispers to the audience, \"The fool believes me.\" What is the best interpretation?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The lord admires the king.",
+          "The lord is afraid of the king.",
+          "The king is truly wise, and the lord wants everyone to know it.",
+          "The lord flatters the king but secretly looks down on him."
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "His whispered words show what he really thinks. The praise is false.",
+      "hints": [
+        "Which line is the king meant to hear?",
+        "Do the two lines agree?"
+      ],
+      "misconceptions": ["Takes everything a character says as true"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SHK-005-Q001",
+      "objectiveId": "SHK-005",
+      "difficulty": "core",
+      "prompt": "Who played female characters in the public theatres of Shakespeare's time?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Famous actresses",
+          "Members of the audience",
+          "Boys",
+          "Nobody: there were no female characters"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Women did not act on the public stage in England then, so boys played these parts.",
+      "hints": [
+        "Women were not on the public stage.",
+        "Whose voices would sound higher?"
+      ],
+      "misconceptions": ["Assumes the theatre worked as it does today"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SHK-005-Q002",
+      "objectiveId": "SHK-005",
+      "difficulty": "apply",
+      "prompt": "An actor on a bare stage in the afternoon says, \"How dark this night is, and how thick the wood.\" Why might Shakespeare's characters speak like this?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The actor has forgotten his lines.",
+          "The words help the audience to imagine the time and place.",
+          "The play is being performed at midnight in a real wood.",
+          "The audience has asked a question."
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Plays were staged in daylight with little scenery, so words had to create the setting.",
+      "hints": [
+        "Was there scenery or stage lighting?",
+        "What does the line tell the audience?"
+      ],
+      "misconceptions": ["Does not link the staging to the words"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "SHK-005-Q003",
+      "objectiveId": "SHK-005",
+      "difficulty": "challenge",
+      "prompt": "In a play, a man murders his king, and a storm shakes the land that same night. How would many people in Shakespeare's audience have understood the storm?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "As bad luck for travellers, with no link to the murder",
+          "As a sign that it was winter",
+          "As a joke",
+          "As a sign that the murder had upset the natural order"
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "Many believed that God chose the king, so killing him disturbed nature itself.",
+      "hints": [
+        "What did many people believe about kings?",
+        "Why does the storm come on that night?"
+      ],
+      "misconceptions": ["Explains the event only from a modern point of view"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "SHK-005-L01",
+  "title": "Shakespeare's world",
+  "objectiveIds": ["SHK-005"],
+  "contentFile": "shakespeares-world.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

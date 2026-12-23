@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "SHK-001-L01",
+  "title": "The parts of a play",
+  "objectiveIds": ["SHK-001"],
+  "contentFile": "parts-of-a-play.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "SHK-004-L01",
+  "title": "What an extract shows about a character",
+  "objectiveIds": ["SHK-004"],
+  "contentFile": "character-and-evidence.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
