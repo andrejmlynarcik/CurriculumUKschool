@@ -8,7 +8,6 @@ const keys = {
   GROQ_API_KEY: "g-key",
   CLOUDFLARE_ACCOUNT_ID: "0123456789abcdef0123456789abcdef",
   CLOUDFLARE_API_TOKEN: "cf-key",
-  GEMINI_API_KEY: "ge-key",
 };
 const providers = (env: Record<string, string>) =>
   providersFrom(parseServerEnv(env).ai);
@@ -16,7 +15,7 @@ const providers = (env: Record<string, string>) =>
 describe("providersFrom (ADR-019)", () => {
   it("uses the approved providers with keys, in order", () => {
     const list = providers(keys);
-    expect(list.map((p) => p.name)).toEqual(["groq", "cloudflare", "gemini"]);
+    expect(list.map((p) => p.name)).toEqual(["groq", "cloudflare"]);
     expect(list[1]?.url).toBe(
       "https://api.cloudflare.com/client/v4/accounts/0123456789abcdef0123456789abcdef/ai/v1/chat/completions",
     );
@@ -25,13 +24,21 @@ describe("providersFrom (ADR-019)", () => {
   it("leaves out providers without keys, and those AI_PROVIDERS does not name", () => {
     expect(providers({})).toEqual([]);
     expect(
-      providers({ ...keys, AI_PROVIDERS: "gemini, Groq" }).map((p) => p.name),
-    ).toEqual(["groq", "gemini"]);
+      providers({ ...keys, AI_PROVIDERS: "cloudflare" }).map((p) => p.name),
+    ).toEqual(["cloudflare"]);
+    expect(
+      providers({ ...keys, AI_PROVIDERS: "cloudflare, Groq" }).map(
+        (p) => p.name,
+      ),
+    ).toEqual(["groq", "cloudflare"]);
   });
 
   it("refuses unapproved providers and half a Cloudflare setting", () => {
     expect(() => parseServerEnv({ AI_PROVIDERS: "groq,openrouter" })).toThrow(
-      "AI_PROVIDERS: may only list: groq, cloudflare, gemini",
+      "AI_PROVIDERS: may only list: groq, cloudflare",
+    );
+    expect(() => parseServerEnv({ AI_PROVIDERS: "gemini" })).toThrow(
+      "AI_PROVIDERS: may only list: groq, cloudflare",
     );
     expect(() => parseServerEnv({ CLOUDFLARE_API_TOKEN: "cf-key" })).toThrow(
       "CLOUDFLARE_ACCOUNT_ID: is required with the other Cloudflare setting",
@@ -41,6 +48,7 @@ describe("providersFrom (ADR-019)", () => {
   it("ignores paid and unapproved providers' keys", () => {
     expect(
       providers({
+        GEMINI_API_KEY: "ge",
         LLAMA_API_KEY: "l",
         OPENROUTER_API_KEY: "o",
         AI_BASE_URL: "https://example.test",

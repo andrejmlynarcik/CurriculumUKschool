@@ -29,7 +29,7 @@ Status: Approved Baseline
 | D019 | Personalisation         | Intelligent learning companion                                                                         |
 | D020 | Hosting                 | Cloud-agnostic, Vercel and Firebase                                                                    |
 | D021 | AI Integration          | Multi-provider architecture                                                                            |
-| D022 | Initial AI Provider     | Evaluate OpenAI and Gemini                                                                             |
+| D022 | Initial AI Provider     | Replaced by ADR-019: Groq and Cloudflare Workers AI                                                    |
 | D023 | Curriculum Storage      | Firestore as authoritative versioned store; JSON/Markdown in Git for authoring (superseded by ADR-002) |
 | D024 | Assessment              | Hybrid intelligent assessment                                                                          |
 | D025 | Adaptive Engine         | Deterministic rules and AI                                                                             |
@@ -1147,6 +1147,30 @@ default.
 
 Date:
 2026-12-14
+
+Amendment (2026-12-23): Google Gemini removed
+The product owner decided: "keep AI tutor, and remove possibility to use
+Gemini from the code." The Gemini API Additional Terms of Service
+(effective 2026-03-23) forbid use in an application "directed towards or
+[...] likely to be accessed by individuals under the age of 18", and
+allow only paid services for users in the UK. Students here are 12 or
+13, so Gemini could not be used on any tier. The code no longer has a
+Gemini provider, its settings are ignored, and `AI_PROVIDERS` refuses the
+name. Where this ADR mentions Gemini above, this amendment replaces it.
+
+The other providers' terms, read by Claude on 2026-12-23 (not legal
+advice):
+
+- **Groq** (Services Agreement): "You must be 18 years of age or older to
+  access or use the Cloud Services", and the agreement counts an app's
+  end users among those who use them. **Doubtful for students**: ask Groq
+  in writing, or set `AI_PROVIDERS=cloudflare`, before real students use
+  the tutor.
+- **Cloudflare**: its developer platform terms and AI Services Acceptable
+  Use Policy have no age limit for end users. Its main agreement and the
+  models' own licences were not read.
+
+The tutor stays off until a parent turns it on.
 
 ### ADR-020: Graphs as Data, Drawn by the App (M6)
 

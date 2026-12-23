@@ -83,8 +83,8 @@ export function AiTutorSwitch({
         <li>
           When a practice answer is wrong, {displayName} can ask why. The
           question, its correct answer and {displayName}&apos;s answer are sent
-          to a free AI service (Groq, Cloudflare or Google Gemini). Their name
-          and account are never sent, and the reply is not stored.
+          to a free AI service (Groq or Cloudflare). Their name and account are
+          never sent, and the reply is not stored.
         </li>
         <li>
           Up to {aiUsageRules.dailyLimit} requests a day. Never in timed checks
@@ -93,10 +93,6 @@ export function AiTutorSwitch({
         <li>
           Using it counts like looking at the worked solution, so it does not
           count towards mastery.
-        </li>
-        <li>
-          Google may use what is sent to its free service to improve its
-          products.
         </li>
       </ul>
       {message ? (

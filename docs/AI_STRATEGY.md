@@ -21,12 +21,12 @@ Validated assessments provide mastery evidence.
 
 Use a provider-independent AI gateway.
 
-Initial candidates:
+Approved providers (ADR-019): Groq and Cloudflare Workers AI, free
+tiers. Google Gemini must not be used: its terms bar apps likely to be
+used by under-18s (ADR-019, amendment of 2026-12-23).
 
-- OpenAI
-- Google Gemini
-
-Select the initial provider through evaluation.
+Evaluate any new provider, and read its terms on
+under-18s, before it is proposed.
 
 Do not assume one provider is superior
 without representative testing.

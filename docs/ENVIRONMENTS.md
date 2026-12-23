@@ -40,14 +40,12 @@ being configured as production.
 | `PIN_PEPPER`                   | With a real project      | None                                     | Random secret, 32+ characters            | Secret. Mixed into PIN hashes and rate-limit keys; different per environment                   |
 | `PARENT_SIGN_UP_ALLOWLIST`     | With a real project      | None (anyone, emulators only)            | Comma-separated email addresses          | Who may create a parent account (ADR-009)                                                      |
 | `CURRICULUM_SOURCE`            | With production Firebase | `files`                                  | files, firestore                         | `firestore` serves the imported curriculum (section 11); required once production has Firebase |
-| `AI_PROVIDERS`                 | No                       | All approved                             | groq, cloudflare, gemini                 | ADR-019: which approved AI providers to use, in that order                                     |
+| `AI_PROVIDERS`                 | No                       | All approved                             | groq, cloudflare                         | ADR-019: which approved AI providers to use, in that order                                     |
 | `GROQ_API_KEY`                 | No                       | None                                     | Groq API key                             | Secret. Free tier                                                                              |
 | `GROQ_MODEL`                   | No                       | `openai/gpt-oss-120b,openai/gpt-oss-20b` | Comma-separated model names              | Tried in order                                                                                 |
 | `CLOUDFLARE_ACCOUNT_ID`        | With the token           | None                                     | Cloudflare account ID                    | Workers AI                                                                                     |
 | `CLOUDFLARE_API_TOKEN`         | With the account ID      | None                                     | Cloudflare API token                     | Secret. Free daily allowance                                                                   |
 | `CLOUDFLARE_MODEL`             | No                       | Gemma 4, then Llama 3.3                  | Comma-separated model names              | Tried in order                                                                                 |
-| `GEMINI_API_KEY`               | No                       | None                                     | Gemini API key                           | Secret. Free tier: Google may use inputs (ADR-019)                                             |
-| `GEMINI_MODEL`                 | No                       | Gemini Flash Lite models                 | Comma-separated model names              | Tried in order                                                                                 |
 
 Settings for the test Firebase project are described in section 7.
 Each new variable must be added to the schema, `.env.example`

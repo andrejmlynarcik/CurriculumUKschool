@@ -1,8 +1,8 @@
 # Privacy Review
 
-Version: 0.13
+Version: 0.14
 Status: Draft for the product owner. Not signed off.
-Date: 2026-12-21
+Date: 2026-12-23
 Scope: the application as built up to M7 (commit `edaecd5`), with
 emphasis on the M7 data: exam dates, assessment results and extra time.
 
@@ -117,15 +117,14 @@ time saved earlier without consent is never applied.
 
 ## 6. Processors and transfers
 
-| Processor                          | What                                                                                                                      | Where                                                             | To confirm                                                                                                               |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Google Firebase: Firestore         | All application data                                                                                                      | `europe-west2` (London)                                           | The Data Processing Terms are accepted in the Firebase project                                                           |
-| Google Firebase: Authentication    | Parent emails, password hashes, student UIDs                                                                              | Google's infrastructure; this project sets no location for it     | Whether this is a restricted transfer, and the safeguards Google provides                                                |
-| Vercel                             | Server functions; request logs and hosting                                                                                | Functions in `lhr1` (London); edge network and logs may be global | Vercel's Data Processing Addendum; log retention; that logs hold no more than request metadata                           |
-| GitHub                             | Source code and test fixtures only                                                                                        | Not applicable                                                    | Tests use no production data (CLAUDE.md section 10)                                                                      |
-| Groq (ADR-019)                     | From step 2: the objective, question, verified answer and explanation, and the student's answer; never who the student is | Groq's infrastructure                                             | Its API terms: no training on inputs, retention                                                                          |
-| Cloudflare Workers AI (ADR-019)    | As Groq                                                                                                                   | Cloudflare's network                                              | Its terms for Workers AI inputs                                                                                          |
-| Google Gemini, free tier (ADR-019) | As Groq                                                                                                                   | Google's infrastructure                                           | Google's unpaid-service terms allow use of inputs to improve its products; the product owner accepted this on 2026-12-14 |
+| Processor                       | What                                                                                                                      | Where                                                             | To confirm                                                                                                     |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Google Firebase: Firestore      | All application data                                                                                                      | `europe-west2` (London)                                           | The Data Processing Terms are accepted in the Firebase project                                                 |
+| Google Firebase: Authentication | Parent emails, password hashes, student UIDs                                                                              | Google's infrastructure; this project sets no location for it     | Whether this is a restricted transfer, and the safeguards Google provides                                      |
+| Vercel                          | Server functions; request logs and hosting                                                                                | Functions in `lhr1` (London); edge network and logs may be global | Vercel's Data Processing Addendum; log retention; that logs hold no more than request metadata                 |
+| GitHub                          | Source code and test fixtures only                                                                                        | Not applicable                                                    | Tests use no production data (CLAUDE.md section 10)                                                            |
+| Groq (ADR-019)                  | From step 2: the objective, question, verified answer and explanation, and the student's answer; never who the student is | Groq's infrastructure                                             | No training on inputs (Services Agreement 4.2). **Open:** it says users must be 18 or over (ADR-019 amendment) |
+| Cloudflare Workers AI (ADR-019) | As Groq                                                                                                                   | Cloudflare's network                                              | No age limit found in its developer platform terms or AI policy (ADR-019 amendment)                            |
 
 ## 7. Security measures already in place
 
@@ -143,7 +142,7 @@ time saved earlier without consent is never applied.
 ## 8. Gaps to close before real student data
 
 1. ~~DPIA~~ (drafted in version 0.10; accepted by the product owner
-   on 2026-12-21): `docs/DPIA.md`. Its risk 10 closed with item 9.
+   on 2026-12-21): `docs/DPIA.md`. Its risk 10 is open again with item 9.
    A qualified adviser has not yet been consulted.
 2. **Privacy notice and terms:** one for parents and a short one for
    students, both linked from the sign-in pages. _Drafted in version
@@ -173,10 +172,9 @@ time saved earlier without consent is never applied.
    needs billing, so the daily retention job deletes `rateLimits` and
    `aiUsage` records past their `expiresAt` instead
    (docs/ENVIRONMENTS.md section 12).
-9. ~~Processor terms~~ (done in version 0.11): the product owner did
-   every check in `docs/PROCESSOR_CHECKLIST.md` on 2026-12-21, including
-   the Google and Vercel data processing terms and the Firebase
-   Authentication transfer (section 6).
+9. **Processor terms:** the product owner reported every check in
+   `docs/PROCESSOR_CHECKLIST.md` done on 2026-12-21. _Reopened in version
+   0.14_ for Groq's age rule (item 11).
 10. ~~Exam name hint~~: already in place (section 4).
 11. **Before AI tutoring reaches students** (ADR-019, approved): a
     separate review of what student data reaches an AI provider
@@ -190,8 +188,12 @@ time saved earlier without consent is never applied.
     way" (`src/modules/ai-tutor/explain-service.ts`) has the same
     conditions and sends only the lesson's title, objectives and text:
     no student data at all.
+    **Open (2026-12-23):** Groq's terms say users must be 18 or over
+    (ADR-019 amendment). Get Groq's written answer, or use Cloudflare
+    only, before real students use the tutor. Google Gemini was removed
+    for the same reason.
 
-Items 1 and 3 to 10 are done.
+Items 1, 3 to 8 and 10 are done. Item 9 is open for Groq only.
 Item 2 (the terms of use) needs the product owner's review, and possibly
 qualified advice.
 
