@@ -43,10 +43,11 @@ export default function StudentTermsPage() {
 
       <NoticeSection title="Lessons, answers and the AI tutor">
         <p>
-          The lessons are checked, but if something looks wrong, tell your
-          parent. The AI tutor can make mistakes: the answer and explanation
-          shown with the question are the ones that count. The app helps you
-          learn; it doesn’t replace your teachers.
+          We check the lessons, and label any we haven’t checked yet as “Draft”.
+          If something looks wrong, tell your parent. The AI tutor can make
+          mistakes: the answer and explanation shown with the question are the
+          ones that count. The app helps you learn; it doesn’t replace your
+          teachers.
         </p>
       </NoticeSection>
 

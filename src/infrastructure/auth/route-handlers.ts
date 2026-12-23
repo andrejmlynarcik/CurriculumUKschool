@@ -13,6 +13,11 @@ import {
   type SessionUser,
 } from "@/modules/identity/session";
 import {
+  agreesToCurrentTerms,
+  currentTerms,
+  type TermsAcceptanceRepository,
+} from "@/modules/identity/terms";
+import {
   RateLimitedError,
   enforceRateLimit,
   rateLimits,
@@ -37,6 +42,7 @@ export interface RateLimitOptions {
 export interface SessionRouteOptions extends RateLimitOptions {
   gateway: () => AuthGateway | null;
   parentSignUp: () => ParentSignUpPolicy;
+  terms: () => TermsAcceptanceRepository;
   secureCookies: boolean;
   now?: () => Date;
 }
@@ -145,11 +151,13 @@ export async function readJson(request: NextRequest): Promise<unknown> {
   }
 }
 
-async function readIdToken(request: NextRequest): Promise<unknown> {
+async function readFields(
+  request: NextRequest,
+): Promise<Record<string, unknown>> {
   const body = await readJson(request);
-  return typeof body === "object" && body !== null && "idToken" in body
-    ? body.idToken
-    : undefined;
+  return typeof body === "object" && body !== null
+    ? (body as Record<string, unknown>)
+    : {};
 }
 
 /** The verified user behind the request's session cookie, if any. */
@@ -193,12 +201,17 @@ export function createSessionRoutes(options: SessionRouteOptions) {
     sameSite: "strict" as const,
     path: "/",
   };
+  const recordTerms = (parentUid: string) =>
+    options.terms().record(parentUid, {
+      version: currentTerms.version,
+      acceptedAt: options.now?.() ?? new Date(),
+    });
 
   return {
     /** POST /api/v1/auth/session — { idToken } → session cookie. */
     createSession: (request: NextRequest) =>
       guarded(request, options, true, async (gateway) => {
-        const idToken = await readIdToken(request);
+        const { idToken } = await readFields(request);
         const session = await startSession(
           gateway,
           idToken,
@@ -244,16 +257,43 @@ export function createSessionRoutes(options: SessionRouteOptions) {
         return response;
       }),
 
-    /** POST /api/v1/auth/parents — { idToken } → parent role. */
+    /**
+     * POST /api/v1/auth/parents — { idToken, termsVersion } → parent
+     * role. Refused unless the parent agreed to the current terms of use;
+     * the agreement is recorded with the server's time.
+     */
     registerParent: (request: NextRequest) =>
       guarded(request, options, true, async (gateway) => {
         await limitClient(request, options, rateLimits.parentRegistration);
+        const { idToken, termsVersion } = await readFields(request);
+        if (!agreesToCurrentTerms(termsVersion)) {
+          return error(400, "terms_required");
+        }
         const user = await registerParent(
           gateway,
-          await readIdToken(request),
+          idToken,
           options.parentSignUp(),
         );
+        // If this fails, the dashboard asks the parent to agree again.
+        await recordTerms(user.uid);
         return NextResponse.json({ user });
+      }),
+
+    /**
+     * POST /api/v1/parent/terms — { termsVersion }. A signed-in parent
+     * agrees to the current terms of use, after they changed.
+     */
+    acceptTerms: (request: NextRequest) =>
+      guarded(request, options, true, async (gateway) => {
+        const user = await sessionUserFrom(request, gateway);
+        if (!user) return error(401, "signed_out");
+        if (user.role !== "parent") return error(403, "forbidden");
+        const { termsVersion } = await readFields(request);
+        if (!agreesToCurrentTerms(termsVersion)) {
+          return error(400, "terms_required");
+        }
+        await recordTerms(user.uid);
+        return new NextResponse(null, { status: 204 });
       }),
   };
 }

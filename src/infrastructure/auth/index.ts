@@ -27,6 +27,7 @@ import {
   getAssessments,
   getExamSchedules,
   getPracticeProgress,
+  getTermsAcceptances,
 } from "@/infrastructure/repositories";
 
 import { withTimeout } from "@/shared/utilities/with-timeout";
@@ -71,6 +72,7 @@ export function getSessionRoutes() {
     ...rateLimitOptions(),
     gateway: getAuthGateway,
     parentSignUp: getParentSignUpPolicy,
+    terms: getTermsAcceptances,
     secureCookies: appEnv !== "development" && appEnv !== "test",
   });
 }
@@ -96,6 +98,9 @@ export function getStudentRoutes() {
         aiUsage: getAiUsage,
         aiTutorSettings: getAiTutorSettings,
       }),
+    eraseParentData: () => [
+      (parentUid) => getTermsAcceptances().deleteForParent(parentUid),
+    ],
     exportStudentData: () => [
       async (studentId) => ({
         questionProgress: await getPracticeProgress().listForStudent(studentId),

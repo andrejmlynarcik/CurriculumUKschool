@@ -12,6 +12,7 @@ import { useId, useState, type FormEvent } from "react";
 
 import { getClientAuth } from "@/infrastructure/firebase/client";
 import type { PublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
+import { currentTerms } from "@/modules/identity/terms";
 
 import { SessionRequestError, startParentSession } from "./server-session";
 import { loadPage } from "./full-page-navigation";
@@ -44,6 +45,8 @@ const messages: Record<string, string> = {
   rate_limited: "Too many new accounts from this device. Try again later.",
   not_invited:
     "This email address hasn't been invited to create a parent account.",
+  terms_required:
+    "To finish creating your account, please agree to the terms of use. If you already ticked the box, reload the page first.",
   network: "We couldn't reach the server. Check your connection.",
 };
 
@@ -63,7 +66,10 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const errorId = useId();
+  // Sign-up was interrupted: the account exists but isn't registered.
+  const [termsMissing, setTermsMissing] = useState(false);
   const creating = mode === "create-account";
+  const askTerms = creating || termsMissing;
 
   function switchTo(next: Mode) {
     setMode(next);
@@ -155,6 +161,11 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
       setError(messages["auth/weak-password"] ?? null);
       return;
     }
+    const agreed = form.get("terms") === "on";
+    if (askTerms && !agreed) {
+      setError("Please read and agree to the terms of use.");
+      return;
+    }
 
     setBusy(true);
     setError(null);
@@ -165,10 +176,22 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
         ? await createUserWithEmailAndPassword(auth, email, password)
         : await signInWithEmailAndPassword(auth, email, password);
       if (creating) newUser = user;
-      await startParentSession(user, creating);
+      await startParentSession(
+        user,
+        creating,
+        agreed ? currentTerms.version : undefined,
+      );
       loadPage("/parent");
     } catch (caught) {
       setError(messageFor(caught));
+      if (
+        caught instanceof SessionRequestError &&
+        caught.code === "terms_required"
+      ) {
+        // The account exists now: they finish by signing in.
+        setMode("sign-in");
+        setTermsMissing(true);
+      }
       // Don't leave behind an account that can never be used.
       if (
         newUser &&
@@ -212,6 +235,23 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
         minLength={creating ? 8 : undefined}
         required
       />
+
+      {askTerms ? (
+        <label className="flex min-h-11 items-start gap-3">
+          <input
+            name="terms"
+            type="checkbox"
+            required
+            className="mt-1 h-5 w-5 shrink-0"
+          />
+          <span>
+            I have read and agree to the{" "}
+            <a href="/terms" target="_blank" className="underline">
+              terms of use (opens in a new tab)
+            </a>
+          </span>
+        </label>
+      ) : null}
 
       {error ? (
         <p id={errorId} role="alert" className="font-medium text-red-700">

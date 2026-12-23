@@ -16,10 +16,16 @@ section 4).
 | `usernames`          | Lower-case username       | `studentId`                                                         | Never (server only)         |
 | `parentStudentLinks` | `{parentUid}_{studentId}` | `parentUid`, `studentId`, `createdAt`                               | The parent in the link      |
 | `studentCredentials` | Student ID                | `pinHash`, `failedAttempts`, `lockedUntil`, `lockouts`, `updatedAt` | Never (server only)         |
+| `termsAcceptances`   | Parent's Auth UID         | `parentUid`, `version`, `acceptedAt`                                | Never (server only)         |
 | `rateLimits`         | `{bucket}_{clientKey}`    | `windowStart`, `count`, `expiresAt`                                 | Never (server only)         |
 
 Rules:
 
+- `termsAcceptances` records the version of the terms of use (`/terms`) a
+  parent last agreed to, and the server's time. The server refuses to
+  register a parent without it (`terms_required`). When the version in
+  `src/modules/identity/terms.ts` changes, or nothing is recorded, the
+  parent dashboard asks them to agree (`POST /api/v1/parent/terms`).
 - A student profile, its username reservation and its parent link are
   created in one transaction. Two students can never share a username.
 - IDs contain only letters, digits and hyphens, so a link ID always splits
@@ -274,7 +280,8 @@ account as the session and from the last 5 minutes
 Every student linked to the parent is deleted first, each exactly as
 above. Today a student has exactly one parent. If a second parent can
 ever be linked, this must change so that a student who still has
-another parent is kept. The parent's own Firebase Auth account goes
+another parent is kept. Then the parent's `termsAcceptances` record is
+deleted. The parent's own Firebase Auth account goes
 last, so after a failure part-way the parent can sign in and try again.
 The response clears the session cookie.
 

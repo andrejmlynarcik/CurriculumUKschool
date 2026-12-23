@@ -26,6 +26,8 @@ export interface StudentAccountDeps {
    * evidence). Run when the student's account is deleted.
    */
   eraseStudentData?: readonly ((studentId: string) => Promise<void>)[];
+  /** Erase a parent's own data, when they delete their account. */
+  eraseParentData?: readonly ((parentUid: string) => Promise<void>)[];
   /**
    * Read a student's data held by other modules, for a parent's data
    * export (right of access). Each returns named sections.
@@ -209,6 +211,7 @@ export async function deleteParentAccount(
     gateway,
     now = () => new Date(),
     eraseStudentData = [],
+    eraseParentData = [],
   }: StudentAccountDeps,
 ): Promise<{ studentsDeleted: number }> {
   const user = requireParent(parent);
@@ -220,6 +223,7 @@ export async function deleteParentAccount(
     for (const erase of eraseStudentData) await erase(studentId);
     await repos.studentProfiles.delete(studentId);
   }
+  for (const erase of eraseParentData) await erase(user.uid);
   await gateway.deleteUser(user.uid);
   return { studentsDeleted: links.length };
 }

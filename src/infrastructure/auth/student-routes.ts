@@ -34,6 +34,8 @@ export interface StudentRouteOptions extends RateLimitOptions {
   now?: () => Date;
   /** Erasers for a student's data in other modules. */
   eraseStudentData?: () => readonly ((studentId: string) => Promise<void>)[];
+  /** Erasers for a parent's own data in other stores. */
+  eraseParentData?: () => readonly ((parentUid: string) => Promise<void>)[];
   /** Readers for a student's data in other modules, for exports. */
   exportStudentData?: () => readonly StudentDataExporter[];
 }
@@ -46,6 +48,7 @@ export function createStudentRoutes(options: StudentRouteOptions) {
     hasher: options.hasher(),
     now: options.now,
     eraseStudentData: options.eraseStudentData?.() ?? [],
+    eraseParentData: options.eraseParentData?.() ?? [],
     exportStudentData: options.exportStudentData?.() ?? [],
   });
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { privacyContactEmail } from "@/components/privacy/contact";
 import { DraftNotice } from "@/components/privacy/draft-notice";
 import { NoticeSection } from "@/components/privacy/notice-section";
+import { PostalAddress } from "@/components/privacy/postal-address";
 
 export const metadata: Metadata = { title: "Privacy notice for parents" };
 
@@ -36,12 +37,14 @@ export default function ParentPrivacyPage() {
           </a>
           .
         </p>
+        <PostalAddress />
       </NoticeSection>
       <NoticeSection title="What we keep">
         <ul className="list-disc space-y-1 pl-6">
           <li>
             <strong>About you:</strong> your email address and password
-            (Firebase stores the password securely; we never see it).
+            (Firebase stores the password securely; we never see it), and which
+            version of our terms of use you agreed to, and when.
           </li>
           <li>
             <strong>About your child:</strong> the username and display name you

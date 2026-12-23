@@ -242,8 +242,16 @@ test("a parent can show their password and get a reset link", async ({
   await expect(password).toHaveAttribute("type", "password");
   await page.getByRole("button", { name: "Show password" }).click();
   await expect(password).toHaveAttribute("type", "text");
+  await page.getByRole("checkbox", { name: /terms of use/ }).check();
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page).toHaveURL("/parent", { timeout: 15_000 });
+  // The agreement was recorded, so the dashboard doesn't ask again.
+  await expect(
+    page.getByRole("heading", { name: "Your students" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /agree to the terms/ }),
+  ).toHaveCount(0);
 
   // Signed out, on another device: ask for a reset link.
   const other = await browser.newPage();

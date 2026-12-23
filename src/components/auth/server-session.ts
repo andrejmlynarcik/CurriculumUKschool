@@ -45,19 +45,28 @@ export async function sendJson(
   );
 }
 
-async function postIdToken(path: string, idToken: string) {
-  await sendJson(path, { idToken });
+async function postIdToken(
+  path: string,
+  idToken: string,
+  extra: { termsVersion?: string } = {},
+) {
+  await sendJson(path, { idToken, ...extra });
 }
 
 /**
  * Exchanges the Firebase sign-in for a server session cookie (ADR-007).
  * New accounts are registered for the parent role first; an existing
  * account without a role (sign-up interrupted earlier) is registered on
- * its first sign-in.
+ * its first sign-in. Registering needs `termsVersion`, the terms of use
+ * the parent ticked; without it the server answers `terms_required`.
  */
-export async function startParentSession(user: User, isNewAccount = false) {
+export async function startParentSession(
+  user: User,
+  isNewAccount = false,
+  termsVersion?: string,
+) {
   if (isNewAccount) {
-    await registerAndStart(user);
+    await registerAndStart(user, termsVersion);
     return;
   }
   try {
@@ -66,12 +75,14 @@ export async function startParentSession(user: User, isNewAccount = false) {
     if (!(error instanceof SessionRequestError) || error.code !== "no_role") {
       throw error;
     }
-    await registerAndStart(user);
+    await registerAndStart(user, termsVersion);
   }
 }
 
-async function registerAndStart(user: User) {
-  await postIdToken("/api/v1/auth/parents", await user.getIdToken());
+async function registerAndStart(user: User, termsVersion?: string) {
+  await postIdToken("/api/v1/auth/parents", await user.getIdToken(), {
+    termsVersion,
+  });
   // Refresh so the new token carries the role claim.
   await postIdToken("/api/v1/auth/session", await user.getIdToken(true));
 }
