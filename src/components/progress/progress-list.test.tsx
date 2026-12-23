@@ -10,6 +10,7 @@ const row = (
   progress: LessonProgressRow["progress"],
 ): LessonProgressRow => ({
   subjectId: "mathematics",
+  subjectName: "Mathematics",
   topicId: "algebra",
   topicName: "Algebra",
   lessonId,
@@ -68,5 +69,59 @@ describe("ProgressList", () => {
     );
     expect(screen.getByText("Nothing yet.")).toBeInTheDocument();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  });
+});
+
+describe("ProgressList groups", () => {
+  it("groups lessons by subject and topic, closed, with a summary for each", () => {
+    const practised = {
+      questionCount: 4,
+      correct: 3,
+      independent: 1,
+      lastPractisedAt: new Date("2026-12-05T10:00:00Z"),
+    };
+    const fresh = {
+      questionCount: 2,
+      correct: 0,
+      independent: 0,
+      lastPractisedAt: null,
+    };
+    const { container } = render(
+      <ProgressList
+        linkLessons
+        emptyText="Nothing yet."
+        rows={[
+          row("L1", practised),
+          row("L2", fresh),
+          {
+            ...row("R1", fresh),
+            topicId: "ratio",
+            topicName: "Ratio",
+          },
+          {
+            ...row("C1", fresh),
+            subjectId: "chemistry",
+            subjectName: "Chemistry",
+            topicId: "atoms",
+            topicName: "Atoms",
+          },
+        ]}
+      />,
+    );
+
+    expect(
+      screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent),
+    ).toEqual(["Mathematics", "Chemistry"]);
+    expect(
+      screen.getAllByRole("heading", { level: 4 }).map((h) => h.textContent),
+    ).toEqual(["Algebra", "Ratio", "Atoms"]);
+    expect(screen.getByText("1 of 3 lessons practised")).toBeInTheDocument();
+    expect(
+      screen.getByText("1 of 2 lessons practised · 3 of 6 questions correct"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("0 of 1 lesson practised")).toBeInTheDocument();
+    for (const group of container.querySelectorAll("details")) {
+      expect(group).not.toHaveAttribute("open");
+    }
   });
 });

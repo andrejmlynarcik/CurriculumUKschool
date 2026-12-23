@@ -67,3 +67,30 @@ describe("MasteryList", () => {
     ).toBeInTheDocument();
   });
 });
+
+describe("MasteryList groups", () => {
+  it("summarises each subject and topic: started, and at Confident or above", () => {
+    render(
+      <MasteryList
+        rows={[
+          row("A", { level: "mastered", formal: true }),
+          row("B", { level: "beginner" }),
+          { ...row("C", {}), topicId: "ratio", topicName: "Ratio" },
+        ]}
+      />,
+    );
+
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Mathematics" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("2 of 3 objectives started, 1 at Confident or above"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("2 of 2 objectives started, 1 at Confident or above"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("0 of 1 objective started, 0 at Confident or above"),
+    ).toBeInTheDocument();
+  });
+});

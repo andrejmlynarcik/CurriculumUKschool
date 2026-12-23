@@ -101,6 +101,7 @@ describe("loadProgressOverview", () => {
     ).toEqual([
       {
         subjectId: "mathematics",
+        subjectName: "Mathematics",
         topicId: "algebra",
         topicName: "Algebra",
         lessonId: "ALG-001-L01",

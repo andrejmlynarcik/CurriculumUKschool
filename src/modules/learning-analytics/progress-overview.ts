@@ -7,6 +7,7 @@ import type { CurriculumCatalog } from "@/modules/curriculum/catalog";
 
 export interface LessonProgressRow {
   subjectId: string;
+  subjectName: string;
   topicId: string;
   topicName: string;
   lessonId: string;
@@ -43,6 +44,7 @@ export async function loadProgressOverview(
         if (questions.length === 0) continue;
         rows.push({
           subjectId: subject.id,
+          subjectName: subject.name,
           topicId: topic.id,
           topicName: topic.name,
           lessonId: lesson.id,
