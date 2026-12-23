@@ -35,8 +35,10 @@ function request(
 describe("student routes", () => {
   let gateway: InMemoryAuthGateway;
   let routes: ReturnType<typeof createStudentRoutes>;
+  let erasedParents: string[];
 
   beforeEach(() => {
+    erasedParents = [];
     gateway = new InMemoryAuthGateway();
     gateway.addAccount("parent-1", {
       role: "parent",
@@ -51,6 +53,9 @@ describe("student routes", () => {
       repos: () => repos,
       hasher: () => hasher,
       now: () => now,
+      eraseParentData: () => [
+        async (parentUid) => void erasedParents.push(parentUid),
+      ],
       exportStudentData: () => [
         async () => ({ examSchedules: [{ subjectId: "mathematics" }] }),
       ],
@@ -337,6 +342,7 @@ describe("student routes", () => {
     if (stale) stale.authTime = new Date(now.getTime() - 10 * 60_000);
     expect((await remove("parent-1")).status).toBe(401);
     if (stale) stale.authTime = now;
+    expect(erasedParents).toEqual([]);
 
     const response = await remove("parent-1");
     expect(response.status).toBe(200);
@@ -345,6 +351,7 @@ describe("student routes", () => {
       new RegExp(`^${sessionCookieName}=;.*Max-Age=0`, "i"),
     );
     expect(gateway.accounts.has("parent-1")).toBe(false);
+    expect(erasedParents).toEqual(["parent-1"]);
     expect((await signIn({ username: "alex_8", pin: "2749" })).status).toBe(
       401,
     );

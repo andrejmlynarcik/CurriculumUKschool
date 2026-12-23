@@ -23,6 +23,13 @@ describe("terms of use", () => {
     ).toHaveAttribute("href", "mailto:deeliter@gmail.com");
     expect(screen.getByText(/England and Wales/)).toBeInTheDocument();
     expect(
+      screen.getByText(/Scotland or Northern Ireland/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Postal address:/)).toBeInTheDocument();
+    expect(screen.getByText(/Draft: not reviewed yet/)).toBeInTheDocument();
+    expect(screen.getAllByText(/at least 30 days before/)).toHaveLength(2);
+    expect(screen.getByText(/apply from 23 December 2026/)).toBeInTheDocument();
+    expect(
       screen.getByRole("link", { name: "short version for students" }),
     ).toHaveAttribute("href", "/terms/students");
   });

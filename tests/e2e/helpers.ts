@@ -44,6 +44,7 @@ export async function signUpParent(page: Page): Promise<string> {
   await page.getByRole("button", { name: /create a parent account/i }).click();
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(parentPassword);
+  await page.getByRole("checkbox", { name: /terms of use/ }).check();
   await page.getByRole("button", { name: "Create account" }).click();
   // Sign-up creates the account, registers the parent, sets role claims
   // and starts a session. The first ones after the server starts run

@@ -7,6 +7,7 @@ import type { PracticeProgressRepository } from "@/modules/assessment/progress";
 import type { AssessmentRepository } from "@/modules/exam-preparation/assessments";
 import type { ExamScheduleRepository } from "@/modules/exam-preparation/exams";
 import type { IdentityRepositories } from "@/modules/identity/repositories";
+import type { TermsAcceptanceRepository } from "@/modules/identity/terms";
 
 import { createFirestoreAiTutorSettings } from "./firestore-ai-tutor-settings";
 import { createFirestoreAiUsage } from "./firestore-ai-usage";
@@ -14,6 +15,7 @@ import { createFirestoreAssessments } from "./firestore-assessments";
 import { createFirestoreExamSchedules } from "./firestore-exams";
 import { createFirestoreIdentityRepositories } from "./firestore-identity";
 import { createFirestorePracticeProgress } from "./firestore-progress";
+import { createFirestoreTermsAcceptances } from "./firestore-terms-acceptances";
 
 let identity: IdentityRepositories | undefined;
 
@@ -61,4 +63,12 @@ let aiTutorSettings: AiTutorSettingsRepository | undefined;
 export function getAiTutorSettings(): AiTutorSettingsRepository {
   aiTutorSettings ??= createFirestoreAiTutorSettings(getAdminFirestore());
   return aiTutorSettings;
+}
+
+let termsAcceptances: TermsAcceptanceRepository | undefined;
+
+/** Server-side composition root for parents' agreement to the terms. */
+export function getTermsAcceptances(): TermsAcceptanceRepository {
+  termsAcceptances ??= createFirestoreTermsAcceptances(getAdminFirestore());
+  return termsAcceptances;
 }

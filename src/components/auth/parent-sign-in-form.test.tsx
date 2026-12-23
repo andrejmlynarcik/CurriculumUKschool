@@ -17,6 +17,8 @@ vi.mock("@/infrastructure/firebase/client", () => ({
 const navigation = vi.hoisted(() => ({ loadPage: vi.fn() }));
 vi.mock("./full-page-navigation", () => navigation);
 
+import { currentTerms } from "@/modules/identity/terms";
+
 import { ParentSignInForm } from "./parent-sign-in-form";
 
 const config = { apiKey: "k", projectId: "demo-x", authDomain: "d" };
@@ -101,6 +103,7 @@ describe("ParentSignInForm", () => {
 
     await userEvent.type(screen.getByLabelText("Email"), "a@example.test");
     await userEvent.type(screen.getByLabelText("Password"), "long-password");
+    await userEvent.click(screen.getByRole("checkbox", { name: /terms/ }));
     await userEvent.click(
       screen.getByRole("button", { name: "Create account" }),
     );
@@ -110,6 +113,64 @@ describe("ParentSignInForm", () => {
     );
     expect(firebaseAuth.deleteUser).toHaveBeenCalledWith(user);
     expect(firebaseAuth.signOut).toHaveBeenCalled();
+  });
+
+  it("creates no account until the parent agrees to the terms", async () => {
+    firebaseAuth.createUserWithEmailAndPassword.mockClear();
+    render(<ParentSignInForm config={config} />);
+    expect(screen.queryByRole("checkbox")).toBeNull();
+    await userEvent.click(
+      screen.getByRole("button", { name: /create a parent account/i }),
+    );
+    expect(screen.getByRole("checkbox", { name: /terms/ })).not.toBeChecked();
+    expect(screen.getByRole("link", { name: /terms of use/ })).toHaveAttribute(
+      "href",
+      "/terms",
+    );
+
+    await userEvent.type(screen.getByLabelText("Email"), "a@example.test");
+    await userEvent.type(screen.getByLabelText("Password"), "long-password");
+    await userEvent.click(
+      screen.getByRole("button", { name: "Create account" }),
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "agree to the terms of use",
+    );
+    expect(firebaseAuth.createUserWithEmailAndPassword).not.toHaveBeenCalled();
+  });
+
+  it("lets a parent whose sign-up was interrupted agree and finish", async () => {
+    const user = { getIdToken: vi.fn(async () => "token") };
+    firebaseAuth.signInWithEmailAndPassword.mockResolvedValue({ user });
+    const reply = (status: number, body: object) =>
+      new Response(JSON.stringify(body), { status });
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(reply(403, { error: "no_role" }))
+      .mockResolvedValueOnce(reply(400, { error: "terms_required" }))
+      .mockResolvedValueOnce(reply(403, { error: "no_role" }))
+      .mockResolvedValue(reply(200, {}));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<ParentSignInForm config={config} />);
+    await userEvent.type(screen.getByLabelText("Email"), "a@example.test");
+    await userEvent.type(screen.getByLabelText("Password"), "long-password");
+    await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
+
+    await userEvent.click(
+      await screen.findByRole("checkbox", { name: /terms/ }),
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
+
+    await vi.waitFor(() =>
+      expect(navigation.loadPage).toHaveBeenCalledWith("/parent"),
+    );
+    expect(fetchMock.mock.calls[3]?.[1]).toMatchObject({
+      body: JSON.stringify({
+        idToken: "token",
+        termsVersion: currentTerms.version,
+      }),
+    });
   });
 
   it("sends a reset link without saying whether the account exists", async () => {

@@ -4,6 +4,8 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { InMemoryAuthGateway } from "@/modules/identity/in-memory-auth-gateway";
 import { InMemoryRateLimiter, rateLimits } from "@/modules/identity/rate-limit";
+import { createInMemoryTermsAcceptances } from "@/modules/identity/in-memory-terms";
+import { currentTerms } from "@/modules/identity/terms";
 import {
   parentAllowlist,
   type ParentSignUpPolicy,
@@ -49,9 +51,12 @@ describe("session routes", () => {
   let routes: ReturnType<typeof createSessionRoutes>;
   let limiter: InMemoryRateLimiter;
   let signUpPolicy: ParentSignUpPolicy;
+  let terms: ReturnType<typeof createInMemoryTermsAcceptances>;
+  const termsVersion = currentTerms.version;
 
   beforeEach(() => {
     limiter = new InMemoryRateLimiter();
+    terms = createInMemoryTermsAcceptances();
     signUpPolicy = { kind: "anyone" };
     gateway = new InMemoryAuthGateway();
     gateway.addAccount("p1", {
@@ -62,6 +67,7 @@ describe("session routes", () => {
     routes = createSessionRoutes({
       rateLimiter: () => limiter,
       parentSignUp: () => signUpPolicy,
+      terms: () => terms,
       gateway: () => gateway,
       secureCookies: true,
       now: () => now,
@@ -128,6 +134,7 @@ describe("session routes", () => {
     const unavailable = createSessionRoutes({
       rateLimiter: () => limiter,
       parentSignUp: () => signUpPolicy,
+      terms: () => terms,
       gateway: () => null,
       secureCookies: true,
     });
@@ -143,11 +150,61 @@ describe("session routes", () => {
     gateway.addAccount("new", { signInProvider: "password", authTime: now });
 
     const response = await routes.registerParent(
-      request("POST", "/api/v1/auth/parents", { body: { idToken: "new" } }),
+      request("POST", "/api/v1/auth/parents", {
+        body: { idToken: "new", termsVersion },
+      }),
     );
 
     expect(response.status).toBe(200);
     expect(gateway.accounts.get("new")?.role).toBe("parent");
+    expect(await terms.get("new")).toEqual({
+      version: termsVersion,
+      acceptedAt: now,
+    });
+  });
+
+  it.each([undefined, true, "2020-01-01"])(
+    "refuses to register a parent who agreed to %s, not the current terms",
+    async (agreed) => {
+      gateway.addAccount("new", { signInProvider: "password", authTime: now });
+
+      const response = await routes.registerParent(
+        request("POST", "/api/v1/auth/parents", {
+          body: { idToken: "new", termsVersion: agreed },
+        }),
+      );
+
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error: "terms_required" });
+      expect(gateway.accounts.get("new")?.role).toBeUndefined();
+      expect(await terms.get("new")).toBeNull();
+    },
+  );
+
+  it("records a signed-in parent's agreement, for that parent only", async () => {
+    gateway.addAccount("s1", {
+      role: "student",
+      signInProvider: "custom",
+      authTime: now,
+    });
+    const accept = (cookie?: string, body: object = { termsVersion }) =>
+      routes.acceptTerms(
+        request("POST", "/api/v1/parent/terms", { body, cookie }),
+      );
+
+    expect((await accept()).status).toBe(401);
+    expect((await accept("session:s1")).status).toBe(403);
+    expect((await accept("session:p1", {})).status).toBe(400);
+    expect(await terms.get("p1")).toBeNull();
+
+    // An ID in the body is ignored: the session says who agrees.
+    const response = await accept("session:p1", {
+      termsVersion,
+      parentUid: "p2",
+    });
+    expect(response.status).toBe(204);
+    expect((await terms.get("p1"))?.version).toBe(termsVersion);
+    expect(await terms.get("p2")).toBeNull();
   });
 
   it("refuses parents whose email was not invited", async () => {
@@ -160,7 +217,7 @@ describe("session routes", () => {
 
     const response = await routes.registerParent(
       request("POST", "/api/v1/auth/parents", {
-        body: { idToken: "stranger" },
+        body: { idToken: "stranger", termsVersion },
       }),
     );
 
@@ -176,7 +233,7 @@ describe("session routes", () => {
       });
       const response = await routes.registerParent(
         request("POST", "/api/v1/auth/parents", {
-          body: { idToken: `new-${i}` },
+          body: { idToken: `new-${i}`, termsVersion },
         }),
       );
       expect(response.status).toBe(200);

@@ -330,6 +330,24 @@ describe("Firestore rules: server-only and unknown data", () => {
     );
   });
 
+  it("keeps parents' agreement to the terms server-only", async () => {
+    await env.withSecurityRulesDisabled(async (context) => {
+      await context
+        .firestore()
+        .doc(`termsAcceptances/${parent}`)
+        .set({ parentUid: parent, version: "2026-12-23" });
+    });
+    for (const user of [student, parent, null]) {
+      await assertFails(getDoc(doc(as(user), "termsAcceptances", parent)));
+    }
+    await assertFails(
+      setDoc(doc(as(parent), "termsAcceptances", parent), {
+        parentUid: parent,
+        version: "2026-12-23",
+      }),
+    );
+  });
+
   it("keeps daily AI usage counts server-only (ADR-019)", async () => {
     const id = `${student}_2026-12-14`;
     await env.withSecurityRulesDisabled(async (context) => {

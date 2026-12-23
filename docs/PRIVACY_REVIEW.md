@@ -1,6 +1,6 @@
 # Privacy Review
 
-Version: 0.14
+Version: 0.15
 Status: Draft for the product owner. Not signed off.
 Date: 2026-12-23
 Scope: the application as built up to M7 (commit `edaecd5`), with
@@ -35,21 +35,22 @@ All Firestore collections are in `europe-west2` (London) and are
 server-only unless stated. No client can write to Firestore
 (`firestore.rules`, with rules tests).
 
-| Data                                   | About             | Fields                                                                                             | Why                                                               | Who sees it                                                     | Kept until                                                             |
-| -------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Parent account (Firebase Auth)         | Parent            | Email, password hash (held by Firebase), role claim                                                | Sign-in                                                           | The parent                                                      | The parent deletes their account (DATA_MODEL section 4)                |
-| `studentProfiles`                      | Student           | Username, display name, year group, created date, last active date                                 | Identify the student to them and their parent; retention          | The student; linked parents                                     | Student deleted, or 12 months without signing in (ADR-021)             |
-| `usernames`, `parentStudentLinks`      | Student, parent   | Username reservation; parent and student IDs                                                       | Unique usernames; access control                                  | Server; the linked parent                                       | Student deleted                                                        |
-| `studentCredentials`                   | Student           | PIN hash (peppered scrypt), failed attempts, lockouts                                              | Sign-in, brute-force protection                                   | Server only                                                     | Student deleted                                                        |
-| Student account (Firebase Auth)        | Student           | UID only, role claim; no email or name                                                             | Sessions                                                          | Server only                                                     | Student deleted                                                        |
-| `practiceAttempts`, `questionProgress` | Student           | Question, objective, right or wrong, help used (hints, worked solution), times                     | Feedback, mastery, revision, recommendations (ADR-010 to ADR-016) | Student; linked parents (as summaries)                          | Student deleted                                                        |
-| `examSchedules` (M7)                   | Student           | Subject, topics, date, optional name (60 characters), who added it                                 | Exam readiness and revision (ADR-017)                             | Student; linked parents                                         | Student deleted                                                        |
-| `examSettings` (M7)                    | Student           | Whether the student may add exams; **extra time** (0, 25 or 50%) and when the parent consented     | ADR-017, ADR-018                                                  | Student (as minutes); linked parents                            | Student deleted                                                        |
-| `assessments` (M7)                     | Student           | Questions asked, right or wrong per question, start, end and finish times; never the answers typed | Timed checks and mock exams (ADR-018)                             | Student (full results); linked parents (titles and scores only) | Student deleted                                                        |
-| `rateLimits`                           | Device            | HMAC of the IP address, request counts                                                             | Abuse protection                                                  | Server only                                                     | Deleted daily after it expires (section 8)                             |
-| `aiTutorSettings` (ADR-019)            | Student           | Whether the parent turned the AI tutor on, and when                                                | The parent's choice (off by default)                              | Linked parents                                                  | Student deleted                                                        |
-| `aiUsage` (ADR-019)                    | Student           | A count of AI requests per London day; never answers, prompts or replies                           | The 20-a-day limit                                                | Server only                                                     | Student deleted; deleted daily from two days after the day (section 8) |
-| Session cookie `__session`             | Parent or student | Firebase session token                                                                             | Stay signed in: 5 days for parents, 12 hours for students         | The browser                                                     | Expiry or sign-out                                                     |
+| Data                                        | About             | Fields                                                                                             | Why                                                               | Who sees it                                                     | Kept until                                                             |
+| ------------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Parent account (Firebase Auth)              | Parent            | Email, password hash (held by Firebase), role claim                                                | Sign-in                                                           | The parent                                                      | The parent deletes their account (DATA_MODEL section 4)                |
+| Agreement to the terms (`termsAcceptances`) | Parent            | Version of the terms, and when they agreed                                                         | Proof of the agreement; asking again when terms change            | Nobody in the app                                               | The parent deletes their account                                       |
+| `studentProfiles`                           | Student           | Username, display name, year group, created date, last active date                                 | Identify the student to them and their parent; retention          | The student; linked parents                                     | Student deleted, or 12 months without signing in (ADR-021)             |
+| `usernames`, `parentStudentLinks`           | Student, parent   | Username reservation; parent and student IDs                                                       | Unique usernames; access control                                  | Server; the linked parent                                       | Student deleted                                                        |
+| `studentCredentials`                        | Student           | PIN hash (peppered scrypt), failed attempts, lockouts                                              | Sign-in, brute-force protection                                   | Server only                                                     | Student deleted                                                        |
+| Student account (Firebase Auth)             | Student           | UID only, role claim; no email or name                                                             | Sessions                                                          | Server only                                                     | Student deleted                                                        |
+| `practiceAttempts`, `questionProgress`      | Student           | Question, objective, right or wrong, help used (hints, worked solution), times                     | Feedback, mastery, revision, recommendations (ADR-010 to ADR-016) | Student; linked parents (as summaries)                          | Student deleted                                                        |
+| `examSchedules` (M7)                        | Student           | Subject, topics, date, optional name (60 characters), who added it                                 | Exam readiness and revision (ADR-017)                             | Student; linked parents                                         | Student deleted                                                        |
+| `examSettings` (M7)                         | Student           | Whether the student may add exams; **extra time** (0, 25 or 50%) and when the parent consented     | ADR-017, ADR-018                                                  | Student (as minutes); linked parents                            | Student deleted                                                        |
+| `assessments` (M7)                          | Student           | Questions asked, right or wrong per question, start, end and finish times; never the answers typed | Timed checks and mock exams (ADR-018)                             | Student (full results); linked parents (titles and scores only) | Student deleted                                                        |
+| `rateLimits`                                | Device            | HMAC of the IP address, request counts                                                             | Abuse protection                                                  | Server only                                                     | Deleted daily after it expires (section 8)                             |
+| `aiTutorSettings` (ADR-019)                 | Student           | Whether the parent turned the AI tutor on, and when                                                | The parent's choice (off by default)                              | Linked parents                                                  | Student deleted                                                        |
+| `aiUsage` (ADR-019)                         | Student           | A count of AI requests per London day; never answers, prompts or replies                           | The 20-a-day limit                                                | Server only                                                     | Student deleted; deleted daily from two days after the day (section 8) |
+| Session cookie `__session`                  | Parent or student | Firebase session token                                                                             | Stay signed in: 5 days for parents, 12 hours for students         | The browser                                                     | Expiry or sign-out                                                     |
 
 Not collected: student surname, date of birth, school, email, photo,
 location, contacts, free text written by students (answers are marked
@@ -151,7 +152,13 @@ time saved earlier without consent is never applied.
    2026-12-21, and gave the contact address shown in the parent notice
    the same day. _Drafted in version 0.13:_ terms of use for parents (`/terms`) and
    students (`/terms/students`), linked from both sign-in pages and the
-   footer. Still needed: the product owner's review of the terms.
+   footer. _Revised in version 0.15_ after a check against UK law (by
+   Claude, not legal advice): agreement is ticked and recorded at sign-up,
+   changes are announced on the dashboard, and reasons and 30 days'
+   notice were added. Still needed: a **postal address**
+   (`providerPostalAddress` in `src/components/privacy/contact.ts`;
+   E-Commerce Regulations 2002, regulation 6), and the product owner's
+   review of the terms.
 3. ~~Monitoring notice for students~~ (done in version 0.2): say on the student dashboard
    that their parent can see their progress and results.
 4. ~~Lawful basis~~ (decided in version 0.8, ADR-021): see section 9.
@@ -192,8 +199,17 @@ time saved earlier without consent is never applied.
     (ADR-019 amendment). Get Groq's written answer, or use Cloudflare
     only, before real students use the tutor. Google Gemini was removed
     for the same reason.
+12. **Lawful basis for the student's data** (raised in version 0.15, not
+    decided): ADR-021 uses the contract with the parent, but that basis
+    covers people who are party to the contract, which the student is
+    not. _Proposed:_ legitimate interests with a written assessment for
+    the student's learning data, keeping contract for the parent's own.
+    Also ask an adviser whether a parent's consent is enough for a
+    student aged 13. The notices still state ADR-021 until the product
+    owner decides.
 
-Items 1, 3 to 8 and 10 are done. Item 9 is open for Groq only.
+Items 1, 3 to 8 and 10 are done. Item 9 is open for Groq only,
+and item 12 needs a decision.
 Item 2 (the terms of use) needs the product owner's review, and possibly
 qualified advice.
 

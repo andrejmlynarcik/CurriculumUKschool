@@ -7,6 +7,7 @@ import {
   DashboardCard,
   DashboardGrid,
 } from "@/components/dashboard/dashboard-card";
+import { AcceptTerms } from "@/components/parent/accept-terms";
 import { AddStudentForm } from "@/components/parent/add-student-form";
 import { DeleteParentAccountForm } from "@/components/parent/delete-parent-account-form";
 import { KeepStudentAccount } from "@/components/parent/keep-student-account";
@@ -14,9 +15,13 @@ import { StudentSummaryText } from "@/components/parent/student-summary-card";
 import { getStudentSummary } from "@/infrastructure/assessment/progress-overview";
 import { requireRole } from "@/infrastructure/auth/access";
 import { getPublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
-import { getIdentityRepositories } from "@/infrastructure/repositories";
+import {
+  getIdentityRepositories,
+  getTermsAcceptances,
+} from "@/infrastructure/repositories";
 import { retentionStatus } from "@/modules/identity/retention";
 import { listParentStudents } from "@/modules/identity/student-accounts";
+import { currentTerms, termsStatus } from "@/modules/identity/terms";
 
 export const metadata: Metadata = { title: "Parent dashboard" };
 
@@ -44,6 +49,7 @@ async function ParentDashboard() {
   const students = await listParentStudents(user, {
     repos: getIdentityRepositories(),
   });
+  const terms = termsStatus(await getTermsAcceptances().get(user.uid));
   const config = getPublicFirebaseConfig();
   const summaries = await Promise.all(
     students.map((student) => getStudentSummary(student.id)),
@@ -57,6 +63,17 @@ async function ParentDashboard() {
 
   return (
     <>
+      {terms === "agreed" ? null : (
+        <AcceptTerms
+          version={currentTerms.version}
+          changedFrom={
+            terms === "changed"
+              ? dayFormat.format(new Date(currentTerms.effectiveFrom))
+              : null
+          }
+        />
+      )}
+
       <p className="max-w-prose text-lg">
         Students sign in at{" "}
         <Link href="/student/sign-in" className="underline">
