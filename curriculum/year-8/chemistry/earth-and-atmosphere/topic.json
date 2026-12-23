@@ -1,0 +1,53 @@
+{
+  "kind": "topic",
+  "id": "earth-and-atmosphere",
+  "subjectId": "chemistry",
+  "name": "Earth and Atmosphere",
+  "order": 4,
+  "objectives": [
+    {
+      "id": "ETH-001",
+      "statement": "Describe the structure of the Earth and the composition of its atmosphere.",
+      "masteryCriteria": "Names the layers of the Earth and gives the approximate percentages of nitrogen and oxygen in dry air, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ETH-002",
+      "statement": "Describe how igneous, sedimentary and metamorphic rocks form, and tell them apart by their properties.",
+      "prerequisiteIds": ["ETH-001"],
+      "masteryCriteria": "Classifies an unfamiliar rock from its description, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ETH-003",
+      "statement": "Explain how the rock cycle changes rocks from one type to another.",
+      "prerequisiteIds": ["ETH-002"],
+      "masteryCriteria": "Puts the processes of the rock cycle in order and predicts the rock formed, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ETH-004",
+      "statement": "Describe how carbon moves through the carbon cycle, and how human activity changes the amount of carbon dioxide in the air.",
+      "prerequisiteIds": ["ETH-001"],
+      "masteryCriteria": "Names the processes that add and remove carbon dioxide and links increases to climate change, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "ETH-005",
+      "statement": "Explain why the Earth's resources are limited, and the benefits and drawbacks of recycling.",
+      "prerequisiteIds": ["ETH-001"],
+      "masteryCriteria": "Chooses reasoned benefits and drawbacks of recycling a material from data, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

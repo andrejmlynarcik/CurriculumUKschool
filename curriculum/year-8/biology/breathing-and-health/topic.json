@@ -1,0 +1,52 @@
+{
+  "kind": "topic",
+  "id": "breathing-and-health",
+  "subjectId": "biology",
+  "name": "Breathing and Health",
+  "order": 3,
+  "objectives": [
+    {
+      "id": "BRH-001",
+      "statement": "Describe the parts of the human gas exchange system and what each does.",
+      "masteryCriteria": "Puts the parts in the order air passes through them and matches each to its role, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "BRH-002",
+      "statement": "Explain how we breathe in and out, using changes in volume and pressure in the chest.",
+      "prerequisiteIds": ["BRH-001"],
+      "masteryCriteria": "Predicts the movement of the ribs and diaphragm and the change in lung volume and pressure, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "BRH-003",
+      "statement": "Explain how alveoli are adapted for gas exchange by diffusion.",
+      "prerequisiteIds": ["BRH-001"],
+      "masteryCriteria": "Links each adaptation of the alveoli to faster diffusion, and gives the direction oxygen and carbon dioxide move, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "BRH-004",
+      "statement": "Describe the effects of exercise, asthma and smoking on the gas exchange system.",
+      "prerequisiteIds": ["BRH-001", "BRH-003"],
+      "masteryCriteria": "Links each factor to its effect and interprets simple breathing-rate and lung-volume data, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "BRH-005",
+      "statement": "Describe the effects of recreational drugs, including alcohol, on health, behaviour and life processes.",
+      "masteryCriteria": "Matches types of drug to their effects and tells medicinal from recreational drugs, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

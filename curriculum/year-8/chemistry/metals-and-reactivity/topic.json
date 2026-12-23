@@ -1,0 +1,53 @@
+{
+  "kind": "topic",
+  "id": "metals-and-reactivity",
+  "subjectId": "chemistry",
+  "name": "Metals and Reactivity",
+  "order": 3,
+  "objectives": [
+    {
+      "id": "MTL-001",
+      "statement": "Compare the physical and chemical properties of metals and non-metals.",
+      "masteryCriteria": "Classifies an unfamiliar element from its properties, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-002",
+      "statement": "Describe how metals react with oxygen, water and acids, and write word equations for the reactions.",
+      "prerequisiteIds": ["MTL-001"],
+      "masteryCriteria": "Completes word equations and names the products, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-003",
+      "statement": "Use results from reactions to put metals in order of reactivity.",
+      "prerequisiteIds": ["MTL-002"],
+      "masteryCriteria": "Orders metals from observations and predicts how a metal will react from its place in the reactivity series, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-004",
+      "statement": "Predict whether a displacement reaction will happen, and write its word equation.",
+      "prerequisiteIds": ["MTL-003"],
+      "masteryCriteria": "Predicts the result for unfamiliar pairs of metals and metal compounds, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-005",
+      "statement": "Explain how carbon is used to extract some metals from their oxides, and why others need a different method.",
+      "prerequisiteIds": ["MTL-003"],
+      "masteryCriteria": "Uses the place of carbon in the reactivity series to choose which metals it can extract, without hints.",
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}
