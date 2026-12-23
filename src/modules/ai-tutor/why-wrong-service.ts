@@ -56,19 +56,20 @@ function correctNumber(question: Question): number | null {
     : question.answer.value;
 }
 
-async function objectiveStatement(
+/** The objective's statement and its subject's name, from the catalog. */
+async function objectiveContext(
   catalog: CurriculumCatalog,
   objectiveId: string,
-): Promise<string> {
+): Promise<Pick<WhyWrongInput, "subject" | "objective">> {
   for (const subject of await catalog.listSubjects()) {
     for (const topic of subject.topics) {
       for (const lesson of topic.lessons) {
         const found = lesson.objectives.find((o) => o.id === objectiveId);
-        if (found) return found.statement;
+        if (found) return { subject: subject.name, objective: found.statement };
       }
     }
   }
-  return "";
+  return { subject: "", objective: "" };
 }
 
 /**
@@ -101,7 +102,7 @@ export async function explainWrongAnswer(
   );
 
   const input: WhyWrongInput = {
-    objective: await objectiveStatement(deps.catalog, question.objectiveId),
+    ...(await objectiveContext(deps.catalog, question.objectiveId)),
     question: question.figure
       ? `${question.prompt} (Graph: ${question.figure.description})`
       : question.prompt,

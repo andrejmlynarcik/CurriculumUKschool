@@ -15,6 +15,7 @@ import {
 
 // ALG-001-Q002, as approved.
 const input: WhyWrongInput = {
+  subject: "Mathematics",
   objective:
     "Understand variables and expressions: use letters to represent unknown numbers, write expressions from words and substitute values.",
   question: "Work out the value of 5b - 3 when b = 6.",
@@ -42,7 +43,16 @@ describe("whyWrongMessages", () => {
       "objective",
       "question",
       "studentAnswer",
+      "subject",
     ]);
+  });
+
+  it.each([
+    ["Mathematics", "You are a kind mathematics tutor for a Year 8 student"],
+    ["Biology", "You are a kind biology tutor for a Year 8 student"],
+  ])("names the question's subject: %s", (subject, opening) => {
+    const [system] = whyWrongMessages({ ...input, subject });
+    expect(system!.content.startsWith(opening)).toBe(true);
   });
 
   it("keeps the student's answer as short, quoted data", () => {
