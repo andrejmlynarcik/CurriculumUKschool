@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 
+import { BusyButton } from "@/components/forms/busy-button";
 import { StartAssessmentButton } from "@/components/assessment/start-assessment-button";
 import {
   SessionRequestError,
@@ -112,14 +113,14 @@ function ExamItem({
         />
       ) : null}
       {removeUrl ? (
-        <button
+        <BusyButton
           type="button"
           onClick={remove}
-          disabled={busy}
-          className="min-h-11 self-start rounded-md border border-slate-400 px-4 font-semibold hover:bg-slate-100 disabled:opacity-60"
+          busy={busy}
+          className="min-h-11 self-start rounded-md border border-slate-400 px-4 font-semibold hover:bg-slate-100 aria-disabled:opacity-60"
         >
           Remove {title}
-        </button>
+        </BusyButton>
       ) : null}
       {failure ? (
         <p role="alert" className="text-red-700">
@@ -301,13 +302,13 @@ export function AddExamForm({
           className="min-h-11 rounded-md border border-slate-400 px-3"
         />
       </div>
-      <button
+      <BusyButton
         type="submit"
-        disabled={busy}
-        className="min-h-11 self-start rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 disabled:opacity-60"
+        busy={busy}
+        className="min-h-11 self-start rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 aria-disabled:opacity-60"
       >
         Add exam
-      </button>
+      </BusyButton>
       {message ? (
         <p
           role={message.ok ? "status" : "alert"}

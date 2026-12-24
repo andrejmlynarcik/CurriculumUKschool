@@ -3,6 +3,7 @@
 import { signInWithCustomToken, signOut } from "firebase/auth";
 import { useId, useState, type FormEvent } from "react";
 
+import { BusyButton } from "@/components/forms/busy-button";
 import { getClientAuth } from "@/infrastructure/firebase/client";
 import type { PublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
 
@@ -103,13 +104,13 @@ export function StudentSignInForm({
         </p>
       ) : null}
 
-      <button
+      <BusyButton
         type="submit"
-        disabled={busy}
-        className="min-h-11 rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 disabled:opacity-60"
+        busy={busy}
+        className="min-h-11 rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 aria-disabled:opacity-60"
       >
         {busy ? "Please wait…" : "Sign in"}
-      </button>
+      </BusyButton>
     </form>
   );
 }

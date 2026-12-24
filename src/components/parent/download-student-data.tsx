@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { BusyButton } from "@/components/forms/busy-button";
 /**
  * Lets a parent download everything the app holds about a student, as a
  * JSON file (UK GDPR right of access).
@@ -71,14 +72,14 @@ export function DownloadStudentData({
         profile, practice answers and progress, exams, timed checks and AI tutor
         settings. Their PIN is not included.
       </p>
-      <button
+      <BusyButton
         type="button"
         onClick={download}
-        disabled={busy}
-        className="min-h-11 self-start rounded-md border border-slate-400 px-4 font-medium hover:bg-slate-100 disabled:opacity-60"
+        busy={busy}
+        className="min-h-11 self-start rounded-md border border-slate-400 px-4 font-medium hover:bg-slate-100 aria-disabled:opacity-60"
       >
         {busy ? "Preparing…" : "Download data"}
-      </button>
+      </BusyButton>
       {message ? (
         <p
           role={message.ok ? "status" : "alert"}
