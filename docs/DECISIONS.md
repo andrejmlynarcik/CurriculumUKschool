@@ -935,7 +935,8 @@ Decision:
   can be used; the result then says it is a practice estimate, as
   mastery does (ADR-010).
 - Exam conditions: no hints, no worked solutions, no feedback until the
-  end. The student can move between questions and change answers until
+  end. Since 2026-12-24 the server also refuses practice of the check's
+  own questions, for example in another tab, until the check is over. The student can move between questions and change answers until
   they finish or time runs out.
 - Each answer is marked by the server when it is saved, with the same
   deterministic marking as practice (`src/modules/assessment/marking.ts`). Only the result (`correct` or

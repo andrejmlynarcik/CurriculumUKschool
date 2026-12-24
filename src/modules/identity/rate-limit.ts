@@ -69,6 +69,12 @@ export const rateLimits = {
     limit: 300,
     windowMs: 60 * 60_000,
   },
+  /** Practice answers, hints and worked solutions, per client. */
+  practice: {
+    bucket: "practice",
+    limit: 600,
+    windowMs: 60 * 60_000,
+  },
   /** Turning the AI tutor on or off, per client (ADR-019). */
   aiTutorSettings: {
     bucket: "ai-tutor-settings",

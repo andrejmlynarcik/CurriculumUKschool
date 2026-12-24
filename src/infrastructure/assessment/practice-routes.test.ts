@@ -5,7 +5,9 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { createInMemoryPracticeProgress } from "@/modules/assessment/in-memory-progress";
 import { buildCatalog, staticCatalog } from "@/modules/curriculum/catalog";
 import type { Lesson, Question, Topic } from "@/modules/curriculum/schema";
+import { createInMemoryAssessments } from "@/modules/exam-preparation/in-memory-assessments";
 import { InMemoryAuthGateway } from "@/modules/identity/in-memory-auth-gateway";
+import { InMemoryRateLimiter, rateLimits } from "@/modules/identity/rate-limit";
 
 import { sessionCookieName } from "../auth/route-handlers";
 import { createPracticeRoutes } from "./practice-routes";
@@ -72,6 +74,8 @@ function request(
 describe("practice routes", () => {
   let routes: ReturnType<typeof createPracticeRoutes>;
   let progress: ReturnType<typeof createInMemoryPracticeProgress>;
+  let assessments: ReturnType<typeof createInMemoryAssessments>;
+  let time: Date;
 
   beforeEach(() => {
     const gateway = new InMemoryAuthGateway();
@@ -107,11 +111,17 @@ describe("practice routes", () => {
       question("ALG-005-Q001", "ALG-005"),
     ]);
     progress = createInMemoryPracticeProgress();
+    assessments = createInMemoryAssessments();
+    time = now;
+    const limiter = new InMemoryRateLimiter();
     routes = createPracticeRoutes({
+      rateLimiter: () => limiter,
+      clientKeySecret: "test",
+      assessments: () => assessments,
       gateway: () => gateway,
       catalog: () => catalog,
       progress: () => progress,
-      now: () => now,
+      now: () => time,
     });
   });
 
@@ -302,5 +312,65 @@ describe("practice routes", () => {
       const response = await attempt(answer("5"), { id });
       expect(response.status).toBe(404);
     }
+  });
+
+  it("gives no help with a running timed check's questions (ADR-018)", async () => {
+    const id = "ALG-004-Q001";
+    const start = (questionId: string, studentId: string) =>
+      assessments.create({
+        studentId,
+        kind: "topic_check",
+        subjectId: "mathematics",
+        topicIds: ["algebra"],
+        examId: null,
+        questions: [{ questionId, questionVersion: 1, objectiveId: "ALG-004" }],
+        startedAt: now,
+        endsAt: new Date(now.getTime() + 15 * 60_000),
+        finishedAt: null,
+        results: {},
+      });
+    const send = (name: "attempt" | "hint" | "solution", body: unknown) =>
+      routes[name](
+        request("/api/v1/practice", body, { cookie: "session:student-1" }),
+        id,
+      );
+
+    // Someone else's check with this question changes nothing.
+    await start(id, "student-2");
+    expect((await send("hint", { index: 0 })).status).toBe(200);
+
+    const { id: checkId } = await start(id, "student-1");
+    const before = await progress.get("student-1", id);
+    for (const response of [
+      await send("attempt", answer("5")),
+      await send("hint", { index: 0 }),
+      await send("solution", {}),
+    ]) {
+      expect(response.status).toBe(409);
+      expect(await response.json()).toEqual({
+        error: "assessment_in_progress",
+      });
+    }
+    expect(await progress.get("student-1", id)).toEqual(before);
+
+    // A check left open does not block practice once its time is up.
+    time = new Date(now.getTime() + 16 * 60_000);
+    expect((await send("solution", {})).status).toBe(200);
+    time = now;
+    await assessments.finish("student-1", checkId, now);
+    expect((await send("solution", {})).status).toBe(200);
+
+    // Other questions stay available during a check.
+    await start("ALG-004-Q002", "student-1");
+    expect((await send("solution", {})).status).toBe(200);
+  });
+
+  it("limits how many requests one client can send", async () => {
+    for (let i = 0; i < rateLimits.practice.limit; i++) {
+      await attempt(answer("6"));
+    }
+    const refused = await attempt(answer("5"));
+    expect(refused.status).toBe(429);
+    expect(refused.headers.get("retry-after")).toBe("3600");
   });
 });

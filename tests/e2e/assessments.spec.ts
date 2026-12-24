@@ -53,6 +53,15 @@ test("a student takes a timed check and sees results at the end (ADR-018)", asyn
   ).toBeVisible();
   await expect(page.getByText(/Correct/)).toHaveCount(0);
 
+  // Practice in another tab gives no help with the check's questions.
+  const tab = await page.context().newPage();
+  await tab.goto("/student/learn/mathematics/algebra/ALG-001-L01/practice");
+  await tab.getByRole("button", { name: "Show a hint" }).click();
+  await expect(
+    tab.getByText(/This question is in your timed check/),
+  ).toBeVisible();
+  await tab.close();
+
   // Question 2: an unreadable answer is refused, then a wrong one saved.
   await page.getByRole("button", { name: "Next question" }).click();
   await page.getByLabel("Your answer").fill("lots");

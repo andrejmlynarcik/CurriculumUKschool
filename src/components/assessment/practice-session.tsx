@@ -23,7 +23,7 @@ type Feedback =
   | { kind: "correct"; explanation: string; support: SupportLevel }
   | { kind: "incorrect" }
   | { kind: "invalid"; message: string }
-  | { kind: "error" };
+  | { kind: "error"; message: string };
 
 const invalidMessages: Record<string, string> = invalidAnswerMessages;
 
@@ -32,6 +32,23 @@ const supportLabels: Record<SupportLevel, string> = {
   with_hints: "with hints",
   after_worked_example: "after seeing how",
 };
+
+/** Why practice refused, in words for the student. */
+const refusals: Record<string, string> = {
+  assessment_in_progress:
+    "This question is in your timed check. Finish the check first, then practise it here.",
+  rate_limited:
+    "That was a lot of answers in a short time. Take a break and try again later.",
+};
+
+function failure(caught: unknown): Feedback {
+  const message =
+    caught instanceof SessionRequestError ? refusals[caught.code] : undefined;
+  return {
+    kind: "error",
+    message: message ?? "Something went wrong. Please try again.",
+  };
+}
 
 /** Why the AI tutor could not answer, in words for the student. */
 const aiRefusals: Record<string, string> = {
@@ -179,8 +196,8 @@ export function PracticeSession({
           message: invalidMessages[result.reason ?? ""] ?? "Check your answer.",
         });
       }
-    } catch {
-      setFeedback({ kind: "error" });
+    } catch (caught) {
+      setFeedback(failure(caught));
     } finally {
       setBusy(false);
     }
@@ -193,8 +210,8 @@ export function PracticeSession({
         index: hints.length,
       })) as { hint: string };
       setHints((previous) => [...previous, hint]);
-    } catch {
-      setFeedback({ kind: "error" });
+    } catch (caught) {
+      setFeedback(failure(caught));
     } finally {
       setBusy(false);
     }
@@ -210,8 +227,8 @@ export function PracticeSession({
         },
       );
       setFeedback(null);
-    } catch {
-      setFeedback({ kind: "error" });
+    } catch (caught) {
+      setFeedback(failure(caught));
     } finally {
       setBusy(false);
     }
@@ -245,7 +262,7 @@ export function PracticeSession({
           ? aiRefusals[caught.code]
           : undefined;
       if (text) setAiNotice(text);
-      else setFeedback({ kind: "error" });
+      else setFeedback(failure(caught));
     } finally {
       setBusy(false);
     }
@@ -456,7 +473,7 @@ export function PracticeSession({
             role="alert"
             className="rounded-md bg-rose-50 p-3 font-semibold text-rose-900"
           >
-            Something went wrong. Please try again.
+            {feedback.message}
           </p>
         ) : null}
       </div>
