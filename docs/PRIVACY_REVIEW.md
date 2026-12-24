@@ -1,6 +1,6 @@
 # Privacy Review
 
-Version: 0.20
+Version: 0.21
 Status: Draft for the product owner. Not signed off.
 Date: 2026-12-24
 Scope: the application as built up to M7 (commit `edaecd5`), with
@@ -38,7 +38,7 @@ server-only unless stated. No client can write to Firestore
 | Data                                        | About             | Fields                                                                                                                 | Why                                                               | Who sees it                                                     | Kept until                                                             |
 | ------------------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | Parent account (Firebase Auth)              | Parent            | Email, password hash (held by Firebase), role claim                                                                    | Sign-in                                                           | The parent                                                      | The parent deletes their account (DATA_MODEL section 4)                |
-| Agreement to the terms (`termsAcceptances`) | Parent            | Version of the terms, and when they agreed                                                                             | Proof of the agreement; asking again when terms change            | Nobody in the app                                               | The parent deletes their account                                       |
+| Agreement to the terms (`termsAcceptances`) | Parent            | Version of the terms, that they have parental responsibility, and when they agreed                                     | Proof of the agreement; asking again when terms change            | Nobody in the app                                               | The parent deletes their account                                       |
 | `studentProfiles`                           | Student           | Username, display name, year group, created date, last active date                                                     | Identify the student to them and their parent; retention          | The student; linked parents                                     | Student deleted, or 12 months without signing in (ADR-021)             |
 | `usernames`, `parentStudentLinks`           | Student, parent   | Username reservation; parent and student IDs                                                                           | Unique usernames; access control                                  | Server; the linked parent                                       | Student deleted                                                        |
 | `studentCredentials`                        | Student           | PIN hash (peppered scrypt), failed attempts, lockouts                                                                  | Sign-in, brute-force protection                                   | Server only                                                     | Student deleted                                                        |
@@ -210,8 +210,9 @@ time saved earlier without consent is never applied.
     that wording on 2026-12-24, and approved asking the student as well as
     the parent before the AI tutor or extra time is used. Parents must now
     confirm their email address (ADR-023), and the student is asked too
-    (ADR-025). Still needed: a check of parental responsibility, and the
-    data protection fee self-assessment.
+    (ADR-025). Parents confirm parental responsibility (ADR-026). Still
+    needed: the product owner's record of checking each invited family,
+    and the data protection fee self-assessment.
 
 Items 1, 3 to 8 and 10 are done. Item 9 is open for Groq only,
 item 11 is open with it, item 2 needs the postal address, item 12
@@ -239,7 +240,8 @@ records the decision here.
 - Retention period: **12 months** without the student signing in;
   warned on the parent's dashboard from 11 months, where the parent can
   keep the account for 12 more months (ADR-021, 2026-12-20).
-- Wording of the terms of use, privacy notices, DPIA (version 0.4) and
+- Wording of the terms of use, privacy notices, DPIA (versions 0.4 and
+  0.5) and
   legitimate interests assessment: accepted by the product owner on
   2026-12-24 ("All yes", in a Claude Code session). This is not the
   sign-off of this review.

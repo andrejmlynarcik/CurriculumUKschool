@@ -7,16 +7,20 @@ import { useState } from "react";
 import { sendJson } from "@/components/auth/server-session";
 
 /**
- * Asks a parent to agree to the terms of use: when they changed, or when
- * no agreement was recorded (accounts made before it was).
+ * Asks a parent to agree to the terms of use and confirm parental
+ * responsibility: when the terms changed, or when either was never
+ * recorded (accounts made before it was).
  */
 export function AcceptTerms({
   version,
   changedFrom,
+  confirmOnly = false,
 }: {
   version: string;
   /** When changed terms apply from, already formatted; null if new. */
   changedFrom: string | null;
+  /** They already agreed to these terms; only the confirmation is new. */
+  confirmOnly?: boolean;
 }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -26,7 +30,10 @@ export function AcceptTerms({
     setBusy(true);
     setFailed(false);
     try {
-      await sendJson("/api/v1/parent/terms", { termsVersion: version });
+      await sendJson("/api/v1/parent/terms", {
+        termsVersion: version,
+        parentalResponsibility: true,
+      });
       router.refresh();
     } catch {
       setFailed(true);
@@ -41,28 +48,44 @@ export function AcceptTerms({
       className="flex max-w-prose flex-col gap-2 rounded-md border border-amber-400 bg-amber-50 p-4"
     >
       <h2 id="terms-heading" className="text-xl font-semibold">
-        {changedFrom ? "Our terms of use are changing" : "Terms of use"}
+        {confirmOnly
+          ? "Please confirm you are the parent"
+          : changedFrom
+            ? "Our terms of use are changing"
+            : "Terms of use"}
       </h2>
+      {confirmOnly ? null : (
+        <p>
+          {changedFrom ? (
+            <>
+              The new terms apply from <strong>{changedFrom}</strong>.{" "}
+            </>
+          ) : null}
+          Please read the{" "}
+          <Link href="/terms" className="underline">
+            terms of use
+          </Link>
+          . If you don&apos;t agree, you can delete your account at the bottom
+          of this page.
+        </p>
+      )}
       <p>
-        {changedFrom ? (
-          <>
-            The new terms apply from <strong>{changedFrom}</strong>.{" "}
-          </>
-        ) : null}
-        Please read the{" "}
-        <Link href="/terms" className="underline">
-          terms of use
-        </Link>
-        . If you don&apos;t agree, you can delete your account at the bottom of
-        this page.
+        {confirmOnly
+          ? "Only an adult with parental responsibility may manage a child’s account. "
+          : "Please also confirm that you may manage your child’s account. "}
+        Parental responsibility means the legal rights and duties a parent has.
+        If you don&apos;t have it for a child you added, please delete that
+        student.
       </p>
       <button
         type="button"
         onClick={accept}
         disabled={busy}
-        className="min-h-11 self-start rounded-md bg-indigo-700 px-4 font-semibold text-white disabled:opacity-60"
+        className="min-h-11 self-start rounded-md bg-indigo-700 px-4 py-2 text-left font-semibold text-white disabled:opacity-60"
       >
-        I agree to the terms of use
+        {confirmOnly
+          ? "I am an adult with parental responsibility for each child I add"
+          : "I agree to the terms, and I am an adult with parental responsibility for each child I add"}
       </button>
       {failed ? (
         <p role="alert" className="text-red-700">

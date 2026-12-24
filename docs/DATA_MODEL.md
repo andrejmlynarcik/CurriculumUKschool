@@ -16,14 +16,16 @@ section 4).
 | `usernames`          | Lower-case username       | `studentId`                                                         | Never (server only)         |
 | `parentStudentLinks` | `{parentUid}_{studentId}` | `parentUid`, `studentId`, `createdAt`                               | The parent in the link      |
 | `studentCredentials` | Student ID                | `pinHash`, `failedAttempts`, `lockedUntil`, `lockouts`, `updatedAt` | Never (server only)         |
-| `termsAcceptances`   | Parent's Auth UID         | `parentUid`, `version`, `acceptedAt`                                | Never (server only)         |
+| `termsAcceptances`   | Parent's Auth UID         | `parentUid`, `version`, `acceptedAt`, `parentalResponsibility`      | Never (server only)         |
 | `rateLimits`         | `{bucket}_{clientKey}`    | `windowStart`, `count`, `expiresAt`                                 | Never (server only)         |
 
 Rules:
 
 - `termsAcceptances` records the version of the terms of use (`/terms`) a
-  parent last agreed to, and the server's time. The server refuses to
-  register a parent without it (`terms_required`). When the version in
+  parent last agreed to, that they confirmed parental responsibility
+  (ADR-026; missing means not asked yet), and the server's time. The
+  server refuses to register a parent without both (`terms_required`,
+  `responsibility_required`). When the version in
   `src/modules/identity/terms.ts` changes, or nothing is recorded, the
   parent dashboard asks them to agree (`POST /api/v1/parent/terms`).
 - A student profile, its username reservation and its parent link are

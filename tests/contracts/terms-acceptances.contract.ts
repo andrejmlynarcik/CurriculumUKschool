@@ -18,22 +18,36 @@ export function describeTermsAcceptancesContract(
 
     it("keeps each parent's latest agreement", async () => {
       expect(await terms.get("parent-1")).toBeNull();
-      await terms.record("parent-1", { version: "2026-01-01", acceptedAt });
+      await terms.record("parent-1", {
+        version: "2026-01-01",
+        acceptedAt,
+        parentalResponsibility: false,
+      });
       const later = new Date("2027-01-01T09:00:00Z");
       await terms.record("parent-1", {
         version: "2026-12-23",
         acceptedAt: later,
+        parentalResponsibility: true,
       });
       expect(await terms.get("parent-1")).toEqual({
         version: "2026-12-23",
         acceptedAt: later,
+        parentalResponsibility: true,
       });
       expect(await terms.get("parent-2")).toBeNull();
     });
 
     it("forgets only the deleted parent", async () => {
-      await terms.record("parent-1", { version: "2026-12-23", acceptedAt });
-      await terms.record("parent-2", { version: "2026-12-23", acceptedAt });
+      await terms.record("parent-1", {
+        version: "2026-12-23",
+        acceptedAt,
+        parentalResponsibility: true,
+      });
+      await terms.record("parent-2", {
+        version: "2026-12-23",
+        acceptedAt,
+        parentalResponsibility: true,
+      });
       await terms.deleteForParent("parent-1");
       await terms.deleteForParent("unknown");
       expect(await terms.get("parent-1")).toBeNull();

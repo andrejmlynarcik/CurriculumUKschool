@@ -184,6 +184,12 @@ the production project later):
 
 Firebase does not let you edit that email's body, to prevent spam.
 
+Before adding an address to `PARENT_SIGN_UP_ALLOWLIST`, check that the
+person is an adult with parental responsibility for the child (ADR-026).
+Keep a private note, never in this repository or in chat, of the email
+address, the date, how you know the family, and that you checked. Delete
+the note when the family leaves.
+
 Keep the service account key out of chat, email and Git. If it leaks,
 delete it under Service accounts → Manage keys and generate a new one.
 

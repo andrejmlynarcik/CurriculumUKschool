@@ -61,6 +61,7 @@ export async function signUpParent(page: Page): Promise<string> {
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(parentPassword);
   await page.getByRole("checkbox", { name: /terms of use/ }).check();
+  await page.getByRole("checkbox", { name: /parental responsib/ }).check();
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page.getByText(/sent a link to/)).toBeVisible({
     timeout: 15_000,

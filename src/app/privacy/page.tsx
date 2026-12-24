@@ -44,7 +44,8 @@ export default function ParentPrivacyPage() {
           <li>
             <strong>About you:</strong> your email address and password
             (Firebase stores the password securely; we never see it), and which
-            version of our terms of use you agreed to, and when.
+            version of our terms of use you agreed to, that you confirmed you
+            have parental responsibility, and when.
           </li>
           <li>
             <strong>About your child:</strong> the username and display name you

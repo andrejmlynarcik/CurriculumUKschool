@@ -106,6 +106,9 @@ describe("ParentSignInForm", () => {
     await userEvent.type(screen.getByLabelText("Password"), "long-password");
     await userEvent.click(screen.getByRole("checkbox", { name: /terms/ }));
     await userEvent.click(
+      screen.getByRole("checkbox", { name: /responsibility/ }),
+    );
+    await userEvent.click(
       screen.getByRole("button", { name: "Create account" }),
     );
 
@@ -138,6 +141,14 @@ describe("ParentSignInForm", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "agree to the terms of use",
     );
+
+    await userEvent.click(screen.getByRole("checkbox", { name: /terms/ }));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Create account" }),
+    );
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "confirm that you have parental responsibility",
+    );
     expect(firebaseAuth.createUserWithEmailAndPassword).not.toHaveBeenCalled();
   });
 
@@ -161,6 +172,9 @@ describe("ParentSignInForm", () => {
     await userEvent.click(
       await screen.findByRole("checkbox", { name: /terms/ }),
     );
+    await userEvent.click(
+      screen.getByRole("checkbox", { name: /responsibility/ }),
+    );
     await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
 
     await vi.waitFor(() =>
@@ -170,6 +184,7 @@ describe("ParentSignInForm", () => {
       body: JSON.stringify({
         idToken: "token",
         termsVersion: currentTerms.version,
+        parentalResponsibility: true,
       }),
     });
   });
@@ -191,6 +206,9 @@ describe("ParentSignInForm", () => {
       await userEvent.type(screen.getByLabelText("Password"), "long-password");
       if (button === "Create account") {
         await userEvent.click(screen.getByRole("checkbox", { name: /terms/ }));
+        await userEvent.click(
+          screen.getByRole("checkbox", { name: /responsibility/ }),
+        );
       }
       await userEvent.click(screen.getByRole("button", { name: button }));
       expect(
@@ -241,6 +259,7 @@ describe("ParentSignInForm", () => {
         body: JSON.stringify({
           idToken: "token",
           termsVersion: currentTerms.version,
+          parentalResponsibility: true,
         }),
       });
     });

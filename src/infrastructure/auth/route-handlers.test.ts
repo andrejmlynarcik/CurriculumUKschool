@@ -53,6 +53,7 @@ describe("session routes", () => {
   let signUpPolicy: ParentSignUpPolicy;
   let terms: ReturnType<typeof createInMemoryTermsAcceptances>;
   const termsVersion = currentTerms.version;
+  const parentalResponsibility = true;
 
   beforeEach(() => {
     limiter = new InMemoryRateLimiter();
@@ -151,7 +152,7 @@ describe("session routes", () => {
 
     const response = await routes.registerParent(
       request("POST", "/api/v1/auth/parents", {
-        body: { idToken: "new", termsVersion },
+        body: { idToken: "new", termsVersion, parentalResponsibility },
       }),
     );
 
@@ -160,6 +161,7 @@ describe("session routes", () => {
     expect(await terms.get("new")).toEqual({
       version: termsVersion,
       acceptedAt: now,
+      parentalResponsibility: true,
     });
   });
 
@@ -181,13 +183,31 @@ describe("session routes", () => {
     },
   );
 
+  it("refuses to register a parent without parental responsibility", async () => {
+    gateway.addAccount("new", { signInProvider: "password", authTime: now });
+
+    const response = await routes.registerParent(
+      request("POST", "/api/v1/auth/parents", {
+        body: { idToken: "new", termsVersion },
+      }),
+    );
+
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: "responsibility_required" });
+    expect(gateway.accounts.get("new")?.role).toBeUndefined();
+    expect(await terms.get("new")).toBeNull();
+  });
+
   it("records a signed-in parent's agreement, for that parent only", async () => {
     gateway.addAccount("s1", {
       role: "student",
       signInProvider: "custom",
       authTime: now,
     });
-    const accept = (cookie?: string, body: object = { termsVersion }) =>
+    const accept = (
+      cookie?: string,
+      body: object = { termsVersion, parentalResponsibility },
+    ) =>
       routes.acceptTerms(
         request("POST", "/api/v1/parent/terms", { body, cookie }),
       );
@@ -200,6 +220,7 @@ describe("session routes", () => {
     // An ID in the body is ignored: the session says who agrees.
     const response = await accept("session:p1", {
       termsVersion,
+      parentalResponsibility,
       parentUid: "p2",
     });
     expect(response.status).toBe(204);
@@ -217,7 +238,7 @@ describe("session routes", () => {
 
     const response = await routes.registerParent(
       request("POST", "/api/v1/auth/parents", {
-        body: { idToken: "stranger", termsVersion },
+        body: { idToken: "stranger", termsVersion, parentalResponsibility },
       }),
     );
 
@@ -234,7 +255,12 @@ describe("session routes", () => {
     const register = () =>
       routes.registerParent(
         request("POST", "/api/v1/auth/parents", {
-          body: { idToken: "new", termsVersion, emailVerified: true },
+          body: {
+            idToken: "new",
+            termsVersion,
+            parentalResponsibility,
+            emailVerified: true,
+          },
         }),
       );
 
@@ -258,7 +284,7 @@ describe("session routes", () => {
       });
       const response = await routes.registerParent(
         request("POST", "/api/v1/auth/parents", {
-          body: { idToken: `new-${i}`, termsVersion },
+          body: { idToken: `new-${i}`, termsVersion, parentalResponsibility },
         }),
       );
       expect(response.status).toBe(200);

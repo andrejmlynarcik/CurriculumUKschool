@@ -13,7 +13,7 @@ import { useId, useState, type FormEvent } from "react";
 
 import { getClientAuth } from "@/infrastructure/firebase/client";
 import type { PublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
-import { currentTerms } from "@/modules/identity/terms";
+import { currentTerms, type ParentAgreement } from "@/modules/identity/terms";
 
 import { ConfirmEmailPanel } from "./confirm-email-panel";
 import { SessionRequestError, startParentSession } from "./server-session";
@@ -51,6 +51,8 @@ const messages: Record<string, string> = {
     "Your email address isn't confirmed yet. Open the link in the email, then try again.",
   terms_required:
     "To finish creating your account, please agree to the terms of use. If you already ticked the box, reload the page first.",
+  responsibility_required:
+    "To finish creating your account, please confirm that you have parental responsibility. If you already ticked the box, reload the page first.",
   network: "We couldn't reach the server. Check your connection.",
 };
 
@@ -69,8 +71,11 @@ interface Unconfirmed {
   user: User;
   email: string;
   sent: boolean;
-  termsVersion: string | undefined;
+  agreement: ParentAgreement | undefined;
 }
+
+/** The account exists, but the parent still has a box to tick. */
+const agreementCodes = ["terms_required", "responsibility_required"];
 
 /** The sign-in is too old to start a session: enter the password again. */
 const signInAgainCodes = [
@@ -130,18 +135,18 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
 
   async function continueUnconfirmed({
     user,
-    termsVersion,
+    agreement,
   }: Unconfirmed): Promise<string | null> {
     try {
       // The new token says whether the address is confirmed now.
       await user.getIdToken(true);
-      await startParentSession(user, false, termsVersion);
+      await startParentSession(user, false, agreement);
       loadPage("/parent");
       return null;
     } catch (caught) {
       const code = codeOf(caught);
       const again = signInAgainCodes.includes(code);
-      if (!again && code !== "terms_required") return messageFor(caught);
+      if (!again && !agreementCodes.includes(code)) return messageFor(caught);
       await signOut(getClientAuth(config)).catch(() => undefined);
       switchTo("sign-in");
       if (again) setNotice("Please sign in again to continue.");
@@ -233,12 +238,18 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
       setError("Please read and agree to the terms of use.");
       return;
     }
+    if (askTerms && form.get("responsibility") !== "on") {
+      setError("Please confirm that you have parental responsibility.");
+      return;
+    }
 
     setBusy(true);
     setError(null);
     setNotice(null);
     const auth = getClientAuth(config);
-    const termsVersion = agreed ? currentTerms.version : undefined;
+    const agreement: ParentAgreement | undefined = askTerms
+      ? { termsVersion: currentTerms.version, parentalResponsibility: true }
+      : undefined;
     let newUser: User | null = null;
     let signedIn: User | null = null;
     try {
@@ -247,7 +258,7 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
         : await signInWithEmailAndPassword(auth, email, password);
       signedIn = user;
       if (creating) newUser = user;
-      await startParentSession(user, creating, termsVersion);
+      await startParentSession(user, creating, agreement);
       loadPage("/parent");
     } catch (caught) {
       if (signedIn && codeOf(caught) === "email_not_verified") {
@@ -255,14 +266,14 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
         // server session, so nothing in the app opens.
         const sent =
           newUser !== null && (await sendConfirmation(signedIn)) === null;
-        setUnconfirmed({ user: signedIn, email, sent, termsVersion });
+        setUnconfirmed({ user: signedIn, email, sent, agreement });
         setBusy(false);
         return;
       }
       setError(messageFor(caught));
       if (
         caught instanceof SessionRequestError &&
-        caught.code === "terms_required"
+        agreementCodes.includes(caught.code)
       ) {
         // The account exists now: they finish by signing in.
         setMode("sign-in");
@@ -325,6 +336,19 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
             <a href="/terms" target="_blank" className="underline">
               terms of use (opens in a new tab)
             </a>
+          </span>
+        </label>
+      ) : null}
+      {askTerms ? (
+        <label className="flex min-h-11 items-start gap-3">
+          <input
+            name="responsibility"
+            type="checkbox"
+            required
+            className="mt-1 h-5 w-5 shrink-0"
+          />
+          <span>
+            I am an adult with parental responsibility for each child I add
           </span>
         </label>
       ) : null}

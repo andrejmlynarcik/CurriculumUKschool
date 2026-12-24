@@ -1,6 +1,6 @@
 # ICO Purpose Check
 
-Version: 0.3
+Version: 0.4
 Status: Draft for the product owner. Not legal advice.
 Date: 2026-12-24
 
@@ -68,12 +68,14 @@ Consent is used only for the AI tutor and extra time.
    2026-12-24, for the AI tutor and extra time. Built (ADR-025)._
 2. **Under 13.** The provider must make reasonable efforts to check that
    the adult has parental responsibility. Today the only check is that
-   the product owner invited the email address. **Proposal:** for a few
+   the product owner invited the email address and, now, that the parent
+   says so. **Proposal:** for a few
    invited families the product owner knows, record that check; the
    parent also confirms it at sign-up; and email addresses are verified
    (ADR-023, approved and built). Opening to the public needs a stronger
-   check. Recording the check and the parent's confirmation are not
-   built.
+   check. The parent's confirmation is built (ADR-026). The product owner
+   records their own check of each family (`docs/ENVIRONMENTS.md`,
+   section 7).
 
 ## 5. The data protection fee
 

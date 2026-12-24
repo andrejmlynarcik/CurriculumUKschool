@@ -13,7 +13,7 @@ import {
   type SessionUser,
 } from "@/modules/identity/session";
 import {
-  agreesToCurrentTerms,
+  agreementProblem,
   currentTerms,
   type TermsAcceptanceRepository,
 } from "@/modules/identity/terms";
@@ -202,10 +202,12 @@ export function createSessionRoutes(options: SessionRouteOptions) {
     sameSite: "strict" as const,
     path: "/",
   };
+  /** Only after agreementProblem found none. */
   const recordTerms = (parentUid: string) =>
     options.terms().record(parentUid, {
       version: currentTerms.version,
       acceptedAt: options.now?.() ?? new Date(),
+      parentalResponsibility: true,
     });
 
   return {
@@ -259,17 +261,18 @@ export function createSessionRoutes(options: SessionRouteOptions) {
       }),
 
     /**
-     * POST /api/v1/auth/parents — { idToken, termsVersion } → parent
-     * role. Refused unless the parent agreed to the current terms of use
-     * and confirmed their email address; the agreement is recorded with the server's time.
+     * POST /api/v1/auth/parents — { idToken, termsVersion,
+     * parentalResponsibility } → parent role. Refused unless the parent
+     * agreed to the current terms of use, confirmed that they have
+     * parental responsibility (ADR-026) and confirmed their email
+     * address. The agreement is recorded with the server's time.
      */
     registerParent: (request: NextRequest) =>
       guarded(request, options, true, async (gateway) => {
         await limitClient(request, options, rateLimits.parentRegistration);
-        const { idToken, termsVersion } = await readFields(request);
-        if (!agreesToCurrentTerms(termsVersion)) {
-          return error(400, "terms_required");
-        }
+        const { idToken, ...agreement } = await readFields(request);
+        const problem = agreementProblem(agreement);
+        if (problem) return error(400, problem);
         const user = await registerParent(
           gateway,
           idToken,
@@ -281,18 +284,17 @@ export function createSessionRoutes(options: SessionRouteOptions) {
       }),
 
     /**
-     * POST /api/v1/parent/terms — { termsVersion }. A signed-in parent
-     * agrees to the current terms of use, after they changed.
+     * POST /api/v1/parent/terms — { termsVersion, parentalResponsibility }.
+     * A signed-in parent agrees to the current terms of use after they
+     * changed, or confirms parental responsibility for the first time.
      */
     acceptTerms: (request: NextRequest) =>
       guarded(request, options, true, async (gateway) => {
         const user = await sessionUserFrom(request, gateway);
         if (!user) return error(401, "signed_out");
         if (user.role !== "parent") return error(403, "forbidden");
-        const { termsVersion } = await readFields(request);
-        if (!agreesToCurrentTerms(termsVersion)) {
-          return error(400, "terms_required");
-        }
+        const problem = agreementProblem(await readFields(request));
+        if (problem) return error(400, problem);
         await recordTerms(user.uid);
         return new NextResponse(null, { status: 204 });
       }),

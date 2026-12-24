@@ -11,6 +11,8 @@ const stored = z.object({
   parentUid: z.string(),
   version: z.string(),
   acceptedAt: z.instanceof(Timestamp),
+  // Absent in agreements recorded before ADR-026.
+  parentalResponsibility: z.boolean().default(false),
 });
 
 /** One document per parent: `termsAcceptances/{parentUid}`. */
@@ -23,13 +25,18 @@ export function createFirestoreTermsAcceptances(
       const snapshot = await acceptances.doc(parentUid).get();
       if (!snapshot.exists) return null;
       const data = stored.parse(snapshot.data());
-      return { version: data.version, acceptedAt: data.acceptedAt.toDate() };
+      return {
+        version: data.version,
+        acceptedAt: data.acceptedAt.toDate(),
+        parentalResponsibility: data.parentalResponsibility,
+      };
     },
-    async record(parentUid, { version, acceptedAt }) {
+    async record(parentUid, { version, acceptedAt, parentalResponsibility }) {
       await acceptances.doc(parentUid).set({
         parentUid,
         version,
         acceptedAt: Timestamp.fromDate(acceptedAt),
+        parentalResponsibility,
       });
     },
     async deleteForParent(parentUid) {
