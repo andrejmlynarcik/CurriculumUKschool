@@ -7,6 +7,8 @@ import {
   DashboardCard,
   DashboardGrid,
 } from "@/components/dashboard/dashboard-card";
+import { privacyContactEmail } from "@/components/privacy/contact";
+import { parentMayAddStudents } from "@/infrastructure/auth";
 import { AcceptTerms } from "@/components/parent/accept-terms";
 import { AddStudentForm } from "@/components/parent/add-student-form";
 import { DeleteParentAccountForm } from "@/components/parent/delete-parent-account-form";
@@ -49,6 +51,7 @@ async function ParentDashboard() {
   const students = await listParentStudents(user, {
     repos: getIdentityRepositories(),
   });
+  const mayAdd = await parentMayAddStudents(user.uid);
   const terms = termsStatus(await getTermsAcceptances().get(user.uid));
   const config = getPublicFirebaseConfig();
   const summaries = await Promise.all(
@@ -115,7 +118,9 @@ async function ParentDashboard() {
           Your students
         </h2>
         {students.length === 0 ? (
-          <p>No students yet. Add one below.</p>
+          <p>
+            {mayAdd ? "No students yet. Add one below." : "No students yet."}
+          </p>
         ) : (
           <DashboardGrid label="Your students">
             {students.map((student, index) => (
@@ -132,7 +137,28 @@ async function ParentDashboard() {
             ))}
           </DashboardGrid>
         )}
-        <AddStudentForm />
+        {mayAdd ? (
+          <AddStudentForm />
+        ) : (
+          <div className="flex max-w-prose flex-col gap-2 rounded-md border border-sky-300 bg-sky-50 p-4 text-slate-900">
+            <h3 className="text-xl font-semibold">
+              We&apos;re checking your account
+            </h3>
+            <p>
+              Thanks for signing up. To keep children safe, we check who each
+              parent is before they can add a child. We may contact you by
+              email. Come back here later: once we&apos;ve checked, you can add
+              your child on this page.
+            </p>
+            <p>
+              Questions? Email{" "}
+              <a href={`mailto:${privacyContactEmail}`} className="underline">
+                {privacyContactEmail}
+              </a>
+              .
+            </p>
+          </div>
+        )}
       </section>
 
       <SignOutButton config={config} redirectTo="/parent/sign-in" />

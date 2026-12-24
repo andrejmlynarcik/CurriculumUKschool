@@ -45,7 +45,10 @@ export default function ParentPrivacyPage() {
             <strong>About you:</strong> your email address and password
             (Firebase stores the password securely; we never see it), and which
             version of our terms of use you agreed to, that you confirmed you
-            have parental responsibility, and when.
+            have parental responsibility, and when. We also keep a short note of
+            how we know you and when we checked that you are the parent, or your
+            invitation if we sent you one. Only the person who runs the service
+            sees it, and it is deleted with your account.
           </li>
           <li>
             <strong>About your child:</strong> the username and display name you
@@ -86,6 +89,11 @@ export default function ParentPrivacyPage() {
           <li>
             <strong>To run your own account</strong> (contract with you): your
             sign-in and your agreement to our terms.
+          </li>
+          <li>
+            <strong>To check that you are the parent</strong> (legitimate
+            interests): our note about you. The interest is keeping children
+            safe.
           </li>
           <li>
             <strong>To help your child learn</strong> (legitimate interests):

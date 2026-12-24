@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { getApps, initializeApp } from "firebase-admin/app";
+import { getFirestore, Timestamp } from "firebase-admin/firestore";
 import {
   test as base,
   expect,
@@ -53,9 +56,33 @@ export async function openConfirmationLink(email: string): Promise<void> {
   if (!opened.ok) throw new Error(`Confirmation link: ${opened.status}`);
 }
 
-/** Signs up a new parent; returns their email. */
-export async function signUpParent(page: Page): Promise<string> {
+/** What the admin's invitation saves, straight into the emulator. */
+async function inviteFamily(email: string): Promise<void> {
+  const app =
+    getApps()[0] ?? initializeApp({ projectId: "demo-year8-learning" });
+  const id = createHash("sha256").update(email).digest("hex");
+  const at = Timestamp.now();
+  await getFirestore(app)
+    .collection("families")
+    .doc(id)
+    .set({
+      email,
+      invitedAt: at,
+      signedUp: null,
+      check: { note: "Test family", at },
+    });
+}
+
+/**
+ * Signs up a new parent; returns their email. Invited first, so they can
+ * add students at once, unless `invited` is false (ADR-027).
+ */
+export async function signUpParent(
+  page: Page,
+  { invited = true } = {},
+): Promise<string> {
   const email = `${uniqueUsername()}@example.test`;
+  if (invited) await inviteFamily(email);
   await page.goto("/parent/sign-in");
   await page.getByRole("button", { name: /create a parent account/i }).click();
   await page.getByLabel("Email").fill(email);

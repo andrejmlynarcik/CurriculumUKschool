@@ -6,6 +6,7 @@ import type { AiUsageRepository } from "@/modules/ai-tutor/usage";
 import type { PracticeProgressRepository } from "@/modules/assessment/progress";
 import type { AssessmentRepository } from "@/modules/exam-preparation/assessments";
 import type { ExamScheduleRepository } from "@/modules/exam-preparation/exams";
+import type { FamilyRepository } from "@/modules/identity/families";
 import type { IdentityRepositories } from "@/modules/identity/repositories";
 import type { TermsAcceptanceRepository } from "@/modules/identity/terms";
 
@@ -13,6 +14,7 @@ import { createFirestoreAiTutorSettings } from "./firestore-ai-tutor-settings";
 import { createFirestoreAiUsage } from "./firestore-ai-usage";
 import { createFirestoreAssessments } from "./firestore-assessments";
 import { createFirestoreExamSchedules } from "./firestore-exams";
+import { createFirestoreFamilies } from "./firestore-families";
 import { createFirestoreIdentityRepositories } from "./firestore-identity";
 import { createFirestorePracticeProgress } from "./firestore-progress";
 import { createFirestoreTermsAcceptances } from "./firestore-terms-acceptances";
@@ -71,4 +73,12 @@ let termsAcceptances: TermsAcceptanceRepository | undefined;
 export function getTermsAcceptances(): TermsAcceptanceRepository {
   termsAcceptances ??= createFirestoreTermsAcceptances(getAdminFirestore());
   return termsAcceptances;
+}
+
+let families: FamilyRepository | undefined;
+
+/** Server-side composition root for families and their checks (ADR-027). */
+export function getFamilies(): FamilyRepository {
+  families ??= createFirestoreFamilies(getAdminFirestore());
+  return families;
 }

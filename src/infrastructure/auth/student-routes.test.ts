@@ -36,9 +36,11 @@ describe("student routes", () => {
   let gateway: InMemoryAuthGateway;
   let routes: ReturnType<typeof createStudentRoutes>;
   let erasedParents: string[];
+  let mayAdd: boolean;
 
   beforeEach(() => {
     erasedParents = [];
+    mayAdd = true;
     gateway = new InMemoryAuthGateway();
     gateway.addAccount("parent-1", {
       role: "parent",
@@ -53,6 +55,7 @@ describe("student routes", () => {
       repos: () => repos,
       hasher: () => hasher,
       now: () => now,
+      mayAddStudents: async (uid) => mayAdd && uid === "parent-1",
       eraseParentData: () => [
         async (parentUid) => void erasedParents.push(parentUid),
       ],
@@ -71,6 +74,17 @@ describe("student routes", () => {
     if (ip) signInRequest.headers.set("x-real-ip", ip);
     return routes.signIn(signInRequest);
   };
+
+  it("lets a parent add a child only after the admin's check (ADR-027)", async () => {
+    mayAdd = false;
+    const response = await create({
+      username: "alex_8",
+      displayName: "Alex",
+      pin: "2749",
+    });
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ error: "awaiting_check" });
+  });
 
   it("lets a signed-in parent create a student", async () => {
     const response = await create({

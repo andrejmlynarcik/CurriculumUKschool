@@ -215,7 +215,8 @@ archived, never overwritten.
 Use Firebase Authentication.
 
 Initial onboarding is parent-managed.
-Parent accounts are invitation-only: an email
+Unless an admin is set up (ADR-027),
+parent accounts are invitation-only: an email
 allowlist (ADR-009).
 
 A new parent must confirm their email address before the server gives

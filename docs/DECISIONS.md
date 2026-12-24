@@ -1506,12 +1506,20 @@ Decision:
   profile, progress, scores or answers.
 - No second sign-in step for now: Firebase needs a paid-capable upgrade.
   Look at it again before opening to the public.
-- **Families page (second pull request):** the admin invites a family or
-  sees one that signed up, and records how they know them and that they
-  checked parental responsibility.
-- **Signing up without an invitation (second pull request):** the parent
-  gets an account that waits. They can't add a child until the admin has
-  recorded the check. This keeps the "reasonable efforts" check of
-  ADR-026 and replaces the invited list of ADR-009.
-- Until the second pull request, `PARENT_SIGN_UP_ALLOWLIST` still decides
-  who can sign up.
+- **Families page:** the admin invites a family or sees one that signed
+  up, and records how they know them and that they checked parental
+  responsibility. It shows the parent's email address and dates, and
+  nothing about any child, not even how many there are. Invitations are
+  sent from the admin's own email app: there is no email service.
+- **Signing up without an invitation:** once `ADMIN_EMAIL` is set, anyone
+  may create a parent account, and it waits. The server refuses to add a
+  child (`awaiting_check`) until the admin has recorded the check. This
+  keeps the "reasonable efforts" check of ADR-026 and replaces the
+  invited list of ADR-009. Without `ADMIN_EMAIL`, the list still decides
+  who may sign up.
+- Addresses on `PARENT_SIGN_UP_ALLOWLIST` may add a child already; the
+  page asks the admin to record a check for them too.
+- The admin can decline a waiting family, which deletes its account, but
+  never one that is checked or has a child.
+- The record (`families`) is deleted with the parent's account. Each
+  admin change logs what kind of change it was, without personal details.

@@ -16,7 +16,11 @@ describe("privacy notices", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("note")).toHaveTextContent(/^Not in use yet:/);
     expect(screen.getByText(/contract with/)).toBeInTheDocument();
-    expect(screen.getAllByText(/legitimate interests/)).toHaveLength(2);
+    // Learning, checking the parent (ADR-027) and security.
+    expect(screen.getAllByText(/legitimate interests/)).toHaveLength(3);
+    expect(
+      screen.getByText(/To check that you are the parent/),
+    ).toBeInTheDocument();
     expect(
       screen.getByText(/You or your child can object/),
     ).toBeInTheDocument();

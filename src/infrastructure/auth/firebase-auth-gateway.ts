@@ -59,6 +59,16 @@ export function createFirebaseAuthGateway(
       }
     },
 
+    async getAccount(uid) {
+      try {
+        const { email, metadata } = await auth.getUser(uid);
+        return { email, createdAt: new Date(metadata.creationTime) };
+      } catch (error) {
+        if (isUserNotFound(error)) return null;
+        throw error;
+      }
+    },
+
     async deleteUser(uid) {
       try {
         await auth.deleteUser(uid);

@@ -11,6 +11,11 @@ import {
 } from "@/infrastructure/firebase/admin";
 import { createFirestoreRateLimiter } from "@/infrastructure/rate-limit/firestore-rate-limiter";
 import { usageDayOf } from "@/modules/ai-tutor/usage";
+import {
+  ensureFamily,
+  mayAddStudents,
+  type FamilyPolicy,
+} from "@/modules/identity/families";
 import type { PinHasher } from "@/modules/identity/pin";
 import type { RateLimiter } from "@/modules/identity/rate-limit";
 import {
@@ -26,12 +31,14 @@ import {
   getAiUsage,
   getAssessments,
   getExamSchedules,
+  getFamilies,
   getPracticeProgress,
   getTermsAcceptances,
 } from "@/infrastructure/repositories";
 
 import { withTimeout } from "@/shared/utilities/with-timeout";
 
+import { createAdminRoutes } from "./admin-routes";
 import { createFirebaseAuthGateway } from "./firebase-auth-gateway";
 import { createSessionRoutes, sessionCookieName } from "./route-handlers";
 import { createScryptPinHasher } from "./scrypt-pin-hasher";
@@ -58,12 +65,52 @@ export function rateLimitOptions() {
   };
 }
 
-/** Anyone may sign up only with the emulators (enforced by server-env). */
+/**
+ * With an admin, anyone may sign up, and waits for the admin's check
+ * before adding a child (ADR-027). Without one, only invited addresses
+ * may, or anyone with the emulators (enforced by server-env).
+ */
 export function getParentSignUpPolicy(): ParentSignUpPolicy {
-  const { parentSignUpAllowlist } = getServerEnv();
-  return parentSignUpAllowlist
+  const { parentSignUpAllowlist, adminEmail } = getServerEnv();
+  return parentSignUpAllowlist && !adminEmail
     ? parentAllowlist(parentSignUpAllowlist)
     : { kind: "anyone" };
+}
+
+export function getFamilyPolicy(): FamilyPolicy {
+  const { parentSignUpAllowlist, adminEmail } = getServerEnv();
+  return {
+    alreadyInvited: parentSignUpAllowlist ?? [],
+    hasAdmin: adminEmail !== undefined,
+  };
+}
+
+/** Whether this parent may add a child (ADR-027). */
+export async function parentMayAddStudents(
+  parentUid: string,
+  gateway: AuthGateway | null = getAuthGateway(),
+): Promise<boolean> {
+  if (!gateway) return false;
+  return mayAddStudents(
+    await ensureFamily(parentUid, { families: getFamilies(), gateway }),
+    getFamilyPolicy(),
+  );
+}
+
+/** A parent's own records outside Firebase Auth, except the family's. */
+const eraseTerms = (parentUid: string) =>
+  getTermsAcceptances().deleteForParent(parentUid);
+
+export function getAdminRoutes() {
+  return createAdminRoutes({
+    ...rateLimitOptions(),
+    gateway: getAuthGateway,
+    families: getFamilies,
+    links: () => getIdentityRepositories().parentStudentLinks,
+    policy: getFamilyPolicy,
+    eraseParentData: () => [eraseTerms],
+    log: (event) => console.info(JSON.stringify({ event })),
+  });
 }
 
 export function getSessionRoutes() {
@@ -74,6 +121,7 @@ export function getSessionRoutes() {
     parentSignUp: getParentSignUpPolicy,
     adminEmail,
     terms: getTermsAcceptances,
+    families: getFamilies,
     secureCookies: appEnv !== "development" && appEnv !== "test",
   });
 }
@@ -100,8 +148,11 @@ export function getStudentRoutes() {
         aiTutorSettings: getAiTutorSettings,
       }),
     eraseParentData: () => [
-      (parentUid) => getTermsAcceptances().deleteForParent(parentUid),
+      eraseTerms,
+      (parentUid) => getFamilies().deleteForParent(parentUid),
     ],
+    mayAddStudents: (parentUid, gateway) =>
+      parentMayAddStudents(parentUid, gateway),
     exportStudentData: () => [
       async (studentId) => ({
         questionProgress: await getPracticeProgress().listForStudent(studentId),
