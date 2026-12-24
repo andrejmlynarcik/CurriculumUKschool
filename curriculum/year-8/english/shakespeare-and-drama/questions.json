@@ -20,9 +20,14 @@
       "explanation": "Stage directions, such as \"Enter Romeo\", say what happens on stage. They are not spoken.",
       "hints": ["\"Exit\" is an example.", "Are they spoken aloud?"],
       "misconceptions": ["Thinks stage directions are spoken by the actors"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "SHK-001-Q002",
@@ -40,9 +45,14 @@
         "Is it a long speech or a short remark?"
       ],
       "misconceptions": ["Confuses an aside with a soliloquy"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "SHK-001-Q003",
@@ -65,9 +75,14 @@
         "What does the audience then know that others do not?"
       ],
       "misconceptions": ["Thinks other characters hear a soliloquy"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "SHK-002-Q001",
@@ -90,9 +105,14 @@
         "\"Art\" here is a verb."
       ],
       "misconceptions": ["Reads \"art\" as the modern noun"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "SHK-002-Q002",
@@ -115,9 +135,14 @@
         "What is the problem with Romeo's name?"
       ],
       "misconceptions": ["Thinks \"wherefore\" means \"where\""],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "SHK-002-Q003",
@@ -140,9 +165,14 @@
         "\"Goest hence\" means go away from here."
       ],
       "misconceptions": ["Guesses that \"ere\" means \"here\" or \"after\""],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "SHK-003-Q001",
@@ -165,9 +195,14 @@
         "Think of A Midsummer Night's Dream."
       ],
       "misconceptions": ["Thinks \"comedy\" only means that there are jokes"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "SHK-003-Q002",
@@ -185,9 +220,14 @@
         "He starts in a high position and falls."
       ],
       "misconceptions": ["Chooses history because the story has a king in it"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "SHK-003-Q003",
@@ -212,9 +252,14 @@
       "misconceptions": [
         "Decides the type from single scenes instead of the ending"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "SHK-004-Q001",
@@ -234,9 +279,14 @@
       "explanation": "\"But little\" means only small, and \"fierce\" means strong or aggressive. \"Though\" sets the two against each other.",
       "hints": ["\"But\" here means \"only\".", "What does \"fierce\" mean?"],
       "misconceptions": ["Notices \"little\" and ignores \"fierce\""],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "SHK-004-Q002",
@@ -259,9 +309,14 @@
         "Look inside \"boundless\": bound + less."
       ],
       "misconceptions": ["Chooses a word near the idea that does not prove it"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "SHK-004-Q003",
@@ -284,9 +339,14 @@
         "Do the two lines agree?"
       ],
       "misconceptions": ["Takes everything a character says as true"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "SHK-005-Q001",
@@ -309,9 +369,14 @@
         "Whose voices would sound higher?"
       ],
       "misconceptions": ["Assumes the theatre worked as it does today"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "SHK-005-Q002",
@@ -334,9 +399,14 @@
         "What does the line tell the audience?"
       ],
       "misconceptions": ["Does not link the staging to the words"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "SHK-005-Q003",
@@ -359,9 +429,14 @@
         "Why does the storm come on that night?"
       ],
       "misconceptions": ["Explains the event only from a modern point of view"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     }
   ]
 }
