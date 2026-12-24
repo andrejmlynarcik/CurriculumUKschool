@@ -9,6 +9,7 @@ import {
 } from "@/components/dashboard/dashboard-card";
 import { privacyContactEmail } from "@/components/privacy/contact";
 import { parentMayAddStudents } from "@/infrastructure/auth";
+import { unusedFamilyDays } from "@/modules/identity/families";
 import { AcceptTerms } from "@/components/parent/accept-terms";
 import { AddStudentForm } from "@/components/parent/add-student-form";
 import { DeleteParentAccountForm } from "@/components/parent/delete-parent-account-form";
@@ -149,6 +150,10 @@ async function ParentDashboard() {
               parent is before they can add a child. We may contact you by
               email. Come back here later: once we&apos;ve checked, you can add
               your child on this page.
+            </p>
+            <p>
+              If we haven&apos;t checked your account and you don&apos;t sign in
+              for {unusedFamilyDays} days, we delete it.
             </p>
             <p>
               Questions? Email{" "}

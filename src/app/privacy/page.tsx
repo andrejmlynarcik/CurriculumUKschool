@@ -161,6 +161,11 @@ export default function ParentPrivacyPage() {
             You can delete your child’s account, or your own account and your
             children’s, at any time. Deletion is immediate and cannot be undone.
           </li>
+          <li>
+            If nobody signs up with an invitation within 90 days, we delete it.
+            We also delete a parent’s account that has no child and that we have
+            not checked, 90 days after its last sign-in.
+          </li>
           <li>Security records and daily AI counts expire within days.</li>
         </ul>
       </NoticeSection>

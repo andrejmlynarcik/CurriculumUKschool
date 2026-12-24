@@ -1524,3 +1524,23 @@ Decision:
   never one that is checked or has a child.
 - The record (`families`) is deleted with the parent's account. Each
   admin change logs what kind of change it was, without personal details.
+
+## ADR-028: Unused invitations and accounts are deleted after 90 days
+
+Status: Accepted by the product owner on 2026-12-24, with the wording in
+the privacy notice, on the parent dashboard and on the admin page.
+
+An invitation or a parent account that is never used still holds an
+email address, which UK GDPR says not to keep longer than needed.
+
+The daily job (ADR-021) deletes:
+
+- an invitation nobody signed up with, 90 days after the admin's check;
+- an adult's account 90 days after its last sign-in, if the admin has not
+  checked it and it has no child. This includes addresses never
+  confirmed.
+
+It never deletes a checked family, a family with a child, or the admin.
+An address on `PARENT_SIGN_UP_ALLOWLIST` is not protected by itself: such
+a parent can sign up again. An admin account that was created but never
+confirmed is deleted too, and can be created again.

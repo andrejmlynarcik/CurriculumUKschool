@@ -101,6 +101,14 @@ export interface AccountDetails {
   createdAt: Date;
 }
 
+/** An account with an email address: a parent's, the admin's, or neither yet. */
+export interface EmailAccount {
+  uid: string;
+  role: Role | undefined;
+  /** The last sign-in, or the sign-up if there was none. */
+  lastActiveAt: Date;
+}
+
 /** Firebase Authentication, as the identity module needs it. */
 export interface AuthGateway {
   /** Rejects invalid, expired or revoked tokens. */
@@ -120,6 +128,8 @@ export interface AuthGateway {
   ): Promise<SessionUser | null>;
   /** The account's details; null if there is no such account. */
   getAccount(uid: string): Promise<AccountDetails | null>;
+  /** Every account with an email address. For the daily job only. */
+  listEmailAccounts(): Promise<EmailAccount[]>;
   /** Signs the user out everywhere. Ignores unknown users. */
   revokeSessions(uid: string): Promise<void>;
   /** Deletes the account; its sessions stop working. No error if absent. */
