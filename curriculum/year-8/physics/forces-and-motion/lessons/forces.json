@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "FRC-003-L01",
+  "title": "Balanced and unbalanced forces",
+  "objectiveIds": ["FRC-003"],
+  "contentFile": "forces.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

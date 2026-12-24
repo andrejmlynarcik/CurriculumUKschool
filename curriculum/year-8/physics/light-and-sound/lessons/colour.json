@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "WAV-005-L01",
+  "title": "Colour",
+  "objectiveIds": ["WAV-005"],
+  "contentFile": "colour.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

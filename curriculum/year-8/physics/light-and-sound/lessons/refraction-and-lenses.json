@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "WAV-004-L01",
+  "title": "Refraction and lenses",
+  "objectiveIds": ["WAV-004"],
+  "contentFile": "refraction-and-lenses.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

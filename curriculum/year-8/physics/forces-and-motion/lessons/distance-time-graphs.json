@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "FRC-002-L01",
+  "title": "Distance-time graphs",
+  "objectiveIds": ["FRC-002"],
+  "contentFile": "distance-time-graphs.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

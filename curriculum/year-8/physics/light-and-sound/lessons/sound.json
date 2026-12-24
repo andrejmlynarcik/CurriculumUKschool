@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "WAV-002-L01",
+  "title": "Sound",
+  "objectiveIds": ["WAV-002"],
+  "contentFile": "sound.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

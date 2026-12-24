@@ -1,0 +1,409 @@
+{
+  "kind": "question-bank",
+  "topicId": "forces-and-motion",
+  "questions": [
+    {
+      "id": "FRC-001-Q001",
+      "objectiveId": "FRC-001",
+      "difficulty": "core",
+      "prompt": "A train travels 400 m in 20 s. What is its speed in m/s?",
+      "answer": {
+        "type": "numeric",
+        "value": 20
+      },
+      "explanation": "speed = distance ÷ time = 400 ÷ 20 = 20 m/s.",
+      "hints": ["Use speed = distance ÷ time.", "Work out 400 ÷ 20."],
+      "misconceptions": ["Multiplies distance and time to find speed"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRC-001-Q002",
+      "objectiveId": "FRC-001",
+      "difficulty": "apply",
+      "prompt": "A swimmer moves at 2 m/s for 3 minutes. How many metres do they swim?",
+      "answer": {
+        "type": "numeric",
+        "value": 360
+      },
+      "explanation": "3 minutes = 180 s. Distance = 2 × 180 = 360 m.",
+      "hints": [
+        "Change minutes to seconds first.",
+        "Then use distance = speed × time."
+      ],
+      "misconceptions": ["Uses minutes with a speed in metres per second"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRC-001-Q003",
+      "objectiveId": "FRC-001",
+      "difficulty": "challenge",
+      "prompt": "A bus travels 12 km in 15 minutes. What is its average speed in km/h?",
+      "answer": {
+        "type": "numeric",
+        "value": 48
+      },
+      "explanation": "15 minutes = 15 ÷ 60 = 0.25 hours. Speed = 12 ÷ 0.25 = 48 km/h.",
+      "hints": [
+        "What fraction of an hour is 15 minutes?",
+        "How far would it go in a full hour?"
+      ],
+      "misconceptions": [
+        "Divides by the number of minutes, or writes 15 minutes as 0.15 hours"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRC-002-Q001",
+      "objectiveId": "FRC-002",
+      "difficulty": "core",
+      "prompt": "What does a flat (horizontal) line on a distance-time graph show?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The object is moving at a steady speed",
+          "The object is speeding up",
+          "The object is not moving",
+          "The object is going back to the start"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Time passes but the distance does not change, so the object is not moving.",
+      "hints": [
+        "Does the distance change along a flat line?",
+        "If the distance stays the same, what is the object doing?"
+      ],
+      "misconceptions": ["Reads a flat line as steady speed"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRC-002-Q002",
+      "objectiveId": "FRC-002",
+      "difficulty": "apply",
+      "prompt": "The graph shows a robot's journey. What is its speed, in m/s, during the first 10 seconds?",
+      "figure": {
+        "kind": "coordinate",
+        "description": "A robot's journey. Straight lines join these points: 0 s, 0 m; 10 s, 30 m; 20 s, 30 m; 25 s, 40 m.",
+        "x": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Time (s)"
+        },
+        "y": {
+          "min": 0,
+          "max": 40,
+          "step": 10,
+          "label": "Distance (m)"
+        },
+        "lines": [
+          {
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 30
+              },
+              {
+                "x": 20,
+                "y": 30
+              },
+              {
+                "x": 25,
+                "y": 40
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "type": "numeric",
+        "value": 3
+      },
+      "explanation": "Distance changes from 0 to 30 m in 10 s. Speed = 30 ÷ 10 = 3 m/s.",
+      "hints": [
+        "Read the distance at 10 seconds.",
+        "Divide the distance by the time."
+      ],
+      "misconceptions": [
+        "Reads the distance from the graph and gives it as the speed"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRC-002-Q003",
+      "objectiveId": "FRC-002",
+      "difficulty": "challenge",
+      "prompt": "The graph shows a cyclist's journey. What is the cyclist's speed between 30 s and 40 s, in m/s?",
+      "figure": {
+        "kind": "coordinate",
+        "description": "A cyclist's journey. Straight lines join these points: 0 s, 0 m; 20 s, 100 m; 30 s, 100 m; 40 s, 180 m.",
+        "x": {
+          "min": 0,
+          "max": 40,
+          "step": 5,
+          "label": "Time (s)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (m)"
+        },
+        "lines": [
+          {
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 20,
+                "y": 100
+              },
+              {
+                "x": 30,
+                "y": 100
+              },
+              {
+                "x": 40,
+                "y": 180
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "type": "numeric",
+        "value": 8
+      },
+      "explanation": "The distance goes from 100 m at 30 s to 180 m at 40 s. Speed = 80 ÷ 10 = 8 m/s.",
+      "hints": [
+        "Use the change in distance, not the total distance.",
+        "How much time passes between 30 s and 40 s?"
+      ],
+      "misconceptions": [
+        "Divides the total distance by the total time instead of using the section"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRC-003-Q001",
+      "objectiveId": "FRC-003",
+      "difficulty": "core",
+      "prompt": "Two people push a box to the right with forces of 40 N and 25 N. Friction is 15 N to the left. What is the resultant force, in N, to the right?",
+      "answer": {
+        "type": "numeric",
+        "value": 50
+      },
+      "explanation": "To the right: 40 + 25 = 65 N. To the left: 15 N. Resultant = 65 − 15 = 50 N to the right.",
+      "hints": [
+        "Add the forces that act in the same direction.",
+        "Then subtract the friction."
+      ],
+      "misconceptions": [
+        "Adds all of the forces without looking at their directions"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRC-003-Q002",
+      "objectiveId": "FRC-003",
+      "difficulty": "apply",
+      "prompt": "A cyclist moves forwards. The forward force is 60 N, and the forces acting backwards add up to 60 N. What happens?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The cyclist stops at once",
+          "The cyclist speeds up",
+          "The cyclist slows down gradually",
+          "The cyclist keeps going at a steady speed"
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "The forces are balanced, so the motion does not change. The cyclist keeps moving at the same speed.",
+      "hints": [
+        "What is the resultant force?",
+        "Balanced forces do not change motion."
+      ],
+      "misconceptions": [
+        "Thinks balanced forces mean that an object must be still"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRC-003-Q003",
+      "objectiveId": "FRC-003",
+      "difficulty": "challenge",
+      "prompt": "A skydiver is falling at a steady speed and then opens a parachute. Air resistance becomes larger than their weight. What happens to the skydiver?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "They keep falling, but slow down",
+          "They start to move upwards",
+          "They keep falling at the same speed",
+          "They stop in mid-air"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "The resultant force is now upwards, against the movement, so they slow down. They are still falling.",
+      "hints": [
+        "Which way is the resultant force?",
+        "A force against the movement makes an object do what?"
+      ],
+      "misconceptions": [
+        "Thinks an object always moves in the direction of the resultant force"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRC-004-Q001",
+      "objectiveId": "FRC-004",
+      "difficulty": "core",
+      "prompt": "A force of 300 N acts on an area of 6 m². What is the pressure in N/m²?",
+      "answer": {
+        "type": "numeric",
+        "value": 50
+      },
+      "explanation": "pressure = force ÷ area = 300 ÷ 6 = 50 N/m².",
+      "hints": ["Use pressure = force ÷ area.", "Work out 300 ÷ 6."],
+      "misconceptions": ["Multiplies force by area to find pressure"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRC-004-Q002",
+      "objectiveId": "FRC-004",
+      "difficulty": "apply",
+      "prompt": "A crate puts a pressure of 8 N/cm² on the ground. The area touching the ground is 50 cm². What is the weight of the crate in N?",
+      "answer": {
+        "type": "numeric",
+        "value": 400
+      },
+      "explanation": "The force on the ground is the weight. force = pressure × area = 8 × 50 = 400 N.",
+      "hints": [
+        "The weight is the force on the ground.",
+        "Use force = pressure × area."
+      ],
+      "misconceptions": [
+        "Divides when the formula needs to be rearranged to multiply"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRC-004-Q003",
+      "objectiveId": "FRC-004",
+      "difficulty": "challenge",
+      "prompt": "A brick is turned from its largest face onto its smallest face. What happens to its weight and to the pressure on the table?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Its weight increases and the pressure increases",
+          "Its weight stays the same and the pressure increases",
+          "Its weight stays the same and the pressure decreases",
+          "Its weight decreases and the pressure stays the same"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Turning the brick does not change its weight. The same force on a smaller area gives a higher pressure.",
+      "hints": [
+        "Does turning a brick change how heavy it is?",
+        "What happens to pressure when the area gets smaller?"
+      ],
+      "misconceptions": [
+        "Thinks weight changes when an object is turned round"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRC-005-Q001",
+      "objectiveId": "FRC-005",
+      "difficulty": "core",
+      "prompt": "A force of 30 N acts 2 m from a pivot, at a right angle. What is the moment in N m?",
+      "answer": {
+        "type": "numeric",
+        "value": 60
+      },
+      "explanation": "moment = force × distance = 30 × 2 = 60 N m.",
+      "hints": [
+        "Use moment = force × distance from the pivot.",
+        "Work out 30 × 2."
+      ],
+      "misconceptions": ["Divides the force by the distance"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRC-005-Q002",
+      "objectiveId": "FRC-005",
+      "difficulty": "apply",
+      "prompt": "A seesaw balances. On the left, a 500 N weight is 2 m from the pivot. On the right, a weight is 4 m from the pivot. What is the weight on the right, in N?",
+      "answer": {
+        "type": "numeric",
+        "value": 250
+      },
+      "explanation": "Left moment = 500 × 2 = 1000 N m. The right moment must be equal: 1000 ÷ 4 = 250 N.",
+      "hints": [
+        "Find the moment on the left first.",
+        "The two moments must be equal."
+      ],
+      "misconceptions": [
+        "Thinks the forces on a balanced seesaw must be equal"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "FRC-005-Q003",
+      "objectiveId": "FRC-005",
+      "difficulty": "challenge",
+      "prompt": "A ruler is pivoted at its centre. There is a 3 N weight 0.2 m to the left, and a 2 N weight 0.4 m to the right. What happens?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The left side goes down",
+          "The ruler balances",
+          "The right side goes down",
+          "The whole ruler moves upwards"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Left: 3 × 0.2 = 0.6 N m. Right: 2 × 0.4 = 0.8 N m. The moment on the right is larger, so that side goes down.",
+      "hints": [
+        "Work out the moment on each side.",
+        "Compare the moments, not the weights."
+      ],
+      "misconceptions": ["Compares only the forces and ignores the distances"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}
