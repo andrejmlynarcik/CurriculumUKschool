@@ -1527,9 +1527,8 @@ Decision:
 
 ## ADR-028: Unused invitations and accounts are deleted after 90 days
 
-Status: Deleting after 90 days was chosen by the product owner on
-2026-12-24. The rules and wording below need acceptance with the pull
-request.
+Status: Accepted by the product owner on 2026-12-24, with the wording in
+the privacy notice, on the parent dashboard and on the admin page.
 
 An invitation or a parent account that is never used still holds an
 email address, which UK GDPR says not to keep longer than needed.

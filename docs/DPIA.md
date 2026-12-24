@@ -1,9 +1,8 @@
 # Data Protection Impact Assessment
 
 Version: 0.7
-Status: Version 0.6 was accepted by the product owner on 2026-12-24.
-Version 0.7 adds deletion of unused invitations and accounts (ADR-028)
-and is not accepted yet. Not legal advice.
+Status: Accepted by the product owner on 2026-12-24. Version 0.7 added
+deletion of unused invitations and accounts (ADR-028). Not legal advice.
 Real student data still needs PRIVACY_REVIEW section 9 signed off.
 Date: 2026-12-24
 Follows: the ICO's DPIA template (steps 1 to 7). The facts come from
