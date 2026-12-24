@@ -24,6 +24,8 @@ import { RecentAssessmentsList } from "@/components/assessment/recent-assessment
 import { getRecentAssessments } from "@/infrastructure/exams/assessment-view";
 import { getExamPlan } from "@/infrastructure/exams/exam-plan";
 import { getPublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
+import { getAiTutorSettings } from "@/infrastructure/repositories";
+import { StudentChoices } from "@/components/student/student-choices";
 import { londonDay } from "@/modules/exam-preparation/exams";
 
 export const metadata: Metadata = { title: "Student dashboard" };
@@ -51,7 +53,10 @@ async function StudentDashboard() {
       getLearningOverview(student.id),
     ]);
 
-  const plan = await getExamPlan(student.id, readiness);
+  const [plan, aiTutor] = await Promise.all([
+    getExamPlan(student.id, readiness),
+    getAiTutorSettings().get(student.id),
+  ]);
   const examsUrl = "/api/v1/student/exams";
 
   return (
@@ -63,6 +68,17 @@ async function StudentDashboard() {
         scores in timed checks and mock exams, and your exams. They can&apos;t
         see the answers you typed.
       </p>
+
+      <StudentChoices
+        aiTutor={{
+          tutorOn: aiTutor.tutorOn,
+          agreed: aiTutor.studentAgreedAt !== null,
+        }}
+        extraTime={{
+          percent: plan.extraTimePercent,
+          agreed: plan.extraTimeAgreed,
+        }}
+      />
 
       <section
         aria-labelledby="learning-heading"

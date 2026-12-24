@@ -2,16 +2,19 @@ import {
   addStudent,
   expect,
   newParentPage,
+  signInStudent,
   test,
   uniqueUsername,
 } from "./helpers";
 
-test("the AI tutor is off until the parent turns it on (ADR-019)", async ({
+test("the AI tutor needs the parent and the student to agree (ADR-019, ADR-025)", async ({
   browser,
+  page,
 }) => {
   const parent = await newParentPage(browser);
+  const username = uniqueUsername();
   await addStudent(parent, {
-    username: uniqueUsername(),
+    username,
     displayName: "Ari",
     pin: "5291",
   });
@@ -22,13 +25,32 @@ test("the AI tutor is off until the parent turns it on (ADR-019)", async ({
     name: "Let Ari use the AI tutor",
   });
   await expect(toggle).not.toBeChecked();
+  await page.goto("/student/sign-in");
+  await signInStudent(page, username, "5291");
+  await expect(page.getByText("Hi, Ari!")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your choices" })).toHaveCount(
+    0,
+  );
   await expect(section).toContainText("Their name and account are never sent");
 
   await toggle.check();
   await expect(section.getByRole("status")).toHaveText(
     "The AI tutor is on for Ari.",
   );
+  await expect(section).toContainText("Ari hasn't agreed yet");
+
+  await page.reload();
+  const choice = page.getByRole("region", { name: "AI tutor" });
+  await expect(choice).toContainText("We never send your name.");
+  await choice
+    .getByRole("button", { name: "Yes, I want to use the AI tutor" })
+    .click();
+  await expect(
+    choice.getByRole("button", { name: "Stop using the AI tutor" }),
+  ).toBeVisible();
+
   await parent.reload();
+  await expect(section).toContainText("Ari has agreed to use it.");
   await expect(
     parent
       .getByRole("region", { name: "AI tutor" })

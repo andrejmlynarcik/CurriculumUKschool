@@ -59,7 +59,17 @@ export interface ExamSettings {
    * extra time.
    */
   extraTimeConsentAt: Date | null;
+  /**
+   * When the student agreed to this amount of extra time (ADR-025).
+   * Null until they do, and again whenever the parent changes it.
+   */
+  extraTimeAgreedAt: Date | null;
   updatedAt: Date | null;
+}
+
+/** The extra time to use: only what the student also agreed to. */
+export function extraTimeInUse(settings: ExamSettings): ExtraTimePercent {
+  return settings.extraTimeAgreedAt ? settings.extraTimePercent : 0;
 }
 
 export type NewExam = Omit<ExamSchedule, "id">;
@@ -95,7 +105,7 @@ export interface ExamScheduleRepository {
   ): Promise<ExamSettings>;
   /**
    * Changes only the extra time and its consent; the others are kept
-   * (ADR-018, ADR-021).
+   * (ADR-018, ADR-021). A different amount ends the student's agreement.
    */
   setExtraTime(
     studentId: string,
@@ -103,6 +113,17 @@ export interface ExamScheduleRepository {
     consentAt: Date | null,
     at: Date,
   ): Promise<ExamSettings>;
+  /**
+   * Records or ends (null) the student's agreement to `percent` extra
+   * time. Returns null, and changes nothing, when they agree to an amount
+   * that is no longer the one set.
+   */
+  setExtraTimeAgreed(
+    studentId: string,
+    percent: ExtraTimePercent,
+    agreedAt: Date | null,
+    at: Date,
+  ): Promise<ExamSettings | null>;
   /** Removes every exam and setting of the student. */
   deleteForStudent(studentId: string): Promise<void>;
 }

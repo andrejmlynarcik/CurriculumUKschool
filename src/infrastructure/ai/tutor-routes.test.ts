@@ -1,3 +1,4 @@
+import { tutorAllowed } from "@/modules/ai-tutor/settings";
 // @vitest-environment node
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -96,6 +97,7 @@ describe("AI tutor routes (ADR-019)", () => {
     expect(await on.json()).toEqual({ tutorOn: true });
     expect(await settings.get("student-1")).toEqual({
       tutorOn: true,
+      studentAgreedAt: null,
       updatedAt: now,
     });
 
@@ -104,6 +106,31 @@ describe("AI tutor routes (ADR-019)", () => {
       "student-1",
     );
     expect(await off.json()).toEqual({ tutorOn: false });
+  });
+
+  it("needs the student's own agreement too, which they can end (ADR-025)", async () => {
+    const answer = (agreed: unknown, cookie?: string) =>
+      routes.studentAgreement(put({ agreed }, cookie));
+    const why = () =>
+      settings.get("student-1").then((current) => tutorAllowed(current));
+
+    // Not before the parent turns it on.
+    expect((await answer(true, "session:student-1")).status).toBe(409);
+    await settings.setTutorOn("student-1", true, now);
+    expect(await why()).toBe(false);
+
+    expect((await answer(true)).status).toBe(401);
+    expect((await answer(true, "session:parent-1")).status).toBe(403);
+    expect((await answer("yes", "session:student-1")).status).toBe(400);
+    expect(await why()).toBe(false);
+
+    const yes = await answer(true, "session:student-1");
+    expect(await yes.json()).toEqual({ agreed: true });
+    expect(await why()).toBe(true);
+
+    const stop = await answer(false, "session:student-1");
+    expect(await stop.json()).toEqual({ agreed: false });
+    expect(await why()).toBe(false);
   });
 
   it("refuses everyone else, and leaves the tutor off", async () => {
@@ -174,6 +201,7 @@ describe("AI tutor routes (ADR-019)", () => {
     it("answers a student whose parent turned the tutor on", async () => {
       expect((await ask(wrong, "session:student-1")).status).toBe(403);
       await settings.setTutorOn("student-1", true, now);
+      await settings.setStudentAgreed("student-1", now, now);
       const response = await ask(wrong, "session:student-1");
       expect(response.status).toBe(200);
       expect(await response.json()).toEqual({
@@ -189,6 +217,7 @@ describe("AI tutor routes (ADR-019)", () => {
 
     it("refuses parents, signed-out users, bad input and right answers", async () => {
       await settings.setTutorOn("student-1", true, now);
+      await settings.setStudentAgreed("student-1", now, now);
       expect((await ask(wrong)).status).toBe(401);
       expect((await ask(wrong, "session:parent-1")).status).toBe(403);
       expect((await ask({}, "session:student-1")).status).toBe(400);
@@ -240,6 +269,7 @@ describe("AI tutor routes (ADR-019)", () => {
         403,
       );
       await settings.setTutorOn("student-1", true, now);
+      await settings.setStudentAgreed("student-1", now, now);
       const response = await explain("ALG-004-L01", "session:student-1");
       expect(response.status).toBe(200);
       expect(await response.json()).toEqual({
@@ -253,6 +283,7 @@ describe("AI tutor routes (ADR-019)", () => {
 
     it("refuses others, bad input and unknown lessons", async () => {
       await settings.setTutorOn("student-1", true, now);
+      await settings.setStudentAgreed("student-1", now, now);
       expect((await explain("ALG-004-L01")).status).toBe(401);
       expect((await explain("ALG-004-L01", "session:parent-1")).status).toBe(
         403,

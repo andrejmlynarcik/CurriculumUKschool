@@ -24,10 +24,13 @@ export function AiTutorSwitch({
   studentId,
   displayName,
   initiallyOn,
+  studentAgreed,
 }: {
   studentId: string;
   displayName: string;
   initiallyOn: boolean;
+  /** Whether the student has said yes too (ADR-025). */
+  studentAgreed: boolean;
 }) {
   const router = useRouter();
   const id = useId();
@@ -79,6 +82,13 @@ export function AiTutorSwitch({
         />
         Let {displayName} use the AI tutor
       </label>
+      {on ? (
+        <p className="text-slate-700">
+          {studentAgreed
+            ? `${displayName} has agreed to use it.`
+            : `${displayName} hasn't agreed yet, so it isn't in use. They can say yes on their dashboard.`}
+        </p>
+      ) : null}
       <ul className="list-disc pl-6 text-sm text-slate-600">
         <li>
           When a practice answer is wrong, {displayName} can ask why. The

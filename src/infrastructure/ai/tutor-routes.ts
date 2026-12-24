@@ -47,11 +47,13 @@ const aiErrors = {
   not_found: [404, "not_found"],
   in_assessment: [409, "assessment_in_progress"],
   tutor_off: [403, "ai_tutor_off"],
+  not_agreed: [403, "ai_not_agreed"],
   unavailable: [503, "ai_unavailable"],
   daily_limit: [429, "ai_daily_limit"],
 } as const;
 
 const switchInput = z.object({ tutorOn: z.boolean() }).strict();
+const agreementInput = z.object({ agreed: z.boolean() }).strict();
 const emptyInput = z.object({}).strict();
 
 /** Route handlers for the AI tutor (ADR-019). */
@@ -87,6 +89,28 @@ export function createAiTutorRoutes(options: AiTutorRouteOptions) {
           .settings()
           .setTutorOn(studentId, parsed.data.tutorOn, now());
         return NextResponse.json({ tutorOn: settings.tutorOn });
+      }),
+
+    /**
+     * PUT /api/v1/student/ai-tutor — { agreed }. The signed-in student
+     * agrees to the AI tutor, or stops (ADR-025). They can agree only
+     * while their parent has it on.
+     */
+    studentAgreement: (request: NextRequest) =>
+      guarded(request, options, true, async (gateway) => {
+        const user = await sessionUserFrom(request, gateway);
+        if (!user) return error(401, "signed_out");
+        if (user.role !== "student") return error(403, "forbidden");
+        await limitClient(request, options, rateLimits.aiTutorSettings);
+        const parsed = agreementInput.safeParse(await readJson(request));
+        if (!parsed.success) return error(400, "invalid_input");
+        const at = now();
+        const settings = await options
+          .settings()
+          .setStudentAgreed(user.uid, parsed.data.agreed ? at : null, at);
+        return settings
+          ? NextResponse.json({ agreed: settings.studentAgreedAt !== null })
+          : error(409, "changed");
       }),
 
     /**

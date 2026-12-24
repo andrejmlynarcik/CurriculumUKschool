@@ -47,6 +47,8 @@ const storedSettings = z
       .default(0),
     // Absent in settings saved before ADR-021.
     extraTimeConsentAt: timestamp.nullable().default(null),
+    // Absent in settings saved before ADR-025: the student is asked.
+    extraTimeAgreedAt: timestamp.nullable().default(null),
     updatedAt: timestamp,
   })
   // Extra time saved without the parent's consent is never applied
@@ -67,34 +69,66 @@ export function createFirestoreExamSchedules(
   const exams = db.collection(examCollections.examSchedules);
   const settings = db.collection(examCollections.examSettings);
 
-  async function getSettings(studentId: string): Promise<ExamSettings> {
-    const snapshot = await settings.doc(studentId).get();
-    return snapshot.exists
-      ? storedSettings.parse(snapshot.data())
+  function readSettings(studentId: string, data: unknown): ExamSettings {
+    return data !== undefined
+      ? storedSettings.parse(data)
       : {
           studentId,
           studentMayEdit: false,
           extraTimePercent: 0,
           extraTimeConsentAt: null,
+          extraTimeAgreedAt: null,
           updatedAt: null,
         };
   }
 
-  /** Merges one setting into the document, keeping the others. */
-  async function change(
+  async function getSettings(studentId: string): Promise<ExamSettings> {
+    return readSettings(
+      studentId,
+      (await settings.doc(studentId).get()).data(),
+    );
+  }
+
+  type SettingChanges = Partial<
+    Omit<ExamSettings, "studentId" | "updatedAt">
+  > | null;
+
+  /**
+   * Changes some settings, keeping the others. In one transaction, so the
+   * student's agreement always belongs to the extra time that is set.
+   */
+  function change(
     studentId: string,
-    changes:
-      | { studentMayEdit: boolean }
-      | { extraTimePercent: number; extraTimeConsentAt: Timestamp | null },
     at: Date,
-  ) {
-    await settings
-      .doc(studentId)
-      .set(
-        { studentId, ...changes, updatedAt: Timestamp.fromDate(at) },
-        { merge: true },
+    decide: (current: ExamSettings) => SettingChanges,
+  ): Promise<ExamSettings | null> {
+    const ref = settings.doc(studentId);
+    return db.runTransaction(async (transaction) => {
+      const current = readSettings(
+        studentId,
+        (await transaction.get(ref)).data(),
       );
-    return getSettings(studentId);
+      const changes = decide(current);
+      if (!changes) return null;
+      const next = { ...current, ...changes, studentId, updatedAt: at };
+      transaction.set(ref, {
+        studentId,
+        studentMayEdit: next.studentMayEdit,
+        extraTimePercent: next.extraTimePercent,
+        extraTimeConsentAt:
+          next.extraTimeConsentAt &&
+          Timestamp.fromDate(next.extraTimeConsentAt),
+        extraTimeAgreedAt:
+          next.extraTimeAgreedAt && Timestamp.fromDate(next.extraTimeAgreedAt),
+        updatedAt: Timestamp.fromDate(at),
+      });
+      return next;
+    });
+  }
+
+  function saved(result: ExamSettings | null): ExamSettings {
+    if (!result) throw new Error("the exam settings were not saved");
+    return result;
   }
 
   async function own(studentId: string, examId: string) {
@@ -148,16 +182,25 @@ export function createFirestoreExamSchedules(
     },
     getSettings,
     async setStudentMayEdit(studentId, studentMayEdit, at) {
-      return change(studentId, { studentMayEdit }, at);
+      return saved(await change(studentId, at, () => ({ studentMayEdit })));
     },
     async setExtraTime(studentId, extraTimePercent, consentAt, at) {
-      return change(
-        studentId,
-        {
+      return saved(
+        await change(studentId, at, (current) => ({
           extraTimePercent,
-          extraTimeConsentAt: consentAt && Timestamp.fromDate(consentAt),
-        },
-        at,
+          extraTimeConsentAt: consentAt,
+          extraTimeAgreedAt:
+            current.extraTimePercent === extraTimePercent
+              ? current.extraTimeAgreedAt
+              : null,
+        })),
+      );
+    },
+    setExtraTimeAgreed(studentId, percent, agreedAt, at) {
+      return change(studentId, at, (current) =>
+        agreedAt && (percent === 0 || percent !== current.extraTimePercent)
+          ? null
+          : { extraTimeAgreedAt: agreedAt },
       );
     },
     async deleteForStudent(studentId) {

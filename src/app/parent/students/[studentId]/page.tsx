@@ -193,6 +193,7 @@ async function StudentDetails({
           url={settingsUrl}
           displayName={student.displayName}
           initial={plan.extraTimePercent}
+          studentAgreed={plan.extraTimeAgreed}
           consentGivenOn={
             plan.extraTimeConsentAt &&
             consentDateFormat.format(plan.extraTimeConsentAt)
@@ -325,6 +326,7 @@ async function StudentDetails({
           studentId={student.id}
           displayName={student.displayName}
           initiallyOn={aiTutor.tutorOn}
+          studentAgreed={aiTutor.studentAgreedAt !== null}
         />
       </section>
 

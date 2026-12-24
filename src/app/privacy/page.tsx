@@ -70,8 +70,9 @@ export default function ParentPrivacyPage() {
             consent box (see below).
           </li>
           <li>
-            <strong>AI tutor:</strong> whether you turned it on, and a count of
-            how many times your child used it each day.
+            <strong>AI tutor:</strong> whether you turned it on, whether and
+            when your child agreed, and a count of how many times your child
+            used it each day.
           </li>
           <li>
             <strong>Security records:</strong> a scrambled form of the device’s
@@ -97,8 +98,9 @@ export default function ParentPrivacyPage() {
             sign-in limits, lockouts, sessions and short-lived security records.
           </li>
           <li>
-            <strong>With your consent:</strong> the AI tutor, which is off until
-            you turn it on, and extra time.
+            <strong>With your consent, and your child’s agreement:</strong> the
+            AI tutor, which is off until you turn it on, and extra time. Your
+            child is asked in plain words, and either of you can say no or stop.
           </li>
         </ul>
         <p>

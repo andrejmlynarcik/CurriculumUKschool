@@ -104,6 +104,7 @@ describe("explainWrongAnswer (ADR-019 step 2)", () => {
     progress = createInMemoryPracticeProgress();
     const settings = createInMemoryAiTutorSettings();
     await settings.setTutorOn("student-1", true, now);
+    await settings.setStudentAgreed("student-1", now, now);
     deps = {
       catalog: tutorTestCatalog(),
       progress,

@@ -5,6 +5,7 @@ import {
   type ChatMessage,
   type GatewayResult,
 } from "@/modules/ai-tutor/gateway";
+import { tutorAllowed } from "@/modules/ai-tutor/settings";
 
 import { getAuthGateway, rateLimitOptions } from "../auth";
 import { getServerEnv } from "../config/server-env";
@@ -40,11 +41,12 @@ export function aiTutorAvailable(): boolean {
 
 /**
  * Whether to offer "Why is my answer wrong?" to this student: their
- * parent turned the tutor on and a provider is configured.
+ * parent turned the tutor on, they agreed, and a provider is configured.
  */
 export async function offerAiTutor(studentId: string): Promise<boolean> {
   return (
-    aiTutorAvailable() && (await getAiTutorSettings().get(studentId)).tutorOn
+    aiTutorAvailable() &&
+    tutorAllowed(await getAiTutorSettings().get(studentId))
   );
 }
 

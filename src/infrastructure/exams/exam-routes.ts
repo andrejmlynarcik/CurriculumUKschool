@@ -100,6 +100,16 @@ const settingsInput = z
       input.extraTimePercent !== undefined,
   );
 
+const agreementInput = z
+  .object({
+    agreed: z.boolean(),
+    // The amount the student was shown, so they agree to that one only.
+    extraTimePercent: z.union(
+      assessmentRules.extraTimeOptions.map((n) => z.literal(n)),
+    ),
+  })
+  .strict();
+
 /**
  * Route handlers for exam schedules (ADR-017). Parents act for a linked
  * student named in the path; students act only for themselves, with the
@@ -235,6 +245,32 @@ export function createExamRoutes(options: ExamRouteOptions) {
                 result.settings.extraTimeConsentAt?.toISOString() ?? null,
             })
           : error(403, "forbidden");
+      }),
+
+    /**
+     * PUT /api/v1/student/extra-time — { agreed, extraTimePercent }. The
+     * signed-in student agrees to the extra time their parent set, or
+     * stops using it (ADR-025). They can't choose an amount.
+     */
+    studentExtraTime: (request: NextRequest) =>
+      guarded(request, options, true, async (gateway) => {
+        const who = await actorFor(request, gateway, "student", null);
+        if ("response" in who) return who.response;
+        const parsed = agreementInput.safeParse(await readJson(request));
+        if (!parsed.success) return error(400, "invalid_input");
+        const { agreed, extraTimePercent } = parsed.data;
+        const at = options.now?.() ?? new Date();
+        const settings = await options
+          .exams()
+          .setExtraTimeAgreed(
+            who.studentId,
+            extraTimePercent,
+            agreed ? at : null,
+            at,
+          );
+        return settings
+          ? NextResponse.json({ agreed: settings.extraTimeAgreedAt !== null })
+          : error(409, "changed");
       }),
 
     /** POST /api/v1/student/exams */

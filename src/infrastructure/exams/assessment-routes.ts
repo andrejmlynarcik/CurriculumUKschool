@@ -14,7 +14,10 @@ import {
   type AssessmentDeps,
 } from "@/modules/exam-preparation/assessment-service";
 import type { AssessmentRepository } from "@/modules/exam-preparation/assessments";
-import type { ExamScheduleRepository } from "@/modules/exam-preparation/exams";
+import {
+  extraTimeInUse,
+  type ExamScheduleRepository,
+} from "@/modules/exam-preparation/exams";
 import { rateLimits, type RateLimitRule } from "@/modules/identity/rate-limit";
 import type { AuthGateway } from "@/modules/identity/session";
 
@@ -94,10 +97,11 @@ export function createAssessmentRoutes(options: AssessmentRouteOptions) {
         const parsed = startInput.safeParse(await readJson(request));
         if (!parsed.success) return error(400, "invalid_input");
         const input = parsed.data;
-        // Set by a parent only (ADR-018); never taken from the request.
-        const { extraTimePercent } = await options
-          .exams()
-          .getSettings(who.studentId);
+        // Set by a parent (ADR-018) and agreed by the student (ADR-025);
+        // never taken from the request.
+        const extraTimePercent = extraTimeInUse(
+          await options.exams().getSettings(who.studentId),
+        );
         const started =
           input.kind === "topic_check"
             ? await startTopicCheck(

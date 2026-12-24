@@ -98,7 +98,7 @@ Rules:
 | Collection      | Document ID   | Fields                                                                                                      | Client reads        |
 | --------------- | ------------- | ----------------------------------------------------------------------------------------------------------- | ------------------- |
 | `examSchedules` | Generated     | `studentId`, `subjectId`, `topicIds`, `date`, `name`, `createdBy` (`role`, `uid`), `createdAt`, `updatedAt` | Never (server only) |
-| `examSettings`  | `{studentId}` | `studentId`, `studentMayEdit`, `extraTimePercent`, `extraTimeConsentAt`, `updatedAt`                        | Never (server only) |
+| `examSettings`  | `{studentId}` | `studentId`, `studentMayEdit`, `extraTimePercent`, `extraTimeConsentAt`, `extraTimeAgreedAt`, `updatedAt`   | Never (server only) |
 
 - Written only through the exam service
   (`src/modules/exam-preparation/exam-schedules.ts`), after
@@ -109,7 +109,9 @@ Rules:
   and none. Each setting is merged into the document, so changing one
   keeps the other. Extra time above 0 needs the parent's explicit
   consent; `extraTimeConsentAt` records when it was given, and is null
-  with no extra time (ADR-021).
+  with no extra time (ADR-021). `extraTimeAgreedAt` is when the student
+  agreed to that amount (ADR-025); it is null, and normal time is used,
+  until they do, and again after the amount changes.
 - `date` is a London calendar date (`YYYY-MM-DD`), from today to 366
   days ahead; `name` is optional plain text, up to 60 characters; the
   subject and topics must exist in the catalogue. At most 20 upcoming
@@ -200,14 +202,18 @@ consent? }`, at least one of the first two; extra time above 0 needs
 
 ### AI tutor switch (ADR-019)
 
-| Collection        | Document ID   | Fields                              | Client reads        |
-| ----------------- | ------------- | ----------------------------------- | ------------------- |
-| `aiTutorSettings` | `{studentId}` | `studentId`, `tutorOn`, `updatedAt` | Never (server only) |
+| Collection        | Document ID   | Fields                                                 | Client reads        |
+| ----------------- | ------------- | ------------------------------------------------------ | ------------------- |
+| `aiTutorSettings` | `{studentId}` | `studentId`, `tutorOn`, `studentAgreedAt`, `updatedAt` | Never (server only) |
 
 - No document means off. Only a linked parent can change it
   (`PUT /api/v1/parent/students/{studentId}/ai-tutor`, `{ tutorOn }`),
   at most 60 changes an hour per client (`rateLimits.aiTutorSettings`).
-- Nothing reaches an AI provider for a student while it is off.
+- `studentAgreedAt` is when the student agreed
+  (`PUT /api/v1/student/ai-tutor`, `{ agreed }`, ADR-025). A missing or
+  null value means they haven't; turning the tutor off clears it.
+- Nothing reaches an AI provider for a student while it is off, or
+  before they agree.
 
 ## 3. Curriculum
 

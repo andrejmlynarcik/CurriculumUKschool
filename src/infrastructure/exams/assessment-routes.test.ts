@@ -177,6 +177,7 @@ describe("assessment routes", () => {
       400,
     );
     await exams.setExtraTime("student-1", 50, now, now);
+    await exams.setExtraTimeAgreed("student-1", 50, now, now);
     const stored = await assessments.get("student-1", await startedId());
     const minutes =
       ((stored?.endsAt.getTime() ?? 0) - (stored?.startedAt.getTime() ?? 0)) /
@@ -184,6 +185,15 @@ describe("assessment routes", () => {
     // Three questions: 5 minutes, plus half again, rounded up.
     expect(minutes).toBe(minutesAllowed(3, 50));
     expect(minutes).toBe(8);
+  });
+
+  it("uses normal time until the student agrees too (ADR-025)", async () => {
+    await exams.setExtraTime("student-1", 50, now, now);
+    const stored = await assessments.get("student-1", await startedId());
+    expect(
+      ((stored?.endsAt.getTime() ?? 0) - (stored?.startedAt.getTime() ?? 0)) /
+        60_000,
+    ).toBe(minutesAllowed(3, 0));
   });
 
   it("starts a mock exam from the student's own upcoming exam", async () => {

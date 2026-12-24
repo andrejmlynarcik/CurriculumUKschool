@@ -200,11 +200,22 @@ test("a parent sets extra time and sees the results (ADR-018)", async ({
   await exams.getByLabel("Extra time for Cal").selectOption("50% extra time");
   await expect(
     exams.getByRole("status").filter({ hasText: "50% extra time" }),
-  ).toHaveText("Cal now has 50% extra time on timed checks and mock exams.");
+  ).toHaveText(
+    "Saved: 50% extra time. Cal is asked to agree before it is used.",
+  );
 
   await page.goto("/student/sign-in");
   await signInStudent(page, username, "3816");
   await expect(page).toHaveURL("/student");
+  // The student decides too (ADR-025): normal time until they say yes.
+  await page.goto("/student/learn/mathematics/algebra/revise");
+  await expect(page.getByText(/about 15 minutes, no hints/)).toBeVisible();
+  await page.getByRole("link", { name: "your dashboard" }).click();
+  const choice = page.getByRole("region", { name: "50% extra time" });
+  await choice.getByRole("button", { name: "Yes, use my extra time" }).click();
+  await expect(
+    choice.getByRole("button", { name: "Stop using extra time" }),
+  ).toBeVisible();
   await page.goto("/student/learn/mathematics/algebra/revise");
   // 10 questions: 15 minutes, plus half again, rounded up.
   await expect(
@@ -238,6 +249,7 @@ test("a parent sets extra time and sees the results (ADR-018)", async ({
       .getByRole("region", { name: "Exams", exact: true })
       .getByLabel("Extra time for Cal"),
   ).toHaveValue("50");
+  await expect(parent.getByText("Cal has agreed to use it.")).toBeVisible();
   await expect(
     parent.getByText(/^You gave consent on \d{1,2} \w+ \d{4}\./),
   ).toBeVisible();
