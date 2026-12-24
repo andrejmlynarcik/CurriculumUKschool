@@ -1,6 +1,6 @@
 # Privacy Review
 
-Version: 0.18
+Version: 0.19
 Status: Draft for the product owner. Not signed off.
 Date: 2026-12-24
 Scope: the application as built up to M7 (commit `edaecd5`), with
@@ -206,14 +206,16 @@ time saved earlier without consent is never applied.
     student aged 13.
 13. **ICO purpose check** (`docs/ICO_CHECK.md`, version 0.18): the purpose
     is allowed and the Children's code applies. The notices now say how to
-    complain to us, a legal duty they missed. Still needed: the product
-    owner's acceptance of that wording, a decision on asking the student
-    as well as the parent for consent, a check of parental responsibility,
-    and the data protection fee self-assessment.
+    complain to us, a legal duty they missed. The product owner accepted
+    that wording on 2026-12-24, and approved asking the student as well as
+    the parent before the AI tutor or extra time is used. Parents must now
+    confirm their email address (ADR-023). Still needed: building the
+    student's agreement, a check of parental responsibility, and the data
+    protection fee self-assessment.
 
 Items 1, 3 to 8 and 10 are done. Item 9 is open for Groq only,
 item 11 is open with it, item 2 needs the postal address, item 12
-needs an adviser's view, and item 13 needs the decisions it lists.
+needs an adviser's view, and item 13 needs the steps it lists.
 
 ## 9. Sign-off
 

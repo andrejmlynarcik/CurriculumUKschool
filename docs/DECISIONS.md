@@ -1333,7 +1333,7 @@ Date:
 ### ADR-023: Verified email addresses for parents
 
 Status:
-Proposed. Not approved; nothing is built.
+Approved
 
 Context:
 Only invited email addresses can create a parent account (ADR-009), but
@@ -1349,7 +1349,7 @@ Options:
    but codes must be made, stored and passed on by hand.
 3. Leave it as it is. Reasonable only while the family is the only user.
 
-Decision (proposed): option 1.
+Decision: option 1.
 
 - After sign-up, Firebase emails a link. Until it is used, the parent
   sees only a "Check your email" page, with buttons to send it again and
@@ -1362,28 +1362,34 @@ Decision (proposed): option 1.
 - Existing parent accounts keep working. They are asked to verify the
   next time they sign in, and nothing is deleted. Only test accounts
   exist today.
-- Resending is limited, so it cannot be used to flood someone's inbox.
+- The app makes the parent wait 60 seconds before sending again. That is
+  a courtesy, not a security control: the real limits are Firebase's.
 
 Consequences:
 
 - **Remaining risk:** someone could register an invited address and hope
-  its owner clicks the link. The page and docs tell owners not to click a
-  link they did not ask for. Resetting the password by email takes the
-  account back.
+  its owner clicks the link. When inviting someone, tell them to open a
+  confirmation link only if they have just signed up
+  (docs/ENVIRONMENTS.md section 7). Resetting the password by email takes
+  the account back.
+- An account whose address is never confirmed stays in Firebase
+  Authentication (email and password hash only) until removed by hand.
 - A parent who cannot receive the email cannot finish signing up.
 - Verification proves the address, not parental responsibility.
 - Browser tests need the emulator's verification links.
 
 Approval:
-None yet.
+Approved by Andrej Mlynarcik (product owner) on 2026-12-24 in a Claude
+Code session ("Merge, approved"), in answer to a question listing this
+with three other decisions.
 
 Date:
-2026-12-24 (proposed)
+2026-12-24
 
 ### ADR-024: Backups and error alerts
 
 Status:
-Proposed. Not approved; nothing is built or enabled.
+Approved. Nothing is built or enabled yet.
 
 Context:
 There is no backup of the database, and nothing tells the product owner
@@ -1401,7 +1407,7 @@ when the site is broken. Both matter once real students use it.
 3. **A home-made daily copy** through GitHub Actions. Free, but it would
    put children's data in GitHub, which today holds none.
 
-Proposed: option 1 for the first student in the product owner's own
+Decision: option 1 for the first student in the product owner's own
 family, and option 2, kept for 7 days, before any other family joins.
 Option 3 is rejected on privacy grounds. Backups also keep deleted data
 for up to 7 more days, so the privacy notices, which now say deletion is
@@ -1415,7 +1421,7 @@ immediate, must change first.
 2. **An error-tracking service.** Better detail, but a new company would
    receive data from children's devices.
 
-Proposed: option 1, plus server errors written to Vercel's own logs as an
+Decision: option 1, plus server errors written to Vercel's own logs as an
 error type and page name only: no names, IDs or answers.
 
 Consequences:
@@ -1426,7 +1432,10 @@ Consequences:
 - Enabling Blaze needs its own approval, with current prices.
 
 Approval:
-None yet.
+Approved by Andrej Mlynarcik (product owner) on 2026-12-24 in a Claude
+Code session ("Merge, approved"), in answer to a question listing this
+with three other decisions. It does not approve
+enabling the paid Blaze plan.
 
 Date:
-2026-12-24 (proposed)
+2026-12-24
