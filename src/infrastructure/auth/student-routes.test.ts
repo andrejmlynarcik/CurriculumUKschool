@@ -75,6 +75,14 @@ describe("student routes", () => {
     return routes.signIn(signInRequest);
   };
 
+  it("limits changes to student accounts per client", async () => {
+    const { limit } = rateLimits.studentAccountChanges;
+    for (let i = 0; i < limit; i += 1) {
+      expect((await create({})).status).toBe(400);
+    }
+    expect((await create({})).status).toBe(429);
+  });
+
   it("lets a parent add a child only after the admin's check (ADR-027)", async () => {
     mayAdd = false;
     const response = await create({

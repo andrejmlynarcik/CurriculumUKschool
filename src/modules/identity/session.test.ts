@@ -214,6 +214,26 @@ describe("startSession", () => {
     });
   });
 
+  it("lets students in only through the PIN check, adults by password", async () => {
+    gateway.addAccount("s1", {
+      role: "student",
+      signInProvider: "password",
+      authTime: now,
+    });
+    gateway.addAccount("p1", {
+      role: "parent",
+      signInProvider: "custom",
+      authTime: now,
+    });
+
+    for (const uid of ["s1", "p1"]) {
+      await expectAuthError(
+        startSession(gateway, uid, now),
+        "provider_not_allowed",
+      );
+    }
+  });
+
   it("creates shorter student sessions", async () => {
     gateway.addAccount("s1", {
       role: "student",

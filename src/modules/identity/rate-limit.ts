@@ -33,6 +33,12 @@ export const rateLimits = {
     limit: 60,
     windowMs: 60 * 60_000,
   },
+  /** Adding, keeping and deleting students and new PINs, per client. */
+  studentAccountChanges: {
+    bucket: "student-account-changes",
+    limit: 30,
+    windowMs: 60 * 60_000,
+  },
   /** Attempts to delete a parent account, per client. */
   parentDeletions: {
     bucket: "parent-deletions",
