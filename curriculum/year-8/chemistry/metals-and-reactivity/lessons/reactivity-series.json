@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "MTL-003-L01",
+  "title": "The reactivity series",
+  "objectiveIds": ["MTL-003"],
+  "contentFile": "reactivity-series.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

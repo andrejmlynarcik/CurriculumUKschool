@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ETH-001-L01",
+  "title": "The Earth and its atmosphere",
+  "objectiveIds": ["ETH-001"],
+  "contentFile": "earth-and-air.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

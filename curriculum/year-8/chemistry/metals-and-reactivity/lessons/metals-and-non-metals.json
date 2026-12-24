@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "MTL-001-L01",
+  "title": "Metals and non-metals",
+  "objectiveIds": ["MTL-001"],
+  "contentFile": "metals-and-non-metals.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

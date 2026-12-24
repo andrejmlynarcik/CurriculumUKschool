@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "MTL-005-L01",
+  "title": "Extracting metals",
+  "objectiveIds": ["MTL-005"],
+  "contentFile": "extracting-metals.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

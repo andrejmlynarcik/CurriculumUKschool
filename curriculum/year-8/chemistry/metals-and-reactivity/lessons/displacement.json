@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "MTL-004-L01",
+  "title": "Displacement reactions",
+  "objectiveIds": ["MTL-004"],
+  "contentFile": "displacement.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

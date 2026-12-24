@@ -1,0 +1,378 @@
+{
+  "kind": "question-bank",
+  "topicId": "metals-and-reactivity",
+  "questions": [
+    {
+      "id": "MTL-001-Q001",
+      "objectiveId": "MTL-001",
+      "difficulty": "core",
+      "prompt": "What does \"malleable\" mean?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Shatters into small pieces when it is hit",
+          "Can be hammered into shape without breaking",
+          "Lets electricity pass through it",
+          "Has a very high melting point"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Malleable materials change shape when hit instead of breaking. Most metals are malleable.",
+      "hints": [
+        "Think about a blacksmith working with hot iron.",
+        "It is the opposite of brittle."
+      ],
+      "misconceptions": ["Confuses malleable with brittle"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-001-Q002",
+      "objectiveId": "MTL-001",
+      "difficulty": "apply",
+      "prompt": "An element is a shiny solid. It bends without snapping and conducts electricity, but it is not attracted to a magnet. What is it?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "A non-metal, because it is not magnetic",
+          "A non-metal, because it is a solid",
+          "A metal, because its other properties fit",
+          "A compound, because it is shiny and conducts electricity"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Shiny, bendy and conducting are all properties of metals. Most metals, such as copper, are not magnetic.",
+      "hints": [
+        "How many of the properties fit a metal?",
+        "Is copper magnetic?"
+      ],
+      "misconceptions": ["Thinks all metals are magnetic"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-001-Q003",
+      "objectiveId": "MTL-001",
+      "difficulty": "challenge",
+      "prompt": "Graphite conducts electricity, but it is a non-metal. Which observation gives good evidence that it is a non-metal?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It is brittle",
+          "It is a solid",
+          "It is made of one element",
+          "It conducts electricity"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Being brittle is a typical property of non-metals. Metals and non-metals can both be solids, and conducting points the other way.",
+      "hints": [
+        "Which property do metals usually not have?",
+        "Many metals are solids too."
+      ],
+      "misconceptions": ["Decides from one property alone"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-002-Q001",
+      "objectiveId": "MTL-002",
+      "difficulty": "core",
+      "prompt": "Complete the word equation: calcium + oxygen → ?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "calcium hydroxide",
+          "calcium oxygen",
+          "calcium chloride",
+          "calcium oxide"
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "A metal and oxygen make a metal oxide, so the product is calcium oxide.",
+      "hints": [
+        "What type of compound forms when a metal reacts with oxygen?",
+        "The ending changes from \"oxygen\"."
+      ],
+      "misconceptions": [
+        "Writes the names of the reactants side by side as the product"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-002-Q002",
+      "objectiveId": "MTL-002",
+      "difficulty": "apply",
+      "prompt": "What are the products when potassium reacts with water?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Potassium hydroxide and hydrogen",
+          "Potassium oxide and oxygen",
+          "Potassium chloride and water",
+          "Potassium hydroxide and oxygen"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "A very reactive metal and water make a metal hydroxide and hydrogen.",
+      "hints": [
+        "Use: metal + water → metal hydroxide + ?",
+        "The gas gives a squeaky pop with a lit splint."
+      ],
+      "misconceptions": ["Thinks the gas from a metal and water is oxygen"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-002-Q003",
+      "objectiveId": "MTL-002",
+      "difficulty": "challenge",
+      "prompt": "A metal reacts with an acid. The products are magnesium sulfate and a gas that gives a squeaky pop. What were the reactants?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Magnesium and hydrochloric acid",
+          "Magnesium oxide and sulfuric acid",
+          "Magnesium and sulfuric acid",
+          "Sulfur and nitric acid"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "\"Sulfate\" comes from sulfuric acid, and the squeaky pop shows hydrogen, which forms from a metal and an acid.",
+      "hints": [
+        "Which acid makes sulfates?",
+        "A metal and an acid give hydrogen. Does a metal oxide?"
+      ],
+      "misconceptions": ["Does not link the name of the salt to the acid"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-003-Q001",
+      "objectiveId": "MTL-003",
+      "difficulty": "core",
+      "prompt": "Three metals are added to the same acid. X gives fast bubbles, Y gives no bubbles, Z gives slow bubbles. What is the order, most reactive first?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["X, Y, Z", "Y, Z, X", "Z, X, Y", "X, Z, Y"],
+        "correctOptionIndex": 3
+      },
+      "explanation": "Faster bubbles mean a more reactive metal: X, then Z. Y does not react, so it is last.",
+      "hints": [
+        "Which metal gives the fastest bubbles?",
+        "Where does a metal with no reaction go?"
+      ],
+      "misconceptions": [
+        "Lists the metals in the order they are named, not by the results"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-003-Q002",
+      "objectiveId": "MTL-003",
+      "difficulty": "apply",
+      "prompt": "Metal M reacts slowly with dilute acid but shows no change in cold water. Which place in the reactivity series fits best?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Above sodium",
+          "Between magnesium and copper",
+          "Below copper",
+          "Below gold"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "It reacts with acid, so it is above copper. It does not visibly react with cold water, so it is below magnesium.",
+      "hints": [
+        "Do copper and gold react with dilute acid?",
+        "Do very reactive metals react with cold water?"
+      ],
+      "misconceptions": ["Uses only one of the two observations"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-003-Q003",
+      "objectiveId": "MTL-003",
+      "difficulty": "challenge",
+      "prompt": "A student compares zinc powder in warm acid with an iron nail in cold acid. The zinc bubbles faster. Why is this not good evidence that zinc is more reactive?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "The size of the pieces and the temperature were different too",
+          "Zinc and iron cannot be compared using an acid",
+          "Bubbles do not show that a chemical reaction is happening",
+          "The iron nail should have been heated until it melted"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Powder and warm acid both make a reaction faster. The conclusion happens to be true, but this was not a fair test.",
+      "hints": [
+        "What changed apart from the type of metal?",
+        "Only one thing should change in a fair test."
+      ],
+      "misconceptions": [
+        "Accepts a result without checking whether the test was fair"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-004-Q001",
+      "objectiveId": "MTL-004",
+      "difficulty": "core",
+      "prompt": "Magnesium is added to zinc chloride. Magnesium is more reactive than zinc. What are the products?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Magnesium zinc and chlorine",
+          "Nothing: there is no reaction between them",
+          "Magnesium chloride and zinc",
+          "Magnesium sulfate and zinc"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Magnesium displaces zinc: magnesium + zinc chloride → magnesium chloride + zinc.",
+      "hints": [
+        "Which metal is more reactive?",
+        "Only the metals swap places."
+      ],
+      "misconceptions": ["Changes the non-metal part of the compound as well"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-004-Q002",
+      "objectiveId": "MTL-004",
+      "difficulty": "apply",
+      "prompt": "Which pair will react? The order of reactivity is: magnesium, zinc, iron, copper, silver.",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Copper and zinc sulfate",
+          "Iron and copper sulfate",
+          "Silver and iron sulfate",
+          "Iron and magnesium sulfate"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Iron is more reactive than copper, so it displaces copper. In the other pairs, the metal on its own is less reactive.",
+      "hints": [
+        "The metal on its own must be higher in the series.",
+        "Check each pair in turn."
+      ],
+      "misconceptions": [
+        "Thinks a less reactive metal can displace a more reactive one"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-004-Q003",
+      "objectiveId": "MTL-004",
+      "difficulty": "challenge",
+      "prompt": "Metal A displaces metal B from B nitrate. Metal C does not displace B from B nitrate. What is the order, most reactive first?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["A, B, C", "C, B, A", "A, C, B", "B, A, C"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "A displaces B, so A is more reactive than B. C cannot displace B, so C is less reactive than B.",
+      "hints": [
+        "Which is more reactive, A or B?",
+        "What does it mean if C cannot displace B?"
+      ],
+      "misconceptions": ["Reads \"does not displace\" as \"more reactive\""],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-005-Q001",
+      "objectiveId": "MTL-005",
+      "difficulty": "core",
+      "prompt": "Which metal can be extracted by heating its oxide with carbon?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Sodium", "Iron", "Magnesium", "Aluminium"],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Iron is below carbon in the reactivity series, so carbon can take the oxygen from iron oxide.",
+      "hints": [
+        "Which metals are below carbon?",
+        "The other three are extracted by electrolysis."
+      ],
+      "misconceptions": ["Thinks carbon can extract every metal"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-005-Q002",
+      "objectiveId": "MTL-005",
+      "difficulty": "apply",
+      "prompt": "Why is gold often found as the metal itself in the ground?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It is unreactive, so it does not form compounds easily",
+          "It is very reactive, so it breaks out of the rocks around it",
+          "It has already been heated with carbon underground",
+          "It is heavier than other metals, so it sinks"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Gold is at the bottom of the reactivity series. It does not react with oxygen or water, so it stays as the element.",
+      "hints": [
+        "Where is gold in the reactivity series?",
+        "Does gold react with oxygen?"
+      ],
+      "misconceptions": [
+        "Links being found as an element with being very reactive"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "MTL-005-Q003",
+      "objectiveId": "MTL-005",
+      "difficulty": "challenge",
+      "prompt": "A newly found metal T reacts with cold water. T displaces magnesium from magnesium chloride. How should T be extracted from its oxide?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "By heating it with carbon",
+          "By washing the rock with water",
+          "By heating it with copper",
+          "By electrolysis"
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "T is more reactive than magnesium, which is above carbon. Carbon cannot take its oxygen away, so electrolysis is needed.",
+      "hints": [
+        "Is T above or below magnesium?",
+        "Is T above or below carbon?"
+      ],
+      "misconceptions": [
+        "Does not use other reactions to find the metal's place in the series"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

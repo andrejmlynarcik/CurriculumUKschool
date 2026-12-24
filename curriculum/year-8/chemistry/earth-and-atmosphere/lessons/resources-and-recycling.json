@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ETH-005-L01",
+  "title": "Resources and recycling",
+  "objectiveIds": ["ETH-005"],
+  "contentFile": "resources-and-recycling.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

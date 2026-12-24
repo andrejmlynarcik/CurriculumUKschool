@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "ETH-002-L01",
+  "title": "Three types of rock",
+  "objectiveIds": ["ETH-002"],
+  "contentFile": "types-of-rock.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

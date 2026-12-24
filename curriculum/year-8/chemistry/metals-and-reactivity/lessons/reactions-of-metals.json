@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "MTL-002-L01",
+  "title": "Reactions of metals",
+  "objectiveIds": ["MTL-002"],
+  "contentFile": "reactions-of-metals.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
