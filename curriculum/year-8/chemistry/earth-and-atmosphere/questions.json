@@ -18,9 +18,14 @@
         "It makes up nearly four fifths of the air."
       ],
       "misconceptions": ["Thinks that air is mostly oxygen"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "ETH-001-Q002",
@@ -43,9 +48,14 @@
         "The two core layers are together at the centre."
       ],
       "misconceptions": ["Mixes up the positions of the crust and mantle"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "ETH-001-Q003",
@@ -61,9 +71,14 @@
       "misconceptions": [
         "Uses the percentage as the volume without multiplying"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "ETH-002-Q001",
@@ -78,9 +93,14 @@
       "explanation": "Igneous rocks, such as granite and basalt, form when magma or lava cools.",
       "hints": ["Think of a volcano.", "Granite and basalt are examples."],
       "misconceptions": ["Confuses igneous with metamorphic"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "ETH-002-Q002",
@@ -100,9 +120,14 @@
       "misconceptions": [
         "Uses hardness or colour instead of grains and layers"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "ETH-002-Q003",
@@ -125,9 +150,14 @@
         "Where does magma cool slowly?"
       ],
       "misconceptions": ["Thinks fast cooling makes large crystals"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "ETH-003-Q001",
@@ -150,9 +180,14 @@
         "Think of ice in a crack."
       ],
       "misconceptions": ["Confuses weathering with erosion or transport"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "ETH-003-Q002",
@@ -175,9 +210,14 @@
         "The layers must settle before they can be squashed."
       ],
       "misconceptions": ["Puts compaction before deposition"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "ETH-003-Q003",
@@ -200,9 +240,14 @@
         "Which type forms through heat and pressure?"
       ],
       "misconceptions": ["Thinks any rock that gets very hot becomes igneous"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "ETH-004-Q001",
@@ -220,9 +265,14 @@
         "Burning adds carbon dioxide."
       ],
       "misconceptions": ["Mixes up photosynthesis and respiration"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "ETH-004-Q002",
@@ -239,9 +289,14 @@
         "Subtract 280 from 420."
       ],
       "misconceptions": ["Gives one of the two values instead of the change"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "ETH-004-Q003",
@@ -266,9 +321,14 @@
       "misconceptions": [
         "Sees only the burning and forgets the lost photosynthesis"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "ETH-005-Q001",
@@ -291,9 +351,14 @@
         "How long does an ore take to form?"
       ],
       "misconceptions": ["Thinks finite means that something cannot be reused"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "ETH-005-Q002",
@@ -309,9 +374,14 @@
       "misconceptions": [
         "Gives the energy used for recycling instead of the energy saved"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "ETH-005-Q003",
@@ -334,9 +404,14 @@
         "Is energy the only reason to recycle?"
       ],
       "misconceptions": ["Decides from one piece of data alone"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     }
   ]
 }

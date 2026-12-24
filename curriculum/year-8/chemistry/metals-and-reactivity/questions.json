@@ -23,9 +23,14 @@
         "It is the opposite of brittle."
       ],
       "misconceptions": ["Confuses malleable with brittle"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "MTL-001-Q002",
@@ -48,9 +53,14 @@
         "Is copper magnetic?"
       ],
       "misconceptions": ["Thinks all metals are magnetic"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "MTL-001-Q003",
@@ -73,9 +83,14 @@
         "Many metals are solids too."
       ],
       "misconceptions": ["Decides from one property alone"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "MTL-002-Q001",
@@ -100,9 +115,14 @@
       "misconceptions": [
         "Writes the names of the reactants side by side as the product"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "MTL-002-Q002",
@@ -125,9 +145,14 @@
         "The gas gives a squeaky pop with a lit splint."
       ],
       "misconceptions": ["Thinks the gas from a metal and water is oxygen"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "MTL-002-Q003",
@@ -150,9 +175,14 @@
         "A metal and an acid give hydrogen. Does a metal oxide?"
       ],
       "misconceptions": ["Does not link the name of the salt to the acid"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "MTL-003-Q001",
@@ -172,9 +202,14 @@
       "misconceptions": [
         "Lists the metals in the order they are named, not by the results"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "MTL-003-Q002",
@@ -197,9 +232,14 @@
         "Do very reactive metals react with cold water?"
       ],
       "misconceptions": ["Uses only one of the two observations"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "MTL-003-Q003",
@@ -224,9 +264,14 @@
       "misconceptions": [
         "Accepts a result without checking whether the test was fair"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "MTL-004-Q001",
@@ -249,9 +294,14 @@
         "Only the metals swap places."
       ],
       "misconceptions": ["Changes the non-metal part of the compound as well"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "MTL-004-Q002",
@@ -276,9 +326,14 @@
       "misconceptions": [
         "Thinks a less reactive metal can displace a more reactive one"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "MTL-004-Q003",
@@ -296,9 +351,14 @@
         "What does it mean if C cannot displace B?"
       ],
       "misconceptions": ["Reads \"does not displace\" as \"more reactive\""],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "MTL-005-Q001",
@@ -316,9 +376,14 @@
         "The other three are extracted by electrolysis."
       ],
       "misconceptions": ["Thinks carbon can extract every metal"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "MTL-005-Q002",
@@ -343,9 +408,14 @@
       "misconceptions": [
         "Links being found as an element with being very reactive"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     },
     {
       "id": "MTL-005-Q003",
@@ -370,9 +440,14 @@
       "misconceptions": [
         "Does not use other reactions to find the metal's place in the series"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
     }
   ]
 }
