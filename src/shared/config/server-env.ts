@@ -94,6 +94,13 @@ export const serverEnvSchema = z.object({
         .min(1, "must list at least one email address"),
     )
     .optional(),
+  /** The one address that may open the admin pages (ADR-027). */
+  ADMIN_EMAIL: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .pipe(z.email({ error: "must be one valid email address" }))
+    .optional(),
   CURRICULUM_SOURCE: z
     .enum(curriculumSources, {
       error: `must be one of: ${curriculumSources.join(", ")}`,
@@ -146,6 +153,8 @@ export interface ServerEnv {
    * which is only allowed with the emulators.
    */
   parentSignUpAllowlist: readonly string[] | undefined;
+  /** The admin account's address (ADR-027). Unset: no admin pages. */
+  adminEmail: string | undefined;
   /**
    * "firestore": the imported, versioned copy (authoritative, ADR-002).
    * "files": the Git authoring copy, until content has been imported.
@@ -384,6 +393,7 @@ export function parseServerEnv(source: EnvSource): ServerEnv {
     pinPepper: parsed.PIN_PEPPER,
     curriculumSource: parsed.CURRICULUM_SOURCE,
     parentSignUpAllowlist: parsed.PARENT_SIGN_UP_ALLOWLIST,
+    adminEmail: parsed.ADMIN_EMAIL,
     firebaseProject,
     ai: {
       enabled: aiProviderNames.filter((name) => enabled.has(name)),

@@ -33,7 +33,7 @@ const otherParent = "parent-2";
 
 let env: RulesTestEnvironment;
 
-type Role = "parent" | "student";
+type Role = "parent" | "student" | "admin";
 
 const roleOf: Record<string, Role> = {
   [student]: "student",
@@ -130,6 +130,12 @@ describe("Firestore rules: student profiles", () => {
     });
 
     await assertFails(getDoc(doc(as(otherParent), "studentProfiles", student)));
+  });
+
+  it("gives the admin no student profile or parent link (ADR-027)", async () => {
+    const admin = as("admin-1", "admin");
+    await assertFails(getDoc(doc(admin, "studentProfiles", student)));
+    await assertFails(getDocs(collection(admin, "parentStudentLinks")));
   });
 
   it("denies signed-out users", async () => {

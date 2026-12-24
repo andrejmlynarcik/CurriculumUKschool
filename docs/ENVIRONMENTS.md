@@ -39,6 +39,7 @@ being configured as production.
 | `FIREBASE_SERVICE_ACCOUNT_KEY` | With a real project      | None                                     | Service account key, JSON or base64 JSON | Secret. Must belong to `FIREBASE_PROJECT_ID`                                                   |
 | `PIN_PEPPER`                   | With a real project      | None                                     | Random secret, 32+ characters            | Secret. Mixed into PIN hashes and rate-limit keys; different per environment                   |
 | `PARENT_SIGN_UP_ALLOWLIST`     | With a real project      | None (anyone, emulators only)            | Comma-separated email addresses          | Who may create a parent account (ADR-009)                                                      |
+| `ADMIN_EMAIL`                  | No                       | None (no admin pages)                    | One email address                        | The admin account (ADR-027, section 14). Not a parent's address                                |
 | `CURRICULUM_SOURCE`            | With production Firebase | `files`                                  | files, firestore                         | `firestore` serves the imported curriculum (section 11); required once production has Firebase |
 | `AI_PROVIDERS`                 | No                       | All approved                             | groq, cloudflare                         | ADR-019: which approved AI providers to use, in that order                                     |
 | `GROQ_API_KEY`                 | No                       | None                                     | Groq API key                             | Secret. Free tier                                                                              |
@@ -317,3 +318,21 @@ app in a frame, and the camera, microphone and location are off.
   rules would mean rendering every page on request.
 - **Vercel's comment toolbar** on Preview deployments loads scripts from
   another site, so it is expected to be blocked. The app does not use it.
+
+## 14. The admin account
+
+The admin pages (`/admin`) are for the person who runs the service
+(ADR-027). To set them up, once per Firebase project:
+
+1. Choose an email address you do **not** use for a parent account.
+2. In Firebase → **Authentication → Users → Add user**, enter it with a
+   long, unique password kept in a password manager. If Firebase says the
+   address already exists and you did not create it, delete that user
+   first.
+3. In Vercel, add `ADMIN_EMAIL` with that address (Preview only for now),
+   then redeploy.
+4. Open `/admin/sign-in`, sign in, and confirm the address with the link
+   it emails you. Only open a link you have just asked for.
+
+Do step 2 before step 3. To end admin access, remove `ADMIN_EMAIL` and
+redeploy.

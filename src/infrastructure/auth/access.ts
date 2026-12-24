@@ -22,6 +22,7 @@ import { backendTimeoutMs, getCurrentUser } from "./index";
 export const signInPath: Record<Role, string> = {
   parent: "/parent/sign-in",
   student: "/student/sign-in",
+  admin: "/admin/sign-in",
 };
 
 /** The signed-in user with this role, or a redirect to that role's sign-in. */

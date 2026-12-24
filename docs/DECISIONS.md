@@ -1467,9 +1467,8 @@ Decision:
 
 ## ADR-026: Parents confirm parental responsibility
 
-Status: Proposed. The approach was recommended in `docs/ICO_CHECK.md`
-section 4 (version 0.2); the wording needs the product owner's
-acceptance.
+Status: Approved by the product owner on 2026-12-24, with the wording
+(pull request #130).
 
 For a child under 13, the service must make reasonable efforts to check
 that the person consenting has parental responsibility.
@@ -1487,3 +1486,32 @@ Decision, for a few invited families the product owner knows:
 
 A tick box is a declaration, not proof. Opening to the public needs a
 stronger check.
+
+## ADR-027: An admin account, and parents who sign up themselves
+
+Status: Approved by the product owner on 2026-12-24, with one change to
+the proposal: families may also sign up without an invitation. How such a
+family is checked (below, "waiting") is Claude's recommendation and needs
+the product owner's acceptance with the second pull request.
+
+Decision:
+
+- One admin account, separate from any parent account. Its address is the
+  server setting `ADMIN_EMAIL`; without it there are no admin pages. The
+  account is created by hand in the Firebase console, never in the app.
+- The `admin` role is given only to that address, once confirmed, signed
+  in with a password. It is believed only while the address still matches
+  the setting, so removing or changing the setting ends access at once.
+- Admin sessions last one hour. The admin can't read any student's
+  profile, progress, scores or answers.
+- No second sign-in step for now: Firebase needs a paid-capable upgrade.
+  Look at it again before opening to the public.
+- **Families page (second pull request):** the admin invites a family or
+  sees one that signed up, and records how they know them and that they
+  checked parental responsibility.
+- **Signing up without an invitation (second pull request):** the parent
+  gets an account that waits. They can't add a child until the admin has
+  recorded the check. This keeps the "reasonable efforts" check of
+  ADR-026 and replaces the invited list of ADR-009.
+- Until the second pull request, `PARENT_SIGN_UP_ALLOWLIST` still decides
+  who can sign up.

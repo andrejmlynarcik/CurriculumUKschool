@@ -87,6 +87,22 @@ async function registerAndStart(user: User, agreement?: ParentAgreement) {
   await postIdToken("/api/v1/auth/session", await user.getIdToken(true));
 }
 
+/**
+ * Starts an admin session (ADR-027). The first time, the server gives
+ * the account the admin role if it uses the configured address.
+ */
+export async function startAdminSession(user: User) {
+  try {
+    await postIdToken("/api/v1/auth/session", await user.getIdToken());
+  } catch (error) {
+    if (!(error instanceof SessionRequestError) || error.code !== "no_role") {
+      throw error;
+    }
+    await postIdToken("/api/v1/auth/admin", await user.getIdToken());
+    await postIdToken("/api/v1/auth/session", await user.getIdToken(true));
+  }
+}
+
 /** Exchanges a server-issued custom token for a student session. */
 export async function startStudentSession(user: User) {
   await postIdToken("/api/v1/auth/session", await user.getIdToken());

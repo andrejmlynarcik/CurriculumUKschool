@@ -33,6 +33,7 @@ export default defineConfig({
     env: {
       FIREBASE_USE_EMULATORS: "true",
       CURRICULUM_SOURCE: "firestore",
+      ADMIN_EMAIL: "admin@example.test",
       NEXT_TELEMETRY_DISABLED: "1",
     },
   },
