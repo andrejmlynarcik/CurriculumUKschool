@@ -1,0 +1,451 @@
+{
+  "kind": "question-bank",
+  "topicId": "breathing-and-health",
+  "questions": [
+    {
+      "id": "BRH-001-Q001",
+      "objectiveId": "BRH-001",
+      "difficulty": "core",
+      "prompt": "In which part do oxygen and carbon dioxide pass between the air and the blood?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Trachea", "Bronchi", "Alveoli", "Diaphragm"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "The alveoli are tiny air sacs next to blood vessels. Gases are exchanged there.",
+      "hints": [
+        "It is at the very end of the airways.",
+        "Look for the tiny air sacs."
+      ],
+      "misconceptions": ["Thinks gases are exchanged throughout the airways"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
+    },
+    {
+      "id": "BRH-001-Q002",
+      "objectiveId": "BRH-001",
+      "difficulty": "apply",
+      "prompt": "Which list shows the path of air as you breathe in?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Trachea, bronchi, bronchioles, alveoli",
+          "Bronchi, trachea, alveoli, bronchioles",
+          "Trachea, bronchioles, bronchi, alveoli",
+          "Alveoli, bronchioles, bronchi, trachea"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Air goes down the trachea, into a bronchus, through smaller bronchioles and into the alveoli.",
+      "hints": [
+        "The windpipe comes first.",
+        "The tubes get narrower and narrower."
+      ],
+      "misconceptions": ["Swaps bronchi and bronchioles"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
+    },
+    {
+      "id": "BRH-001-Q003",
+      "objectiveId": "BRH-001",
+      "difficulty": "challenge",
+      "prompt": "A student says, \"Respiration means breathing in and out.\" Which correction is right?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Respiration only happens in the lungs.",
+          "Respiration is another word for gas exchange.",
+          "Respiration only happens in your muscles, when you exercise.",
+          "Respiration is a reaction in cells that releases energy."
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "Breathing moves air. Respiration is the chemical reaction in cells that releases energy from glucose.",
+      "hints": [
+        "Which one happens in every cell?",
+        "One of them is a chemical reaction."
+      ],
+      "misconceptions": ["Uses respiration and breathing as the same word"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
+    },
+    {
+      "id": "BRH-002-Q001",
+      "objectiveId": "BRH-002",
+      "difficulty": "core",
+      "prompt": "What happens to the diaphragm when you breathe in?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It relaxes and curves up",
+          "It contracts and flattens",
+          "It fills with air",
+          "It stays still while the ribs move"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "The diaphragm is a muscle. It contracts and moves down, which makes more room in the chest.",
+      "hints": [
+        "The chest has to get bigger.",
+        "Which movement makes more room below the lungs?"
+      ],
+      "misconceptions": ["Thinks the diaphragm moves up when breathing in"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
+    },
+    {
+      "id": "BRH-002-Q002",
+      "objectiveId": "BRH-002",
+      "difficulty": "apply",
+      "prompt": "As you breathe out, what happens to the volume and the pressure in your chest?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Volume increases, pressure increases",
+          "Volume increases, pressure decreases",
+          "Volume decreases, pressure decreases",
+          "Volume decreases, pressure increases"
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "The chest gets smaller, so the air is squeezed and its pressure rises. This pushes air out.",
+      "hints": [
+        "Does the chest get bigger or smaller?",
+        "When volume goes down, pressure goes up."
+      ],
+      "misconceptions": ["Thinks volume and pressure rise and fall together"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
+    },
+    {
+      "id": "BRH-002-Q003",
+      "objectiveId": "BRH-002",
+      "difficulty": "challenge",
+      "prompt": "In a bell jar model, the rubber sheet is pushed up. What happens to the balloons, and why?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "They deflate, because the pressure in the jar increases",
+          "They inflate, because the pressure in the jar increases",
+          "They deflate, because the pressure in the jar decreases",
+          "They inflate, because the pressure in the jar decreases"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Pushing the sheet up makes the volume smaller, so the pressure rises and air is pushed out of the balloons.",
+      "hints": [
+        "Is there more or less space in the jar now?",
+        "This is like breathing out."
+      ],
+      "misconceptions": [
+        "Links the direction of the sheet to the wrong pressure change"
+      ],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
+    },
+    {
+      "id": "BRH-003-Q001",
+      "objectiveId": "BRH-003",
+      "difficulty": "core",
+      "prompt": "Which way does oxygen move in the lungs?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "From the blood into the alveoli",
+          "From the alveoli into the trachea",
+          "From the alveoli into the blood",
+          "From the blood into the diaphragm"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "There is more oxygen in the air in the alveoli than in the blood arriving there, so it diffuses into the blood.",
+      "hints": [
+        "Where is there more oxygen?",
+        "Cells need oxygen. How does it reach them?"
+      ],
+      "misconceptions": ["Reverses the direction of oxygen and carbon dioxide"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
+    },
+    {
+      "id": "BRH-003-Q002",
+      "objectiveId": "BRH-003",
+      "difficulty": "apply",
+      "prompt": "Alveoli have walls that are one cell thick. How does this help gas exchange?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It makes the surface area of the lungs larger",
+          "It keeps the lungs warm",
+          "It stops blood entering the lungs",
+          "It gives gases a short distance to diffuse"
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "The thinner the wall, the shorter the distance, so diffusion is faster.",
+      "hints": [
+        "Think about how far each particle has to travel.",
+        "Thin wall, short distance."
+      ],
+      "misconceptions": [
+        "Gives surface area as the reason for every adaptation"
+      ],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
+    },
+    {
+      "id": "BRH-003-Q003",
+      "objectiveId": "BRH-003",
+      "difficulty": "challenge",
+      "prompt": "Why does it matter that blood keeps flowing past the alveoli?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It keeps the oxygen concentration in the blood lower than in the alveoli",
+          "It pushes used air out of the alveoli and back up through the trachea",
+          "It makes the walls of the alveoli thinner",
+          "It turns carbon dioxide into oxygen"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Blood that has picked up oxygen moves away and is replaced by blood with less oxygen. The difference is kept, so diffusion carries on quickly.",
+      "hints": [
+        "Diffusion needs a difference in concentration.",
+        "What would happen if the same blood stayed there?"
+      ],
+      "misconceptions": [
+        "Thinks flowing blood carries gases across by pushing them"
+      ],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
+    },
+    {
+      "id": "BRH-004-Q001",
+      "objectiveId": "BRH-004",
+      "difficulty": "core",
+      "prompt": "A student takes 8 breaths in 30 seconds. What is their breathing rate, in breaths per minute?",
+      "answer": {
+        "type": "numeric",
+        "value": 16
+      },
+      "explanation": "30 seconds is half a minute, so double the number: 8 × 2 = 16 breaths per minute.",
+      "hints": [
+        "How many 30-second periods are in one minute?",
+        "Multiply by 2."
+      ],
+      "misconceptions": [
+        "Gives the number of breaths counted without changing it to one minute"
+      ],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
+    },
+    {
+      "id": "BRH-004-Q002",
+      "objectiveId": "BRH-004",
+      "difficulty": "apply",
+      "prompt": "During exercise a student takes 30 breaths per minute, with 2 litres of air in each breath. How many litres of air do they breathe in each minute?",
+      "answer": {
+        "type": "numeric",
+        "value": 60
+      },
+      "explanation": "30 breaths × 2 litres = 60 litres per minute.",
+      "hints": [
+        "Use breathing rate × volume of one breath.",
+        "Work out 30 × 2."
+      ],
+      "misconceptions": ["Adds or divides the rate and the volume"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
+    },
+    {
+      "id": "BRH-004-Q003",
+      "objectiveId": "BRH-004",
+      "difficulty": "challenge",
+      "prompt": "Why may a person who smokes become breathless more easily during exercise?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Nicotine turns oxygen into tar",
+          "Carbon monoxide means that their blood carries less oxygen",
+          "Smoking makes the walls of the alveoli thinner and better at diffusion",
+          "Their muscles stop needing oxygen when they exercise"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Carbon monoxide takes the place of oxygen in the blood, so less oxygen reaches the muscles.",
+      "hints": [
+        "Which gas in smoke affects the blood?",
+        "Muscles need more oxygen during exercise."
+      ],
+      "misconceptions": [
+        "Mixes up the effects of tar, nicotine and carbon monoxide"
+      ],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
+    },
+    {
+      "id": "BRH-005-Q001",
+      "objectiveId": "BRH-005",
+      "difficulty": "core",
+      "prompt": "Which of these is an example of a medicinal drug being used properly?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Drinking alcohol to feel relaxed at a party",
+          "Smoking a cigarette after a meal",
+          "Drinking coffee to stay awake",
+          "Taking antibiotics prescribed by a doctor for an infection"
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "Antibiotics prescribed for an infection treat an illness. The others are taken for the way they make a person feel.",
+      "hints": [
+        "Which one treats an illness?",
+        "Who decided that the person needed it?"
+      ],
+      "misconceptions": ["Thinks every drug is illegal or harmful"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
+    },
+    {
+      "id": "BRH-005-Q002",
+      "objectiveId": "BRH-005",
+      "difficulty": "apply",
+      "prompt": "Alcohol is a depressant. What does this mean?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It always makes people feel sad",
+          "It slows down messages in the brain and nerves",
+          "It speeds up messages in the brain and nerves",
+          "It makes people see or hear things that are not there"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "In biology, a depressant slows down the nervous system. The word does not mean that it makes a person sad.",
+      "hints": [
+        "Think about what happens to reaction time.",
+        "It is the opposite of a stimulant."
+      ],
+      "misconceptions": ["Thinks a depressant is a drug that causes sadness"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
+    },
+    {
+      "id": "BRH-005-Q003",
+      "objectiveId": "BRH-005",
+      "difficulty": "challenge",
+      "prompt": "A person takes a drug that makes their heart beat faster and helps them feel more awake. Later they feel ill whenever they stop taking it. Which description fits best?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "A depressant; feeling ill is an allergy to the drug",
+          "A hallucinogen; feeling ill is an infection",
+          "A stimulant; feeling ill is a withdrawal symptom",
+          "A stimulant; feeling ill shows the drug is a medicine"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Speeding up the body is the effect of a stimulant. Feeling ill when stopping is a withdrawal symptom, a sign of addiction.",
+      "hints": [
+        "Does the drug speed the body up or slow it down?",
+        "What is it called when stopping a drug makes a person ill?"
+      ],
+      "misconceptions": [
+        "Does not link feeling ill after stopping with addiction"
+      ],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
+    }
+  ]
+}
