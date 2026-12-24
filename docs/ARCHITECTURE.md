@@ -242,10 +242,9 @@ Administrator access must be explicit.
 
 Authorisation must be enforced server-side.
 
-Data access (ADR-006): the browser may read
-the signed-in user's own data directly from
-Firestore under security rules; all writes
-go through server APIs using the Admin SDK.
+Data access (ADR-029): the browser never
+reads or writes Firestore; everything goes
+through the server using the Admin SDK.
 Sessions (ADR-007): an HttpOnly session
 cookie created from a fresh Firebase ID
 token, and a server-set `role` claim

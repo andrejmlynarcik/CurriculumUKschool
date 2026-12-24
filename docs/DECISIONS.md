@@ -256,7 +256,7 @@ Date:
 ### ADR-006: Client Data Access
 
 Status:
-Approved
+Approved. ADR-029 proposes to replace its direct reads.
 
 Context:
 The architecture needed a decision on whether the browser
@@ -1524,3 +1524,21 @@ Decision:
   never one that is checked or has a child.
 - The record (`families`) is deleted with the parent's account. Each
   admin change logs what kind of change it was, without personal details.
+
+## ADR-029: The browser never reads the database directly
+
+Status: Proposed on 2026-12-24. Needs the product owner's approval.
+
+ADR-006 allowed the browser to read the signed-in user's own data directly
+from Firestore, for faster screens. No screen was ever built that way:
+pages are rendered on the server. The open rules therefore only add risk.
+A read with a saved Firebase sign-in would skip the app's own session
+checks.
+
+Decision: `firestore.rules` denies every client read and write. The server
+keeps checking the session, the role and the parent-student link on every
+request. If a live screen is ever needed, a new decision opens only what
+it needs.
+
+The rules take effect only when they are deployed by hand
+(ENVIRONMENTS.md).

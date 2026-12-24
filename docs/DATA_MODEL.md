@@ -10,15 +10,15 @@ section 4).
 
 ## 1. Identity
 
-| Collection           | Document ID                   | Fields                                                                 | Client reads (ADR-006)      |
-| -------------------- | ----------------------------- | ---------------------------------------------------------------------- | --------------------------- |
-| `studentProfiles`    | Student's Auth UID            | `username`, `displayName`, `yearGroup`, `createdAt`, `activeAt`        | The student; linked parents |
-| `usernames`          | Lower-case username           | `studentId`                                                            | Never (server only)         |
-| `parentStudentLinks` | `{parentUid}_{studentId}`     | `parentUid`, `studentId`, `createdAt`                                  | The parent in the link      |
-| `studentCredentials` | Student ID                    | `pinHash`, `failedAttempts`, `lockedUntil`, `lockouts`, `updatedAt`    | Never (server only)         |
-| `termsAcceptances`   | Parent's Auth UID             | `parentUid`, `version`, `acceptedAt`, `parentalResponsibility`         | Never (server only)         |
-| `families`           | SHA-256 of the parent's email | `email`, `invitedAt`, `signedUp` (`uid`, `at`), `check` (`note`, `at`) | Never (server only)         |
-| `rateLimits`         | `{bucket}_{clientKey}`        | `windowStart`, `count`, `expiresAt`                                    | Never (server only)         |
+| Collection           | Document ID                   | Fields                                                                 | Client reads (ADR-029) |
+| -------------------- | ----------------------------- | ---------------------------------------------------------------------- | ---------------------- |
+| `studentProfiles`    | Student's Auth UID            | `username`, `displayName`, `yearGroup`, `createdAt`, `activeAt`        | Never (server only)    |
+| `usernames`          | Lower-case username           | `studentId`                                                            | Never (server only)    |
+| `parentStudentLinks` | `{parentUid}_{studentId}`     | `parentUid`, `studentId`, `createdAt`                                  | Never (server only)    |
+| `studentCredentials` | Student ID                    | `pinHash`, `failedAttempts`, `lockedUntil`, `lockouts`, `updatedAt`    | Never (server only)    |
+| `termsAcceptances`   | Parent's Auth UID             | `parentUid`, `version`, `acceptedAt`, `parentalResponsibility`         | Never (server only)    |
+| `families`           | SHA-256 of the parent's email | `email`, `invitedAt`, `signedUp` (`uid`, `at`), `check` (`note`, `at`) | Never (server only)    |
+| `rateLimits`         | `{bucket}_{clientKey}`        | `windowStart`, `count`, `expiresAt`                                    | Never (server only)    |
 
 Rules:
 
@@ -326,14 +326,11 @@ of being trusted.
 ## 6. Security Rules
 
 Every account carries a `role` custom claim (`parent` or `student`) set
-only by the server (ADR-007). The rules require the matching role as well
-as matching IDs.
+only by the server (ADR-007). The server checks the role and the
+parent-student link on every request.
 
-`firestore.rules` enforces the "Client reads" column above. Every client
-write is denied; the server writes with the Admin SDK. A parent's access
-requires a link document whose ID and fields both name that parent and
-student. Listing student profiles is never allowed, and link queries must
-filter on the signed-in parent's UID.
+`firestore.rules` denies every client read and write (ADR-029). The server
+uses the Admin SDK.
 
 Rules tests (`tests/integration/firestore-rules.test.ts`) sign in as
 students, parents and signed-out users and run with

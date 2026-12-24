@@ -3,7 +3,6 @@ import path from "node:path";
 
 import {
   assertFails,
-  assertSucceeds,
   initializeTestEnvironment,
   type RulesTestEnvironment,
 } from "@firebase/rules-unit-testing";
@@ -102,138 +101,51 @@ beforeEach(async () => {
   });
 });
 
-describe("Firestore rules: student profiles", () => {
-  it("lets a student read their own profile", async () => {
-    await assertSucceeds(getDoc(doc(as(student), "studentProfiles", student)));
-  });
+describe("Firestore rules: student profiles and parent links (ADR-029)", () => {
+  // Not even the student, their own parent or the admin.
+  const everyone = () => [
+    as(student),
+    as(otherStudent),
+    as(parent),
+    as(otherParent),
+    as("admin-1", "admin"),
+    as(null),
+  ];
 
-  it("stops a student reading another student's profile", async () => {
-    await assertFails(
-      getDoc(doc(as(student), "studentProfiles", otherStudent)),
-    );
-  });
-
-  it("lets a linked parent read the student's profile", async () => {
-    await assertSucceeds(getDoc(doc(as(parent), "studentProfiles", student)));
-  });
-
-  it("stops a parent reading an unlinked student's profile", async () => {
-    await assertFails(getDoc(doc(as(parent), "studentProfiles", otherStudent)));
-  });
-
-  it("does not trust a link whose fields disagree with its ID", async () => {
-    await env.withSecurityRulesDisabled(async (context) => {
-      await context
-        .firestore()
-        .doc(`parentStudentLinks/${otherParent}_${student}`)
-        .set(link(parent, student));
-    });
-
-    await assertFails(getDoc(doc(as(otherParent), "studentProfiles", student)));
-  });
-
-  it("gives the admin no student profile or parent link (ADR-027)", async () => {
-    const admin = as("admin-1", "admin");
-    await assertFails(getDoc(doc(admin, "studentProfiles", student)));
-    await assertFails(getDocs(collection(admin, "parentStudentLinks")));
-  });
-
-  it("denies signed-out users", async () => {
-    await assertFails(getDoc(doc(as(null), "studentProfiles", student)));
-  });
-
-  it("never allows listing profiles", async () => {
-    await assertFails(getDocs(collection(as(student), "studentProfiles")));
-    await assertFails(getDocs(collection(as(parent), "studentProfiles")));
-  });
-
-  it("denies every client write, even to the user's own profile", async () => {
-    const db = as(student);
-    await assertFails(
-      updateDoc(doc(db, "studentProfiles", student), { displayName: "x" }),
-    );
-    await assertFails(deleteDoc(doc(db, "studentProfiles", student)));
-    await assertFails(
-      setDoc(doc(as("new-student"), "studentProfiles", "new-student"), {
-        username: "new",
-      }),
-    );
-  });
-});
-
-describe("Firestore rules: roles", () => {
-  it("requires the student role for a student's own profile", async () => {
-    await assertFails(
-      getDoc(doc(as(student, null), "studentProfiles", student)),
-    );
-    await assertFails(
-      getDoc(doc(as(student, "parent"), "studentProfiles", student)),
-    );
-  });
-
-  it("requires the parent role for linked access", async () => {
-    await assertFails(
-      getDoc(doc(as(parent, null), "studentProfiles", student)),
-    );
-    await assertFails(
-      getDoc(doc(as(parent, "student"), "studentProfiles", student)),
-    );
-    await assertFails(
-      getDocs(
-        query(
-          collection(as(parent, "student"), "parentStudentLinks"),
-          where("parentUid", "==", parent),
+  it("denies every read, one at a time or as a list", async () => {
+    for (const db of everyone()) {
+      await assertFails(getDoc(doc(db, "studentProfiles", student)));
+      await assertFails(getDocs(collection(db, "studentProfiles")));
+      await assertFails(
+        getDoc(doc(db, "parentStudentLinks", `${parent}_${student}`)),
+      );
+      await assertFails(
+        getDocs(
+          query(
+            collection(db, "parentStudentLinks"),
+            where("parentUid", "==", parent),
+          ),
         ),
-      ),
-    );
+      );
+    }
   });
-});
 
-describe("Firestore rules: parent-student links", () => {
-  it("lets a parent read and query their own links", async () => {
-    const db = as(parent);
-    await assertSucceeds(
-      getDoc(doc(db, "parentStudentLinks", `${parent}_${student}`)),
-    );
-    await assertSucceeds(
-      getDocs(
-        query(
-          collection(db, "parentStudentLinks"),
-          where("parentUid", "==", parent),
+  it("denies every write", async () => {
+    for (const db of everyone()) {
+      const profile = doc(db, "studentProfiles", student);
+      await assertFails(updateDoc(profile, { displayName: "x" }));
+      await assertFails(deleteDoc(profile));
+      await assertFails(
+        setDoc(doc(db, "studentProfiles", "new-student"), { username: "new" }),
+      );
+      // Claiming someone else's child.
+      await assertFails(
+        setDoc(
+          doc(db, "parentStudentLinks", `${otherParent}_${student}`),
+          link(otherParent, student),
         ),
-      ),
-    );
-  });
-
-  it("stops a parent reading or querying another parent's links", async () => {
-    const db = as(parent);
-    await assertFails(
-      getDoc(doc(db, "parentStudentLinks", `${otherParent}_${otherStudent}`)),
-    );
-    await assertFails(getDocs(collection(db, "parentStudentLinks")));
-    await assertFails(
-      getDocs(
-        query(
-          collection(db, "parentStudentLinks"),
-          where("parentUid", "==", otherParent),
-        ),
-      ),
-    );
-  });
-
-  it("stops students reading links", async () => {
-    await assertFails(
-      getDoc(doc(as(student), "parentStudentLinks", `${parent}_${student}`)),
-    );
-  });
-
-  it("stops anyone creating a link to claim a student", async () => {
-    await assertFails(
-      setDoc(
-        doc(as(otherParent), "parentStudentLinks", `${otherParent}_${student}`),
-        link(otherParent, student),
-      ),
-    );
+      );
+    }
   });
 });
 
