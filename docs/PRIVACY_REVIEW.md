@@ -244,8 +244,8 @@ records the decision here.
 - Retention period: **12 months** without the student signing in;
   warned on the parent's dashboard from 11 months, where the parent can
   keep the account for 12 more months (ADR-021, 2026-12-20).
-- Wording of the terms of use, privacy notices, DPIA (versions 0.4 and
-  0.5) and
+- Wording of the terms of use, privacy notices, DPIA (versions 0.4 to
+  0.6) and
   legitimate interests assessment: accepted by the product owner on
   2026-12-24 ("All yes", in a Claude Code session). This is not the
   sign-off of this review.

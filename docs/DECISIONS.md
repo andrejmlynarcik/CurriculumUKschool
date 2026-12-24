@@ -1490,9 +1490,9 @@ stronger check.
 ## ADR-027: An admin account, and parents who sign up themselves
 
 Status: Approved by the product owner on 2026-12-24, with one change to
-the proposal: families may also sign up without an invitation. How such a
-family is checked (below, "waiting") is Claude's recommendation and needs
-the product owner's acceptance with the second pull request.
+the proposal: families may also sign up without an invitation. The
+product owner accepted that such a family waits for a check (below) and
+the wording on 2026-12-24 (pull request #132).
 
 Decision:
 
