@@ -89,6 +89,16 @@ export class InMemoryAuthGateway implements AuthGateway {
       : null;
   }
 
+  async listEmailAccounts() {
+    return [...this.accounts]
+      .filter(([, account]) => account.email)
+      .map(([uid, account]) => ({
+        uid,
+        role: account.role,
+        lastActiveAt: account.authTime,
+      }));
+  }
+
   async createCustomToken(uid: string) {
     return `custom:${uid}`;
   }

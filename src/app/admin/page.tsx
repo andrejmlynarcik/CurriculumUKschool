@@ -14,7 +14,11 @@ import {
   getFamilies,
   getTermsAcceptances,
 } from "@/infrastructure/repositories";
-import { mayAddStudents, type Family } from "@/modules/identity/families";
+import {
+  mayAddStudents,
+  unusedFamilyDays,
+  type Family,
+} from "@/modules/identity/families";
 import type { TermsAcceptance } from "@/modules/identity/terms";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false } };
@@ -56,6 +60,11 @@ async function Admin() {
       <p className="max-w-prose text-lg">
         Families using the service. You can&apos;t see anything about their
         children here. For safety, you&apos;re signed out after an hour.
+      </p>
+      <p className="max-w-prose">
+        Invitations nobody uses are deleted after {unusedFamilyDays} days. So
+        are unchecked accounts with no child, {unusedFamilyDays} days after
+        their last sign-in.
       </p>
 
       <FamilySection

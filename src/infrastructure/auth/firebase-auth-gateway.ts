@@ -3,9 +3,11 @@ import type { Auth, DecodedIdToken } from "firebase-admin/auth";
 
 import {
   AuthError,
+  roleSchema,
   toSessionUser,
   trustedRole,
   type AuthGateway,
+  type EmailAccount,
 } from "@/modules/identity/session";
 
 /**
@@ -71,6 +73,26 @@ export function createFirebaseAuthGateway(
         if (isUserNotFound(error)) return null;
         throw error;
       }
+    },
+
+    async listEmailAccounts() {
+      const accounts: EmailAccount[] = [];
+      let pageToken: string | undefined;
+      do {
+        const page = await auth.listUsers(1000, pageToken);
+        for (const { uid, email, customClaims, metadata } of page.users) {
+          if (!email) continue;
+          accounts.push({
+            uid,
+            role: roleSchema.safeParse(customClaims?.role).data,
+            lastActiveAt: new Date(
+              metadata.lastSignInTime || metadata.creationTime,
+            ),
+          });
+        }
+        pageToken = page.pageToken;
+      } while (pageToken);
+      return accounts;
     },
 
     async deleteUser(uid) {

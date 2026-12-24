@@ -284,8 +284,9 @@ The **Student retention** workflow (`.github/workflows/student-retention.yml`)
 runs every day at 03:17 UTC. It deletes every student who has not signed
 in for 12 months, with all their data, in the Firebase project of the
 `FIREBASE_SERVICE_ACCOUNT_KEY` repository secret (the same key the
-curriculum import uses; section 11). It then deletes every
-`rateLimits` and `aiUsage` record past its `expiresAt`, in place of a
+curriculum import uses; section 11). It also deletes invitations and
+unchecked parent accounts that were unused for 90 days (ADR-028). It then
+deletes every `rateLimits` and `aiUsage` record past its `expiresAt`, in place of a
 Firestore TTL policy, which needs billing. The log shows counts only.
 
 - To see what it would do: GitHub → **Actions** → **Student retention**

@@ -1,8 +1,9 @@
 # Data Protection Impact Assessment
 
-Version: 0.6
-Status: Accepted by the product owner on 2026-12-24. Version 0.6 added
-the check of each family (ADR-027). Not legal advice.
+Version: 0.7
+Status: Version 0.6 was accepted by the product owner on 2026-12-24.
+Version 0.7 adds deletion of unused invitations and accounts (ADR-028)
+and is not accepted yet. Not legal advice.
 Real student data still needs PRIVACY_REVIEW section 9 signed off.
 Date: 2026-12-24
 Follows: the ICO's DPIA template (steps 1 to 7). The facts come from
@@ -83,7 +84,8 @@ engagement metrics.
 - **Accuracy:** parents can correct names and settings; results are
   marked deterministically.
 - **Retention:** 12 months after the student's last sign-in, with a
-  warning and a "Keep" button from 11 months; short-lived security data.
+  warning and a "Keep" button from 11 months; unused invitations
+  and unchecked accounts for 90 days (ADR-028); short-lived security data.
 - **Rights:** parents can see everything, download a student's records,
   delete a student or their whole account; the privacy notices explain
   the rights and how to complain to us and to the ICO.
