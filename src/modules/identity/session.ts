@@ -40,6 +40,8 @@ export interface VerifiedIdToken {
   authTime: Date;
   /** The account's email address, if it has one. */
   email?: string;
+  /** Whether Firebase has confirmed that the person owns `email`. */
+  emailVerified: boolean;
 }
 
 /**
@@ -97,7 +99,8 @@ export type AuthErrorCode =
   | "stale_sign_in"
   | "role_conflict"
   | "provider_not_allowed"
-  | "not_invited";
+  | "not_invited"
+  | "email_not_verified";
 
 export class AuthError extends Error {
   override readonly name = "AuthError";
@@ -125,7 +128,8 @@ async function verify(gateway: AuthGateway, idToken: unknown) {
 /**
  * Gives a newly signed-up parent account the parent role. Idempotent for
  * parents. Student accounts (signed in with a custom token) can never
- * become parents, and only invited email addresses can sign up.
+ * become parents, and only invited email addresses can sign up, once
+ * their owner has confirmed them (ADR-023).
  */
 export async function registerParent(
   gateway: AuthGateway,
@@ -145,6 +149,7 @@ export async function registerParent(
   if (!mayRegisterAsParent(policy, verified.email)) {
     throw new AuthError("not_invited");
   }
+  if (!verified.emailVerified) throw new AuthError("email_not_verified");
   await gateway.setRole(verified.uid, "parent");
   return { uid: verified.uid, role: "parent" };
 }
@@ -155,7 +160,11 @@ export interface StartedSession {
   maxAgeSeconds: number;
 }
 
-/** Exchanges a fresh ID token for a session cookie. */
+/**
+ * Exchanges a fresh ID token for a session cookie. Parents need a
+ * confirmed email address, including those who signed up before ADR-023;
+ * students have no email address.
+ */
 export async function startSession(
   gateway: AuthGateway,
   idToken: unknown,
@@ -165,6 +174,9 @@ export async function startSession(
   if (!verified.role) throw new AuthError("no_role");
   if (now.getTime() - verified.authTime.getTime() > maxSignInAgeMs) {
     throw new AuthError("stale_sign_in");
+  }
+  if (verified.role === "parent" && !verified.emailVerified) {
+    throw new AuthError("email_not_verified");
   }
   const lifetime = sessionLifetimeMs[verified.role];
   return {

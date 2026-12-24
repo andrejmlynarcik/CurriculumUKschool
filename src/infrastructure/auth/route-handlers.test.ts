@@ -225,6 +225,31 @@ describe("session routes", () => {
     expect(await response.json()).toEqual({ error: "not_invited" });
   });
 
+  it("records nothing until the parent confirms their email address", async () => {
+    gateway.addAccount("new", {
+      signInProvider: "password",
+      authTime: now,
+      emailVerified: false,
+    });
+    const register = () =>
+      routes.registerParent(
+        request("POST", "/api/v1/auth/parents", {
+          body: { idToken: "new", termsVersion, emailVerified: true },
+        }),
+      );
+
+    // What the browser claims about the address is ignored.
+    const refused = await register();
+    expect(refused.status).toBe(403);
+    expect(await refused.json()).toEqual({ error: "email_not_verified" });
+    expect(gateway.accounts.get("new")?.role).toBeUndefined();
+    expect(await terms.get("new")).toBeNull();
+
+    gateway.accounts.get("new")!.emailVerified = true;
+    expect((await register()).status).toBe(200);
+    expect(await terms.get("new")).not.toBeNull();
+  });
+
   it("limits parent registrations per client", async () => {
     for (let i = 0; i < rateLimits.parentRegistration.limit; i++) {
       gateway.addAccount(`new-${i}`, {

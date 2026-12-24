@@ -3,6 +3,7 @@
 import {
   createUserWithEmailAndPassword,
   deleteUser,
+  sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
@@ -14,6 +15,7 @@ import { getClientAuth } from "@/infrastructure/firebase/client";
 import type { PublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
 import { currentTerms } from "@/modules/identity/terms";
 
+import { ConfirmEmailPanel } from "./confirm-email-panel";
 import { SessionRequestError, startParentSession } from "./server-session";
 import { loadPage } from "./full-page-navigation";
 import { SecretField } from "./secret-field";
@@ -45,20 +47,37 @@ const messages: Record<string, string> = {
   rate_limited: "Too many new accounts from this device. Try again later.",
   not_invited:
     "This email address hasn't been invited to create a parent account.",
+  email_not_verified:
+    "Your email address isn't confirmed yet. Open the link in the email, then try again.",
   terms_required:
     "To finish creating your account, please agree to the terms of use. If you already ticked the box, reload the page first.",
   network: "We couldn't reach the server. Check your connection.",
 };
 
-function messageFor(error: unknown): string {
-  const code =
-    error instanceof SessionRequestError
-      ? error.code
-      : typeof error === "object" && error !== null && "code" in error
-        ? String(error.code)
-        : "";
-  return messages[code] ?? "Something went wrong. Please try again.";
+function codeOf(error: unknown): string {
+  return typeof error === "object" && error !== null && "code" in error
+    ? String(error.code)
+    : "";
 }
+
+function messageFor(error: unknown): string {
+  return messages[codeOf(error)] ?? "Something went wrong. Please try again.";
+}
+
+/** Signed in to Firebase, waiting for the email address to be confirmed. */
+interface Unconfirmed {
+  user: User;
+  email: string;
+  sent: boolean;
+  termsVersion: string | undefined;
+}
+
+/** The sign-in is too old to start a session: enter the password again. */
+const signInAgainCodes = [
+  "stale_sign_in",
+  "invalid_token",
+  "auth/user-token-expired",
+];
 
 export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
   const [mode, setMode] = useState<Mode>("sign-in");
@@ -68,6 +87,7 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
   const errorId = useId();
   // Sign-up was interrupted: the account exists but isn't registered.
   const [termsMissing, setTermsMissing] = useState(false);
+  const [unconfirmed, setUnconfirmed] = useState<Unconfirmed | null>(null);
   const creating = mode === "create-account";
   const askTerms = creating || termsMissing;
 
@@ -92,15 +112,62 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
       await sendPasswordResetEmail(getClientAuth(config), email);
       setNotice(resetSent);
     } catch (caught) {
-      const code =
-        typeof caught === "object" && caught !== null && "code" in caught
-          ? String(caught.code)
-          : "";
-      if (code === "auth/user-not-found") setNotice(resetSent);
+      if (codeOf(caught) === "auth/user-not-found") setNotice(resetSent);
       else setError(messageFor(caught));
     } finally {
       setBusy(false);
     }
+  }
+
+  async function sendConfirmation(user: User): Promise<string | null> {
+    try {
+      await sendEmailVerification(user);
+      return null;
+    } catch (caught) {
+      return messageFor(caught);
+    }
+  }
+
+  async function continueUnconfirmed({
+    user,
+    termsVersion,
+  }: Unconfirmed): Promise<string | null> {
+    try {
+      // The new token says whether the address is confirmed now.
+      await user.getIdToken(true);
+      await startParentSession(user, false, termsVersion);
+      loadPage("/parent");
+      return null;
+    } catch (caught) {
+      const code = codeOf(caught);
+      const again = signInAgainCodes.includes(code);
+      if (!again && code !== "terms_required") return messageFor(caught);
+      await signOut(getClientAuth(config)).catch(() => undefined);
+      switchTo("sign-in");
+      if (again) setNotice("Please sign in again to continue.");
+      else {
+        setTermsMissing(true);
+        setError(messageFor(caught));
+      }
+      setUnconfirmed(null);
+      return null;
+    }
+  }
+
+  if (unconfirmed) {
+    return (
+      <ConfirmEmailPanel
+        email={unconfirmed.email}
+        alreadySent={unconfirmed.sent}
+        onSend={() => sendConfirmation(unconfirmed.user)}
+        onContinue={() => continueUnconfirmed(unconfirmed)}
+        onSignOut={async () => {
+          await signOut(getClientAuth(config)).catch(() => undefined);
+          setUnconfirmed(null);
+          switchTo("sign-in");
+        }}
+      />
+    );
   }
 
   if (mode === "reset") {
@@ -169,20 +236,29 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
 
     setBusy(true);
     setError(null);
+    setNotice(null);
     const auth = getClientAuth(config);
+    const termsVersion = agreed ? currentTerms.version : undefined;
     let newUser: User | null = null;
+    let signedIn: User | null = null;
     try {
       const { user } = creating
         ? await createUserWithEmailAndPassword(auth, email, password)
         : await signInWithEmailAndPassword(auth, email, password);
+      signedIn = user;
       if (creating) newUser = user;
-      await startParentSession(
-        user,
-        creating,
-        agreed ? currentTerms.version : undefined,
-      );
+      await startParentSession(user, creating, termsVersion);
       loadPage("/parent");
     } catch (caught) {
+      if (signedIn && codeOf(caught) === "email_not_verified") {
+        // Stay signed in to Firebase, to send the email. There is no
+        // server session, so nothing in the app opens.
+        const sent =
+          newUser !== null && (await sendConfirmation(signedIn)) === null;
+        setUnconfirmed({ user: signedIn, email, sent, termsVersion });
+        setBusy(false);
+        return;
+      }
       setError(messageFor(caught));
       if (
         caught instanceof SessionRequestError &&
@@ -258,6 +334,10 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
           {error}
         </p>
       ) : null}
+
+      <p role="status" className="font-medium text-green-800">
+        {notice}
+      </p>
 
       <button
         type="submit"

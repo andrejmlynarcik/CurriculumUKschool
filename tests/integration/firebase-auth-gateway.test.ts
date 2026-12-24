@@ -49,6 +49,25 @@ const signIn = (email: string) =>
     password: "correct-horse-42",
   });
 
+/** Signs up, then opens the emailed link, as the emulator lets us do. */
+async function signUpConfirmed(email: string) {
+  const { idToken, localId } = await signUp(email);
+  await emulatorCall("accounts:sendOobCode", {
+    requestType: "VERIFY_EMAIL",
+    idToken,
+  });
+  const host = process.env.FIREBASE_AUTH_EMULATOR_HOST;
+  const response = await fetch(
+    `http://${host}/emulator/v1/projects/${process.env.GCLOUD_PROJECT}/oobCodes`,
+  );
+  const { oobCodes } = (await response.json()) as {
+    oobCodes: { email: string; oobCode: string }[];
+  };
+  const code = oobCodes.find((entry) => entry.email === email);
+  await emulatorCall("accounts:update", { oobCode: code?.oobCode });
+  return { idToken: (await signIn(email)).idToken, localId };
+}
+
 const anyone = { kind: "anyone" } as const;
 const unique = () => `parent-${crypto.randomUUID()}@example.test`;
 
@@ -63,7 +82,7 @@ describe("Firebase auth gateway", () => {
 
   it("registers a parent and starts a parent session", async () => {
     const email = unique();
-    const { idToken, localId } = await signUp(email);
+    const { idToken, localId } = await signUpConfirmed(email);
 
     await expect(startSession(gateway, idToken)).rejects.toMatchObject({
       code: "no_role",
@@ -81,11 +100,29 @@ describe("Firebase auth gateway", () => {
     });
   });
 
+  it("gives no role or session until the emailed link is opened", async () => {
+    const email = unique();
+    const { idToken, localId } = await signUp(email);
+
+    await expect(
+      registerParent(gateway, idToken, anyone),
+    ).rejects.toMatchObject({ code: "email_not_verified" });
+    expect(
+      (await getAdminAuth().getUser(localId)).customClaims,
+    ).toBeUndefined();
+
+    // A parent from before ADR-023: has the role, never confirmed.
+    await gateway.setRole(localId, "parent");
+    await expect(
+      startSession(gateway, (await signIn(email)).idToken),
+    ).rejects.toMatchObject({ code: "email_not_verified" });
+  });
+
   it("checks the verified email against the sign-up allowlist", async () => {
     const invitedEmail = unique();
     const invited = parentAllowlist([invitedEmail.toUpperCase()]);
     const stranger = await signUp(unique());
-    const guest = await signUp(invitedEmail);
+    const guest = await signUpConfirmed(invitedEmail);
 
     await expect(
       registerParent(gateway, stranger.idToken, invited),
@@ -118,7 +155,7 @@ describe("Firebase auth gateway", () => {
 
   it("signs out everywhere: revoked session cookies stop working", async () => {
     const email = unique();
-    const { idToken, localId } = await signUp(email);
+    const { idToken, localId } = await signUpConfirmed(email);
     await registerParent(gateway, idToken, anyone);
     const { cookie } = await startSession(
       gateway,
@@ -134,7 +171,7 @@ describe("Firebase auth gateway", () => {
 
   it("deletes an account: its sessions stop working", async () => {
     const email = unique();
-    const { idToken, localId } = await signUp(email);
+    const { idToken, localId } = await signUpConfirmed(email);
     await registerParent(gateway, idToken, anyone);
     const { cookie } = await startSession(
       gateway,

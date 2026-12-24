@@ -21,6 +21,7 @@ export function createFirebaseAuthGateway(auth: Auth): AuthGateway {
         signInProvider: decoded.firebase.sign_in_provider,
         authTime: new Date(decoded.auth_time * 1000),
         ...(decoded.email ? { email: decoded.email } : {}),
+        emailVerified: decoded.email_verified === true,
       };
     },
 

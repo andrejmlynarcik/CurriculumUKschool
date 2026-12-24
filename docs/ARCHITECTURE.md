@@ -218,6 +218,9 @@ Initial onboarding is parent-managed.
 Parent accounts are invitation-only: an email
 allowlist (ADR-009).
 
+A new parent must confirm their email address before the server gives
+them the parent role or a session (ADR-023).
+
 Students sign in with a username and PIN
 (see ADR-001). The server verifies the PIN
 hash and issues a Firebase custom token.

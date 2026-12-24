@@ -36,6 +36,21 @@ describe("registerParent", () => {
     expect(gateway.accounts.get("p1")?.role).toBe("parent");
   });
 
+  it("waits until the parent has confirmed their email address", async () => {
+    gateway.addAccount("p1", {
+      signInProvider: "password",
+      authTime: now,
+      email: "parent@example.test",
+      emailVerified: false,
+    });
+
+    await expectAuthError(
+      registerParent(gateway, "p1", anyone),
+      "email_not_verified",
+    );
+    expect(gateway.accounts.get("p1")?.role).toBeUndefined();
+  });
+
   it("is idempotent for parents", async () => {
     gateway.addAccount("p1", {
       role: "parent",
@@ -92,6 +107,20 @@ describe("registerParent with an allowlist", () => {
   let gateway: InMemoryAuthGateway;
   beforeEach(() => {
     gateway = new InMemoryAuthGateway();
+  });
+
+  it("says an uninvited address is not invited, confirmed or not", async () => {
+    gateway.addAccount("p5", {
+      signInProvider: "password",
+      authTime: now,
+      email: "someone@example.test",
+      emailVerified: false,
+    });
+
+    await expectAuthError(
+      registerParent(gateway, "p5", invited),
+      "not_invited",
+    );
   });
 
   it("accepts an invited email in any letter case", async () => {
@@ -158,6 +187,29 @@ describe("startSession", () => {
       user: { uid: "p1", role: "parent" },
       cookie: "session:p1",
       maxAgeSeconds: 5 * 24 * 60 * 60,
+    });
+  });
+
+  it("refuses a parent with an unconfirmed email, but not a student", async () => {
+    gateway.addAccount("p1", {
+      role: "parent",
+      signInProvider: "password",
+      authTime: now,
+      emailVerified: false,
+    });
+    gateway.addAccount("s1", {
+      role: "student",
+      signInProvider: "custom",
+      authTime: now,
+      emailVerified: false,
+    });
+
+    await expectAuthError(
+      startSession(gateway, "p1", now),
+      "email_not_verified",
+    );
+    await expect(startSession(gateway, "s1", now)).resolves.toMatchObject({
+      user: { role: "student" },
     });
   });
 
