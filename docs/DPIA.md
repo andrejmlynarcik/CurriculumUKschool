@@ -1,9 +1,8 @@
 # Data Protection Impact Assessment
 
 Version: 0.6
-Status: Version 0.5 was accepted by the product owner on 2026-12-24.
-Version 0.6 adds the check of each family (ADR-027) and is not accepted
-yet. Not legal advice.
+Status: Accepted by the product owner on 2026-12-24. Version 0.6 added
+the check of each family (ADR-027). Not legal advice.
 Real student data still needs PRIVACY_REVIEW section 9 signed off.
 Date: 2026-12-24
 Follows: the ICO's DPIA template (steps 1 to 7). The facts come from
