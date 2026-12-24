@@ -4,6 +4,7 @@ import type { PracticeAttempt } from "@/modules/assessment/progress";
 
 import type { MasteryLevel } from "./mastery";
 import {
+  currentSubjectFirst,
   knowledgeGaps,
   recommendations,
   type ObjectiveForAdvice,
@@ -160,5 +161,41 @@ describe("recommendations", () => {
       ["A", "B", "C", "D"].map((id) => answer(id, "incorrect")),
     );
     expect(recommendations(objectives, gaps, [])).toHaveLength(3);
+  });
+});
+
+describe("currentSubjectFirst", () => {
+  const row = (
+    id: string,
+    subjectId: string,
+    lastPractisedAt: Date | null,
+  ) => ({
+    ...objective(id, lastPractisedAt ? "confident" : "not_started", {
+      lastPractisedAt,
+    }),
+    subjectId,
+  });
+  const ids = (rows: { objectiveId: string }[]) =>
+    rows.map((r) => r.objectiveId);
+
+  it("suggests the next lesson in the subject practised last", () => {
+    const rows = currentSubjectFirst([
+      row("bio-1", "biology", new Date("2026-12-01")),
+      row("bio-2", "biology", null),
+      row("maths-1", "mathematics", new Date("2026-12-02")),
+      row("maths-2", "mathematics", null),
+    ]);
+    expect(ids(rows)).toEqual(["maths-1", "maths-2", "bio-1", "bio-2"]);
+    expect(recommendations(rows, [], [])[0]?.action).toBe(
+      "Start Lesson maths-2",
+    );
+  });
+
+  it("keeps the order when nothing has been practised", () => {
+    const rows = [
+      row("bio-1", "biology", null),
+      row("maths-1", "mathematics", null),
+    ];
+    expect(currentSubjectFirst(rows)).toEqual(rows);
   });
 });

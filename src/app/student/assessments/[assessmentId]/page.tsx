@@ -34,10 +34,7 @@ async function Assessment({ params }: { params: Params }) {
     <>
       <title>{page.title}</title>
       <Breadcrumbs
-        items={[
-          { label: "Dashboard", href: "/student" },
-          { label: page.title },
-        ]}
+        items={[{ label: "Home", href: "/student" }, { label: page.title }]}
       />
       <header className="flex flex-col gap-2">
         <h1 className="text-3xl font-bold">{page.title}</h1>
@@ -66,7 +63,7 @@ async function Assessment({ params }: { params: Params }) {
         <>
           <AssessmentResults page={page} />
           <Link href="/student" className="btn btn-primary w-fit">
-            Back to your dashboard
+            Back to home
           </Link>
         </>
       )}

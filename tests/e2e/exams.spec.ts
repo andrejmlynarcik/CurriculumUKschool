@@ -61,6 +61,8 @@ test("a parent adds an exam, then lets the student add their own (ADR-017)", asy
   // The student sees it, and cannot add exams yet.
   await page.goto("/student/sign-in");
   await signInStudent(page, username, "3816");
+  await page.getByRole("link", { name: /^Spring maths test/ }).click();
+  await expect(page).toHaveURL("/student/exams");
   const comingUp = page.getByRole("region", { name: "Coming up" });
   await expect(comingUp).toContainText("Spring maths test");
   await expect(comingUp).toContainText("in 30 days");

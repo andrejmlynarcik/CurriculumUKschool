@@ -117,6 +117,9 @@ test("signed-in pages have no known accessibility faults", async ({
   const lesson = `${topic}/ALG-004-L01`;
   for (const path of [
     "/student",
+    "/student/progress",
+    "/student/me",
+    "/student/exams",
     "/student/learn",
     "/student/learn/mathematics",
     topic,
@@ -126,6 +129,18 @@ test("signed-in pages have no known accessibility faults", async ({
     await page.goto(path);
     results[path] = await problemsOn(page);
   }
+
+  // The student menu fits on one line on the smallest phone.
+  const size = page.viewportSize()!;
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/student");
+  const menu = page.getByRole("navigation", { name: "Main" });
+  await expect(menu.getByRole("link")).toHaveCount(4);
+  const boxes = await Promise.all(
+    (await menu.getByRole("link").all()).map((link) => link.boundingBox()),
+  );
+  expect(new Set(boxes.map((box) => Math.round(box!.y))).size).toBe(1);
+  await page.setViewportSize(size);
 
   await page.goto(`${lesson}/practice`);
   await page.getByLabel("Your answer (x = …)").fill("15");

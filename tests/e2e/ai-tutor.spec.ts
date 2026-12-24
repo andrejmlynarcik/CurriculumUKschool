@@ -28,6 +28,8 @@ test("the AI tutor needs the parent and the student to agree (ADR-019, ADR-025)"
   await page.goto("/student/sign-in");
   await signInStudent(page, username, "5291");
   await expect(page.getByText("Hi, Ari!")).toBeVisible();
+  await page.getByRole("link", { name: "Privacy and your choices" }).click();
+  await expect(page).toHaveURL("/student/me");
   await expect(page.getByRole("heading", { name: "Your choices" })).toHaveCount(
     0,
   );
