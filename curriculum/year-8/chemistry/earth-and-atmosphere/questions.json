@@ -1,0 +1,417 @@
+{
+  "kind": "question-bank",
+  "topicId": "earth-and-atmosphere",
+  "questions": [
+    {
+      "id": "ETH-001-Q001",
+      "objectiveId": "ETH-001",
+      "difficulty": "core",
+      "prompt": "Which gas makes up most of the air?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Oxygen", "Carbon dioxide", "Nitrogen", "Argon"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Dry air is about 78% nitrogen. Oxygen is about 21%.",
+      "hints": [
+        "It is not the gas we need for respiration.",
+        "It makes up nearly four fifths of the air."
+      ],
+      "misconceptions": ["Thinks that air is mostly oxygen"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
+    },
+    {
+      "id": "ETH-001-Q002",
+      "objectiveId": "ETH-001",
+      "difficulty": "apply",
+      "prompt": "Which list gives the layers of the Earth from the outside to the centre?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Crust, mantle, outer core, inner core",
+          "Mantle, crust, outer core, inner core",
+          "Crust, outer core, mantle, inner core",
+          "Inner core, outer core, mantle, crust"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "We live on the crust. Below it is the mantle, then the liquid outer core, then the solid inner core.",
+      "hints": [
+        "Which layer do we live on?",
+        "The two core layers are together at the centre."
+      ],
+      "misconceptions": ["Mixes up the positions of the crust and mantle"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
+    },
+    {
+      "id": "ETH-001-Q003",
+      "objectiveId": "ETH-001",
+      "difficulty": "challenge",
+      "prompt": "About how many cm³ of oxygen are there in 300 cm³ of dry air? Use 21% for oxygen.",
+      "answer": {
+        "type": "numeric",
+        "value": 63
+      },
+      "explanation": "21% of 300 = 0.21 × 300 = 63 cm³.",
+      "hints": ["Write 21% as a decimal.", "1% of 300 is 3."],
+      "misconceptions": [
+        "Uses the percentage as the volume without multiplying"
+      ],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
+    },
+    {
+      "id": "ETH-002-Q001",
+      "objectiveId": "ETH-002",
+      "difficulty": "core",
+      "prompt": "Which type of rock forms when melted rock cools and turns solid?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Sedimentary", "Metamorphic", "Fossil", "Igneous"],
+        "correctOptionIndex": 3
+      },
+      "explanation": "Igneous rocks, such as granite and basalt, form when magma or lava cools.",
+      "hints": ["Think of a volcano.", "Granite and basalt are examples."],
+      "misconceptions": ["Confuses igneous with metamorphic"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
+    },
+    {
+      "id": "ETH-002-Q002",
+      "objectiveId": "ETH-002",
+      "difficulty": "apply",
+      "prompt": "A rock is made of sand grains in layers. Some grains rub off when it is scratched. What type of rock is it?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Igneous", "Metamorphic", "Sedimentary", "Magma"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Grains, layers and a crumbly surface are typical of sedimentary rocks. This one is likely to be sandstone.",
+      "hints": [
+        "Which type is made of grains stuck together?",
+        "Igneous rocks have interlocking crystals."
+      ],
+      "misconceptions": [
+        "Uses hardness or colour instead of grains and layers"
+      ],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
+    },
+    {
+      "id": "ETH-002-Q003",
+      "objectiveId": "ETH-002",
+      "difficulty": "challenge",
+      "prompt": "Rock P has large crystals. Rock Q has tiny crystals. Both formed from the same magma. What is the best explanation?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "P cooled slowly deep underground; Q cooled quickly near the surface",
+          "P cooled quickly near the surface; Q cooled slowly deep underground",
+          "P is older than Q, so its crystals have had more time to grow since",
+          "P was squashed under many more layers of sediment than Q was"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Slow cooling gives crystals more time to grow, so they are larger.",
+      "hints": [
+        "Which gives crystals more time to grow?",
+        "Where does magma cool slowly?"
+      ],
+      "misconceptions": ["Thinks fast cooling makes large crystals"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
+    },
+    {
+      "id": "ETH-003-Q001",
+      "objectiveId": "ETH-003",
+      "difficulty": "core",
+      "prompt": "What is weathering?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Rock is carried away by a river to the sea",
+          "Rock at the surface is broken down",
+          "Rock melts deep underground",
+          "Layers of sediment are squashed together"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Weathering breaks rock down where it is, for example when water freezes in cracks. Carrying the pieces away is transport.",
+      "hints": [
+        "It happens before the pieces are moved.",
+        "Think of ice in a crack."
+      ],
+      "misconceptions": ["Confuses weathering with erosion or transport"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
+    },
+    {
+      "id": "ETH-003-Q002",
+      "objectiveId": "ETH-003",
+      "difficulty": "apply",
+      "prompt": "Which order turns an igneous rock at the surface into a sedimentary rock?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Deposition, weathering, transport, compaction",
+          "Weathering, compaction, transport, deposition",
+          "Transport, deposition, weathering, compaction",
+          "Weathering, transport, deposition, compaction"
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "The rock is broken up, carried away, dropped in layers and then squashed into new rock.",
+      "hints": [
+        "The rock must be broken up first.",
+        "The layers must settle before they can be squashed."
+      ],
+      "misconceptions": ["Puts compaction before deposition"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
+    },
+    {
+      "id": "ETH-003-Q003",
+      "objectiveId": "ETH-003",
+      "difficulty": "challenge",
+      "prompt": "Limestone is buried deep underground. It gets very hot and is squashed, but it does not melt. Later it is pushed up to the surface. What type of rock is found there?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Metamorphic",
+          "Igneous",
+          "Sedimentary",
+          "It is still limestone"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Heat and pressure without melting make a metamorphic rock. Limestone becomes marble.",
+      "hints": [
+        "Did the rock melt?",
+        "Which type forms through heat and pressure?"
+      ],
+      "misconceptions": ["Thinks any rock that gets very hot becomes igneous"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
+    },
+    {
+      "id": "ETH-004-Q001",
+      "objectiveId": "ETH-004",
+      "difficulty": "core",
+      "prompt": "Which process removes carbon dioxide from the air?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["Respiration", "Combustion", "Photosynthesis", "Decay"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "Plants take in carbon dioxide for photosynthesis. The other three add carbon dioxide to the air.",
+      "hints": [
+        "What do plants take in to make glucose?",
+        "Burning adds carbon dioxide."
+      ],
+      "misconceptions": ["Mixes up photosynthesis and respiration"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
+    },
+    {
+      "id": "ETH-004-Q002",
+      "objectiveId": "ETH-004",
+      "difficulty": "apply",
+      "prompt": "The amount of carbon dioxide in the air rose from 280 ppm to 420 ppm. By how many ppm did it rise?",
+      "answer": {
+        "type": "numeric",
+        "value": 140
+      },
+      "explanation": "420 − 280 = 140 ppm.",
+      "hints": [
+        "Find the difference between the two values.",
+        "Subtract 280 from 420."
+      ],
+      "misconceptions": ["Gives one of the two values instead of the change"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
+    },
+    {
+      "id": "ETH-004-Q003",
+      "objectiveId": "ETH-004",
+      "difficulty": "challenge",
+      "prompt": "A forest is cut down and the wood is burned. Why does this raise carbon dioxide in the air in two ways?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Burning removes oxygen, and the bare soil stops all respiration",
+          "Burning adds carbon dioxide, and fewer trees remove it",
+          "Burning makes fossil fuels, and the ash carries out photosynthesis",
+          "Burning adds nitrogen, and the animals in the forest breathe more"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Combustion releases the carbon stored in the wood. With fewer trees there is also less photosynthesis.",
+      "hints": [
+        "What does combustion release?",
+        "What did the trees do while they were alive?"
+      ],
+      "misconceptions": [
+        "Sees only the burning and forgets the lost photosynthesis"
+      ],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
+    },
+    {
+      "id": "ETH-005-Q001",
+      "objectiveId": "ETH-005",
+      "difficulty": "core",
+      "prompt": "What does it mean to say that a metal ore is a finite resource?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It is always very expensive to buy",
+          "It can be used only once and never used again",
+          "It is found in only one country",
+          "It is used up faster than new ore can form"
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "Ores take millions of years to form, so there is a limited supply that we could run out of.",
+      "hints": [
+        "\"Finite\" means limited.",
+        "How long does an ore take to form?"
+      ],
+      "misconceptions": ["Thinks finite means that something cannot be reused"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
+    },
+    {
+      "id": "ETH-005-Q002",
+      "objectiveId": "ETH-005",
+      "difficulty": "apply",
+      "prompt": "Making a tonne of a metal from ore uses 80 units of energy. Recycling a tonne uses 25 units. How many units of energy does recycling save?",
+      "answer": {
+        "type": "numeric",
+        "value": 55
+      },
+      "explanation": "80 − 25 = 55 units saved for each tonne.",
+      "hints": ["Compare the two amounts of energy.", "Subtract 25 from 80."],
+      "misconceptions": [
+        "Gives the energy used for recycling instead of the energy saved"
+      ],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
+    },
+    {
+      "id": "ETH-005-Q003",
+      "objectiveId": "ETH-005",
+      "difficulty": "challenge",
+      "prompt": "Recycling a tonne of a material saves 10 units of energy. Collecting and sorting it uses 12 units. Which conclusion is best supported?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Recycling it saves energy overall",
+          "Recycling it is pointless, because energy is the only thing that matters",
+          "Recycling it uses more energy overall, but may have other benefits",
+          "Recycling it has no drawbacks"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "It uses 12 − 10 = 2 units more overall. It could still save finite resources and reduce waste, so energy is not the only thing to consider.",
+      "hints": [
+        "Compare 10 units saved with 12 units used.",
+        "Is energy the only reason to recycle?"
+      ],
+      "misconceptions": ["Decides from one piece of data alone"],
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Chemistry aporoved\" [sic], for the lessons and questions drafted in PR #117."
+      }
+    }
+  ]
+}
