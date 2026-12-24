@@ -20,7 +20,10 @@ test("a student finds the algebra lessons from their dashboard", async ({
   await signInStudent(page, username, "2749");
   await expect(page).toHaveURL("/student");
 
-  await page.getByRole("link", { name: "Learn", exact: true }).click();
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "Learn", exact: true })
+    .click();
   await expect(
     page.getByRole("heading", { level: 1, name: "Choose a subject" }),
   ).toBeVisible();
