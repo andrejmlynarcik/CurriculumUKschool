@@ -20,9 +20,14 @@
       "misconceptions": [
         "Thinks any text that addresses the reader is persuasive"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "NFR-001-Q002",
@@ -45,9 +50,14 @@
         "What does the writer want the councillor to do?"
       ],
       "misconceptions": ["Confuses who the text is about with who it is for"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "NFR-001-Q003",
@@ -72,9 +82,14 @@
       "misconceptions": [
         "Chooses an audience linked to the topic instead of the way the text speaks to the reader"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "NFR-002-Q001",
@@ -97,9 +112,14 @@
         "Words like \"worst\" and \"finest\" give a judgement."
       ],
       "misconceptions": ["Treats a confident opinion as a fact"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "NFR-002-Q002",
@@ -122,9 +142,14 @@
         "Which part would some passengers disagree with?"
       ],
       "misconceptions": ["Thinks a sentence must be all fact or all opinion"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "NFR-002-Q003",
@@ -149,9 +174,14 @@
       "misconceptions": [
         "Thinks bias means a report has false facts, not one-sided wording"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "NFR-003-Q001",
@@ -176,9 +206,14 @@
       "misconceptions": [
         "Counts a conclusion worked out from the text as explicit"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "NFR-003-Q002",
@@ -203,9 +238,14 @@
       "misconceptions": [
         "Makes an inference from one detail and ignores the others"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "NFR-003-Q003",
@@ -228,9 +268,14 @@
         "Look at what comes after \"but\"."
       ],
       "misconceptions": ["Chooses a detail that goes against the inference"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "NFR-004-Q001",
@@ -253,9 +298,14 @@
         "Is it a question? Does it use numbers?"
       ],
       "misconceptions": ["Labels any positive statement as emotive language"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "NFR-004-Q002",
@@ -280,9 +330,14 @@
       "misconceptions": [
         "Thinks a rhetorical question is asking for information"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "NFR-004-Q003",
@@ -307,9 +362,14 @@
       "misconceptions": [
         "Names the technique instead of explaining its effect"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "NFR-005-Q001",
@@ -331,9 +391,14 @@
       "misconceptions": [
         "Assumes that texts on the same subject share a viewpoint"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "NFR-005-Q002",
@@ -358,9 +423,14 @@
       "misconceptions": [
         "Sees a negative detail, such as rain, and decides the whole text is negative"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     },
     {
       "id": "NFR-005-Q003",
@@ -385,9 +455,14 @@
       "misconceptions": [
         "Thinks a difference in tone means a difference in viewpoint"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #113."
+      }
     }
   ]
 }

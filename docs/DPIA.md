@@ -1,8 +1,8 @@
 # Data Protection Impact Assessment
 
 Version: 0.4
-Status: Version 0.2 accepted by the product owner on 2026-12-21; risk 10
-and the lawful basis changed since. Not legal advice.
+Status: Accepted by the product owner on 2026-12-24 (version 0.2 on
+2026-12-21). Not legal advice.
 Real student data still needs PRIVACY_REVIEW section 9 signed off.
 Date: 2026-12-23
 Follows: the ICO's DPIA template (steps 1 to 7). The facts come from
@@ -121,17 +121,17 @@ or severe. Overall: low, medium or high.
 | 8   | Deletion after 12 months without a student sign-in, daily (ADR-021); parents can delete at any time                                                                                | Eliminated | Low      |          |
 | 9   | Warning from 11 months on the parent dashboard with a "Keep" button; the job re-checks each student before deleting; dry runs. _Not built:_ email warnings (need a provider)       | Reduced    | Low      |          |
 | 10  | The product owner reported each processor's terms checked on 2026-12-21 (`docs/PROCESSOR_CHECKLIST.md`). _Open:_ Groq's terms say users must be 18 or over                         | Reduced    | Medium   |          |
-| 11  | Draft privacy notices for parents (`/privacy`) and students (`/privacy/students`), linked from sign-in pages and the footer. Accepted 2026-12-21, with a contact address           | Reduced    | Low      |          |
+| 11  | Draft privacy notices for parents (`/privacy`) and students (`/privacy/students`), linked from sign-in pages and the footer. Accepted 2026-12-21 and, as changed, 2026-12-24       | Reduced    | Low      |          |
 | 12  | Secrets only in Vercel and GitHub settings, never in the frontend or the repository; separate test and production projects; production not yet in use                              | Reduced    | Low      |          |
 
 ## Step 7. Sign-off
 
-| Item                            | Name / date                                  | Notes                                                                                                      |
-| ------------------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Measures approved by            | Andrej Mlynarcik (product owner), 2026-12-21 | Accepted as written                                                                                        |
-| Residual risks approved by      | Andrej Mlynarcik (product owner), 2026-12-21 | Accepted as assessed; risk 10 is medium again since 2026-12-23 (Groq's age rule) and needs approving again |
-| Advice from a qualified adviser | _not yet sought_                             | Recommended on lawful bases and Article 9                                                                  |
-| Decision on proceeding          | _not yet_                                    | Real student data only after this and PRIVACY_REVIEW section 9 are signed off                              |
+| Item                            | Name / date                                  | Notes                                                                                          |
+| ------------------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Measures approved by            | Andrej Mlynarcik (product owner), 2026-12-24 | Accepted as written (version 0.4)                                                              |
+| Residual risks approved by      | Andrej Mlynarcik (product owner), 2026-12-24 | Accepted as assessed (version 0.4), including risk 10 at medium; Groq's age rule is still open |
+| Advice from a qualified adviser | _not yet sought_                             | Recommended on lawful bases and Article 9                                                      |
+| Decision on proceeding          | _not yet_                                    | Real student data only after this and PRIVACY_REVIEW section 9 are signed off                  |
 
 Review this assessment again before AI tutoring reaches students
 (PRIVACY_REVIEW section 8 item 11), and whenever an ADR changes what

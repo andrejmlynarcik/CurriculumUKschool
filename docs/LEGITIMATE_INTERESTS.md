@@ -1,8 +1,8 @@
 # Legitimate Interests Assessment
 
 Version: 0.1
-Status: Draft for the product owner, who chose this basis on 2026-12-23
-(ADR-022). Not legal advice; a qualified adviser has not confirmed it.
+Status: Accepted by the product owner on 2026-12-24, who chose this basis
+on 2026-12-23 (ADR-022). Not legal advice; a qualified adviser has not confirmed it.
 Date: 2026-12-23
 
 UK GDPR Article 6(1)(f) needs three tests before relying on legitimate

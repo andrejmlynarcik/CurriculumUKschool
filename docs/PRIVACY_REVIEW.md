@@ -1,8 +1,8 @@
 # Privacy Review
 
-Version: 0.16
+Version: 0.17
 Status: Draft for the product owner. Not signed off.
-Date: 2026-12-23
+Date: 2026-12-24
 Scope: the application as built up to M7 (commit `edaecd5`), with
 emphasis on the M7 data: exam dates, assessment results and extra time.
 
@@ -157,8 +157,8 @@ time saved earlier without consent is never applied.
    changes are announced on the dashboard, and reasons and 30 days'
    notice were added. Still needed: a **postal address**
    (`providerPostalAddress` in `src/components/privacy/contact.ts`;
-   E-Commerce Regulations 2002, regulation 6), and the product owner's
-   review of the terms.
+   E-Commerce Regulations 2002, regulation 6). The product owner accepted
+   the wording of the terms and the changed notices on 2026-12-24.
 3. ~~Monitoring notice for students~~ (done in version 0.2): say on the student dashboard
    that their parent can see their progress and results.
 4. ~~Lawful basis~~ (decided in version 0.8, ADR-021): see section 9.
@@ -201,15 +201,13 @@ time saved earlier without consent is never applied.
     for the same reason.
 12. ~~Lawful basis for the student's data~~ (decided in version 0.16,
     ADR-022): legitimate interests, not the contract with the parent.
-    Still needed: the product owner's review of
-    `docs/LEGITIMATE_INTERESTS.md` and the changed notices, and an
-    adviser's view, including whether a parent's consent is enough for a
+    The product owner accepted `docs/LEGITIMATE_INTERESTS.md` and the
+    changed notices on 2026-12-24. Still needed: an adviser's view, including whether a parent's consent is enough for a
     student aged 13.
 
 Items 1, 3 to 8 and 10 are done. Item 9 is open for Groq only,
-and item 12's wording needs review.
-Item 2 (the terms of use) needs the product owner's review, and possibly
-qualified advice.
+item 11 is open with it, item 2 needs the postal address, and item 12
+needs an adviser's view.
 
 ## 9. Sign-off
 
@@ -232,8 +230,9 @@ records the decision here.
 - Retention period: **12 months** without the student signing in;
   warned on the parent's dashboard from 11 months, where the parent can
   keep the account for 12 more months (ADR-021, 2026-12-20).
-- DPIA and privacy notice wording: accepted by the product owner on
-  2026-12-21. The notices and DPIA changed on 2026-12-23 and need
-  accepting again. This is not the sign-off of this review.
+- Wording of the terms of use, privacy notices, DPIA (version 0.4) and
+  legitimate interests assessment: accepted by the product owner on
+  2026-12-24 ("All yes", in a Claude Code session). This is not the
+  sign-off of this review.
 - Signed off by: _not signed off_ (in section 8, items 2,
   9, 11 and 12 are still open)
