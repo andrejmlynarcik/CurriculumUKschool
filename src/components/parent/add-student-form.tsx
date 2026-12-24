@@ -60,11 +60,7 @@ export function AddStudentForm() {
   }
 
   return (
-    <form
-      onSubmit={onSubmit}
-      noValidate
-      className="flex max-w-sm flex-col gap-4"
-    >
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
       <h3 className="text-xl font-semibold">Add a student</h3>
       <p id={`${id}-rules`} className="text-sm text-slate-700">
         Usernames are 3–20 letters, digits or underscores. PINs are 4–6 digits;
