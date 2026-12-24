@@ -87,6 +87,7 @@ const statusFor: Record<AuthErrorCode, number> = {
   role_conflict: 403,
   provider_not_allowed: 403,
   not_invited: 403,
+  email_not_verified: 403,
 };
 
 const studentStatusFor: Record<StudentAccountErrorCode, number> = {
@@ -259,8 +260,8 @@ export function createSessionRoutes(options: SessionRouteOptions) {
 
     /**
      * POST /api/v1/auth/parents — { idToken, termsVersion } → parent
-     * role. Refused unless the parent agreed to the current terms of use;
-     * the agreement is recorded with the server's time.
+     * role. Refused unless the parent agreed to the current terms of use
+     * and confirmed their email address; the agreement is recorded with the server's time.
      */
     registerParent: (request: NextRequest) =>
       guarded(request, options, true, async (gateway) => {

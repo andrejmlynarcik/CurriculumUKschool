@@ -8,6 +8,7 @@ import {
   newParentPage,
   parentPassword,
   signInStudent,
+  openConfirmationLink,
   signUpParent,
   test,
   uniqueUsername,
@@ -229,6 +230,35 @@ test("a parent deletes their own account and their students", async ({
   await expect(formAlert(page)).toHaveText(/username and PIN don't match/);
 });
 
+test("a new parent sees nothing until their email is confirmed", async ({
+  page,
+}) => {
+  const email = `${uniqueUsername()}@example.test`;
+  await page.goto("/parent/sign-in");
+  await page.getByRole("button", { name: /create a parent account/i }).click();
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(parentPassword);
+  await page.getByRole("checkbox", { name: /terms of use/ }).check();
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Confirm your email address" }),
+  ).toBeFocused({ timeout: 15_000 });
+
+  await page.getByRole("button", { name: "I've opened the link" }).click();
+  await expect(formAlert(page)).toHaveText(/isn't confirmed yet/);
+  await page.goto("/parent");
+  await expect(page).toHaveURL("/parent/sign-in");
+
+  // Later, on a fresh visit: confirm, sign in, agree to the terms, done.
+  await openConfirmationLink(email);
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(parentPassword);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.getByRole("checkbox", { name: /terms of use/ }).check();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(page).toHaveURL("/parent", { timeout: 15_000 });
+});
+
 test("a parent can show their password and get a reset link", async ({
   browser,
   page,
@@ -244,6 +274,11 @@ test("a parent can show their password and get a reset link", async ({
   await expect(password).toHaveAttribute("type", "text");
   await page.getByRole("checkbox", { name: /terms of use/ }).check();
   await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page.getByText(/sent a link to/)).toBeVisible({
+    timeout: 15_000,
+  });
+  await openConfirmationLink(email);
+  await page.getByRole("button", { name: "I've opened the link" }).click();
   await expect(page).toHaveURL("/parent", { timeout: 15_000 });
   // The agreement was recorded, so the dashboard doesn't ask again.
   await expect(

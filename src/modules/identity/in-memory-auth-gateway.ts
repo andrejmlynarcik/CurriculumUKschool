@@ -11,6 +11,8 @@ interface FakeAccount {
   signInProvider: string;
   authTime: Date;
   email?: string;
+  /** Confirmed unless a test says otherwise. */
+  emailVerified?: boolean;
   revoked?: boolean;
 }
 
@@ -34,6 +36,7 @@ export class InMemoryAuthGateway implements AuthGateway {
       signInProvider: account.signInProvider,
       authTime: account.authTime,
       ...(account.email ? { email: account.email } : {}),
+      emailVerified: account.emailVerified ?? true,
     };
   }
 

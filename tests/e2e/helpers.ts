@@ -37,6 +37,22 @@ export function uniqueUsername(): string {
 /** The password every test parent uses. */
 export const parentPassword = "correct-horse-42";
 
+/** Opens the newest confirmation link the Auth emulator "sent". */
+export async function openConfirmationLink(email: string): Promise<void> {
+  const response = await fetch(
+    "http://127.0.0.1:9099/emulator/v1/projects/demo-year8-learning/oobCodes",
+  );
+  const { oobCodes = [] } = (await response.json()) as {
+    oobCodes?: { email: string; requestType: string; oobLink: string }[];
+  };
+  const link = oobCodes.findLast(
+    (code) => code.email === email && code.requestType === "VERIFY_EMAIL",
+  )?.oobLink;
+  if (!link) throw new Error(`No confirmation email for ${email}`);
+  const opened = await fetch(link);
+  if (!opened.ok) throw new Error(`Confirmation link: ${opened.status}`);
+}
+
 /** Signs up a new parent; returns their email. */
 export async function signUpParent(page: Page): Promise<string> {
   const email = `${uniqueUsername()}@example.test`;
@@ -46,6 +62,11 @@ export async function signUpParent(page: Page): Promise<string> {
   await page.getByLabel("Password", { exact: true }).fill(parentPassword);
   await page.getByRole("checkbox", { name: /terms of use/ }).check();
   await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page.getByText(/sent a link to/)).toBeVisible({
+    timeout: 15_000,
+  });
+  await openConfirmationLink(email);
+  await page.getByRole("button", { name: "I've opened the link" }).click();
   // Sign-up creates the account, registers the parent, sets role claims
   // and starts a session. The first ones after the server starts run
   // cold and have taken over 5 s in CI, so allow longer than the default.

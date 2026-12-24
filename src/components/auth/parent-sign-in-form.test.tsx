@@ -1,11 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const firebaseAuth = vi.hoisted(() => ({
   signInWithEmailAndPassword: vi.fn(),
   createUserWithEmailAndPassword: vi.fn(),
   deleteUser: vi.fn(async () => undefined),
+  sendEmailVerification: vi.fn(async () => undefined),
   sendPasswordResetEmail: vi.fn(async () => undefined),
   signOut: vi.fn(async () => undefined),
 }));
@@ -170,6 +171,128 @@ describe("ParentSignInForm", () => {
         idToken: "token",
         termsVersion: currentTerms.version,
       }),
+    });
+  });
+
+  describe("with an unconfirmed email address", () => {
+    const reply = (status: number, body: object) =>
+      new Response(JSON.stringify(body), { status });
+    const unconfirmed = () => reply(403, { error: "email_not_verified" });
+    const user = { getIdToken: vi.fn(async () => "token") };
+
+    beforeEach(() => {
+      vi.clearAllMocks();
+      firebaseAuth.createUserWithEmailAndPassword.mockResolvedValue({ user });
+      firebaseAuth.signInWithEmailAndPassword.mockResolvedValue({ user });
+    });
+
+    async function submit(button: string) {
+      await userEvent.type(screen.getByLabelText("Email"), "a@example.test");
+      await userEvent.type(screen.getByLabelText("Password"), "long-password");
+      if (button === "Create account") {
+        await userEvent.click(screen.getByRole("checkbox", { name: /terms/ }));
+      }
+      await userEvent.click(screen.getByRole("button", { name: button }));
+      expect(
+        await screen.findByRole("heading", {
+          name: "Confirm your email address",
+        }),
+      ).toHaveFocus();
+    }
+
+    it("emails a link after sign-up, and opens nothing until it is used", async () => {
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce(unconfirmed())
+        .mockResolvedValueOnce(reply(403, { error: "no_role" }))
+        .mockResolvedValueOnce(unconfirmed())
+        .mockResolvedValueOnce(reply(403, { error: "no_role" }))
+        .mockResolvedValue(reply(200, {}));
+      vi.stubGlobal("fetch", fetchMock);
+      render(<ParentSignInForm config={config} />);
+      await userEvent.click(
+        screen.getByRole("button", { name: /create a parent account/i }),
+      );
+      await submit("Create account");
+
+      expect(
+        firebaseAuth.sendEmailVerification,
+      ).toHaveBeenCalledExactlyOnceWith(user);
+      expect(screen.getByRole("status")).toHaveTextContent(
+        /sent a link to a@example.test/,
+      );
+      expect(
+        screen.getByRole("button", { name: /Send again in/ }),
+      ).toBeDisabled();
+
+      const go = screen.getByRole("button", { name: "I've opened the link" });
+      await userEvent.click(go);
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        "isn't confirmed yet",
+      );
+      expect(navigation.loadPage).not.toHaveBeenCalled();
+
+      await userEvent.click(go);
+      await vi.waitFor(() =>
+        expect(navigation.loadPage).toHaveBeenCalledWith("/parent"),
+      );
+      // The terms ticked at sign-up are sent once the address is confirmed.
+      expect(fetchMock.mock.calls[4]?.[1]).toMatchObject({
+        body: JSON.stringify({
+          idToken: "token",
+          termsVersion: currentTerms.version,
+        }),
+      });
+    });
+
+    it("asks an existing parent to send the email, and to sign in again if they took long", async () => {
+      vi.stubGlobal(
+        "fetch",
+        vi
+          .fn()
+          .mockResolvedValueOnce(unconfirmed())
+          .mockResolvedValue(reply(401, { error: "stale_sign_in" })),
+      );
+      render(<ParentSignInForm config={config} />);
+      await submit("Sign in");
+
+      expect(firebaseAuth.sendEmailVerification).not.toHaveBeenCalled();
+      await userEvent.click(
+        screen.getByRole("button", { name: "Send the email" }),
+      );
+      expect(firebaseAuth.sendEmailVerification).toHaveBeenCalledOnce();
+
+      await userEvent.click(
+        await screen.findByRole("button", { name: "I've opened the link" }),
+      );
+      expect(
+        await screen.findByText("Please sign in again to continue."),
+      ).toBeInTheDocument();
+      expect(screen.getByLabelText("Password")).toBeInTheDocument();
+      expect(firebaseAuth.signOut).toHaveBeenCalled();
+    });
+
+    it("says so when the email can't be sent, and lets the parent leave", async () => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async () => unconfirmed()),
+      );
+      firebaseAuth.sendEmailVerification.mockRejectedValueOnce({
+        code: "auth/too-many-requests",
+      });
+      render(<ParentSignInForm config={config} />);
+      await submit("Sign in");
+      await userEvent.click(
+        screen.getByRole("button", { name: "Send the email" }),
+      );
+
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        "Too many attempts",
+      );
+      await userEvent.click(
+        screen.getByRole("button", { name: "Use a different account" }),
+      );
+      expect(await screen.findByLabelText("Password")).toBeInTheDocument();
     });
   });
 

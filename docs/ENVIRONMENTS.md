@@ -111,7 +111,8 @@ Security rules live in `firestore.rules` and are tested in
 
 With the emulators running, parent sign-in works at
 http://localhost:3000/parent/sign-in: create an account with any email
-address (the Auth emulator sends no email), add a student in the parent
+address, open the confirmation link that the Auth emulator prints in its
+terminal instead of emailing it, add a student in the parent
 area, then sign in as that student at http://localhost:3000/student/sign-in. Without the emulators, the
 sign-in page shows that sign-in is not available, which is what Vercel
 previews show until the test Firebase project is set up (section 7).
@@ -167,6 +168,12 @@ One-time setup, done by the product owner:
 
 Then redeploy a preview. Sign-in should work, and the Firestore data
 should appear in the console.
+
+New parents must open a link that Firebase emails them before their
+account works (ADR-023); parents who signed up earlier are asked at their
+next sign-in. When you invite someone, tell them to open such a link only
+if they have just signed up. Firebase's **Authentication → Templates**
+sets the email's sender name and wording.
 
 Keep the service account key out of chat, email and Git. If it leaks,
 delete it under Service accounts → Manage keys and generate a new one.
