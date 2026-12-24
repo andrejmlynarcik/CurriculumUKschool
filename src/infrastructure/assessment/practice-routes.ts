@@ -11,19 +11,27 @@ import {
 } from "@/modules/assessment/progress";
 import type { CurriculumCatalog } from "@/modules/curriculum/catalog";
 import type { Question } from "@/modules/curriculum/schema";
+import {
+  isOver,
+  type AssessmentRepository,
+} from "@/modules/exam-preparation/assessments";
+import { rateLimits } from "@/modules/identity/rate-limit";
 import type { AuthGateway } from "@/modules/identity/session";
 
 import {
   error,
   guarded,
+  limitClient,
   readJson,
   sessionUserFrom,
+  type RateLimitOptions,
 } from "../auth/route-handlers";
 
-export interface PracticeRouteOptions {
+export interface PracticeRouteOptions extends RateLimitOptions {
   gateway: () => AuthGateway | null;
   catalog: () => CurriculumCatalog;
   progress: () => PracticeProgressRepository;
+  assessments: () => AssessmentRepository;
   now?: () => Date;
 }
 
@@ -35,21 +43,32 @@ type Handler = (
 
 /**
  * Route handlers for /api/v1/practice/*. Students only; a question is
- * only found when it belongs to a lesson the student can open.
+ * only found when it belongs to a lesson the student can open. A question
+ * in the student's running timed check gets no marks, hints or solution
+ * here until the check ends (exam conditions, ADR-018).
  */
 export function createPracticeRoutes(options: PracticeRouteOptions) {
+  const now = () => options.now?.() ?? new Date();
+
   const forStudent =
     (handle: Handler) => (request: NextRequest, questionId: string) =>
       guarded(request, options, true, async (gateway) => {
         const user = await sessionUserFrom(request, gateway);
         if (!user) return error(401, "signed_out");
         if (user.role !== "student") return error(403, "forbidden");
+        await limitClient(request, options, rateLimits.practice);
         const question = await options.catalog().getQuestion(questionId);
         if (!question) return error(404, "not_found");
+        const running = await options.assessments().findInProgress(user.uid);
+        if (
+          running &&
+          !isOver(running, now()) &&
+          running.questions.some((asked) => asked.questionId === question.id)
+        ) {
+          return error(409, "assessment_in_progress");
+        }
         return handle(question, user.uid, request);
       });
-
-  const now = () => options.now?.() ?? new Date();
 
   return {
     /**
