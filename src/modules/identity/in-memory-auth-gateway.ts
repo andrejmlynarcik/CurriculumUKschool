@@ -81,7 +81,11 @@ export class InMemoryAuthGateway implements AuthGateway {
   async getAccount(uid: string) {
     const account = this.accounts.get(uid);
     return account
-      ? { email: account.email, createdAt: account.authTime }
+      ? {
+          email: account.email,
+          emailVerified: account.emailVerified ?? true,
+          createdAt: account.authTime,
+        }
       : null;
   }
 

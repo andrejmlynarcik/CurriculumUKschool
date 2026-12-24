@@ -71,6 +71,7 @@ export function createStudentRoutes(options: StudentRouteOptions) {
       guarded(request, options, true, async (gateway) => {
         const parent = await sessionUserFrom(request, gateway);
         if (!parent) return error(401, "signed_out");
+        await limitClient(request, options, rateLimits.studentAccountChanges);
         if (
           parent.role === "parent" &&
           !(await options.mayAddStudents(parent.uid, gateway))
@@ -99,6 +100,7 @@ export function createStudentRoutes(options: StudentRouteOptions) {
       guarded(request, options, true, async (gateway) => {
         const parent = await sessionUserFrom(request, gateway);
         if (!parent) return error(401, "signed_out");
+        await limitClient(request, options, rateLimits.studentAccountChanges);
         await resetStudentPin(
           parent,
           studentId,
@@ -116,6 +118,7 @@ export function createStudentRoutes(options: StudentRouteOptions) {
       guarded(request, options, true, async (gateway) => {
         const parent = await sessionUserFrom(request, gateway);
         if (!parent) return error(401, "signed_out");
+        await limitClient(request, options, rateLimits.studentAccountChanges);
         const { deleteOn } = await keepStudentAccount(
           parent,
           studentId,
@@ -157,6 +160,7 @@ export function createStudentRoutes(options: StudentRouteOptions) {
       guarded(request, options, true, async (gateway) => {
         const parent = await sessionUserFrom(request, gateway);
         if (!parent) return error(401, "signed_out");
+        await limitClient(request, options, rateLimits.studentAccountChanges);
         await deleteStudentAccount(
           parent,
           studentId,

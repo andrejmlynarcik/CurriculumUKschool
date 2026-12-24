@@ -1,6 +1,6 @@
 # Privacy Review
 
-Version: 0.23
+Version: 0.24
 Status: Draft for the product owner. Not signed off.
 Date: 2026-12-24
 Scope: the application as built up to M7 (commit `edaecd5`), with
@@ -140,6 +140,9 @@ time saved earlier without consent is never applied.
   addresses are stored only as HMACs.
 - Sessions are httpOnly cookies, revoked on sign-out everywhere. Students
   get short sessions.
+- A student's session starts only from the PIN check. A password added
+  to the account through Firebase's public API is refused, so a PIN reset
+  closes every way in (security review, 2026-12-24).
 - Student deletion removes every record (DATA_MODEL section 4), and
   tests cover it.
 - Server errors are logged by type and page only. Next.js's own error

@@ -220,4 +220,28 @@ describe("Firebase auth gateway", () => {
       code: "role_conflict",
     });
   });
+
+  it("refuses a student who added a password to their own account", async () => {
+    // Anyone signed in may do this from the browser with Firebase's public
+    // API. It must not become a way in that a PIN reset doesn't close.
+    const uid = `student-${crypto.randomUUID()}`;
+    await gateway.ensureRole(uid, "student");
+    const withPin = await emulatorCall("accounts:signInWithCustomToken", {
+      token: await gateway.createCustomToken(uid),
+    });
+    await expect(startSession(gateway, withPin.idToken)).resolves.toBeDefined();
+    const email = unique();
+    await emulatorCall("accounts:update", {
+      idToken: withPin.idToken,
+      email,
+      password: "correct-horse-42",
+    });
+    await gateway.revokeSessions(uid); // What a PIN reset does.
+
+    const { idToken, localId } = await signIn(email);
+    expect(localId).toBe(uid);
+    await expect(startSession(gateway, idToken)).rejects.toMatchObject({
+      code: "provider_not_allowed",
+    });
+  });
 });

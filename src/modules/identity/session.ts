@@ -94,6 +94,13 @@ function mayRegisterAsParent(policy: ParentSignUpPolicy, email?: string) {
   return !!email && policy.emails.has(email.trim().toLowerCase());
 }
 
+export interface AccountDetails {
+  email: string | undefined;
+  /** Whether the person has confirmed that they own `email`. */
+  emailVerified: boolean;
+  createdAt: Date;
+}
+
 /** Firebase Authentication, as the identity module needs it. */
 export interface AuthGateway {
   /** Rejects invalid, expired or revoked tokens. */
@@ -111,10 +118,8 @@ export interface AuthGateway {
     cookie: string,
     options?: { checkRevoked?: boolean },
   ): Promise<SessionUser | null>;
-  /** The account's address and age; null if there is no such account. */
-  getAccount(
-    uid: string,
-  ): Promise<{ email: string | undefined; createdAt: Date } | null>;
+  /** The account's details; null if there is no such account. */
+  getAccount(uid: string): Promise<AccountDetails | null>;
   /** Signs the user out everywhere. Ignores unknown users. */
   revokeSessions(uid: string): Promise<void>;
   /** Deletes the account; its sessions stop working. No error if absent. */
@@ -240,6 +245,13 @@ export async function startSession(
 ): Promise<StartedSession> {
   const { token, verified } = await verify(gateway, idToken);
   if (!verified.role) throw new AuthError("no_role");
+  // Students come in only through the PIN check. A signed-in browser can add
+  // a password to its own account with Firebase's public API; accepting it
+  // would leave a way in that a PIN reset doesn't close.
+  if (verified.role !== "student") requirePasswordAccount(verified);
+  else if (verified.signInProvider !== "custom") {
+    throw new AuthError("provider_not_allowed");
+  }
   if (now.getTime() - verified.authTime.getTime() > maxSignInAgeMs) {
     throw new AuthError("stale_sign_in");
   }

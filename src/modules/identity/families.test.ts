@@ -58,4 +58,19 @@ describe("ensureFamily", () => {
     expect(await deps.families.list()).toHaveLength(1);
     expect(await ensureFamily("unknown", deps)).toBeNull();
   });
+
+  it("never links an address its owner has not confirmed", async () => {
+    const gateway = new InMemoryAuthGateway();
+    gateway.addAccount("p2", {
+      role: "parent",
+      signInProvider: "password",
+      authTime: at,
+      email: "invited@example.test",
+      emailVerified: false,
+    });
+    const families = createInMemoryFamilies();
+    await families.recordCheck("invited@example.test", "Neighbour", at);
+    expect(await ensureFamily("p2", { families, gateway })).toBeNull();
+    expect((await families.get("invited@example.test"))?.signedUp).toBeNull();
+  });
 });

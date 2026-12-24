@@ -97,7 +97,9 @@ export async function ensureFamily(
   const known = await deps.families.getByParent(parentUid);
   if (known) return known;
   const account = await deps.gateway.getAccount(parentUid);
-  if (!account?.email) return null;
+  // An address counts only once its owner has confirmed it: it may be one
+  // the admin invited.
+  if (!account?.email || !account.emailVerified) return null;
   return deps.families.recordSignUp(
     normaliseEmail(account.email),
     parentUid,
