@@ -1442,9 +1442,8 @@ Date:
 
 ## ADR-025: The student agrees too
 
-Status: Approved by the product owner on 2026-12-24 (the step itself).
-The wording the student and parent read needs acceptance with the pull
-request that adds it.
+Status: Approved by the product owner on 2026-12-24, with the wording
+the student and parent read (pull request #124).
 
 The AI tutor and extra time rely on consent. A child of 13 or over can
 give their own; under 13 a parent must. The app does not know which
@@ -1465,3 +1464,26 @@ Decision:
 - The parent sees whether the student has agreed. Only the latest
   agreement date is kept, not a history.
 - An assessment already started keeps the time it started with.
+
+## ADR-026: Parents confirm parental responsibility
+
+Status: Proposed. The approach was recommended in `docs/ICO_CHECK.md`
+section 4 (version 0.2); the wording needs the product owner's
+acceptance.
+
+For a child under 13, the service must make reasonable efforts to check
+that the person consenting has parental responsibility.
+
+Decision, for a few invited families the product owner knows:
+
+- At sign-up the parent ticks a second box: they are an adult with
+  parental responsibility for each child they add. The server refuses to
+  register a parent without it (`responsibility_required`).
+- It is recorded with the agreement to the terms. Parents who signed up
+  earlier are asked on their dashboard; their use is not blocked.
+- The product owner checks each family before inviting them and keeps a
+  short private record (`docs/ENVIRONMENTS.md`, section 7). It is never
+  kept in this repository.
+
+A tick box is a declaration, not proof. Opening to the public needs a
+stronger check.

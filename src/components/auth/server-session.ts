@@ -1,5 +1,7 @@
 import type { User } from "firebase/auth";
 
+import type { ParentAgreement } from "@/modules/identity/terms";
+
 /** Error codes from /api/v1/auth/*, plus network failures. */
 export class SessionRequestError extends Error {
   constructor(
@@ -48,7 +50,7 @@ export async function sendJson(
 async function postIdToken(
   path: string,
   idToken: string,
-  extra: { termsVersion?: string } = {},
+  extra: Partial<ParentAgreement> = {},
 ) {
   await sendJson(path, { idToken, ...extra });
 }
@@ -57,16 +59,16 @@ async function postIdToken(
  * Exchanges the Firebase sign-in for a server session cookie (ADR-007).
  * New accounts are registered for the parent role first; an existing
  * account without a role (sign-up interrupted earlier) is registered on
- * its first sign-in. Registering needs `termsVersion`, the terms of use
- * the parent ticked; without it the server answers `terms_required`.
+ * its first sign-in. Registering needs `agreement`, what the parent
+ * ticked; without it the server answers `terms_required`.
  */
 export async function startParentSession(
   user: User,
   isNewAccount = false,
-  termsVersion?: string,
+  agreement?: ParentAgreement,
 ) {
   if (isNewAccount) {
-    await registerAndStart(user, termsVersion);
+    await registerAndStart(user, agreement);
     return;
   }
   try {
@@ -75,14 +77,12 @@ export async function startParentSession(
     if (!(error instanceof SessionRequestError) || error.code !== "no_role") {
       throw error;
     }
-    await registerAndStart(user, termsVersion);
+    await registerAndStart(user, agreement);
   }
 }
 
-async function registerAndStart(user: User, termsVersion?: string) {
-  await postIdToken("/api/v1/auth/parents", await user.getIdToken(), {
-    termsVersion,
-  });
+async function registerAndStart(user: User, agreement?: ParentAgreement) {
+  await postIdToken("/api/v1/auth/parents", await user.getIdToken(), agreement);
   // Refresh so the new token carries the role claim.
   await postIdToken("/api/v1/auth/session", await user.getIdToken(true));
 }

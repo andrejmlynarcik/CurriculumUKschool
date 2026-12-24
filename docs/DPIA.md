@@ -1,9 +1,9 @@
 # Data Protection Impact Assessment
 
 Version: 0.5
-Status: Version 0.4 was accepted by the product owner on 2026-12-24
-(version 0.2 on 2026-12-21). Version 0.5 adds only the student's own
-agreement (ADR-025) and is not accepted yet. Not legal advice.
+Status: Accepted by the product owner on 2026-12-24 (version 0.2 on
+2026-12-21). Version 0.5 added the student's own agreement (ADR-025).
+Not legal advice.
 Real student data still needs PRIVACY_REVIEW section 9 signed off.
 Date: 2026-12-24
 Follows: the ICO's DPIA template (steps 1 to 7). The facts come from

@@ -66,6 +66,7 @@ async function ParentDashboard() {
       {terms === "agreed" ? null : (
         <AcceptTerms
           version={currentTerms.version}
+          confirmOnly={terms === "unconfirmed"}
           changedFrom={
             terms === "changed"
               ? dayFormat.format(new Date(currentTerms.effectiveFrom))

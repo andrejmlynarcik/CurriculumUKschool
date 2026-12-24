@@ -21,10 +21,26 @@ describe("AcceptTerms", () => {
     expect(fetchMock).toHaveBeenCalledWith(
       "/api/v1/parent/terms",
       expect.objectContaining({
-        body: JSON.stringify({ termsVersion: "2027-02-01" }),
+        body: JSON.stringify({
+          termsVersion: "2027-02-01",
+          parentalResponsibility: true,
+        }),
       }),
     );
     expect(router.refresh).toHaveBeenCalled();
+  });
+
+  it("asks parents who already agreed only to confirm (ADR-026)", () => {
+    render(<AcceptTerms version="2026-12-23" changedFrom={null} confirmOnly />);
+    expect(
+      screen.getByRole("heading", {
+        name: "Please confirm you are the parent",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /^I am an adult with parental/ }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "terms of use" })).toBeNull();
   });
 
   it("reports a failure", async () => {
