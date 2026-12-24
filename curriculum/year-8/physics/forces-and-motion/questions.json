@@ -14,9 +14,14 @@
       "explanation": "speed = distance ÷ time = 400 ÷ 20 = 20 m/s.",
       "hints": ["Use speed = distance ÷ time.", "Work out 400 ÷ 20."],
       "misconceptions": ["Multiplies distance and time to find speed"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "FRC-001-Q002",
@@ -33,9 +38,14 @@
         "Then use distance = speed × time."
       ],
       "misconceptions": ["Uses minutes with a speed in metres per second"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "FRC-001-Q003",
@@ -54,9 +64,14 @@
       "misconceptions": [
         "Divides by the number of minutes, or writes 15 minutes as 0.15 hours"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "FRC-002-Q001",
@@ -79,9 +94,14 @@
         "If the distance stays the same, what is the object doing?"
       ],
       "misconceptions": ["Reads a flat line as steady speed"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "FRC-002-Q002",
@@ -138,9 +158,14 @@
       "misconceptions": [
         "Reads the distance from the graph and gives it as the speed"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "FRC-002-Q003",
@@ -197,9 +222,14 @@
       "misconceptions": [
         "Divides the total distance by the total time instead of using the section"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "FRC-003-Q001",
@@ -218,9 +248,14 @@
       "misconceptions": [
         "Adds all of the forces without looking at their directions"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "FRC-003-Q002",
@@ -245,9 +280,14 @@
       "misconceptions": [
         "Thinks balanced forces mean that an object must be still"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "FRC-003-Q003",
@@ -272,9 +312,14 @@
       "misconceptions": [
         "Thinks an object always moves in the direction of the resultant force"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "FRC-004-Q001",
@@ -288,9 +333,14 @@
       "explanation": "pressure = force ÷ area = 300 ÷ 6 = 50 N/m².",
       "hints": ["Use pressure = force ÷ area.", "Work out 300 ÷ 6."],
       "misconceptions": ["Multiplies force by area to find pressure"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "FRC-004-Q002",
@@ -309,9 +359,14 @@
       "misconceptions": [
         "Divides when the formula needs to be rearranged to multiply"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "FRC-004-Q003",
@@ -336,9 +391,14 @@
       "misconceptions": [
         "Thinks weight changes when an object is turned round"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "FRC-005-Q001",
@@ -355,9 +415,14 @@
         "Work out 30 × 2."
       ],
       "misconceptions": ["Divides the force by the distance"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "FRC-005-Q002",
@@ -376,9 +441,14 @@
       "misconceptions": [
         "Thinks the forces on a balanced seesaw must be equal"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "FRC-005-Q003",
@@ -401,9 +471,14 @@
         "Compare the moments, not the weights."
       ],
       "misconceptions": ["Compares only the forces and ignores the distances"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     }
   ]
 }

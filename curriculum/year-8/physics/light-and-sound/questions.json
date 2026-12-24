@@ -23,9 +23,14 @@
         "Think of pushing and pulling a slinky."
       ],
       "misconceptions": ["Mixes up longitudinal and transverse waves"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "WAV-001-Q002",
@@ -350,9 +355,14 @@
       "misconceptions": [
         "Measures from the bottom of a trough to the top of a peak"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "WAV-001-Q003",
@@ -371,9 +381,14 @@
       "misconceptions": [
         "Gives the number of waves in a minute as the frequency"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "WAV-002-Q001",
@@ -396,9 +411,14 @@
         "What is missing in a vacuum?"
       ],
       "misconceptions": ["Thinks sound can travel anywhere that light can"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "WAV-002-Q002",
@@ -421,9 +441,14 @@
         "Which property gives the loudness?"
       ],
       "misconceptions": ["Links pitch with amplitude"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "WAV-002-Q003",
@@ -440,9 +465,14 @@
         "Use distance = speed × time."
       ],
       "misconceptions": ["Divides the speed by the time"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "WAV-003-Q001",
@@ -458,9 +488,14 @@
       "misconceptions": [
         "Subtracts the angle from 90 when it is already measured from the normal"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "WAV-003-Q002",
@@ -479,9 +514,14 @@
       "misconceptions": [
         "Measures the angle from the mirror instead of from the normal"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "WAV-003-Q003",
@@ -504,9 +544,14 @@
         "Compare a smooth surface with a rough one."
       ],
       "misconceptions": ["Thinks only shiny things reflect light"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "WAV-004-Q001",
@@ -529,9 +574,14 @@
         "Slowing down bends light towards the normal."
       ],
       "misconceptions": ["Reverses the direction in which light bends"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "WAV-004-Q002",
@@ -554,9 +604,14 @@
         "Think about how a magnifying glass makes a bright spot."
       ],
       "misconceptions": ["Thinks a convex lens spreads light out"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "WAV-004-Q003",
@@ -576,9 +631,14 @@
       "misconceptions": [
         "Uses the rule for air into water in the wrong direction"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "WAV-005-Q001",
@@ -603,9 +663,14 @@
       "misconceptions": [
         "Thinks an object is the colour of the light it absorbs"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "WAV-005-Q002",
@@ -623,9 +688,14 @@
         "White paper reflects all colours."
       ],
       "misconceptions": ["Thinks a white object always looks white"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     },
     {
       "id": "WAV-005-Q003",
@@ -650,9 +720,14 @@
       "misconceptions": [
         "Mixes the filter's colour with the object's colour, like paint"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"Both questions have yes.\", when asked to approve the lessons and questions drafted in PR #118."
+      }
     }
   ]
 }
