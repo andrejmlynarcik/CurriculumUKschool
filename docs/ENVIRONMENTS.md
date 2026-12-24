@@ -187,9 +187,8 @@ Firebase does not let you edit that email's body, to prevent spam.
 
 Before adding an address to `PARENT_SIGN_UP_ALLOWLIST`, check that the
 person is an adult with parental responsibility for the child (ADR-026).
-Keep a private note, never in this repository or in chat, of the email
-address, the date, how you know the family, and that you checked. Delete
-the note when the family leaves.
+Record it on the admin page (section 14), never in this repository or in
+chat.
 
 Keep the service account key out of chat, email and Git. If it leaks,
 delete it under Service accounts → Manage keys and generate a new one.
@@ -333,6 +332,12 @@ The admin pages (`/admin`) are for the person who runs the service
    then redeploy.
 4. Open `/admin/sign-in`, sign in, and confirm the address with the link
    it emails you. Only open a link you have just asked for.
+
+From then on, anyone can create a parent account, but they can't add a
+child until you record your check on the admin page. There is no
+notification: look at the page now and then. You can also invite families
+there; `PARENT_SIGN_UP_ALLOWLIST` is no longer needed for that, but it
+must stay set, and people on it can add a child without waiting.
 
 Do step 2 before step 3. To end admin access, remove `ADMIN_EMAIL` and
 redeploy.

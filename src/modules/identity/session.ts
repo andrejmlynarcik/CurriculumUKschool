@@ -111,6 +111,10 @@ export interface AuthGateway {
     cookie: string,
     options?: { checkRevoked?: boolean },
   ): Promise<SessionUser | null>;
+  /** The account's address and age; null if there is no such account. */
+  getAccount(
+    uid: string,
+  ): Promise<{ email: string | undefined; createdAt: Date } | null>;
   /** Signs the user out everywhere. Ignores unknown users. */
   revokeSessions(uid: string): Promise<void>;
   /** Deletes the account; its sessions stop working. No error if absent. */

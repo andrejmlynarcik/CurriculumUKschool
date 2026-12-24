@@ -1,9 +1,9 @@
 # Data Protection Impact Assessment
 
-Version: 0.5
-Status: Accepted by the product owner on 2026-12-24 (version 0.2 on
-2026-12-21). Version 0.5 added the student's own agreement (ADR-025).
-Not legal advice.
+Version: 0.6
+Status: Version 0.5 was accepted by the product owner on 2026-12-24.
+Version 0.6 adds the check of each family (ADR-027) and is not accepted
+yet. Not legal advice.
 Real student data still needs PRIVACY_REVIEW section 9 signed off.
 Date: 2026-12-24
 Follows: the ICO's DPIA template (steps 1 to 7). The facts come from
@@ -41,7 +41,8 @@ signing in (ADR-021) and on request at any time.
 
 **Scope.** The data is listed in PRIVACY_REVIEW section 3. Special
 category data: extra time only, as an inference. The service starts
-with one family; growth is by parent invitation (`PARENT_EMAIL_ALLOWLIST`).
+with one family; growth is by invitation, or by parents who sign up and wait for the
+product owner's check before they can add a child (ADR-027).
 Data is kept while the student uses the service, and for at most 12
 months after their last sign-in.
 
@@ -76,6 +77,10 @@ engagement metrics.
 - **Minimisation:** no surname, date of birth, school, email, photo or
   location for students; answers are not stored, only results; IP
   addresses are stored only as HMACs; no reason for extra time.
+- **Checking parents:** the product owner keeps the parent's email
+  address, dates and a short note of how they know them, to check
+  parental responsibility (legitimate interests; ADR-026, ADR-027). The
+  admin account can't see children's data.
 - **Accuracy:** parents can correct names and settings; results are
   marked deterministically.
 - **Retention:** 12 months after the student's last sign-in, with a

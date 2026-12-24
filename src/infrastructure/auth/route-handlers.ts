@@ -4,6 +4,10 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { UsernameTakenError } from "@/modules/identity/errors";
 import {
+  ensureFamily,
+  type FamilyRepository,
+} from "@/modules/identity/families";
+import {
   AuthError,
   registerAdmin,
   registerParent,
@@ -46,6 +50,7 @@ export interface SessionRouteOptions extends RateLimitOptions {
   /** The one address that may be the admin (ADR-027); none if unset. */
   adminEmail?: string;
   terms: () => TermsAcceptanceRepository;
+  families: () => FamilyRepository;
   secureCookies: boolean;
   now?: () => Date;
 }
@@ -285,6 +290,9 @@ export function createSessionRoutes(options: SessionRouteOptions) {
         );
         // If this fails, the dashboard asks the parent to agree again.
         await recordTerms(user.uid);
+        // Shows them to the admin (ADR-027). If this fails, their first
+        // dashboard visit does it.
+        await ensureFamily(user.uid, { families: options.families(), gateway });
         return NextResponse.json({ user });
       }),
 

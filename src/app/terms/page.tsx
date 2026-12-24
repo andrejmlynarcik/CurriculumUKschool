@@ -58,7 +58,8 @@ export default function ParentTermsPage() {
         <ul className="list-disc space-y-1 pl-6">
           <li>
             Parent accounts are for adults with parental responsibility for the
-            child, and only by invitation.
+            child. We check who you are before you can add a child, and we may
+            say no.
           </li>
           <li>
             Only a parent can create a student account, for a child in Year 8 in

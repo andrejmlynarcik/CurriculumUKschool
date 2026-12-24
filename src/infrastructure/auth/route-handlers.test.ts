@@ -2,6 +2,8 @@
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it } from "vitest";
 
+import type { FamilyRepository } from "@/modules/identity/families";
+import { createInMemoryFamilies } from "@/modules/identity/in-memory-families";
 import { InMemoryAuthGateway } from "@/modules/identity/in-memory-auth-gateway";
 import { InMemoryRateLimiter, rateLimits } from "@/modules/identity/rate-limit";
 import { createInMemoryTermsAcceptances } from "@/modules/identity/in-memory-terms";
@@ -52,12 +54,14 @@ describe("session routes", () => {
   let limiter: InMemoryRateLimiter;
   let signUpPolicy: ParentSignUpPolicy;
   let terms: ReturnType<typeof createInMemoryTermsAcceptances>;
+  let families: FamilyRepository;
   const termsVersion = currentTerms.version;
   const parentalResponsibility = true;
 
   beforeEach(() => {
     limiter = new InMemoryRateLimiter();
     terms = createInMemoryTermsAcceptances();
+    families = createInMemoryFamilies();
     signUpPolicy = { kind: "anyone" };
     gateway = new InMemoryAuthGateway();
     gateway.addAccount("p1", {
@@ -70,6 +74,7 @@ describe("session routes", () => {
       parentSignUp: () => signUpPolicy,
       adminEmail: "admin@example.test",
       terms: () => terms,
+      families: () => families,
       gateway: () => gateway,
       secureCookies: true,
       now: () => now,
@@ -137,6 +142,7 @@ describe("session routes", () => {
       rateLimiter: () => limiter,
       parentSignUp: () => signUpPolicy,
       terms: () => terms,
+      families: () => families,
       gateway: () => null,
       secureCookies: true,
     });

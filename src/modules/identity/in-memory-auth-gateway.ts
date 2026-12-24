@@ -78,6 +78,13 @@ export class InMemoryAuthGateway implements AuthGateway {
     account.role = role;
   }
 
+  async getAccount(uid: string) {
+    const account = this.accounts.get(uid);
+    return account
+      ? { email: account.email, createdAt: account.authTime }
+      : null;
+  }
+
   async createCustomToken(uid: string) {
     return `custom:${uid}`;
   }

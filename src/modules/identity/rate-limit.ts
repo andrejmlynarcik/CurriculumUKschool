@@ -27,6 +27,12 @@ export const rateLimits = {
     limit: 10,
     windowMs: 60 * 60_000,
   },
+  /** The admin's changes to families, per client (ADR-027). */
+  adminChanges: {
+    bucket: "admin-changes",
+    limit: 60,
+    windowMs: 60 * 60_000,
+  },
   /** Attempts to delete a parent account, per client. */
   parentDeletions: {
     bucket: "parent-deletions",

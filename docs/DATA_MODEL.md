@@ -10,14 +10,15 @@ section 4).
 
 ## 1. Identity
 
-| Collection           | Document ID               | Fields                                                              | Client reads (ADR-006)      |
-| -------------------- | ------------------------- | ------------------------------------------------------------------- | --------------------------- |
-| `studentProfiles`    | Student's Auth UID        | `username`, `displayName`, `yearGroup`, `createdAt`, `activeAt`     | The student; linked parents |
-| `usernames`          | Lower-case username       | `studentId`                                                         | Never (server only)         |
-| `parentStudentLinks` | `{parentUid}_{studentId}` | `parentUid`, `studentId`, `createdAt`                               | The parent in the link      |
-| `studentCredentials` | Student ID                | `pinHash`, `failedAttempts`, `lockedUntil`, `lockouts`, `updatedAt` | Never (server only)         |
-| `termsAcceptances`   | Parent's Auth UID         | `parentUid`, `version`, `acceptedAt`, `parentalResponsibility`      | Never (server only)         |
-| `rateLimits`         | `{bucket}_{clientKey}`    | `windowStart`, `count`, `expiresAt`                                 | Never (server only)         |
+| Collection           | Document ID                   | Fields                                                                 | Client reads (ADR-006)      |
+| -------------------- | ----------------------------- | ---------------------------------------------------------------------- | --------------------------- |
+| `studentProfiles`    | Student's Auth UID            | `username`, `displayName`, `yearGroup`, `createdAt`, `activeAt`        | The student; linked parents |
+| `usernames`          | Lower-case username           | `studentId`                                                            | Never (server only)         |
+| `parentStudentLinks` | `{parentUid}_{studentId}`     | `parentUid`, `studentId`, `createdAt`                                  | The parent in the link      |
+| `studentCredentials` | Student ID                    | `pinHash`, `failedAttempts`, `lockedUntil`, `lockouts`, `updatedAt`    | Never (server only)         |
+| `termsAcceptances`   | Parent's Auth UID             | `parentUid`, `version`, `acceptedAt`, `parentalResponsibility`         | Never (server only)         |
+| `families`           | SHA-256 of the parent's email | `email`, `invitedAt`, `signedUp` (`uid`, `at`), `check` (`note`, `at`) | Never (server only)         |
+| `rateLimits`         | `{bucket}_{clientKey}`        | `windowStart`, `count`, `expiresAt`                                    | Never (server only)         |
 
 Rules:
 
@@ -28,6 +29,10 @@ Rules:
   `responsibility_required`). When the version in
   `src/modules/identity/terms.ts` changes, or nothing is recorded, the
   parent dashboard asks them to agree (`POST /api/v1/parent/terms`).
+- `families` holds the admin's invitations and checks (ADR-027). `check`
+  null means the parent waits and can't add a child. Written at sign-up,
+  by the admin (`/api/v1/admin/families`), or on the first dashboard
+  visit of a parent from before ADR-027. Deleted with the parent.
 - A student profile, its username reservation and its parent link are
   created in one transaction. Two students can never share a username.
 - IDs contain only letters, digits and hyphens, so a link ID always splits

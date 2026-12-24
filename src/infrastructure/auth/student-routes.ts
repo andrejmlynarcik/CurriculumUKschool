@@ -32,6 +32,8 @@ export interface StudentRouteOptions extends RateLimitOptions {
   repos: () => IdentityRepositories;
   hasher: () => PinHasher;
   now?: () => Date;
+  /** Whether the admin's check lets this parent add a child (ADR-027). */
+  mayAddStudents: (parentUid: string, gateway: AuthGateway) => Promise<boolean>;
   /** Erasers for a student's data in other modules. */
   eraseStudentData?: () => readonly ((studentId: string) => Promise<void>)[];
   /** Erasers for a parent's own data in other stores. */
@@ -69,6 +71,12 @@ export function createStudentRoutes(options: StudentRouteOptions) {
       guarded(request, options, true, async (gateway) => {
         const parent = await sessionUserFrom(request, gateway);
         if (!parent) return error(401, "signed_out");
+        if (
+          parent.role === "parent" &&
+          !(await options.mayAddStudents(parent.uid, gateway))
+        ) {
+          return error(403, "awaiting_check");
+        }
         const student = await createStudentAccount(
           parent,
           await readJson(request),

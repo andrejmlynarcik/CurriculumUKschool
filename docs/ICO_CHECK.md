@@ -1,6 +1,6 @@
 # ICO Purpose Check
 
-Version: 0.4
+Version: 0.5
 Status: Draft for the product owner. Not legal advice.
 Date: 2026-12-24
 
@@ -74,8 +74,9 @@ Consent is used only for the AI tutor and extra time.
    parent also confirms it at sign-up; and email addresses are verified
    (ADR-023, approved and built). Opening to the public needs a stronger
    check. The parent's confirmation is built (ADR-026). The product owner
-   records their own check of each family (`docs/ENVIRONMENTS.md`,
-   section 7).
+   records their own check of each family on the admin page, and a family
+   that signs up without an invitation can't add a child before it
+   (ADR-027).
 
 ## 5. The data protection fee
 
