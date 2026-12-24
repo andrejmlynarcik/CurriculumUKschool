@@ -65,7 +65,7 @@ export function ExplainAnotherWay({ lessonId }: { lessonId: string }) {
   return (
     <section
       aria-labelledby="another-way"
-      className="flex flex-col items-start gap-3 rounded-lg border border-violet-200 bg-violet-50 p-4"
+      className="flex flex-col items-start gap-3 rounded-2xl border border-violet-200 bg-violet-50 p-4"
     >
       <h2 id="another-way" className="text-xl font-semibold">
         Still not sure?
@@ -89,7 +89,7 @@ export function ExplainAnotherWay({ lessonId }: { lessonId: string }) {
           type="button"
           onClick={ask}
           busy={state.kind === "busy"}
-          className="min-h-11 rounded-lg border border-violet-700 px-4 font-semibold text-violet-900 aria-disabled:opacity-60"
+          className="btn btn-secondary"
         >
           {state.kind === "busy"
             ? "Asking the AI tutor…"

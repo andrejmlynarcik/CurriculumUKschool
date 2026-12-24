@@ -51,7 +51,7 @@ export function StartAssessmentButton({
         type="button"
         onClick={() => void start()}
         busy={busy}
-        className="min-h-11 w-fit rounded-lg bg-indigo-700 px-4 font-semibold text-white aria-disabled:opacity-60"
+        className="btn btn-primary w-fit"
       >
         {label}
       </BusyButton>

@@ -22,11 +22,7 @@ export default function ErrorPage({
           Reference: <code className="font-mono">{error.digest}</code>
         </p>
       ) : null}
-      <button
-        type="button"
-        onClick={reset}
-        className="min-h-11 rounded-lg bg-indigo-700 px-4 font-semibold text-white"
-      >
+      <button type="button" onClick={reset} className="btn btn-primary">
         Try again
       </button>
     </section>

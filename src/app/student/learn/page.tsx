@@ -32,10 +32,7 @@ async function Subjects() {
   return (
     <ul aria-label="Subjects" className="grid gap-4 sm:grid-cols-2">
       {subjects.map((subject) => (
-        <li
-          key={subject.id}
-          className="flex flex-col gap-1 rounded-lg border border-slate-300 p-4"
-        >
+        <li key={subject.id} className="card flex flex-col gap-1">
           <h2 className="text-xl font-semibold">
             <Link
               href={`/student/learn/${subject.id}`}

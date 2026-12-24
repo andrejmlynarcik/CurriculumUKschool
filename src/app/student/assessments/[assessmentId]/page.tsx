@@ -65,10 +65,7 @@ async function Assessment({ params }: { params: Params }) {
       ) : (
         <>
           <AssessmentResults page={page} />
-          <Link
-            href="/student"
-            className="inline-flex min-h-11 w-fit items-center rounded-lg bg-indigo-700 px-4 font-semibold text-white"
-          >
+          <Link href="/student" className="btn btn-primary w-fit">
             Back to your dashboard
           </Link>
         </>

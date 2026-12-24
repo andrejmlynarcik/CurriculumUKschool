@@ -1563,3 +1563,21 @@ it needs.
 
 The rules take effect only when they are deployed by hand
 (ENVIRONMENTS.md).
+
+## ADR-030: A new look for the whole app
+
+Status: Direction approved by the product owner on 2026-12-24, from a
+mock-up of the welcome, home, learn and practice screens.
+
+- Rounded white cards on light grey, black buttons, one soft colour per
+  subject, and drawings made for this app instead of photos of people.
+- The shared looks (`btn`, `card`, `field`) live in
+  `src/app/globals.css`, so a change there reaches every page.
+- On a phone the student menu sits at the bottom of the screen. It makes
+  way on question pages, and on short or zoomed screens.
+- The Inter font (SIL Open Font License) is served from our own site, so
+  no request goes to a font company.
+- Nothing is shown that the app does not have, such as live classes.
+
+Built in four steps: shared looks, menu and welcome page; student home,
+Progress and Me; learning pages; parent and admin pages.

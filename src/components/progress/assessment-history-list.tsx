@@ -56,7 +56,7 @@ export function AssessmentHistoryList({
             {day.entries.map((entry) => (
               <li
                 key={`${entry.questionId}-${entry.at.getTime()}`}
-                className="flex flex-col gap-1 rounded-lg border border-slate-300 bg-white p-3 text-slate-900"
+                className="card flex flex-col gap-1"
               >
                 <p className="text-sm text-slate-600">
                   {timeFormat.format(entry.at)}

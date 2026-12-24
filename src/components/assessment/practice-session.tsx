@@ -139,10 +139,7 @@ export function PracticeSession({
           {independent} {independent === 1 ? "was" : "were"} on your own,
           without hints.
         </p>
-        <Link
-          href={finishHref}
-          className="inline-flex min-h-11 w-fit items-center rounded-lg bg-indigo-700 px-4 font-semibold text-white"
-        >
+        <Link href={finishHref} className="btn btn-primary w-fit">
           {finishLabel}
         </Link>
       </section>
@@ -281,10 +278,7 @@ export function PracticeSession({
   const fieldId = `${headingId}-${question.id}`;
 
   return (
-    <section
-      aria-labelledby={headingId}
-      className="flex flex-col gap-4 rounded-lg border border-slate-300 p-4"
-    >
+    <section aria-labelledby={headingId} className="card flex flex-col gap-4">
       <p className="text-slate-700">
         Question {index + 1} of {questions.length}
         {question.review
@@ -314,7 +308,7 @@ export function PracticeSession({
             {question.input.options.map((option, optionIndex) => (
               <label
                 key={option}
-                className="flex min-h-11 items-center gap-3 rounded-md border border-slate-300 px-3"
+                className="flex min-h-12 items-center gap-3 rounded-2xl border border-slate-300 bg-white px-4"
               >
                 <input
                   type="radio"
@@ -342,17 +336,13 @@ export function PracticeSession({
               autoComplete="off"
               maxLength={40}
               disabled={solved}
-              className="min-h-11 w-48 rounded-md border border-slate-400 px-3 font-mono text-lg"
+              className="field w-48 font-mono text-lg"
             />
           </div>
         )}
         {!solved ? (
           <div className="flex flex-wrap gap-2">
-            <BusyButton
-              type="submit"
-              busy={busy}
-              className="min-h-11 rounded-lg bg-indigo-700 px-4 font-semibold text-white aria-disabled:opacity-60"
-            >
+            <BusyButton type="submit" busy={busy} className="btn btn-primary">
               Check answer
             </BusyButton>
             {hints.length < question.hintCount && solution === null ? (
@@ -360,7 +350,7 @@ export function PracticeSession({
                 type="button"
                 onClick={showHint}
                 busy={busy}
-                className="min-h-11 rounded-lg border border-slate-400 px-4 font-semibold aria-disabled:opacity-60"
+                className="btn btn-secondary"
               >
                 {hints.length === 0 ? "Show a hint" : "Another hint"}
               </BusyButton>
@@ -373,7 +363,7 @@ export function PracticeSession({
                 type="button"
                 onClick={explainWrong}
                 busy={busy}
-                className="min-h-11 rounded-lg border border-violet-700 px-4 font-semibold text-violet-900 aria-disabled:opacity-60"
+                className="btn btn-secondary"
               >
                 Why is my answer wrong?
               </BusyButton>
@@ -383,7 +373,7 @@ export function PracticeSession({
                 type="button"
                 onClick={showHowTo}
                 busy={busy}
-                className="min-h-11 rounded-lg border border-slate-400 px-4 font-semibold aria-disabled:opacity-60"
+                className="btn btn-secondary"
               >
                 Show me how
               </BusyButton>
@@ -398,7 +388,7 @@ export function PracticeSession({
             ref={hintList}
             tabIndex={-1}
             aria-label="Hints"
-            className="rounded-md bg-amber-50 p-3"
+            className="rounded-2xl bg-amber-50 p-4"
           >
             <ol className="flex list-decimal flex-col gap-1 pl-6">
               {hints.map((hint) => (
@@ -414,7 +404,7 @@ export function PracticeSession({
           ref={aiAnswer}
           tabIndex={-1}
           aria-label="Why your answer is wrong"
-          className="flex flex-col gap-2 rounded-md bg-violet-50 p-3"
+          className="flex flex-col gap-2 rounded-2xl bg-violet-50 p-4"
         >
           <p>{aiHelp.why}</p>
           {aiHelp.tip ? (
@@ -431,7 +421,7 @@ export function PracticeSession({
       ) : null}
 
       {aiNotice ? (
-        <p role="status" className="rounded-md bg-slate-100 p-3">
+        <p role="status" className="rounded-2xl bg-slate-100 p-4">
           {aiNotice}
         </p>
       ) : null}
@@ -441,7 +431,7 @@ export function PracticeSession({
           ref={answerShown}
           tabIndex={-1}
           aria-label="How to solve it"
-          className="rounded-md bg-sky-50 p-3"
+          className="rounded-2xl bg-sky-50 p-4"
         >
           <p>{solution.explanation}</p>
           <p className="mt-2 font-semibold">
@@ -453,25 +443,25 @@ export function PracticeSession({
 
       <div ref={outcome} tabIndex={-1} aria-live="polite">
         {feedback?.kind === "correct" ? (
-          <div className="flex flex-col gap-2 rounded-md bg-emerald-50 p-3">
+          <div className="flex flex-col gap-2 rounded-2xl bg-emerald-50 p-4">
             <p className="text-lg font-bold text-emerald-900">
               Correct, {supportLabels[feedback.support]}!
             </p>
             <p>{feedback.explanation}</p>
           </div>
         ) : feedback?.kind === "incorrect" ? (
-          <p className="rounded-md bg-rose-50 p-3 font-semibold text-rose-900">
+          <p className="rounded-2xl bg-rose-50 p-4 font-semibold text-rose-900">
             Not quite. Have another go
             {question.hintCount > hints.length ? ", or ask for a hint" : ""}.
           </p>
         ) : feedback?.kind === "invalid" ? (
-          <p className="rounded-md bg-slate-100 p-3 font-semibold">
+          <p className="rounded-2xl bg-slate-100 p-4 font-semibold">
             {feedback.message}
           </p>
         ) : feedback?.kind === "error" ? (
           <p
             role="alert"
-            className="rounded-md bg-rose-50 p-3 font-semibold text-rose-900"
+            className="rounded-2xl bg-rose-50 p-4 font-semibold text-rose-900"
           >
             {feedback.message}
           </p>
@@ -482,7 +472,7 @@ export function PracticeSession({
         <button
           type="button"
           onClick={next}
-          className={`min-h-11 w-fit rounded-lg px-4 font-semibold ${solved ? "bg-indigo-700 text-white" : "border border-slate-400"}`}
+          className={`btn w-fit ${solved ? "btn-primary" : "btn-secondary"}`}
         >
           {index + 1 < questions.length
             ? solved

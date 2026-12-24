@@ -7,20 +7,113 @@
    * (tests/e2e/contrast.spec.ts). Native controls stay light too.
    */
   color-scheme: light;
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f7f9;
+  --foreground: #17171b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #17171b;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-indigo-600);
+    outline-offset: 2px;
+  }
+
+  html:has(.tab-bar) {
+    /* Keeps what has focus from hiding behind the menu (WCAG 2.4.11). */
+    scroll-padding-bottom: 7rem;
+  }
+}
+
+/* Shared looks: `btn` with one of its colours, `card`, `notice`, `field`. */
+@utility btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 1.5rem;
+  padding: 0.5rem 1.25rem;
+  font-weight: 600;
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.6;
+  }
+}
+
+@utility btn-primary {
+  background: var(--color-ink);
+  color: white;
+
+  &:hover {
+    background: var(--color-zinc-700);
+  }
+}
+
+@utility btn-secondary {
+  border-color: var(--color-slate-500);
+  background: white;
+  color: var(--color-ink);
+
+  &:hover {
+    background: var(--color-slate-100);
+  }
+}
+
+@utility btn-danger {
+  background: var(--color-red-700);
+  color: white;
+
+  &:hover {
+    background: var(--color-red-800);
+  }
+}
+
+@utility card {
+  border: 1px solid var(--color-slate-200);
+  border-radius: 1.5rem;
+  background: white;
+  padding: 1.25rem;
+}
+
+@utility field {
+  min-height: 3rem;
+  border: 1px solid var(--color-slate-500);
+  border-radius: 1rem;
+  background: white;
+  padding-inline: 1rem;
+  color: var(--color-ink);
+}
+
+/*
+ * The student menu: along the bottom on a phone, as in an app. On a
+ * short screen (a phone on its side, or a zoomed page) it stays in the
+ * header, where it does not cover the page.
+ */
+@media (width < 40rem) and (height >= 30rem) {
+  .tab-bar {
+    position: fixed;
+    z-index: 40;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    left: 50%;
+    translate: -50%;
+  }
+
+  body:has(.tab-bar) {
+    padding-bottom: 6rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

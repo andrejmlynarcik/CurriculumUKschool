@@ -66,7 +66,7 @@ export function StudentChoice({
   return (
     <section
       aria-labelledby={id}
-      className="flex max-w-prose flex-col gap-3 rounded-lg border border-slate-300 p-4"
+      className="card flex max-w-prose flex-col gap-3"
     >
       <h3 id={id} className="text-xl font-semibold">
         {title}
@@ -77,9 +77,7 @@ export function StudentChoice({
         busy={busy}
         onClick={() => void answer(!agreed)}
         className={
-          agreed
-            ? "min-h-11 self-start rounded-md border border-slate-500 px-4 font-semibold aria-disabled:opacity-60"
-            : "min-h-11 self-start rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 aria-disabled:opacity-60"
+          agreed ? "btn btn-secondary self-start" : "btn btn-primary self-start"
         }
       >
         {busy ? "Please wait…" : agreed ? stopLabel : yesLabel}

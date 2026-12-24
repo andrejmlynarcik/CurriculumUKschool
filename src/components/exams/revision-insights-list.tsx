@@ -33,10 +33,7 @@ export function RevisionInsightsList({
   return (
     <ul className="flex flex-col gap-3">
       {insights.map((insight) => (
-        <li
-          key={insight.examId}
-          className="flex flex-col gap-2 rounded-lg border border-slate-300 bg-white p-4 text-slate-900"
-        >
+        <li key={insight.examId} className="card flex flex-col gap-2">
           <h3 className="font-semibold">
             {insight.title}: {daysLeftText(insight.daysLeft)} (
             {longDate(insight.date)})

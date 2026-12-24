@@ -185,7 +185,7 @@ export function AssessmentSession({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-300 bg-white p-3">
+      <div className="card flex flex-wrap items-center justify-between gap-2">
         <p>
           Time left:{" "}
           <span role="timer" className="font-mono text-xl font-bold">
@@ -209,9 +209,9 @@ export function AssessmentSession({
                 onClick={() => go(i)}
                 aria-current={i === index ? "step" : undefined}
                 aria-label={`Question ${i + 1}${answered.has(q.id) ? ", answered" : ""}`}
-                className={`min-h-11 min-w-11 rounded-md border px-2 font-semibold ${
+                className={`min-h-11 min-w-11 rounded-full border px-2 font-semibold ${
                   i === index
-                    ? "border-indigo-700 bg-indigo-700 text-white"
+                    ? "border-ink bg-ink text-white"
                     : answered.has(q.id)
                       ? "border-slate-400 bg-slate-200"
                       : "border-slate-400 bg-white"
@@ -224,10 +224,7 @@ export function AssessmentSession({
         </ol>
       </nav>
 
-      <section
-        aria-labelledby={headingId}
-        className="flex flex-col gap-4 rounded-lg border border-slate-300 p-4"
-      >
+      <section aria-labelledby={headingId} className="card flex flex-col gap-4">
         <p className="text-slate-700">
           Question {index + 1} of {questions.length}
           {answered.has(question.id)
@@ -257,7 +254,7 @@ export function AssessmentSession({
               {question.input.options.map((option, optionIndex) => (
                 <label
                   key={option}
-                  className="flex min-h-11 items-center gap-3 rounded-md border border-slate-300 px-3"
+                  className="flex min-h-12 items-center gap-3 rounded-2xl border border-slate-300 bg-white px-4"
                 >
                   <input
                     type="radio"
@@ -294,23 +291,19 @@ export function AssessmentSession({
                   const value = event.currentTarget.value;
                   setDrafts((d) => ({ ...d, [question.id]: value }));
                 }}
-                className="min-h-11 w-48 rounded-md border border-slate-400 px-3 font-mono text-lg"
+                className="field w-48 font-mono text-lg"
               />
             </div>
           )}
           <div className="flex flex-wrap gap-2">
-            <BusyButton
-              type="submit"
-              busy={busy}
-              className="min-h-11 rounded-lg bg-indigo-700 px-4 font-semibold text-white aria-disabled:opacity-60"
-            >
+            <BusyButton type="submit" busy={busy} className="btn btn-primary">
               Save answer
             </BusyButton>
             {index + 1 < questions.length ? (
               <button
                 type="button"
                 onClick={() => go(index + 1)}
-                className="min-h-11 rounded-lg border border-slate-400 px-4 font-semibold"
+                className="btn btn-secondary"
               >
                 Next question
               </button>
@@ -334,10 +327,7 @@ export function AssessmentSession({
         </form>
       </section>
 
-      <section
-        aria-label="Finish"
-        className="flex flex-col gap-2 rounded-lg border border-slate-300 p-4"
-      >
+      <section aria-label="Finish" className="card flex flex-col gap-2">
         {confirming ? (
           <>
             <p ref={finishPrompt} tabIndex={-1}>
@@ -351,7 +341,7 @@ export function AssessmentSession({
                 type="button"
                 onClick={() => void finish()}
                 busy={busy}
-                className="min-h-11 rounded-lg bg-indigo-700 px-4 font-semibold text-white aria-disabled:opacity-60"
+                className="btn btn-primary"
               >
                 Yes, finish
               </BusyButton>
@@ -361,7 +351,7 @@ export function AssessmentSession({
                   moveFocusTo.current = "finish";
                   setConfirming(false);
                 }}
-                className="min-h-11 rounded-lg border border-slate-400 px-4 font-semibold"
+                className="btn btn-secondary"
               >
                 Keep going
               </button>
@@ -375,7 +365,7 @@ export function AssessmentSession({
               moveFocusTo.current = "prompt";
               setConfirming(true);
             }}
-            className="min-h-11 w-fit rounded-lg border border-slate-400 px-4 font-semibold"
+            className="btn btn-secondary w-fit"
           >
             Finish
           </button>

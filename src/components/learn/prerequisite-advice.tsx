@@ -16,7 +16,7 @@ export function PrerequisiteAdvice({
   return (
     <section
       aria-labelledby="builds-on"
-      className="flex flex-col gap-2 rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-950"
+      className="flex flex-col gap-2 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950"
     >
       <h2 id="builds-on" className="text-lg font-semibold">
         This lesson builds on

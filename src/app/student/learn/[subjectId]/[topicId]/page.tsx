@@ -45,10 +45,7 @@ async function Topic({ params }: { params: Params }) {
       </p>
       <ol aria-label="Lessons" className="flex flex-col gap-3">
         {topic.lessons.map((lesson, index) => (
-          <li
-            key={lesson.id}
-            className="flex flex-col gap-1 rounded-lg border border-slate-300 p-4"
-          >
+          <li key={lesson.id} className="card flex flex-col gap-1">
             <h2 className="text-lg font-semibold">
               <span className="text-slate-600">Lesson {index + 1}: </span>
               <Link

@@ -12,7 +12,7 @@ export function DashboardCard({
   children: ReactNode;
 }) {
   return (
-    <li className="flex flex-col gap-2 rounded-lg border border-slate-300 p-4">
+    <li className="card flex flex-col gap-2">
       <h3 className="text-lg font-semibold">
         {href ? (
           <Link href={href} className="underline underline-offset-4">
@@ -24,7 +24,7 @@ export function DashboardCard({
       </h3>
       <div className="text-slate-700">{children}</div>
       {href ? null : (
-        <p className="mt-auto text-sm font-medium text-indigo-800">
+        <p className="mt-auto text-sm font-medium text-slate-600">
           Coming soon
         </p>
       )}

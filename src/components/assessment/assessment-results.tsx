@@ -44,10 +44,7 @@ export function AssessmentResults({ page }: { page: Finished }) {
         </h2>
         <ol className="flex flex-col gap-3">
           {page.questions.map((question, index) => (
-            <li
-              key={question.id}
-              className="flex flex-col gap-1 rounded-lg border border-slate-300 p-4"
-            >
+            <li key={question.id} className="card flex flex-col gap-1">
               <h3 className="font-semibold">
                 <span className="text-slate-600">Question {index + 1}: </span>
                 {question.prompt}

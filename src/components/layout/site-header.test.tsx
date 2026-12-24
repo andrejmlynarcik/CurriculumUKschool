@@ -35,14 +35,14 @@ describe("SiteHeader", () => {
   });
 
   it("marks only the current section with aria-current", () => {
-    navigation.pathname = "/student/maths";
+    navigation.pathname = "/student/learn/mathematics";
     render(<SiteHeader />);
 
     const nav = screen.getByRole("navigation", { name: "Main" });
     const current = within(nav)
       .getAllByRole("link")
       .filter((link) => link.getAttribute("aria-current") === "page");
-    expect(current.map((link) => link.textContent)).toEqual(["Student area"]);
+    expect(current.map((link) => link.textContent)).toEqual(["Learn"]);
   });
 
   it("reaches every link with the keyboard, in order", async () => {

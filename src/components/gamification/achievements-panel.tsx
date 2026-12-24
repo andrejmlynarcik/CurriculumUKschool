@@ -13,11 +13,11 @@ export function AchievementsPanel({
   return (
     <div className="flex flex-col gap-4">
       <dl className="grid grid-cols-2 gap-4 sm:max-w-md">
-        <div className="rounded-lg border border-slate-300 bg-white p-4 text-slate-900">
+        <div className="card">
           <dt className="text-sm text-slate-600">XP</dt>
           <dd className="text-3xl font-bold">{xp}</dd>
         </div>
-        <div className="rounded-lg border border-slate-300 bg-white p-4 text-slate-900">
+        <div className="card">
           <dt className="text-sm text-slate-600">Practice streak</dt>
           <dd className="text-3xl font-bold">
             {currentStreak} {currentStreak === 1 ? "day" : "days"}
@@ -30,7 +30,7 @@ export function AchievementsPanel({
           return (
             <li
               key={badge.id}
-              className={`flex flex-col gap-1 rounded-lg border p-4 ${
+              className={`flex flex-col gap-1 rounded-3xl border p-5 ${
                 has
                   ? "border-amber-400 bg-amber-50 text-amber-950"
                   : "border-dashed border-slate-400 bg-white text-slate-700"

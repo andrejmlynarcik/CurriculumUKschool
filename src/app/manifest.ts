@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-export const brandColour = "#4338ca";
+export const brandColour = "#f7f7f9";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -13,7 +13,7 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "any",
-    background_color: "#ffffff",
+    background_color: brandColour,
     theme_color: brandColour,
     categories: ["education"],
     icons: [

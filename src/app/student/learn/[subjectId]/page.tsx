@@ -45,10 +45,7 @@ async function Subject({
             0,
           );
           return (
-            <li
-              key={topic.id}
-              className="flex flex-col gap-1 rounded-lg border border-slate-300 p-4"
-            >
+            <li key={topic.id} className="card flex flex-col gap-1">
               <h2 className="text-xl font-semibold">
                 <Link
                   href={`/student/learn/${subject.id}/${topic.id}`}

@@ -1,17 +1,41 @@
 export interface NavItem {
   href: string;
   label: string;
+  /** Current only on this page, not on the pages inside it. */
+  exact?: boolean;
 }
 
-/** Top-level navigation. Protected areas get access checks in M1 task 14. */
+/** The menu outside the student area. The server checks who may enter. */
 export const mainNavItems: readonly NavItem[] = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Home", exact: true },
   { href: "/student", label: "Student area" },
   { href: "/parent", label: "Parent area" },
 ];
 
+/** The menu inside the student area. */
+export const studentNavItems: readonly NavItem[] = [
+  { href: "/student", label: "Home", exact: true },
+  { href: "/student/learn", label: "Learn" },
+];
+
 /** True when `pathname` is the item's page or a page inside it. */
-export function isActivePath(itemHref: string, pathname: string): boolean {
-  if (itemHref === "/") return pathname === "/";
-  return pathname === itemHref || pathname.startsWith(`${itemHref}/`);
+export function isActivePath(item: NavItem, pathname: string): boolean {
+  if (pathname === item.href) return true;
+  return !item.exact && pathname.startsWith(`${item.href}/`);
+}
+
+/** Pages only a signed-in student can open. */
+export function inStudentArea(pathname: string): boolean {
+  return (
+    (pathname === "/student" || pathname.startsWith("/student/")) &&
+    pathname !== "/student/sign-in"
+  );
+}
+
+/** Answering questions: on a phone the menu makes way for the answer. */
+export function isQuestionPage(pathname: string): boolean {
+  return (
+    pathname.endsWith("/practice") ||
+    pathname.startsWith("/student/assessments/")
+  );
 }

@@ -67,13 +67,9 @@ export function ResetPinForm({
         autoComplete="new-password"
         maxLength={6}
         required
-        inputClassName="min-h-11 w-32 rounded-md border border-slate-400 px-3"
+        inputClassName="field w-32"
       />
-      <BusyButton
-        type="submit"
-        busy={busy}
-        className="min-h-11 rounded-md border border-slate-400 px-4 font-semibold hover:bg-slate-100 aria-disabled:opacity-60"
-      >
+      <BusyButton type="submit" busy={busy} className="btn btn-secondary">
         Reset PIN
       </BusyButton>
       {message ? (

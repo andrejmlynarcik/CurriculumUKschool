@@ -35,10 +35,7 @@ export function RevisionList({
   const item = (row: RevisionRow) => {
     const href = `/student/learn/${row.subjectId}/${row.topicId}/${row.lessonId}/practice`;
     return (
-      <li
-        key={row.objectiveId}
-        className="flex flex-col gap-1 rounded-lg border border-slate-300 bg-white p-4 text-slate-900"
-      >
+      <li key={row.objectiveId} className="card flex flex-col gap-1">
         <p className="text-sm text-slate-600">
           {row.topicName} · {masteryLabels[row.level]}
         </p>

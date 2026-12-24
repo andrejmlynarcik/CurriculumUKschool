@@ -3,10 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { SignOutButton } from "@/components/auth/sign-out-button";
-import {
-  DashboardCard,
-  DashboardGrid,
-} from "@/components/dashboard/dashboard-card";
+import { DashboardCard } from "@/components/dashboard/dashboard-card";
 import { privacyContactEmail } from "@/components/privacy/contact";
 import { parentMayAddStudents } from "@/infrastructure/auth";
 import { unusedFamilyDays } from "@/modules/identity/families";
@@ -118,52 +115,58 @@ async function ParentDashboard() {
         <h2 id="students-heading" className="text-2xl font-semibold">
           Your students
         </h2>
-        {students.length === 0 ? (
-          <p>
-            {mayAdd ? "No students yet. Add one below." : "No students yet."}
-          </p>
-        ) : (
-          <DashboardGrid label="Your students">
-            {students.map((student, index) => (
-              <DashboardCard
-                key={student.id}
-                title={student.displayName}
-                href={`/parent/students/${student.id}`}
-              >
-                <p className="text-sm text-slate-600">
-                  Username: {student.username}
-                </p>
-                <StudentSummaryText summary={summaries[index]!} />
-              </DashboardCard>
-            ))}
-          </DashboardGrid>
-        )}
-        {mayAdd ? (
-          <AddStudentForm />
-        ) : (
-          <div className="flex max-w-prose flex-col gap-2 rounded-md border border-sky-300 bg-sky-50 p-4 text-slate-900">
-            <h3 className="text-xl font-semibold">
-              We&apos;re checking your account
-            </h3>
+        <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
+          {students.length === 0 ? (
             <p>
-              Thanks for signing up. To keep children safe, we check who each
-              parent is before they can add a child. We may contact you by
-              email. Come back here later: once we&apos;ve checked, you can add
-              your child on this page.
+              {mayAdd
+                ? "No students yet. Add your first one."
+                : "No students yet."}
             </p>
-            <p>
-              If we haven&apos;t checked your account and you don&apos;t sign in
-              for {unusedFamilyDays} days, we delete it.
-            </p>
-            <p>
-              Questions? Email{" "}
-              <a href={`mailto:${privacyContactEmail}`} className="underline">
-                {privacyContactEmail}
-              </a>
-              .
-            </p>
-          </div>
-        )}
+          ) : (
+            <ul aria-label="Your students" className="flex flex-col gap-4">
+              {students.map((student, index) => (
+                <DashboardCard
+                  key={student.id}
+                  title={student.displayName}
+                  href={`/parent/students/${student.id}`}
+                >
+                  <p className="text-sm text-slate-600">
+                    Username: {student.username}
+                  </p>
+                  <StudentSummaryText summary={summaries[index]!} />
+                </DashboardCard>
+              ))}
+            </ul>
+          )}
+          {mayAdd ? (
+            <div className="card">
+              <AddStudentForm />
+            </div>
+          ) : (
+            <div className="flex max-w-prose flex-col gap-2 rounded-2xl border border-sky-300 bg-sky-50 p-4 text-slate-900">
+              <h3 className="text-xl font-semibold">
+                We&apos;re checking your account
+              </h3>
+              <p>
+                Thanks for signing up. To keep children safe, we check who each
+                parent is before they can add a child. We may contact you by
+                email. Come back here later: once we&apos;ve checked, you can
+                add your child on this page.
+              </p>
+              <p>
+                If we haven&apos;t checked your account and you don&apos;t sign
+                in for {unusedFamilyDays} days, we delete it.
+              </p>
+              <p>
+                Questions? Email{" "}
+                <a href={`mailto:${privacyContactEmail}`} className="underline">
+                  {privacyContactEmail}
+                </a>
+                .
+              </p>
+            </div>
+          )}
+        </div>
       </section>
 
       <SignOutButton config={config} redirectTo="/parent/sign-in" />

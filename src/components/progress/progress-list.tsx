@@ -64,10 +64,7 @@ export function ProgressList({
                   const { progress } = row;
                   const href = `/student/learn/${row.subjectId}/${row.topicId}/${row.lessonId}`;
                   return (
-                    <li
-                      key={row.lessonId}
-                      className="rounded-lg border border-slate-300 bg-white p-4"
-                    >
+                    <li key={row.lessonId} className="card">
                       <p className="font-semibold">
                         {linkLessons ? (
                           <Link href={href} className="underline">
