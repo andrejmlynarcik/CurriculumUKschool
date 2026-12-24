@@ -277,3 +277,21 @@ The secret holds the **test** project's key, so today the job only ever
 deletes test students. Before real student data, the production project
 needs its own key and its own run, and the privacy review must be signed
 off (docs/PRIVACY_REVIEW.md).
+
+## 13. Security headers
+
+Every response carries the headers in
+`src/shared/config/security-headers.ts`, set in `next.config.ts`. The
+Content Security Policy lets the browser load scripts only from the app,
+and contact only the app and Firebase sign-in. No other site can show the
+app in a frame, and the camera, microphone and location are off.
+
+- **A new outside service used in the browser** must be added there, or
+  the browser blocks it. Services called by the server (Firestore, the AI
+  providers) are not affected.
+- **Known limit:** inline scripts are still allowed, because Next.js
+  needs them in prerendered pages. An injected inline script would not be
+  stopped by the policy; React's escaping is what prevents one. Stricter
+  rules would mean rendering every page on request.
+- **Vercel's comment toolbar** on Preview deployments loads scripts from
+  another site, so it is expected to be blocked. The app does not use it.

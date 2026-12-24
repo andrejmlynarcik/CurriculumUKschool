@@ -1,10 +1,11 @@
 import type { NextConfig } from "next";
 
+import { securityHeaders } from "./src/shared/config/security-headers";
 import { parseServerEnv } from "./src/shared/config/server-env";
 
 // Fail the build (locally, in CI and on Vercel) when configuration is
 // invalid, so a misconfigured deployment never goes live.
-parseServerEnv(process.env);
+const env = parseServerEnv(process.env);
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -14,6 +15,17 @@ const nextConfig: NextConfig = {
     "/student/**": ["./curriculum/**/*"],
   },
   partialPrefetching: true,
+  headers() {
+    return Promise.resolve([
+      {
+        source: "/:path*",
+        headers: securityHeaders({
+          development: process.env.NODE_ENV === "development",
+          useEmulators: env.firebaseUseEmulators,
+        }),
+      },
+    ]);
+  },
   turbopack: {
     rules: {
       "*.css": {
