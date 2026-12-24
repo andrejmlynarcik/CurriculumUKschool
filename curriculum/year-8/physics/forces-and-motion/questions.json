@@ -146,10 +146,10 @@
       "id": "FRC-002-Q003",
       "objectiveId": "FRC-002",
       "difficulty": "challenge",
-      "prompt": "The graph shows a cyclist's journey in three sections: A, then B, then C. What is the cyclist's speed in section C, in m/s?",
+      "prompt": "The graph shows a cyclist's journey. What is the cyclist's speed between 30 s and 40 s, in m/s?",
       "figure": {
         "kind": "coordinate",
-        "description": "A cyclist's journey. Section A joins 0 s, 0 m to 20 s, 100 m. Section B joins 20 s, 100 m to 30 s, 100 m. Section C joins 30 s, 100 m to 40 s, 180 m.",
+        "description": "A cyclist's journey. Straight lines join these points: 0 s, 0 m; 20 s, 100 m; 30 s, 100 m; 40 s, 180 m.",
         "x": {
           "min": 0,
           "max": 40,
@@ -172,25 +172,7 @@
               {
                 "x": 20,
                 "y": 100
-              }
-            ],
-            "label": "A"
-          },
-          {
-            "points": [
-              {
-                "x": 20,
-                "y": 100
               },
-              {
-                "x": 30,
-                "y": 100
-              }
-            ],
-            "label": "B"
-          },
-          {
-            "points": [
               {
                 "x": 30,
                 "y": 100
@@ -199,8 +181,7 @@
                 "x": 40,
                 "y": 180
               }
-            ],
-            "label": "C"
+            ]
           }
         ]
       },
@@ -208,10 +189,10 @@
         "type": "numeric",
         "value": 8
       },
-      "explanation": "Section C goes from 100 m at 30 s to 180 m at 40 s. Speed = 80 ÷ 10 = 8 m/s.",
+      "explanation": "The distance goes from 100 m at 30 s to 180 m at 40 s. Speed = 80 ÷ 10 = 8 m/s.",
       "hints": [
         "Use the change in distance, not the total distance.",
-        "How much time does section C take?"
+        "How much time passes between 30 s and 40 s?"
       ],
       "misconceptions": [
         "Divides the total distance by the total time instead of using the section"

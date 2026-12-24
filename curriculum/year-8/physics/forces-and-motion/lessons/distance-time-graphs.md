@@ -46,8 +46,7 @@ This graph shows Sam's walk to a shop.
           "x": 120,
           "y": 200
         }
-      ],
-      "label": "Sam"
+      ]
     }
   ]
 }
