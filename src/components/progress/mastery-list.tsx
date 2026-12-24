@@ -70,7 +70,7 @@ export function MasteryList({
                 {topic.rows.map((row) => (
                   <li
                     key={row.objectiveId}
-                    className="flex flex-col gap-1 rounded-lg border border-slate-300 bg-white p-4 text-slate-900"
+                    className="card flex flex-col gap-1"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="font-semibold">{row.statement}</p>

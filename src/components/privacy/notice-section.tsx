@@ -13,7 +13,7 @@ export function NoticeSection({
   children: ReactNode;
 }) {
   return (
-    <details className="group rounded-md border border-slate-200 px-4 py-3">
+    <details className="group rounded-2xl border border-slate-200 px-4 py-3">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
         <h2 className="text-xl font-semibold">{title}</h2>
         <span

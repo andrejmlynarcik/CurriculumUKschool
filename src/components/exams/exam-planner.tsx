@@ -82,7 +82,7 @@ function ExamItem({
   }
 
   return (
-    <li className="flex flex-col gap-2 rounded-lg border border-slate-300 bg-white p-4 text-slate-900">
+    <li className="card flex flex-col gap-2">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-semibold">{title}</h3>
         <p className="text-slate-700">
@@ -117,7 +117,7 @@ function ExamItem({
           type="button"
           onClick={remove}
           busy={busy}
-          className="min-h-11 self-start rounded-md border border-slate-400 px-4 font-semibold hover:bg-slate-100 aria-disabled:opacity-60"
+          className="btn btn-secondary self-start"
         >
           Remove {title}
         </BusyButton>
@@ -238,7 +238,7 @@ export function AddExamForm({
       onSubmit={onSubmit}
       noValidate
       aria-label="Add an exam"
-      className="flex flex-col gap-4 rounded-lg border border-slate-300 bg-white p-4 text-slate-900"
+      className="card flex flex-col gap-4"
     >
       <h3 className="text-lg font-semibold">Add an exam</h3>
       <div className="flex flex-col gap-1">
@@ -249,7 +249,7 @@ export function AddExamForm({
           id={`${id}-subject`}
           value={subjectId}
           onChange={(event) => setSubjectId(event.target.value)}
-          className="min-h-11 rounded-md border border-slate-400 bg-white px-3"
+          className="field"
         >
           {subjects.map((s) => (
             <option key={s.id} value={s.id}>
@@ -282,7 +282,7 @@ export function AddExamForm({
           name="date"
           min={today}
           required
-          className="min-h-11 w-48 rounded-md border border-slate-400 px-3"
+          className="field w-48"
         />
       </div>
       <div className="flex flex-col gap-1">
@@ -299,13 +299,13 @@ export function AddExamForm({
           name="name"
           maxLength={examRules.nameMaxLength}
           aria-describedby={`${id}-name-hint`}
-          className="min-h-11 rounded-md border border-slate-400 px-3"
+          className="field"
         />
       </div>
       <BusyButton
         type="submit"
         busy={busy}
-        className="min-h-11 self-start rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 aria-disabled:opacity-60"
+        className="btn btn-primary self-start"
       >
         Add exam
       </BusyButton>
@@ -480,7 +480,7 @@ export function ExtraTimeSelect({
         onChange={(event) =>
           change(Number(event.target.value) as ExtraTimePercent)
         }
-        className="min-h-11 self-start rounded-md border border-slate-400 bg-white px-3"
+        className="field self-start"
       >
         {assessmentRules.extraTimeOptions.map((option) => (
           <option key={option} value={option}>

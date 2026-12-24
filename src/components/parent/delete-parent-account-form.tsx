@@ -90,7 +90,7 @@ export function DeleteParentAccountForm({
       onSubmit={onSubmit}
       aria-labelledby={`${errorId}-heading`}
       aria-describedby={error ? errorId : undefined}
-      className="flex flex-col gap-3 rounded-lg border border-red-300 bg-red-50 p-4 text-red-950"
+      className="flex flex-col gap-3 rounded-2xl border border-red-300 bg-red-50 p-4 text-red-950"
     >
       <h3 id={`${errorId}-heading`} className="text-lg font-semibold">
         Delete your account
@@ -110,7 +110,7 @@ export function DeleteParentAccountForm({
           type="email"
           autoComplete="email"
           required
-          className="min-h-11 w-72 max-w-full rounded-md border border-slate-500 bg-white px-3 text-slate-900"
+          className="field w-72 max-w-full"
         />
       </label>
       <SecretField
@@ -120,12 +120,12 @@ export function DeleteParentAccountForm({
         autoComplete="current-password"
         required
         labelClassName="text-sm font-medium"
-        inputClassName="min-h-11 w-72 min-w-0 max-w-full rounded-md border border-slate-500 bg-white px-3 text-slate-900"
+        inputClassName="field w-72 min-w-0 max-w-full"
       />
       <BusyButton
         type="submit"
         busy={busy}
-        className="min-h-11 self-start rounded-md bg-red-700 px-4 font-semibold text-white hover:bg-red-800 aria-disabled:opacity-60"
+        className="btn btn-danger self-start"
       >
         {busy ? "Deleting…" : "Delete my account"}
       </BusyButton>

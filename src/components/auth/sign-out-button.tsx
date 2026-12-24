@@ -29,7 +29,7 @@ export function SignOutButton({
         if (config) await signOut(getClientAuth(config)).catch(() => undefined);
         loadPage(redirectTo);
       }}
-      className="min-h-11 self-start rounded-md border border-slate-400 px-4 font-semibold hover:bg-slate-100 aria-disabled:opacity-60"
+      className="btn btn-secondary self-start"
     >
       {busy ? "Signing out…" : "Sign out"}
     </BusyButton>

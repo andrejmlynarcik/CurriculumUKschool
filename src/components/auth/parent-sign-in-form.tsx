@@ -196,7 +196,7 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
             type="email"
             autoComplete="email"
             required
-            className="min-h-11 rounded-md border border-slate-400 px-3"
+            className="field"
           />
         </label>
         {error ? (
@@ -207,11 +207,7 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
         <p role="status" className="font-medium text-green-800">
           {notice}
         </p>
-        <BusyButton
-          type="submit"
-          busy={busy}
-          className="min-h-11 rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 aria-disabled:opacity-60"
-        >
+        <BusyButton type="submit" busy={busy} className="btn btn-primary">
           {busy ? "Please wait…" : "Send reset link"}
         </BusyButton>
         <button
@@ -311,7 +307,7 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
           type="email"
           autoComplete="email"
           required
-          className="min-h-11 rounded-md border border-slate-400 px-3"
+          className="field"
         />
       </label>
 
@@ -364,11 +360,7 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
         {notice}
       </p>
 
-      <BusyButton
-        type="submit"
-        busy={busy}
-        className="min-h-11 rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 aria-disabled:opacity-60"
-      >
+      <BusyButton type="submit" busy={busy} className="btn btn-primary">
         {busy ? "Please wait…" : creating ? "Create account" : "Sign in"}
       </BusyButton>
 

@@ -56,7 +56,7 @@ export function DeleteStudentForm({
     <form
       onSubmit={onSubmit}
       noValidate
-      className="flex flex-col gap-3 rounded-lg border border-red-300 bg-red-50 p-4 text-red-950"
+      className="flex flex-col gap-3 rounded-2xl border border-red-300 bg-red-50 p-4 text-red-950"
     >
       <h3 className="text-lg font-semibold">
         Delete {displayName}&apos;s account
@@ -75,13 +75,13 @@ export function DeleteStudentForm({
           autoCapitalize="none"
           spellCheck={false}
           required
-          className="min-h-11 w-64 rounded-md border border-slate-500 bg-white px-3 text-slate-900"
+          className="field w-64"
         />
       </label>
       <BusyButton
         type="submit"
         busy={busy}
-        className="min-h-11 self-start rounded-md bg-red-700 px-4 font-semibold text-white hover:bg-red-800 aria-disabled:opacity-60"
+        className="btn btn-danger self-start"
       >
         {busy ? "Deleting…" : "Delete account"}
       </BusyButton>

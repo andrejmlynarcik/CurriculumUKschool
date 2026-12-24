@@ -106,7 +106,7 @@ async function Revise({ params }: { params: Params }) {
       </header>
       <section
         aria-labelledby="timed-check"
-        className="flex flex-col gap-2 rounded-lg border border-slate-300 p-4"
+        className="card flex flex-col gap-2"
       >
         <h2 id="timed-check" className="text-xl font-semibold">
           Timed check

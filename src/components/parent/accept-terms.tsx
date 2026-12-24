@@ -46,7 +46,7 @@ export function AcceptTerms({
   return (
     <section
       aria-labelledby="terms-heading"
-      className="flex max-w-prose flex-col gap-2 rounded-md border border-amber-400 bg-amber-50 p-4"
+      className="flex max-w-prose flex-col gap-2 rounded-2xl border border-amber-400 bg-amber-50 p-4"
     >
       <h2 id="terms-heading" className="text-xl font-semibold">
         {confirmOnly
@@ -82,7 +82,7 @@ export function AcceptTerms({
         type="button"
         onClick={accept}
         busy={busy}
-        className="min-h-11 self-start rounded-md bg-indigo-700 px-4 py-2 text-left font-semibold text-white aria-disabled:opacity-60"
+        className="btn btn-primary self-start text-left"
       >
         {confirmOnly
           ? "I am an adult with parental responsibility for each child I add"

@@ -83,7 +83,7 @@ export function ConfirmEmailPanel({
           type="button"
           busy={busy}
           onClick={() => void run(onContinue)}
-          className="min-h-11 rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 aria-disabled:opacity-60"
+          className="btn btn-primary"
         >
           {busy ? "Please wait…" : "I've opened the link"}
         </BusyButton>
@@ -98,7 +98,7 @@ export function ConfirmEmailPanel({
             setWait(waitSeconds);
           })
         }
-        className="min-h-11 rounded-md border border-indigo-700 px-4 font-semibold text-indigo-800 disabled:opacity-60"
+        className="btn btn-secondary"
       >
         {!sent
           ? "Send the email"

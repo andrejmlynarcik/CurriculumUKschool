@@ -141,7 +141,7 @@ async function ParentDashboard() {
         {mayAdd ? (
           <AddStudentForm />
         ) : (
-          <div className="flex max-w-prose flex-col gap-2 rounded-md border border-sky-300 bg-sky-50 p-4 text-slate-900">
+          <div className="flex max-w-prose flex-col gap-2 rounded-2xl border border-sky-300 bg-sky-50 p-4 text-slate-900">
             <h3 className="text-xl font-semibold">
               We&apos;re checking your account
             </h3>

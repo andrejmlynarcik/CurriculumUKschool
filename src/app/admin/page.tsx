@@ -178,7 +178,7 @@ function FamilyCard({
     );
   }
   return (
-    <li className="flex max-w-prose flex-col gap-3 rounded-lg border border-slate-300 p-4">
+    <li className="card flex max-w-prose flex-col gap-3">
       <h3 className="text-lg font-semibold break-all">{family.email}</h3>
       <dl className="flex flex-col gap-1">
         {facts.map(([term, value]) => (

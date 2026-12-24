@@ -21,7 +21,7 @@ export function CollapsibleGroup({
   const Heading = level === 3 ? "h3" : "h4";
   return (
     <details
-      className={`group rounded-lg border border-slate-300 ${level === 3 ? "bg-white" : "bg-slate-50"}`}
+      className={`group rounded-3xl border border-slate-200 ${level === 3 ? "bg-slate-50" : "bg-white"}`}
     >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
         <span className="flex flex-col">

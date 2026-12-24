@@ -84,7 +84,7 @@ async function Lesson({ params }: { params: Params }) {
         </header>
         <section
           aria-labelledby="objectives"
-          className="rounded-lg border border-indigo-200 bg-indigo-50 p-4"
+          className="rounded-2xl border border-indigo-200 bg-indigo-50 p-4"
         >
           <h2 id="objectives" className="text-lg font-semibold">
             By the end you will be able to
@@ -102,7 +102,7 @@ async function Lesson({ params }: { params: Params }) {
       {questions.length > 0 ? (
         <section
           aria-labelledby="practise"
-          className="flex flex-col items-start gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-4"
+          className="flex flex-col items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4"
         >
           <h2 id="practise" className="text-xl font-semibold">
             Ready to practise?
@@ -114,7 +114,7 @@ async function Lesson({ params }: { params: Params }) {
           </p>
           <Link
             href={`${topicHref}/${lesson.id}/practice`}
-            className="inline-flex min-h-11 items-center rounded-lg bg-emerald-700 px-4 font-semibold text-white"
+            className="btn btn-primary"
           >
             Practise this lesson
           </Link>
@@ -136,7 +136,7 @@ async function Lesson({ params }: { params: Params }) {
         )}
         <Link
           href={next ? `${topicHref}/${next.id}` : topicHref}
-          className="inline-flex min-h-11 items-center rounded-lg bg-indigo-700 px-4 font-semibold text-white"
+          className="btn btn-primary"
         >
           {next ? `Next: ${next.title} →` : `Back to ${topic.name}`}
         </Link>

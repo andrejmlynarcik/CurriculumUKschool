@@ -12,7 +12,7 @@ export function SecretField({
   kind,
   labelClassName = "font-medium",
   className = "flex flex-col gap-1",
-  inputClassName = "min-h-11 min-w-0 flex-1 rounded-md border border-slate-400 px-3",
+  inputClassName = "field min-w-0 flex-1",
   ...input
 }: {
   label: string;
@@ -43,7 +43,7 @@ export function SecretField({
           aria-controls={id}
           aria-label={`${shown ? "Hide" : "Show"} ${thing}`}
           onClick={() => setShown((value) => !value)}
-          className="min-h-11 shrink-0 rounded-md border border-slate-400 bg-white px-3 text-sm font-medium text-slate-900 hover:bg-slate-100"
+          className="min-h-11 shrink-0 rounded-2xl border border-slate-400 bg-white px-3 text-sm font-medium text-slate-900 hover:bg-slate-100"
         >
           {shown ? "Hide" : "Show"}
         </button>

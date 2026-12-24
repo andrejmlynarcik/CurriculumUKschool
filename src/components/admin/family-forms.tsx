@@ -23,8 +23,7 @@ function messageFor(caught: unknown): string {
   return "Something went wrong. Please try again.";
 }
 
-const secondary =
-  "min-h-11 self-start rounded-md border border-slate-500 px-4 font-semibold disabled:opacity-60";
+const secondary = "btn btn-secondary self-start";
 
 /**
  * Records the admin's check of a family (ADR-027). Without `email` it
@@ -83,7 +82,7 @@ export function FamilyCheckForm({ email }: { email?: string }) {
             type="email"
             autoComplete="off"
             required
-            className="min-h-11 rounded-md border border-slate-400 px-3"
+            className="field"
           />
         </label>
       )}
@@ -94,7 +93,7 @@ export function FamilyCheckForm({ email }: { email?: string }) {
           autoComplete="off"
           maxLength={familyNoteMaxLength}
           required
-          className="min-h-11 rounded-md border border-slate-400 px-3"
+          className="field"
         />
         <span className="text-sm text-slate-600">
           Keep it short, and don&apos;t write anything about the child.
@@ -115,7 +114,7 @@ export function FamilyCheckForm({ email }: { email?: string }) {
       <BusyButton
         type="submit"
         busy={busy}
-        className="min-h-11 self-start rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 aria-disabled:opacity-60"
+        className="btn btn-primary self-start"
       >
         {busy ? "Please wait…" : email ? "Record my check" : "Invite"}
       </BusyButton>
@@ -205,7 +204,7 @@ export function RemoveFamilyButton({
           type="button"
           busy={busy}
           onClick={() => void remove()}
-          className="min-h-11 rounded-md bg-red-700 px-4 font-semibold text-white hover:bg-red-800 aria-disabled:opacity-60"
+          className="btn btn-danger"
         >
           {busy
             ? "Please wait…"

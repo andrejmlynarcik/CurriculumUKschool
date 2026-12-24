@@ -42,7 +42,7 @@ export function ExamReadinessList({
       {topics.map((topic) => (
         <li
           key={`${topic.subjectId}/${topic.topicId}`}
-          className="flex flex-col gap-1 rounded-lg border border-slate-300 bg-white p-4 text-slate-900"
+          className="card flex flex-col gap-1"
         >
           <p className="text-sm text-slate-600">{topic.subjectName}</p>
           <div className="flex flex-wrap items-center justify-between gap-2">

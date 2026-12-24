@@ -80,7 +80,7 @@ export function StudentSignInForm({
           autoCapitalize="none"
           spellCheck={false}
           required
-          className="min-h-11 rounded-md border border-slate-400 px-3"
+          className="field"
         />
       </label>
 
@@ -92,7 +92,7 @@ export function StudentSignInForm({
         autoComplete="current-password"
         maxLength={6}
         required
-        inputClassName="min-h-11 min-w-0 flex-1 rounded-md border border-slate-400 px-3 tracking-widest"
+        inputClassName="field min-w-0 flex-1 tracking-widest"
       />
       <p className="text-slate-700">
         Forgot your PIN? Ask your parent to set a new one from their dashboard.
@@ -104,11 +104,7 @@ export function StudentSignInForm({
         </p>
       ) : null}
 
-      <BusyButton
-        type="submit"
-        busy={busy}
-        className="min-h-11 rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 aria-disabled:opacity-60"
-      >
+      <BusyButton type="submit" busy={busy} className="btn btn-primary">
         {busy ? "Please wait…" : "Sign in"}
       </BusyButton>
     </form>

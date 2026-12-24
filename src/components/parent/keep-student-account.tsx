@@ -56,7 +56,7 @@ export function KeepStudentAccount({
   }
 
   return (
-    <div className="flex flex-col gap-2 rounded-md border border-amber-400 bg-amber-50 p-4">
+    <div className="flex flex-col gap-2 rounded-2xl border border-amber-400 bg-amber-50 p-4">
       <p>
         <strong>{displayName}</strong> has not signed in since {lastActiveOn}.
         Unless {displayName} signs in, their account and all their learning data
@@ -66,7 +66,7 @@ export function KeepStudentAccount({
         type="button"
         onClick={keep}
         busy={busy}
-        className="min-h-11 self-start rounded-md bg-indigo-700 px-4 font-semibold text-white aria-disabled:opacity-60"
+        className="btn btn-primary self-start"
       >
         Keep {displayName}&apos;s account
       </BusyButton>

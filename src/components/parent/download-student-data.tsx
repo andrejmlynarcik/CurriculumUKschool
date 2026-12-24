@@ -76,7 +76,7 @@ export function DownloadStudentData({
         type="button"
         onClick={download}
         busy={busy}
-        className="min-h-11 self-start rounded-md border border-slate-400 px-4 font-medium hover:bg-slate-100 aria-disabled:opacity-60"
+        className="btn btn-secondary self-start"
       >
         {busy ? "Preparing…" : "Download data"}
       </BusyButton>

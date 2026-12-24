@@ -27,7 +27,7 @@ export function KnowledgeGapList({
       {gaps.map((gap) => (
         <li
           key={gap.objective.objectiveId}
-          className="flex flex-col gap-1 rounded-lg border border-slate-300 bg-white p-4 text-slate-900"
+          className="card flex flex-col gap-1"
         >
           <p className="text-sm text-slate-600">
             {gap.objective.topicName} · {gap.objective.lessonTitle} ·{" "}

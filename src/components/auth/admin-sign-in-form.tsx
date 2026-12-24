@@ -130,7 +130,7 @@ export function AdminSignInForm({ config }: { config: PublicFirebaseConfig }) {
           type="email"
           autoComplete="email"
           required
-          className="min-h-11 rounded-md border border-slate-400 px-3"
+          className="field"
         />
       </label>
       <SecretField
@@ -145,11 +145,7 @@ export function AdminSignInForm({ config }: { config: PublicFirebaseConfig }) {
           {error}
         </p>
       ) : null}
-      <BusyButton
-        type="submit"
-        busy={busy}
-        className="min-h-11 rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 aria-disabled:opacity-60"
-      >
+      <BusyButton type="submit" busy={busy} className="btn btn-primary">
         {busy ? "Please wait…" : "Sign in"}
       </BusyButton>
     </form>
