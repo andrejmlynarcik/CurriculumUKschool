@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
+import { BusyButton } from "@/components/forms/busy-button";
 import { GraphFigure } from "@/components/curriculum/graph-figure";
 
 import {
@@ -78,12 +79,42 @@ export function PracticeSession({
   const [busy, setBusy] = useState(false);
   const [results, setResults] = useState<SupportLevel[]>([]);
 
+  // Buttons disappear as the student moves on. Focus goes to what replaced
+  // them, or a keyboard user would start again from the top of the page.
+  // Next.js can keep an earlier page hidden, so fixed IDs could clash.
+  const headingId = useId();
+  const heading = useRef<HTMLHeadingElement>(null);
+  const aiAnswer = useRef<HTMLElement>(null);
+  const hintList = useRef<HTMLElement>(null);
+  const answerShown = useRef<HTMLElement>(null);
+  const outcome = useRef<HTMLDivElement>(null);
+  const isSolved = feedback?.kind === "correct";
+  const allHintsShown =
+    hints.length > 0 && hints.length === questions[index]?.hintCount;
+  useEffect(() => {
+    if (index > 0) heading.current?.focus();
+  }, [index]);
+  useEffect(() => {
+    if (allHintsShown) hintList.current?.focus();
+  }, [allHintsShown]);
+  useEffect(() => {
+    if (solution) (aiAnswer.current ?? answerShown.current)?.focus();
+  }, [solution]);
+  useEffect(() => {
+    if (isSolved) outcome.current?.focus();
+  }, [isSolved]);
+
   const question = questions[index];
   if (!question) {
     const independent = results.filter((r) => r === "independent").length;
     return (
-      <section aria-labelledby="done" className="flex flex-col gap-3">
-        <h2 id="done" className="text-2xl font-bold">
+      <section aria-labelledby={headingId} className="flex flex-col gap-3">
+        <h2
+          id={headingId}
+          ref={heading}
+          tabIndex={-1}
+          className="text-2xl font-bold"
+        >
           Practice complete
         </h2>
         <p className="text-lg">
@@ -101,7 +132,7 @@ export function PracticeSession({
     );
   }
 
-  const solved = feedback?.kind === "correct";
+  const solved = isSolved;
   const endpoint = `/api/v1/practice/questions/${encodeURIComponent(question.id)}`;
 
   async function check(event: FormEvent<HTMLFormElement>) {
@@ -230,11 +261,11 @@ export function PracticeSession({
     setFeedback(null);
   }
 
-  const fieldId = `answer-${question.id}`;
+  const fieldId = `${headingId}-${question.id}`;
 
   return (
     <section
-      aria-labelledby="question"
+      aria-labelledby={headingId}
       className="flex flex-col gap-4 rounded-lg border border-slate-300 p-4"
     >
       <p className="text-slate-700">
@@ -243,7 +274,12 @@ export function PracticeSession({
           ? " · Review: you answered this on your own before"
           : ""}
       </p>
-      <h2 id="question" className="text-xl font-semibold">
+      <h2
+        id={headingId}
+        ref={heading}
+        tabIndex={-1}
+        className="text-xl font-semibold"
+      >
         {question.prompt}
       </h2>
       {question.figure ? <GraphFigure graph={question.figure} /> : null}
@@ -295,62 +331,71 @@ export function PracticeSession({
         )}
         {!solved ? (
           <div className="flex flex-wrap gap-2">
-            <button
+            <BusyButton
               type="submit"
-              disabled={busy}
-              className="min-h-11 rounded-lg bg-indigo-700 px-4 font-semibold text-white disabled:opacity-60"
+              busy={busy}
+              className="min-h-11 rounded-lg bg-indigo-700 px-4 font-semibold text-white aria-disabled:opacity-60"
             >
               Check answer
-            </button>
+            </BusyButton>
             {hints.length < question.hintCount && solution === null ? (
-              <button
+              <BusyButton
                 type="button"
                 onClick={showHint}
-                disabled={busy}
-                className="min-h-11 rounded-lg border border-slate-400 px-4 font-semibold disabled:opacity-60"
+                busy={busy}
+                className="min-h-11 rounded-lg border border-slate-400 px-4 font-semibold aria-disabled:opacity-60"
               >
                 {hints.length === 0 ? "Show a hint" : "Another hint"}
-              </button>
+              </BusyButton>
             ) : null}
             {aiTutor &&
             feedback?.kind === "incorrect" &&
             lastWrong &&
             solution === null ? (
-              <button
+              <BusyButton
                 type="button"
                 onClick={explainWrong}
-                disabled={busy}
-                className="min-h-11 rounded-lg border border-violet-700 px-4 font-semibold text-violet-900 disabled:opacity-60"
+                busy={busy}
+                className="min-h-11 rounded-lg border border-violet-700 px-4 font-semibold text-violet-900 aria-disabled:opacity-60"
               >
                 Why is my answer wrong?
-              </button>
+              </BusyButton>
             ) : null}
             {solution === null ? (
-              <button
+              <BusyButton
                 type="button"
                 onClick={showHowTo}
-                disabled={busy}
-                className="min-h-11 rounded-lg border border-slate-400 px-4 font-semibold disabled:opacity-60"
+                busy={busy}
+                className="min-h-11 rounded-lg border border-slate-400 px-4 font-semibold aria-disabled:opacity-60"
               >
                 Show me how
-              </button>
+              </BusyButton>
             ) : null}
           </div>
         ) : null}
       </form>
 
-      {hints.length > 0 && solution === null ? (
-        <section aria-label="Hints" className="rounded-md bg-amber-50 p-3">
-          <ol className="flex list-decimal flex-col gap-1 pl-6">
-            {hints.map((hint) => (
-              <li key={hint}>{hint}</li>
-            ))}
-          </ol>
-        </section>
-      ) : null}
+      <div aria-live="polite">
+        {hints.length > 0 && solution === null ? (
+          <section
+            ref={hintList}
+            tabIndex={-1}
+            aria-label="Hints"
+            className="rounded-md bg-amber-50 p-3"
+          >
+            <ol className="flex list-decimal flex-col gap-1 pl-6">
+              {hints.map((hint) => (
+                <li key={hint}>{hint}</li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
+      </div>
 
       {aiHelp ? (
         <section
+          ref={aiAnswer}
+          tabIndex={-1}
           aria-label="Why your answer is wrong"
           className="flex flex-col gap-2 rounded-md bg-violet-50 p-3"
         >
@@ -376,6 +421,8 @@ export function PracticeSession({
 
       {solution ? (
         <section
+          ref={answerShown}
+          tabIndex={-1}
           aria-label="How to solve it"
           className="rounded-md bg-sky-50 p-3"
         >
@@ -387,7 +434,7 @@ export function PracticeSession({
         </section>
       ) : null}
 
-      <div aria-live="polite">
+      <div ref={outcome} tabIndex={-1} aria-live="polite">
         {feedback?.kind === "correct" ? (
           <div className="flex flex-col gap-2 rounded-md bg-emerald-50 p-3">
             <p className="text-lg font-bold text-emerald-900">

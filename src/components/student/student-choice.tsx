@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useId, useState, type ReactNode } from "react";
 
+import { BusyButton } from "@/components/forms/busy-button";
 import {
   SessionRequestError,
   sendJson,
@@ -71,18 +72,18 @@ export function StudentChoice({
         {title}
       </h3>
       {children}
-      <button
+      <BusyButton
         type="button"
-        disabled={busy}
+        busy={busy}
         onClick={() => void answer(!agreed)}
         className={
           agreed
-            ? "min-h-11 self-start rounded-md border border-slate-500 px-4 font-semibold disabled:opacity-60"
-            : "min-h-11 self-start rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 disabled:opacity-60"
+            ? "min-h-11 self-start rounded-md border border-slate-500 px-4 font-semibold aria-disabled:opacity-60"
+            : "min-h-11 self-start rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 aria-disabled:opacity-60"
         }
       >
         {busy ? "Please wait…" : agreed ? stopLabel : yesLabel}
-      </button>
+      </BusyButton>
       {message ? (
         <p
           role={message.ok ? "status" : "alert"}

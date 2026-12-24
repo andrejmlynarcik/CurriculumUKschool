@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { BusyButton } from "@/components/forms/busy-button";
 /**
  * Warns a parent that a student who has not signed in for 11 months
  * will be deleted, with all their data, and lets them keep the account
@@ -61,14 +62,14 @@ export function KeepStudentAccount({
         Unless {displayName} signs in, their account and all their learning data
         will be deleted on <strong>{deleteOn}</strong>.
       </p>
-      <button
+      <BusyButton
         type="button"
         onClick={keep}
-        disabled={busy}
-        className="min-h-11 self-start rounded-md bg-indigo-700 px-4 font-semibold text-white disabled:opacity-60"
+        busy={busy}
+        className="min-h-11 self-start rounded-md bg-indigo-700 px-4 font-semibold text-white aria-disabled:opacity-60"
       >
         Keep {displayName}&apos;s account
-      </button>
+      </BusyButton>
       {message ? (
         <p
           role={message.ok ? "status" : "alert"}

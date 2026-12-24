@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
+import { BusyButton } from "@/components/forms/busy-button";
 import {
   SessionRequestError,
   sendJson,
@@ -111,13 +112,13 @@ export function FamilyCheckForm({ email }: { email?: string }) {
           for the child
         </span>
       </label>
-      <button
+      <BusyButton
         type="submit"
-        disabled={busy}
-        className="min-h-11 self-start rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 disabled:opacity-60"
+        busy={busy}
+        className="min-h-11 self-start rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 aria-disabled:opacity-60"
       >
         {busy ? "Please wait…" : email ? "Record my check" : "Invite"}
-      </button>
+      </BusyButton>
       {message ? (
         <p
           role={message.ok ? "status" : "alert"}
@@ -162,6 +163,10 @@ export function RemoveFamilyButton({
 }) {
   const router = useRouter();
   const [asking, setAsking] = useState(false);
+  const question = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (asking) question.current?.focus();
+  }, [asking]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -190,32 +195,32 @@ export function RemoveFamilyButton({
   }
   return (
     <div className="flex flex-col gap-2">
-      <p>
+      <p ref={question} tabIndex={-1}>
         {waiting
           ? `Delete the account of ${email}? They haven't added a child. This cannot be undone.`
           : `Withdraw the invitation to ${email}?`}
       </p>
       <div className="flex flex-wrap gap-2">
-        <button
+        <BusyButton
           type="button"
-          disabled={busy}
+          busy={busy}
           onClick={() => void remove()}
-          className="min-h-11 rounded-md bg-red-700 px-4 font-semibold text-white hover:bg-red-800 disabled:opacity-60"
+          className="min-h-11 rounded-md bg-red-700 px-4 font-semibold text-white hover:bg-red-800 aria-disabled:opacity-60"
         >
           {busy
             ? "Please wait…"
             : waiting
               ? "Yes, delete the account"
               : "Yes, withdraw"}
-        </button>
-        <button
+        </BusyButton>
+        <BusyButton
           type="button"
-          disabled={busy}
+          busy={busy}
           onClick={() => setAsking(false)}
           className={secondary}
         >
           Cancel
-        </button>
+        </BusyButton>
       </div>
       {error ? (
         <p role="alert" className="text-red-700">

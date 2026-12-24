@@ -3,6 +3,7 @@
 import { signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { useId, useState, type FormEvent } from "react";
 
+import { BusyButton } from "@/components/forms/busy-button";
 import { loadPage } from "@/components/auth/full-page-navigation";
 import { SecretField } from "@/components/auth/secret-field";
 import {
@@ -119,15 +120,15 @@ export function DeleteParentAccountForm({
         autoComplete="current-password"
         required
         labelClassName="text-sm font-medium"
-        inputClassName="min-h-11 w-72 max-w-full rounded-md border border-slate-500 bg-white px-3 text-slate-900"
+        inputClassName="min-h-11 w-72 min-w-0 max-w-full rounded-md border border-slate-500 bg-white px-3 text-slate-900"
       />
-      <button
+      <BusyButton
         type="submit"
-        disabled={busy}
-        className="min-h-11 self-start rounded-md bg-red-700 px-4 font-semibold text-white hover:bg-red-800 disabled:opacity-60"
+        busy={busy}
+        className="min-h-11 self-start rounded-md bg-red-700 px-4 font-semibold text-white hover:bg-red-800 aria-disabled:opacity-60"
       >
         {busy ? "Deleting…" : "Delete my account"}
-      </button>
+      </BusyButton>
       {error ? (
         <p id={errorId} role="alert" className="text-red-800">
           {error}

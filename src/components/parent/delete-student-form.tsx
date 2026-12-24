@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 
+import { BusyButton } from "@/components/forms/busy-button";
 import { loadPage } from "@/components/auth/full-page-navigation";
 import {
   SessionRequestError,
@@ -77,13 +78,13 @@ export function DeleteStudentForm({
           className="min-h-11 w-64 rounded-md border border-slate-500 bg-white px-3 text-slate-900"
         />
       </label>
-      <button
+      <BusyButton
         type="submit"
-        disabled={busy}
-        className="min-h-11 self-start rounded-md bg-red-700 px-4 font-semibold text-white hover:bg-red-800 disabled:opacity-60"
+        busy={busy}
+        className="min-h-11 self-start rounded-md bg-red-700 px-4 font-semibold text-white hover:bg-red-800 aria-disabled:opacity-60"
       >
         {busy ? "Deleting…" : "Delete account"}
-      </button>
+      </BusyButton>
       {error ? (
         <p role="alert" className="text-red-800">
           {error}

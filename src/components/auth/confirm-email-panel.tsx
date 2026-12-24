@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
+import { BusyButton } from "@/components/forms/busy-button";
 const waitSeconds = 60;
 
 /**
@@ -78,14 +79,14 @@ export function ConfirmEmailPanel({
         </p>
       ) : null}
       {sent ? (
-        <button
+        <BusyButton
           type="button"
-          disabled={busy}
+          busy={busy}
           onClick={() => void run(onContinue)}
-          className="min-h-11 rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 disabled:opacity-60"
+          className="min-h-11 rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 aria-disabled:opacity-60"
         >
           {busy ? "Please wait…" : "I've opened the link"}
-        </button>
+        </BusyButton>
       ) : null}
       <button
         type="button"
@@ -105,14 +106,14 @@ export function ConfirmEmailPanel({
             ? `Send again in ${wait} seconds`
             : "Send the email again"}
       </button>
-      <button
+      <BusyButton
         type="button"
-        disabled={busy}
+        busy={busy}
         onClick={() => void onSignOut()}
         className="min-h-11 self-start underline"
       >
         Use a different account
-      </button>
+      </BusyButton>
     </section>
   );
 }

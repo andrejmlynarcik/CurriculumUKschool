@@ -1,8 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
+import { BusyButton } from "@/components/forms/busy-button";
+import { mainContentId } from "@/components/layout/skip-link";
 import { GraphFigure } from "@/components/curriculum/graph-figure";
 
 import {
@@ -63,6 +65,31 @@ export function AssessmentSession({
   const announced = useRef(new Set<number>());
   const finishing = useRef(false);
 
+  // As in practice: when a button is replaced, focus moves to what
+  // replaced it, not to the top of the page.
+  // Next.js can keep an earlier page hidden, so fixed IDs could clash.
+  const headingId = useId();
+  const heading = useRef<HTMLHeadingElement>(null);
+  const finishPrompt = useRef<HTMLParagraphElement>(null);
+  const finishButton = useRef<HTMLButtonElement>(null);
+  const moveFocusTo = useRef<"question" | "prompt" | "finish" | null>(null);
+  useEffect(() => {
+    const target = {
+      question: heading,
+      prompt: finishPrompt,
+      finish: finishButton,
+    };
+    if (moveFocusTo.current) target[moveFocusTo.current].current?.focus();
+    moveFocusTo.current = null;
+  }, [index, confirming]);
+  useEffect(
+    () => () => {
+      // The results replace this page's content.
+      if (finishing.current) document.getElementById(mainContentId)?.focus();
+    },
+    [],
+  );
+
   const base = `/api/v1/student/assessments/${encodeURIComponent(assessmentId)}`;
   const remaining = end - now;
 
@@ -103,7 +130,7 @@ export function AssessmentSession({
 
   const question = questions[index];
   if (!question) return null;
-  const fieldId = `answer-${question.id}`;
+  const fieldId = `${headingId}-${question.id}`;
   const unanswered = questions.length - answered.size;
 
   async function save(event: FormEvent<HTMLFormElement>) {
@@ -150,6 +177,7 @@ export function AssessmentSession({
   }
 
   function go(to: number) {
+    if (to !== index) moveFocusTo.current = "question";
     setIndex(to);
     setStatus(null);
     setConfirming(false);
@@ -197,7 +225,7 @@ export function AssessmentSession({
       </nav>
 
       <section
-        aria-labelledby="question"
+        aria-labelledby={headingId}
         className="flex flex-col gap-4 rounded-lg border border-slate-300 p-4"
       >
         <p className="text-slate-700">
@@ -206,7 +234,12 @@ export function AssessmentSession({
             ? " · Answer saved: you can change it"
             : ""}
         </p>
-        <h2 id="question" className="text-xl font-semibold">
+        <h2
+          id={headingId}
+          ref={heading}
+          tabIndex={-1}
+          className="text-xl font-semibold"
+        >
           {question.prompt}
         </h2>
         {question.figure ? <GraphFigure graph={question.figure} /> : null}
@@ -266,13 +299,13 @@ export function AssessmentSession({
             </div>
           )}
           <div className="flex flex-wrap gap-2">
-            <button
+            <BusyButton
               type="submit"
-              disabled={busy}
-              className="min-h-11 rounded-lg bg-indigo-700 px-4 font-semibold text-white disabled:opacity-60"
+              busy={busy}
+              className="min-h-11 rounded-lg bg-indigo-700 px-4 font-semibold text-white aria-disabled:opacity-60"
             >
               Save answer
-            </button>
+            </BusyButton>
             {index + 1 < questions.length ? (
               <button
                 type="button"
@@ -307,24 +340,27 @@ export function AssessmentSession({
       >
         {confirming ? (
           <>
-            <p>
+            <p ref={finishPrompt} tabIndex={-1}>
               {unanswered > 0
                 ? `You have ${unanswered} ${unanswered === 1 ? "question" : "questions"} without an answer. `
                 : ""}
               Finish now and see your results? You cannot change answers after.
             </p>
             <div className="flex flex-wrap gap-2">
-              <button
+              <BusyButton
                 type="button"
                 onClick={() => void finish()}
-                disabled={busy}
-                className="min-h-11 rounded-lg bg-indigo-700 px-4 font-semibold text-white disabled:opacity-60"
+                busy={busy}
+                className="min-h-11 rounded-lg bg-indigo-700 px-4 font-semibold text-white aria-disabled:opacity-60"
               >
                 Yes, finish
-              </button>
+              </BusyButton>
               <button
                 type="button"
-                onClick={() => setConfirming(false)}
+                onClick={() => {
+                  moveFocusTo.current = "finish";
+                  setConfirming(false);
+                }}
                 className="min-h-11 rounded-lg border border-slate-400 px-4 font-semibold"
               >
                 Keep going
@@ -333,8 +369,12 @@ export function AssessmentSession({
           </>
         ) : (
           <button
+            ref={finishButton}
             type="button"
-            onClick={() => setConfirming(true)}
+            onClick={() => {
+              moveFocusTo.current = "prompt";
+              setConfirming(true);
+            }}
             className="min-h-11 w-fit rounded-lg border border-slate-400 px-4 font-semibold"
           >
             Finish

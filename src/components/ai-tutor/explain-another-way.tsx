@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { BusyButton } from "@/components/forms/busy-button";
 import {
   SessionRequestError,
   sendJson,
@@ -84,16 +85,16 @@ export function ExplainAnotherWay({ lessonId }: { lessonId: string }) {
           </p>
         </div>
       ) : (
-        <button
+        <BusyButton
           type="button"
           onClick={ask}
-          disabled={state.kind === "busy"}
-          className="min-h-11 rounded-lg border border-violet-700 px-4 font-semibold text-violet-900 disabled:opacity-60"
+          busy={state.kind === "busy"}
+          className="min-h-11 rounded-lg border border-violet-700 px-4 font-semibold text-violet-900 aria-disabled:opacity-60"
         >
           {state.kind === "busy"
             ? "Asking the AI tutor…"
             : "Explain it another way"}
-        </button>
+        </BusyButton>
       )}
       {state.kind === "notice" ? <p role="status">{state.text}</p> : null}
     </section>
