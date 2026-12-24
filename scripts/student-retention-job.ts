@@ -15,16 +15,20 @@ import { createFirestoreAiUsage } from "@/infrastructure/repositories/firestore-
 import { deleteExpiredRecords } from "@/infrastructure/repositories/expired-records";
 import { createFirestoreAssessments } from "@/infrastructure/repositories/firestore-assessments";
 import { createFirestoreExamSchedules } from "@/infrastructure/repositories/firestore-exams";
+import { createFirestoreFamilies } from "@/infrastructure/repositories/firestore-families";
 import { createFirestoreIdentityRepositories } from "@/infrastructure/repositories/firestore-identity";
 import { createFirestorePracticeProgress } from "@/infrastructure/repositories/firestore-progress";
+import { createFirestoreTermsAcceptances } from "@/infrastructure/repositories/firestore-terms-acceptances";
+import { deleteUnusedFamilies } from "@/modules/identity/families";
 import { deleteInactiveStudents } from "@/modules/identity/student-accounts";
 import { parseServiceAccount } from "@/shared/config/server-env";
 
 const usage = `Usage: npm run student:retention -- [--dry-run] [--project <id>]
 
 Deletes every student who has not signed in for 12 months, with all
-their data, as when a parent deletes them (ADR-021), then deletes
-expired rate-limit and AI-usage records. Run daily by the "Student
+their data, as when a parent deletes them (ADR-021). Then deletes
+invitations and unchecked parent accounts unused for 90 days (ADR-028),
+and expired rate-limit and AI-usage records. Run daily by the "Student
 retention" GitHub workflow.
 
   --dry-run       Count the students and records due; delete nothing.
@@ -124,6 +128,21 @@ export async function main(args: readonly string[]): Promise<number> {
       dryRun
         ? `${due} student(s) due for deletion; nothing deleted.`
         : `${deleted} student(s) deleted (${due} found due).`,
+    );
+    const unused = await deleteUnusedFamilies(
+      {
+        families: createFirestoreFamilies(db),
+        gateway: createFirebaseAuthGateway(auth),
+        links: createFirestoreIdentityRepositories(db).parentStudentLinks,
+        eraseParentData: [
+          (uid) => createFirestoreTermsAcceptances(db).deleteForParent(uid),
+        ],
+        now: new Date(),
+      },
+      { dryRun },
+    );
+    console.log(
+      `${unused.invitations} unused invitation(s) and ${unused.accounts} unused adult account(s) ${dryRun ? "due for deletion; nothing deleted" : "deleted"}.`,
     );
     const expired = await deleteExpiredRecords(db, new Date(), { dryRun });
     const total = expired.found.rateLimits + expired.found.aiUsage;

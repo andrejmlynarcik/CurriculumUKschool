@@ -1,10 +1,17 @@
 import { Timestamp } from "firebase-admin/firestore";
 import { describe, expect, it, vi } from "vitest";
 
-import { getAdminFirestore } from "@/infrastructure/firebase/admin";
+import {
+  getAdminAuth,
+  getAdminFirestore,
+} from "@/infrastructure/firebase/admin";
 import { rateLimitCollection } from "@/infrastructure/rate-limit/firestore-rate-limiter";
 import { aiUsageCollection } from "@/infrastructure/repositories/firestore-ai-usage";
 import { createFirestoreExamSchedules } from "@/infrastructure/repositories/firestore-exams";
+import {
+  createFirestoreFamilies,
+  familiesCollection,
+} from "@/infrastructure/repositories/firestore-families";
 import {
   createFirestoreIdentityRepositories,
   identityCollections,
@@ -99,5 +106,57 @@ describe("the student retention job (ADR-021)", () => {
     expect((await aiUsage.doc("s_2026-01-01").get()).exists).toBe(false);
     expect((await rateLimits.doc("current").get()).exists).toBe(true);
     expect((await aiUsage.doc("s_today").get()).exists).toBe(true);
+  });
+
+  it("deletes invitations and accounts unused for 90 days (ADR-028)", async () => {
+    const auth = getAdminAuth();
+    await db().recursiveDelete(db().collection(familiesCollection));
+    const families = createFirestoreFamilies(db());
+    const id = crypto.randomUUID();
+    const longAgo = new Date(Date.now() - 91 * 24 * 60 * 60_000);
+    await families.recordCheck(`old-${id}@example.test`, "x", longAgo);
+    await families.recordCheck(`new-${id}@example.test`, "x", new Date());
+    // As left by a parent who signed up long ago and one who just did.
+    const metadata = (at: Date) => ({ creationTime: at.toUTCString() });
+    await auth.importUsers([
+      {
+        uid: `idle-${id}`,
+        email: `idle-${id}@example.test`,
+        metadata: metadata(longAgo),
+        customClaims: { role: "parent" },
+      },
+      {
+        uid: `fresh-${id}`,
+        email: `fresh-${id}@example.test`,
+        metadata: metadata(new Date()),
+        customClaims: { role: "parent" },
+      },
+      {
+        uid: `admin-${id}`,
+        email: `admin-${id}@example.test`,
+        metadata: metadata(longAgo),
+        customClaims: { role: "admin" },
+      },
+    ]);
+
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    expect(await main([])).toBe(0);
+    expect(log).toHaveBeenCalledWith(
+      "1 unused invitation(s) and 1 unused adult account(s) deleted.",
+    );
+    log.mockRestore();
+
+    expect((await families.list()).map(({ email }) => email)).toEqual([
+      `new-${id}@example.test`,
+    ]);
+    const left = await auth.getUsers([
+      { uid: `idle-${id}` },
+      { uid: `fresh-${id}` },
+      { uid: `admin-${id}` },
+    ]);
+    expect(left.users.map(({ uid }) => uid).sort()).toEqual([
+      `admin-${id}`,
+      `fresh-${id}`,
+    ]);
   });
 });

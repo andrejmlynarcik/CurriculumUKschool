@@ -146,3 +146,57 @@ export async function removeFamily(
   await deps.families.deleteForParent(uid);
   return "declined";
 }
+
+/** How long an unused invitation or unchecked account is kept. */
+export const unusedFamilyDays = 90;
+
+export interface UnusedFamilies {
+  invitations: number;
+  accounts: number;
+}
+
+/**
+ * Deletes what was never used within `unusedFamilyDays` (ADR-028):
+ * invitations nobody signed up with, and adults' accounts that have no
+ * check, no child and no sign-in in that time, including addresses never
+ * confirmed. Never the admin, a checked family or one with a child. Run
+ * daily by scripts/student-retention-job.ts. With dryRun, only counts.
+ */
+export async function deleteUnusedFamilies(
+  deps: {
+    families: FamilyRepository;
+    gateway: AuthGateway;
+    links: ParentStudentLinkRepository;
+    eraseParentData: readonly ((parentUid: string) => Promise<void>)[];
+    now: Date;
+  },
+  { dryRun }: { dryRun: boolean },
+): Promise<UnusedFamilies> {
+  const before = new Date(
+    deps.now.getTime() - unusedFamilyDays * 24 * 60 * 60_000,
+  );
+  const found: UnusedFamilies = { invitations: 0, accounts: 0 };
+
+  for (const family of await deps.families.list()) {
+    const waitingSince = family.check?.at ?? family.invitedAt;
+    if (family.signedUp || !waitingSince || waitingSince >= before) continue;
+    if (dryRun || (await deps.families.withdraw(family.email))) {
+      found.invitations += 1;
+    }
+  }
+
+  for (const account of await deps.gateway.listEmailAccounts()) {
+    const { uid, role, lastActiveAt } = account;
+    if (lastActiveAt >= before) continue;
+    if (role !== undefined && role !== "parent") continue;
+    if ((await deps.families.getByParent(uid))?.check) continue;
+    if ((await deps.links.listForParent(uid)).length > 0) continue;
+    found.accounts += 1;
+    if (dryRun) continue;
+    // The account goes last: it is how the next run finds a failed one.
+    for (const erase of deps.eraseParentData) await erase(uid);
+    await deps.families.deleteForParent(uid);
+    await deps.gateway.deleteUser(uid);
+  }
+  return found;
+}

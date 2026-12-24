@@ -32,7 +32,8 @@ Rules:
 - `families` holds the admin's invitations and checks (ADR-027). `check`
   null means the parent waits and can't add a child. Written at sign-up,
   by the admin (`/api/v1/admin/families`), or on the first dashboard
-  visit of a parent from before ADR-027. Deleted with the parent.
+  visit of a parent from before ADR-027. Deleted with the parent, or by
+  the daily job after 90 days unused (ADR-028).
 - A student profile, its username reservation and its parent link are
   created in one transaction. Two students can never share a username.
 - IDs contain only letters, digits and hyphens, so a link ID always splits
