@@ -1329,3 +1329,104 @@ basis, not the assessment's wording.
 
 Date:
 2026-12-23
+
+### ADR-023: Verified email addresses for parents
+
+Status:
+Proposed. Not approved; nothing is built.
+
+Context:
+Only invited email addresses can create a parent account (ADR-009), but
+nothing proves the person owns the address. Someone who knows an invited
+address could register it first, then add students under it. ADR-009 says
+to add verification before the list grows beyond the family.
+
+Options:
+
+1. Firebase's own verification email. Free: the no-cost plan sends up to
+   1,000 a day (checked 2026-12-24).
+2. One-time invitation codes sent by the product owner. No email needed,
+   but codes must be made, stored and passed on by hand.
+3. Leave it as it is. Reasonable only while the family is the only user.
+
+Decision (proposed): option 1.
+
+- After sign-up, Firebase emails a link. Until it is used, the parent
+  sees only a "Check your email" page, with buttons to send it again and
+  to sign out.
+- The **server** decides, from the verified Firebase token, never from
+  anything the browser says. It gives the parent role, and records
+  agreement to the terms, only once the address is verified. Without the
+  role there is no session, so no student can be added.
+- The email address must still be on the invitation list.
+- Existing parent accounts keep working. They are asked to verify the
+  next time they sign in, and nothing is deleted. Only test accounts
+  exist today.
+- Resending is limited, so it cannot be used to flood someone's inbox.
+
+Consequences:
+
+- **Remaining risk:** someone could register an invited address and hope
+  its owner clicks the link. The page and docs tell owners not to click a
+  link they did not ask for. Resetting the password by email takes the
+  account back.
+- A parent who cannot receive the email cannot finish signing up.
+- Verification proves the address, not parental responsibility.
+- Browser tests need the emulator's verification links.
+
+Approval:
+None yet.
+
+Date:
+2026-12-24 (proposed)
+
+### ADR-024: Backups and error alerts
+
+Status:
+Proposed. Not approved; nothing is built or enabled.
+
+Context:
+There is no backup of the database, and nothing tells the product owner
+when the site is broken. Both matter once real students use it.
+
+**Backups.** Firestore's scheduled backups need the paid Blaze plan
+(checked 2026-12-24).
+
+1. **No backup at first.** Free. A mistake or a fault could lose a
+   student's progress for good. Parents can already download a student's
+   records, but the app cannot load them back.
+2. **Scheduled backups on Blaze.** Reliable and restorable, stored in the
+   same place as the database. It needs a billing account; a budget alert
+   warns about spending but does not stop it.
+3. **A home-made daily copy** through GitHub Actions. Free, but it would
+   put children's data in GitHub, which today holds none.
+
+Proposed: option 1 for the first student in the product owner's own
+family, and option 2, kept for 7 days, before any other family joins.
+Option 3 is rejected on privacy grounds. Backups also keep deleted data
+for up to 7 more days, so the privacy notices, which now say deletion is
+immediate, must change first.
+
+**Error alerts.**
+
+1. **A daily check with GitHub Actions** that opens the public pages of
+   the live site. GitHub emails the owner if it fails. Free, and it
+   touches no personal data.
+2. **An error-tracking service.** Better detail, but a new company would
+   receive data from children's devices.
+
+Proposed: option 1, plus server errors written to Vercel's own logs as an
+error type and page name only: no names, IDs or answers.
+
+Consequences:
+
+- Until option 2 for backups, lost progress cannot be recovered.
+- A daily check can miss a fault for up to a day, and does not see
+  problems behind sign-in.
+- Enabling Blaze needs its own approval, with current prices.
+
+Approval:
+None yet.
+
+Date:
+2026-12-24 (proposed)
