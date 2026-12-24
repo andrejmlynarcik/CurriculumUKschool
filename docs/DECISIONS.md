@@ -256,7 +256,7 @@ Date:
 ### ADR-006: Client Data Access
 
 Status:
-Approved. ADR-029 proposes to replace its direct reads.
+Approved. ADR-029 replaced its direct reads on 2026-12-24.
 
 Context:
 The architecture needed a decision on whether the browser
@@ -1548,7 +1548,7 @@ confirmed is deleted too, and can be created again.
 
 ## ADR-029: The browser never reads the database directly
 
-Status: Proposed on 2026-12-24. Needs the product owner's approval.
+Status: Approved by the product owner on 2026-12-24.
 
 ADR-006 allowed the browser to read the signed-in user's own data directly
 from Firestore, for faster screens. No screen was ever built that way:
