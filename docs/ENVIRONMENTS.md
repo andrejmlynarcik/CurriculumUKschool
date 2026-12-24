@@ -341,3 +341,25 @@ must stay set, and people on it can add a child without waiting.
 
 Do step 2 before step 3. To end admin access, remove `ADMIN_EMAIL` and
 redeploy.
+
+## 15. Server errors in the logs (ADR-024)
+
+When a page or request fails, look in Vercel → the project → **Logs** and
+search for `server_error`. An entry looks like this:
+
+```json
+{
+  "event": "server_error",
+  "page": "/parent/students/[studentId]",
+  "method": "GET",
+  "type": "TypeError",
+  "reference": "3828332591"
+}
+```
+
+- `reference` is the number the visitor sees on the "Something went
+  wrong" page, so they can quote it to you.
+- The message is left out on purpose: it can hold an ID or an answer. A
+  second line with `"event":"error"` is the same failure, reported by
+  Next.js.
+- On your own computer (`npm run dev`) the full error is still shown.

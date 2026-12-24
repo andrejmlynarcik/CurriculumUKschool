@@ -1,6 +1,6 @@
 # Privacy Review
 
-Version: 0.22
+Version: 0.23
 Status: Draft for the product owner. Not signed off.
 Date: 2026-12-24
 Scope: the application as built up to M7 (commit `edaecd5`), with
@@ -142,6 +142,9 @@ time saved earlier without consent is never applied.
   get short sessions.
 - Student deletion removes every record (DATA_MODEL section 4), and
   tests cover it.
+- Server errors are logged by type and page only. Next.js's own error
+  output is cut down too, because an error's message can hold an ID
+  (ADR-024).
 - No secrets in frontend code, and no production data in tests.
 
 ## 8. Gaps to close before real student data
