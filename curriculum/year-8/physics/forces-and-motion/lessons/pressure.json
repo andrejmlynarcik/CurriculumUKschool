@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "FRC-004-L01",
+  "title": "Pressure",
+  "objectiveIds": ["FRC-004"],
+  "contentFile": "pressure.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

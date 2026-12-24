@@ -1,0 +1,482 @@
+{
+  "kind": "question-bank",
+  "topicId": "light-and-sound",
+  "questions": [
+    {
+      "id": "WAV-001-Q001",
+      "objectiveId": "WAV-001",
+      "difficulty": "core",
+      "prompt": "Which of these is a longitudinal wave?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Light",
+          "A ripple on water",
+          "A wave on a rope shaken from side to side",
+          "Sound"
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "In sound, particles vibrate backwards and forwards along the direction the wave travels. The others are transverse.",
+      "hints": [
+        "Which wave is made of squashed and stretched parts?",
+        "Think of pushing and pulling a slinky."
+      ],
+      "misconceptions": ["Mixes up longitudinal and transverse waves"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "WAV-001-Q002",
+      "objectiveId": "WAV-001",
+      "difficulty": "apply",
+      "prompt": "The graph shows a wave. What is its amplitude, in cm?",
+      "figure": {
+        "kind": "coordinate",
+        "description": "A wave drawn against distance. The peaks are at a displacement of 3 cm and the troughs are at -3 cm. It crosses the middle line at 0, 1, 2, 3, 4, 5 and 6 m.",
+        "x": {
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "label": "Distance (m)"
+        },
+        "y": {
+          "min": -4,
+          "max": 4,
+          "step": 1,
+          "label": "Displacement (cm)"
+        },
+        "lines": [
+          {
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 0.25,
+                "y": 2.12
+              },
+              {
+                "x": 0.5,
+                "y": 3
+              },
+              {
+                "x": 0.75,
+                "y": 2.12
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 1.25,
+                "y": -2.12
+              },
+              {
+                "x": 1.5,
+                "y": -3
+              },
+              {
+                "x": 1.75,
+                "y": -2.12
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 2.25,
+                "y": 2.12
+              },
+              {
+                "x": 2.5,
+                "y": 3
+              },
+              {
+                "x": 2.75,
+                "y": 2.12
+              },
+              {
+                "x": 3,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "points": [
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 3.25,
+                "y": -2.12
+              },
+              {
+                "x": 3.5,
+                "y": -3
+              },
+              {
+                "x": 3.75,
+                "y": -2.12
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 4.25,
+                "y": 2.12
+              },
+              {
+                "x": 4.5,
+                "y": 3
+              },
+              {
+                "x": 4.75,
+                "y": 2.12
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 5.25,
+                "y": -2.12
+              },
+              {
+                "x": 5.5,
+                "y": -3
+              },
+              {
+                "x": 5.75,
+                "y": -2.12
+              },
+              {
+                "x": 6,
+                "y": 0
+              }
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "type": "numeric",
+        "value": 3
+      },
+      "explanation": "The middle is at 0 cm and the top of a peak is at 3 cm, so the amplitude is 3 cm.",
+      "hints": [
+        "Find the middle line first.",
+        "Measure from the middle to a peak."
+      ],
+      "misconceptions": [
+        "Measures from the bottom of a trough to the top of a peak"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "WAV-001-Q003",
+      "objectiveId": "WAV-001",
+      "difficulty": "challenge",
+      "prompt": "120 waves pass a point in 1 minute. What is the frequency, in Hz?",
+      "answer": {
+        "type": "numeric",
+        "value": 2
+      },
+      "explanation": "Frequency is the number of waves each second. 1 minute = 60 s, and 120 ÷ 60 = 2 Hz.",
+      "hints": [
+        "Hertz means waves per second.",
+        "How many seconds are in one minute?"
+      ],
+      "misconceptions": [
+        "Gives the number of waves in a minute as the frequency"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "WAV-002-Q001",
+      "objectiveId": "WAV-002",
+      "difficulty": "core",
+      "prompt": "Why can sound not travel through empty space?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "There are no particles to pass on the vibration",
+          "Space is too cold for sound waves",
+          "Sound is much too slow to cross space",
+          "Light in space blocks the sound waves"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Sound travels when particles pass on a vibration. A vacuum has no particles.",
+      "hints": [
+        "How does sound move through air?",
+        "What is missing in a vacuum?"
+      ],
+      "misconceptions": ["Thinks sound can travel anywhere that light can"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "WAV-002-Q002",
+      "objectiveId": "WAV-002",
+      "difficulty": "apply",
+      "prompt": "A guitarist plays a second note that is higher but just as loud. How is the second sound wave different?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Larger amplitude, same frequency",
+          "Higher frequency, same amplitude",
+          "Lower frequency, larger amplitude",
+          "Smaller amplitude, higher frequency"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "A higher pitch means a higher frequency. The loudness is the same, so the amplitude is the same.",
+      "hints": [
+        "Which property gives the pitch?",
+        "Which property gives the loudness?"
+      ],
+      "misconceptions": ["Links pitch with amplitude"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "WAV-002-Q003",
+      "objectiveId": "WAV-002",
+      "difficulty": "challenge",
+      "prompt": "You see lightning and hear the thunder 3 s later. Sound travels at 340 m/s in air. How many metres away was the lightning?",
+      "answer": {
+        "type": "numeric",
+        "value": 1020
+      },
+      "explanation": "Light arrives almost at once, so the sound took 3 s. Distance = 340 × 3 = 1020 m.",
+      "hints": [
+        "You can ignore the time that the light takes.",
+        "Use distance = speed × time."
+      ],
+      "misconceptions": ["Divides the speed by the time"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "WAV-003-Q001",
+      "objectiveId": "WAV-003",
+      "difficulty": "core",
+      "prompt": "A ray hits a flat mirror with an angle of incidence of 40°. What is the angle of reflection, in degrees?",
+      "answer": {
+        "type": "numeric",
+        "value": 40
+      },
+      "explanation": "The angle of incidence equals the angle of reflection, so it is 40°.",
+      "hints": ["Use the law of reflection.", "The two angles are equal."],
+      "misconceptions": [
+        "Subtracts the angle from 90 when it is already measured from the normal"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "WAV-003-Q002",
+      "objectiveId": "WAV-003",
+      "difficulty": "apply",
+      "prompt": "A ray hits a flat mirror. The angle between the ray and the mirror is 25°. What is the angle of reflection, in degrees?",
+      "answer": {
+        "type": "numeric",
+        "value": 65
+      },
+      "explanation": "The normal is at 90° to the mirror, so the angle of incidence is 90 − 25 = 65°. The angle of reflection is the same.",
+      "hints": [
+        "Is 25° measured from the normal?",
+        "The normal makes 90° with the mirror."
+      ],
+      "misconceptions": [
+        "Measures the angle from the mirror instead of from the normal"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "WAV-003-Q003",
+      "objectiveId": "WAV-003",
+      "difficulty": "challenge",
+      "prompt": "Why can you see your face in a mirror but not in a sheet of white paper?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Paper absorbs all of the light that hits it",
+          "Paper lets all of the light pass straight through",
+          "Paper reflects light in many directions, so no image forms",
+          "Paper does not follow the law of reflection at any point"
+        ],
+        "correctOptionIndex": 2
+      },
+      "explanation": "White paper reflects most light, but its surface is rough, so the rays scatter. Each single ray still follows the law of reflection.",
+      "hints": [
+        "If paper absorbed all light, what colour would it look?",
+        "Compare a smooth surface with a rough one."
+      ],
+      "misconceptions": ["Thinks only shiny things reflect light"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "WAV-004-Q001",
+      "objectiveId": "WAV-004",
+      "difficulty": "core",
+      "prompt": "A ray of light passes from air into glass at an angle. What happens?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It speeds up and bends away from the normal",
+          "It slows down and bends towards the normal",
+          "It slows down and bends away from the normal",
+          "It keeps the same speed and goes straight on"
+        ],
+        "correctOptionIndex": 1
+      },
+      "explanation": "Light travels more slowly in glass than in air, and it bends towards the normal.",
+      "hints": [
+        "Is light faster in air or in glass?",
+        "Slowing down bends light towards the normal."
+      ],
+      "misconceptions": ["Reverses the direction in which light bends"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "WAV-004-Q002",
+      "objectiveId": "WAV-004",
+      "difficulty": "apply",
+      "prompt": "A convex lens is used in sunlight, with rays arriving parallel to each other. What does the lens do to them?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It spreads them out",
+          "It reflects them back towards the Sun",
+          "It keeps them parallel but makes them brighter",
+          "It brings them together at the focus"
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "A convex lens bends parallel rays inwards, so they meet at the focus.",
+      "hints": [
+        "A convex lens is thicker in the middle.",
+        "Think about how a magnifying glass makes a bright spot."
+      ],
+      "misconceptions": ["Thinks a convex lens spreads light out"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "WAV-004-Q003",
+      "objectiveId": "WAV-004",
+      "difficulty": "challenge",
+      "prompt": "A ray passes from water into air. In the water, its angle to the normal is 30°. Which angle to the normal is possible in the air?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["42°", "30°", "20°", "0°"],
+        "correctOptionIndex": 0
+      },
+      "explanation": "Light speeds up as it leaves the water and bends away from the normal, so the angle must be larger than 30°.",
+      "hints": [
+        "Does light speed up or slow down here?",
+        "Bending away from the normal makes the angle larger."
+      ],
+      "misconceptions": [
+        "Uses the rule for air into water in the wrong direction"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "WAV-005-Q001",
+      "objectiveId": "WAV-005",
+      "difficulty": "core",
+      "prompt": "Why does a blue book look blue in white light?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "It reflects blue light and absorbs the other colours",
+          "It absorbs blue light and reflects the other colours",
+          "It gives out its own blue light",
+          "It turns white light into blue light"
+        ],
+        "correctOptionIndex": 0
+      },
+      "explanation": "We see the light that an object reflects. The blue book reflects blue and absorbs the rest.",
+      "hints": [
+        "Which light reaches your eye?",
+        "What happens to the other colours?"
+      ],
+      "misconceptions": [
+        "Thinks an object is the colour of the light it absorbs"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "WAV-005-Q002",
+      "objectiveId": "WAV-005",
+      "difficulty": "apply",
+      "prompt": "White light passes through a green filter and then shines on white paper. What colour does the paper look?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": ["White", "Black", "Green", "Red"],
+        "correctOptionIndex": 2
+      },
+      "explanation": "The filter lets only green light through. White paper reflects whatever colour reaches it, so it looks green.",
+      "hints": [
+        "Which light gets through the filter?",
+        "White paper reflects all colours."
+      ],
+      "misconceptions": ["Thinks a white object always looks white"],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    },
+    {
+      "id": "WAV-005-Q003",
+      "objectiveId": "WAV-005",
+      "difficulty": "challenge",
+      "prompt": "A flag has red, white and blue stripes. You look at it through a filter that lets only blue light through. What do the stripes look like?",
+      "answer": {
+        "type": "multiple_choice",
+        "options": [
+          "Red looks red, white looks white, blue looks blue",
+          "Red looks purple, white looks blue, blue looks blue",
+          "Red looks black, white looks white, blue looks black",
+          "Red looks black, white looks blue, blue looks blue"
+        ],
+        "correctOptionIndex": 3
+      },
+      "explanation": "The filter absorbs red light, so red looks black. Only the blue part of the white light gets through, and blue light passes too.",
+      "hints": [
+        "Which light comes from each stripe?",
+        "Which of it can pass through the filter?"
+      ],
+      "misconceptions": [
+        "Mixes the filter's colour with the object's colour, like paint"
+      ],
+      "version": 1,
+      "status": "draft",
+      "origin": "ai_assisted"
+    }
+  ]
+}

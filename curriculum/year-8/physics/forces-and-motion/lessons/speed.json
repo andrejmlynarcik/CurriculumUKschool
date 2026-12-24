@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "FRC-001-L01",
+  "title": "Speed, distance and time",
+  "objectiveIds": ["FRC-001"],
+  "contentFile": "speed.md",
+  "estimatedMinutes": 20,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "lesson",
+  "id": "WAV-003-L01",
+  "title": "Reflection",
+  "objectiveIds": ["WAV-003"],
+  "contentFile": "reflection.md",
+  "estimatedMinutes": 15,
+  "version": 1,
+  "status": "draft",
+  "origin": "ai_assisted"
+}
