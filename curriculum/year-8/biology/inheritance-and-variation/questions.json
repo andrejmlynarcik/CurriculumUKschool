@@ -23,9 +23,14 @@
         "Which one could not be passed on in genes?"
       ],
       "misconceptions": ["Thinks every feature of the body is inherited"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "INV-001-Q002",
@@ -48,9 +53,14 @@
         "Separate groups need bars with gaps."
       ],
       "misconceptions": ["Mixes up continuous and discontinuous variation"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "INV-001-Q003",
@@ -75,9 +85,14 @@
       "misconceptions": [
         "Concludes that a feature with an environmental cause has no inherited part"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "INV-002-Q001",
@@ -100,9 +115,14 @@
         "A gene is only part of a chromosome."
       ],
       "misconceptions": ["Thinks a gene is larger than a chromosome"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "INV-002-Q002",
@@ -116,9 +136,14 @@
       "explanation": "Human body cells have 46 chromosomes. Egg and sperm cells have half: 46 ÷ 2 = 23.",
       "hints": ["A body cell has 46.", "Sex cells have half the number."],
       "misconceptions": ["Gives the number for a body cell"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "INV-002-Q003",
@@ -135,9 +160,14 @@
         "Half come from each parent."
       ],
       "misconceptions": ["Thinks a parent passes on all of its chromosomes"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "INV-003-Q001",
@@ -162,9 +192,14 @@
       "misconceptions": [
         "Knows that DNA is coiled but not that it has two strands"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "INV-003-Q002",
@@ -187,9 +222,14 @@
         "She worked with X-rays."
       ],
       "misconceptions": ["Thinks one scientist did all of the work"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "INV-003-Q003",
@@ -212,9 +252,14 @@
         "What did the correct model have to match?"
       ],
       "misconceptions": ["Thinks a model is proof by itself"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "INV-004-Q001",
@@ -239,9 +284,14 @@
       "misconceptions": [
         "Thinks living things change because they want or need to"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "INV-004-Q002",
@@ -266,9 +316,14 @@
       "misconceptions": [
         "Thinks individuals change colour to suit the environment"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "INV-004-Q003",
@@ -286,9 +341,14 @@
         "A hare must survive before it can pass on its genes."
       ],
       "misconceptions": ["Puts passing on genes before survival"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "INV-005-Q001",
@@ -311,9 +371,14 @@
         "\"Anywhere\" includes zoos."
       ],
       "misconceptions": ["Confuses endangered with extinct"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "INV-005-Q002",
@@ -338,9 +403,14 @@
       "misconceptions": [
         "Thinks a gene bank protects living plants in their habitat"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "INV-005-Q003",
@@ -363,9 +433,14 @@
         "How does the change affect each animal's food?"
       ],
       "misconceptions": ["Thinks any species can quickly adapt to a change"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     }
   ]
 }

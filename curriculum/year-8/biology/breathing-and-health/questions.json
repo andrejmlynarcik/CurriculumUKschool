@@ -18,9 +18,14 @@
         "Look for the tiny air sacs."
       ],
       "misconceptions": ["Thinks gases are exchanged throughout the airways"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "BRH-001-Q002",
@@ -43,9 +48,14 @@
         "The tubes get narrower and narrower."
       ],
       "misconceptions": ["Swaps bronchi and bronchioles"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "BRH-001-Q003",
@@ -68,9 +78,14 @@
         "One of them is a chemical reaction."
       ],
       "misconceptions": ["Uses respiration and breathing as the same word"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "BRH-002-Q001",
@@ -93,9 +108,14 @@
         "Which movement makes more room below the lungs?"
       ],
       "misconceptions": ["Thinks the diaphragm moves up when breathing in"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "BRH-002-Q002",
@@ -118,9 +138,14 @@
         "When volume goes down, pressure goes up."
       ],
       "misconceptions": ["Thinks volume and pressure rise and fall together"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "BRH-002-Q003",
@@ -145,9 +170,14 @@
       "misconceptions": [
         "Links the direction of the sheet to the wrong pressure change"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "BRH-003-Q001",
@@ -170,9 +200,14 @@
         "Cells need oxygen. How does it reach them?"
       ],
       "misconceptions": ["Reverses the direction of oxygen and carbon dioxide"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "BRH-003-Q002",
@@ -197,9 +232,14 @@
       "misconceptions": [
         "Gives surface area as the reason for every adaptation"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "BRH-003-Q003",
@@ -224,9 +264,14 @@
       "misconceptions": [
         "Thinks flowing blood carries gases across by pushing them"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "BRH-004-Q001",
@@ -245,9 +290,14 @@
       "misconceptions": [
         "Gives the number of breaths counted without changing it to one minute"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "BRH-004-Q002",
@@ -264,9 +314,14 @@
         "Work out 30 × 2."
       ],
       "misconceptions": ["Adds or divides the rate and the volume"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "BRH-004-Q003",
@@ -291,9 +346,14 @@
       "misconceptions": [
         "Mixes up the effects of tar, nicotine and carbon monoxide"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "BRH-005-Q001",
@@ -316,9 +376,14 @@
         "Who decided that the person needed it?"
       ],
       "misconceptions": ["Thinks every drug is illegal or harmful"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "BRH-005-Q002",
@@ -341,9 +406,14 @@
         "It is the opposite of a stimulant."
       ],
       "misconceptions": ["Thinks a depressant is a drug that causes sadness"],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     },
     {
       "id": "BRH-005-Q003",
@@ -368,9 +438,14 @@
       "misconceptions": [
         "Does not link feeling ill after stopping with addiction"
       ],
-      "version": 1,
-      "status": "draft",
-      "origin": "ai_assisted"
+      "version": 2,
+      "status": "approved",
+      "origin": "ai_assisted",
+      "review": {
+        "reviewedBy": "Andrej Mlynarcik (product owner)",
+        "reviewedOn": "2026-12-24",
+        "notes": "Approved in a Claude Code session: \"All yes\", when asked to approve the lessons and questions drafted in PR #115."
+      }
     }
   ]
 }
