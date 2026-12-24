@@ -4,11 +4,12 @@ import { getCurriculumCatalog } from "@/infrastructure/curriculum/catalog";
 import { getPracticeProgress } from "@/infrastructure/repositories";
 import { topicReadiness } from "@/modules/adaptive-learning/exam-readiness";
 import {
+  currentSubjectFirst,
   knowledgeGaps,
   recommendations,
 } from "@/modules/adaptive-learning/recommendations";
 import { revisionPlan } from "@/modules/adaptive-learning/revision";
-import { assessAchievements } from "@/modules/gamification/achievements";
+import { assessAchievements, dayOf } from "@/modules/gamification/achievements";
 import {
   buildAssessmentHistory,
   loadQuestionDetails,
@@ -100,12 +101,18 @@ export async function getLearningOverview(
     revision,
     gaps,
     readiness,
-    recommendations: recommendations(mastery, gaps, revision),
+    recommendations: recommendations(
+      currentSubjectFirst(mastery),
+      gaps,
+      revision,
+    ),
     achievements: assessAchievements(
       attempts,
       mastery.map((row) => row.level),
       now,
     ),
+    /** London days with practice, "2026-12-24". */
+    practisedDays: new Set(attempts.map((attempt) => dayOf(attempt.at))),
     history,
   };
 }

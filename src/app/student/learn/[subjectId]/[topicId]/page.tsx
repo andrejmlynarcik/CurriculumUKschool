@@ -33,7 +33,7 @@ async function Topic({ params }: { params: Params }) {
       <title>{topic.name}</title>
       <Breadcrumbs
         items={[
-          { label: "Dashboard", href: "/student" },
+          { label: "Home", href: "/student" },
           { label: "Learn", href: "/student/learn" },
           { label: subject.name, href: `/student/learn/${subject.id}` },
           { label: topic.name },

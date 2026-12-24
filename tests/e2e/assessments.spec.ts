@@ -23,9 +23,10 @@ test("a student takes a timed check and sees results at the end (ADR-018)", asyn
   await expect(
     page.getByText(/^Your parent can see your progress/),
   ).toContainText("They can't see the answers you typed.");
+  await page.goto("/student/progress");
   await expect(
     page.getByRole("region", { name: "Timed checks and mock exams" }),
-  ).toContainText("None yet.");
+  ).toContainText("None yet");
 
   await page.goto("/student/learn/mathematics/algebra/revise");
   await page.getByRole("button", { name: "Start a timed check" }).click();
@@ -61,6 +62,15 @@ test("a student takes a timed check and sees results at the end (ADR-018)", asyn
     tab.getByText(/This question is in your timed check/),
   ).toBeVisible();
   await tab.close();
+
+  // The home page offers the way back to it.
+  const home = await page.context().newPage();
+  await home.goto("/student");
+  await home
+    .getByRole("link", { name: /^Your check is still running/ })
+    .click();
+  await expect(home).toHaveURL(url);
+  await home.close();
 
   // Question 2: an unreadable answer is refused, then a wrong one saved.
   await page.getByRole("button", { name: "Next question" }).click();
@@ -100,14 +110,15 @@ test("a student takes a timed check and sees results at the end (ADR-018)", asyn
     "Not answered",
   );
 
-  // The dashboard lists it, and the answers count as evidence.
-  await page.goto("/student");
+  // Progress lists it, and the answers count as evidence.
+  await page.goto("/student/progress");
   await expect(
     page.getByRole("region", { name: "Timed checks and mock exams" }),
   ).toContainText("1 out of 10");
-  const progress = page.getByRole("region", { name: "Your progress" });
+  const progress = page.getByRole("region", { name: "Lessons practised" });
   await openGroups(
     progress,
+    "Lessons practised",
     "Mathematics",
     "Algebra: Solving Linear Equations",
   );
@@ -157,6 +168,7 @@ test("a student takes a mock exam for an upcoming exam (ADR-018)", async ({
 
   await page.goto("/student/sign-in");
   await signInStudent(page, username, "4826");
+  await page.getByRole("link", { name: /^End of term test/ }).click();
   await page
     .getByRole("region", { name: "Coming up" })
     .getByRole("button", { name: "Start a mock exam for End of term test" })
@@ -176,7 +188,7 @@ test("a student takes a mock exam for an upcoming exam (ADR-018)", async ({
     page.getByRole("heading", { name: "Your score: 0 out of 20" }),
   ).toBeVisible();
 
-  await page.goto("/student");
+  await page.goto("/student/progress");
   await expect(
     page.getByRole("region", { name: "Timed checks and mock exams" }),
   ).toContainText("Mock exam: Algebra: Solving Linear Equations, Sequences");
@@ -219,7 +231,7 @@ test("a parent sets extra time and sees the results (ADR-018)", async ({
   // The student decides too (ADR-025): normal time until they say yes.
   await page.goto("/student/learn/mathematics/algebra/revise");
   await expect(page.getByText(/about 15 minutes, no hints/)).toBeVisible();
-  await page.getByRole("link", { name: "your dashboard" }).click();
+  await page.getByRole("link", { name: "your Me page" }).click();
   const choice = page.getByRole("region", { name: "50% extra time" });
   await choice.getByRole("button", { name: "Yes, use my extra time" }).click();
   await expect(

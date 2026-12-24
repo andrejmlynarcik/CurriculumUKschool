@@ -63,7 +63,7 @@ async function Revise({ params }: { params: Params }) {
       <title>{`Revise: ${topic.name}`}</title>
       <Breadcrumbs
         items={[
-          { label: "Dashboard", href: "/student" },
+          { label: "Home", href: "/student" },
           { label: "Learn", href: "/student/learn" },
           { label: subject.name, href: `/student/learn/${subject.id}` },
           { label: topic.name, href: topicHref },
@@ -123,8 +123,8 @@ async function Revise({ params }: { params: Params }) {
           <p className="text-slate-700">
             Your parent set {settings.extraTimePercent}% extra time. To use it,
             say yes on{" "}
-            <Link href="/student" className="underline">
-              your dashboard
+            <Link href="/student/me" className="underline">
+              your Me page
             </Link>{" "}
             before you start.
           </p>
@@ -146,7 +146,7 @@ async function Revise({ params }: { params: Params }) {
           toPracticeQuestion(question, review),
         )}
         finishHref="/student"
-        finishLabel="Back to your dashboard"
+        finishLabel="Back to home"
       />
     </>
   );

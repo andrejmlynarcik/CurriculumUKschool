@@ -33,7 +33,7 @@ describe("AccountStatus", () => {
     const { rerender } = render(<AccountStatus />);
     expect(await screen.findByText("Not signed in")).toBeInTheDocument();
 
-    navigation.pathname = "/parent";
+    navigation.pathname = "/privacy";
     rerender(<AccountStatus />);
 
     expect(
@@ -44,6 +44,16 @@ describe("AccountStatus", () => {
       "/parent",
     );
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("leaves the link to the menu inside the user's own area", async () => {
+    navigation.pathname = "/student/me";
+    sessionIs({ role: "student" });
+    render(<AccountStatus />);
+    expect(
+      await screen.findByText("Signed in as a student"),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("link")).toBeNull();
   });
 
   it("links the admin to the admin page (ADR-027)", async () => {
