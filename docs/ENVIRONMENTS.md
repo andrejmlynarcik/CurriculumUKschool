@@ -172,8 +172,17 @@ should appear in the console.
 New parents must open a link that Firebase emails them before their
 account works (ADR-023); parents who signed up earlier are asked at their
 next sign-in. When you invite someone, tell them to open such a link only
-if they have just signed up. Firebase's **Authentication → Templates**
-sets the email's sender name and wording.
+if they have just signed up.
+To make that email friendlier, in the Firebase console (repeat this in
+the production project later):
+
+- **Project settings → General → Public-facing name:**
+  `Year 8 Learning Adventure`. Otherwise the email shows the project ID.
+- **Authentication → Templates → Email address verification:** sender
+  name `Year 8 Learning Adventure`, reply-to `deeliter@gmail.com`,
+  subject `Confirm your email for %APP_NAME%`.
+
+Firebase does not let you edit that email's body, to prevent spam.
 
 Keep the service account key out of chat, email and Git. If it leaks,
 delete it under Service accounts → Manage keys and generate a new one.

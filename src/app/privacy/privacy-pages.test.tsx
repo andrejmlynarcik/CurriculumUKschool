@@ -45,6 +45,7 @@ describe("privacy notices", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("note")).toHaveTextContent(/^Not in use yet:/);
     expect(screen.getByText(/never your name/)).toBeInTheDocument();
+    expect(screen.getByText(/until you say yes/)).toBeInTheDocument();
     expect(screen.getByText(/ask us to stop/)).toBeInTheDocument();
     expect(screen.getByText(/You can ask to see it/)).toBeInTheDocument();
     expect(

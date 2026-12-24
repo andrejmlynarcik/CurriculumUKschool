@@ -245,6 +245,31 @@ describe("exam routes", () => {
     });
   });
 
+  it("lets only the student agree, to the amount they were shown (ADR-025)", async () => {
+    const answer = (body: unknown, as = asStudent) =>
+      routes.studentExtraTime(
+        request("PUT", "/api/v1/student/extra-time", body, as),
+      );
+    const yes = { agreed: true, extraTimePercent: 25 };
+    expect((await answer(yes)).status).toBe(409);
+    await routes.parentSettings(
+      request(
+        "PUT",
+        "/api/v1/parent/students/student-1/exam-settings",
+        { extraTimePercent: 25, consent: true },
+        asParent,
+      ),
+      "student-1",
+    );
+    expect((await answer(yes, asParent)).status).toBe(403);
+    expect((await answer({ ...yes, extraTimePercent: 50 })).status).toBe(409);
+    expect((await answer({ agreed: true })).status).toBe(400);
+    expect(await (await answer(yes)).json()).toEqual({ agreed: true });
+    expect(await (await answer({ ...yes, agreed: false })).json()).toEqual({
+      agreed: false,
+    });
+  });
+
   it("never lets a student change the parent's exam", async () => {
     await routes.parentSettings(
       request(

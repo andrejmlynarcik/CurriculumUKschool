@@ -57,10 +57,16 @@ export default function StudentPrivacyPage() {
           data.
         </p>
       </NoticeSection>
-      <NoticeSection title="The AI tutor">
+      <NoticeSection title="Things you choose too">
         <p>
-          If your parent turns it on, the AI tutor gets the question, the right
-          answer and your answer, but never your name or who you are.
+          Your parent can turn on an AI tutor or give you extra time in timed
+          checks and mock exams. Neither is used until you say yes on your
+          dashboard. You can say no, or stop at any time, on the same page.
+        </p>
+        <p>
+          The AI tutor gets the question, the right answer and your answer, but
+          never your name or who you are. For extra time, we keep the amount,
+          never the reason.
         </p>
       </NoticeSection>
       <NoticeSection title="How long we keep it">

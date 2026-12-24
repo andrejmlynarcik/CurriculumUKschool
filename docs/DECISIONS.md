@@ -1439,3 +1439,29 @@ enabling the paid Blaze plan.
 
 Date:
 2026-12-24
+
+## ADR-025: The student agrees too
+
+Status: Approved by the product owner on 2026-12-24 (the step itself).
+The wording the student and parent read needs acceptance with the pull
+request that adds it.
+
+The AI tutor and extra time rely on consent. A child of 13 or over can
+give their own; under 13 a parent must. The app does not know which
+applies (`docs/ICO_CHECK.md`, section 4).
+
+Decision:
+
+- Both must say yes: the parent turns the feature on, then the student
+  agrees on their dashboard ("Your choices"). No date of birth is asked.
+- The server enforces it. AI requests are refused
+  (`403 ai_not_agreed`), and new checks use normal time, until the
+  student agrees. Existing settings count as not agreed.
+- The student agrees only for themselves: the ID comes from their
+  session, and they can't turn a feature on or choose an amount.
+- The student can stop at any time. A parent turning the tutor off, or
+  changing the amount of extra time, ends the agreement, so the student
+  is asked again.
+- The parent sees whether the student has agreed. Only the latest
+  agreement date is kept, not a history.
+- An assessment already started keeps the time it started with.

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
@@ -19,6 +20,7 @@ import {
   assessmentRules,
   minutesAllowed,
 } from "@/modules/exam-preparation/assessments";
+import { extraTimeInUse } from "@/modules/exam-preparation/exams";
 
 type Params =
   PageProps<"/student/learn/[subjectId]/[topicId]/revise">["params"];
@@ -44,6 +46,7 @@ async function Revise({ params }: { params: Params }) {
     getTopicRevision(student.id, subjectId, topicId),
     getExamSchedules().getSettings(student.id),
   ]);
+  const extraTime = extraTimeInUse(settings);
   if (!subject || !topic || !revision || revision.questions.length === 0) {
     notFound();
   }
@@ -111,16 +114,21 @@ async function Revise({ params }: { params: Params }) {
         <p className="text-slate-700">
           Ready to test yourself? Up to {assessmentRules.topicCheckQuestions}{" "}
           questions from across {topic.name}, about{" "}
-          {minutesAllowed(
-            assessmentRules.topicCheckQuestions,
-            settings.extraTimePercent,
-          )}{" "}
+          {minutesAllowed(assessmentRules.topicCheckQuestions, extraTime)}{" "}
           minutes
-          {settings.extraTimePercent > 0
-            ? ` (with your ${settings.extraTimePercent}% extra time)`
-            : ""}
-          , no hints, results at the end.
+          {extraTime > 0 ? ` (with your ${extraTime}% extra time)` : ""}, no
+          hints, results at the end.
         </p>
+        {settings.extraTimePercent > extraTime ? (
+          <p className="text-slate-700">
+            Your parent set {settings.extraTimePercent}% extra time. To use it,
+            say yes on{" "}
+            <Link href="/student" className="underline">
+              your dashboard
+            </Link>{" "}
+            before you start.
+          </p>
+        ) : null}
         <StartAssessmentButton
           start={{
             kind: "topic_check",

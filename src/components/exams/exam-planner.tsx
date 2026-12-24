@@ -409,11 +409,14 @@ export function ExtraTimeSelect({
   url,
   displayName,
   initial,
+  studentAgreed,
   consentGivenOn,
 }: {
   url: string;
   displayName: string;
   initial: ExtraTimePercent;
+  /** Whether the student agreed to `initial` too (ADR-025). */
+  studentAgreed: boolean;
   /** When consent was given, as a London date; null with no extra time. */
   consentGivenOn: string | null;
 }) {
@@ -452,7 +455,7 @@ export function ExtraTimeSelect({
         text:
           next === 0
             ? `${displayName} now has no extra time. The setting and your consent have been removed.`
-            : `${displayName} now has ${next}% extra time on timed checks and mock exams.`,
+            : `Saved: ${next}% extra time. ${displayName} is asked to agree before it is used.`,
       });
       router.refresh();
     } catch (caught) {
@@ -488,6 +491,13 @@ export function ExtraTimeSelect({
         For timed checks and mock exams started from now on, for example if{" "}
         {displayName} has extra time in school exams.
       </p>
+      {value > 0 && value === initial ? (
+        <p className="text-slate-700">
+          {studentAgreed
+            ? `${displayName} has agreed to use it.`
+            : `${displayName} hasn't agreed yet, so it isn't in use. They can say yes on their dashboard.`}
+        </p>
+      ) : null}
       {value > 0 && consentGivenOn ? (
         <p className="text-sm text-slate-600">
           You gave consent on {consentGivenOn}. Choose None to withdraw it: the

@@ -37,6 +37,8 @@ const aiRefusals: Record<string, string> = {
   ai_daily_limit:
     "You have used all your AI tutor questions for today. Try “Show me how”.",
   ai_tutor_off: "The AI tutor is turned off. Try “Show me how”.",
+  ai_not_agreed:
+    "Say yes to the AI tutor on your dashboard first, or try “Show me how”.",
   ai_unavailable: "The AI tutor is not available. Try “Show me how”.",
   assessment_in_progress:
     "The AI tutor is not available while a timed check is running.",

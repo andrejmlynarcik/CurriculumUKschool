@@ -27,6 +27,7 @@ describe("explainLesson (ADR-019 step 3)", () => {
     reply = goodReply;
     const settings = createInMemoryAiTutorSettings();
     await settings.setTutorOn("student-1", true, now);
+    await settings.setStudentAgreed("student-1", now, now);
     deps = {
       catalog: tutorTestCatalog(),
       assessments: createInMemoryAssessments(),
@@ -83,6 +84,11 @@ describe("explainLesson (ADR-019 step 3)", () => {
   });
 
   it("uses the same checks as every AI request", async () => {
+    await deps.settings.setStudentAgreed("student-1", null, now);
+    expect(await explainLesson(deps, "student-1", "ALG-004-L01")).toEqual({
+      ok: false,
+      error: "not_agreed",
+    });
     await deps.settings.setTutorOn("student-1", false, now);
     expect(await explainLesson(deps, "student-1", "ALG-004-L01")).toEqual({
       ok: false,

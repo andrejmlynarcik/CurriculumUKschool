@@ -40,6 +40,7 @@ export async function getExamPlan(
     studentMayEdit: settings.studentMayEdit,
     extraTimePercent: settings.extraTimePercent,
     extraTimeConsentAt: settings.extraTimeConsentAt,
+    extraTimeAgreed: settings.extraTimeAgreedAt !== null,
     subjects,
   };
 }

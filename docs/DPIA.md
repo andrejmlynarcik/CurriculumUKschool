@@ -1,10 +1,11 @@
 # Data Protection Impact Assessment
 
-Version: 0.4
-Status: Accepted by the product owner on 2026-12-24 (version 0.2 on
-2026-12-21). Not legal advice.
+Version: 0.5
+Status: Version 0.4 was accepted by the product owner on 2026-12-24
+(version 0.2 on 2026-12-21). Version 0.5 adds only the student's own
+agreement (ADR-025) and is not accepted yet. Not legal advice.
 Real student data still needs PRIVACY_REVIEW section 9 signed off.
-Date: 2026-12-23
+Date: 2026-12-24
 Follows: the ICO's DPIA template (steps 1 to 7). The facts come from
 `docs/PRIVACY_REVIEW.md` (version 0.9), which this assessment relies on
 and does not repeat in full.
@@ -70,7 +71,8 @@ engagement metrics.
 - **Lawful basis** (ADR-021, ADR-022): legitimate interests for the
   student's data (`docs/LEGITIMATE_INTERESTS.md`) and for security;
   contract for the parent's own account; consent for the AI tutor;
-  explicit consent (Article 9(2)(a)) for extra time.
+  explicit consent (Article 9(2)(a)) for extra time. The student must
+  also agree before either is used (ADR-025).
 - **Minimisation:** no surname, date of birth, school, email, photo or
   location for students; answers are not stored, only results; IP
   addresses are stored only as HMACs; no reason for extra time.

@@ -1,6 +1,6 @@
 # ICO Purpose Check
 
-Version: 0.2
+Version: 0.3
 Status: Draft for the product owner. Not legal advice.
 Date: 2026-12-24
 
@@ -65,7 +65,7 @@ Consent is used only for the AI tutor and extra time.
    **Proposal:** keep the parent's choice and also ask the student to
    agree in plain words before first use. That covers both ages without
    collecting a date of birth. _Approved by the product owner on
-   2026-12-24, for the AI tutor and extra time. Not built yet._
+   2026-12-24, for the AI tutor and extra time. Built (ADR-025)._
 2. **Under 13.** The provider must make reasonable efforts to check that
    the adult has parental responsibility. Today the only check is that
    the product owner invited the email address. **Proposal:** for a few

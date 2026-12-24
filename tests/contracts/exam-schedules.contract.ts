@@ -40,6 +40,7 @@ export function describeExamSchedulesContract(
         studentMayEdit: false,
         extraTimePercent: 0,
         extraTimeConsentAt: null,
+        extraTimeAgreedAt: null,
         updatedAt: null,
       });
     });
@@ -115,6 +116,7 @@ export function describeExamSchedulesContract(
           studentMayEdit: true,
           extraTimePercent: 0,
           extraTimeConsentAt: null,
+          extraTimeAgreedAt: null,
           updatedAt: at,
         },
       );
@@ -140,6 +142,7 @@ export function describeExamSchedulesContract(
         studentMayEdit: true,
         extraTimePercent: 25,
         extraTimeConsentAt: later,
+        extraTimeAgreedAt: null,
         updatedAt: later,
       });
       await repository.setStudentMayEdit("student-1", false, later);
@@ -159,6 +162,37 @@ export function describeExamSchedulesContract(
       ).toMatchObject({
         extraTimePercent: 0,
         extraTimeConsentAt: null,
+      });
+    });
+
+    it("ties the student's agreement to the amount set (ADR-025)", async () => {
+      const agree = (percent: 0 | 25 | 50, when: Date | null = at) =>
+        repository.setExtraTimeAgreed("student-1", percent, when, at);
+      expect(await agree(0)).toBeNull();
+      await repository.setExtraTime("student-1", 25, at, at);
+      expect(await agree(50)).toBeNull();
+      expect(await agree(25)).toMatchObject({
+        extraTimePercent: 25,
+        extraTimeAgreedAt: at,
+      });
+
+      // Other settings, or the same amount again, keep it.
+      await repository.setStudentMayEdit("student-1", true, at);
+      await repository.setExtraTime("student-1", 25, at, at);
+      expect(await repository.getSettings("student-1")).toMatchObject({
+        studentMayEdit: true,
+        extraTimeAgreedAt: at,
+      });
+
+      // A new amount asks again; and the student can stop.
+      await repository.setExtraTime("student-1", 50, at, at);
+      expect(
+        (await repository.getSettings("student-1")).extraTimeAgreedAt,
+      ).toBeNull();
+      await agree(50);
+      expect(await agree(50, null)).toMatchObject({
+        extraTimePercent: 50,
+        extraTimeAgreedAt: null,
       });
     });
 
