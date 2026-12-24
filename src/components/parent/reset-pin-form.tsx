@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 
+import { BusyButton } from "@/components/forms/busy-button";
 import { SecretField } from "@/components/auth/secret-field";
 import {
   SessionRequestError,
@@ -68,13 +69,13 @@ export function ResetPinForm({
         required
         inputClassName="min-h-11 w-32 rounded-md border border-slate-400 px-3"
       />
-      <button
+      <BusyButton
         type="submit"
-        disabled={busy}
-        className="min-h-11 rounded-md border border-slate-400 px-4 font-semibold hover:bg-slate-100 disabled:opacity-60"
+        busy={busy}
+        className="min-h-11 rounded-md border border-slate-400 px-4 font-semibold hover:bg-slate-100 aria-disabled:opacity-60"
       >
         Reset PIN
-      </button>
+      </BusyButton>
       {message ? (
         <p
           role={message.ok ? "status" : "alert"}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { BusyButton } from "@/components/forms/busy-button";
 import { sendJson } from "@/components/auth/server-session";
 
 /**
@@ -77,16 +78,16 @@ export function AcceptTerms({
         If you don&apos;t have it for a child you added, please delete that
         student.
       </p>
-      <button
+      <BusyButton
         type="button"
         onClick={accept}
-        disabled={busy}
-        className="min-h-11 self-start rounded-md bg-indigo-700 px-4 py-2 text-left font-semibold text-white disabled:opacity-60"
+        busy={busy}
+        className="min-h-11 self-start rounded-md bg-indigo-700 px-4 py-2 text-left font-semibold text-white aria-disabled:opacity-60"
       >
         {confirmOnly
           ? "I am an adult with parental responsibility for each child I add"
           : "I agree to the terms, and I am an adult with parental responsibility for each child I add"}
-      </button>
+      </BusyButton>
       {failed ? (
         <p role="alert" className="text-red-700">
           Something went wrong. Please reload the page and try again.

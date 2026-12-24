@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { BusyButton } from "@/components/forms/busy-button";
 import {
   SessionRequestError,
   sendJson,
@@ -46,14 +47,14 @@ export function StartAssessmentButton({
 
   return (
     <div className="flex flex-col gap-2">
-      <button
+      <BusyButton
         type="button"
         onClick={() => void start()}
-        disabled={busy}
-        className="min-h-11 w-fit rounded-lg bg-indigo-700 px-4 font-semibold text-white disabled:opacity-60"
+        busy={busy}
+        className="min-h-11 w-fit rounded-lg bg-indigo-700 px-4 font-semibold text-white aria-disabled:opacity-60"
       >
         {label}
-      </button>
+      </BusyButton>
       {failed ? (
         <p role="alert" className="text-red-800">
           {failed}

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 
+import { BusyButton } from "@/components/forms/busy-button";
 import { SecretField } from "@/components/auth/secret-field";
 import {
   SessionRequestError,
@@ -65,6 +66,10 @@ export function AddStudentForm() {
       className="flex max-w-sm flex-col gap-4"
     >
       <h3 className="text-xl font-semibold">Add a student</h3>
+      <p id={`${id}-rules`} className="text-sm text-slate-700">
+        Usernames are 3–20 letters, digits or underscores. PINs are 4–6 digits;
+        easy ones like 1234 are not allowed. Use a first name or nickname only.
+      </p>
       {(Object.keys(fieldLabels) as (keyof typeof fieldLabels)[]).map(
         (name) => (
           <div key={name} className="flex flex-col gap-1">
@@ -77,7 +82,7 @@ export function AddStudentForm() {
                 autoComplete="new-password"
                 required
                 aria-invalid={fields[name] ? true : undefined}
-                aria-describedby={fields[name] ? `${id}-${name}` : undefined}
+                aria-describedby={`${fields[name] ? `${id}-${name} ` : ""}${id}-rules`}
                 inputClassName="min-h-11 min-w-0 flex-1 rounded-md border border-slate-400 px-3 aria-invalid:border-red-700"
               />
             ) : (
@@ -94,7 +99,7 @@ export function AddStudentForm() {
                   spellCheck={false}
                   required
                   aria-invalid={fields[name] ? true : undefined}
-                  aria-describedby={fields[name] ? `${id}-${name}` : undefined}
+                  aria-describedby={`${fields[name] ? `${id}-${name} ` : ""}${id}-rules`}
                   className="min-h-11 rounded-md border border-slate-400 px-3 aria-invalid:border-red-700"
                 />
               </>
@@ -107,10 +112,6 @@ export function AddStudentForm() {
           </div>
         ),
       )}
-      <p className="text-sm text-slate-700">
-        Usernames are 3–20 letters, digits or underscores. PINs are 4–6 digits;
-        easy ones like 1234 are not allowed. Use a first name or nickname only.
-      </p>
       {error ? (
         <p role="alert" className="font-medium text-red-700">
           {error}
@@ -121,13 +122,13 @@ export function AddStudentForm() {
           {created} can now sign in.
         </p>
       ) : null}
-      <button
+      <BusyButton
         type="submit"
-        disabled={busy}
-        className="min-h-11 rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 disabled:opacity-60"
+        busy={busy}
+        className="min-h-11 rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 aria-disabled:opacity-60"
       >
         {busy ? "Please wait…" : "Add student"}
-      </button>
+      </BusyButton>
     </form>
   );
 }

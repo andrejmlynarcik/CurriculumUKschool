@@ -11,6 +11,7 @@ import {
 } from "firebase/auth";
 import { useId, useState, type FormEvent } from "react";
 
+import { BusyButton } from "@/components/forms/busy-button";
 import { getClientAuth } from "@/infrastructure/firebase/client";
 import type { PublicFirebaseConfig } from "@/infrastructure/firebase/public-config";
 import { currentTerms, type ParentAgreement } from "@/modules/identity/terms";
@@ -206,13 +207,13 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
         <p role="status" className="font-medium text-green-800">
           {notice}
         </p>
-        <button
+        <BusyButton
           type="submit"
-          disabled={busy}
-          className="min-h-11 rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 disabled:opacity-60"
+          busy={busy}
+          className="min-h-11 rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 aria-disabled:opacity-60"
         >
           {busy ? "Please wait…" : "Send reset link"}
-        </button>
+        </BusyButton>
         <button
           type="button"
           onClick={() => switchTo("sign-in")}
@@ -363,13 +364,13 @@ export function ParentSignInForm({ config }: { config: PublicFirebaseConfig }) {
         {notice}
       </p>
 
-      <button
+      <BusyButton
         type="submit"
-        disabled={busy}
-        className="min-h-11 rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 disabled:opacity-60"
+        busy={busy}
+        className="min-h-11 rounded-md bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 aria-disabled:opacity-60"
       >
         {busy ? "Please wait…" : creating ? "Create account" : "Sign in"}
-      </button>
+      </BusyButton>
 
       {creating ? null : (
         <button
