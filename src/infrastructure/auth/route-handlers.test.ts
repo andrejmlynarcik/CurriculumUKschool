@@ -68,6 +68,7 @@ describe("session routes", () => {
     routes = createSessionRoutes({
       rateLimiter: () => limiter,
       parentSignUp: () => signUpPolicy,
+      adminEmail: "admin@example.test",
       terms: () => terms,
       gateway: () => gateway,
       secureCookies: true,
@@ -274,6 +275,51 @@ describe("session routes", () => {
     gateway.accounts.get("new")!.emailVerified = true;
     expect((await register()).status).toBe(200);
     expect(await terms.get("new")).not.toBeNull();
+  });
+
+  it("gives the admin role only to the confirmed admin address (ADR-027)", async () => {
+    const register = (idToken: string) =>
+      routes.registerAdmin(
+        request("POST", "/api/v1/auth/admin", { body: { idToken } }),
+      );
+    const add = (uid: string, account: object) =>
+      gateway.addAccount(uid, {
+        signInProvider: "password",
+        authTime: now,
+        email: "admin@example.test",
+        ...account,
+      });
+    add("stranger", { email: "stranger@example.test" });
+    add("unconfirmed", { emailVerified: false });
+    add("parent", { role: "parent" });
+    add("custom", { signInProvider: "custom" });
+    for (const [uid, code] of [
+      ["stranger", "not_admin"],
+      ["unconfirmed", "email_not_verified"],
+      ["parent", "role_conflict"],
+      ["custom", "provider_not_allowed"],
+    ] as const) {
+      const response = await register(uid);
+      expect(response.status).toBe(403);
+      expect(await response.json()).toEqual({ error: code });
+      expect(gateway.accounts.get(uid)?.role).not.toBe("admin");
+    }
+
+    add("admin", {});
+    // The admin address can't become a parent account.
+    const asParent = await routes.registerParent(
+      request("POST", "/api/v1/auth/parents", {
+        body: { idToken: "admin", termsVersion, parentalResponsibility },
+      }),
+    );
+    expect(await asParent.json()).toEqual({ error: "role_conflict" });
+
+    expect((await register("admin")).status).toBe(200);
+    const session = await routes.createSession(
+      request("POST", "/api/v1/auth/session", { body: { idToken: "admin" } }),
+    );
+    expect(session.status).toBe(200);
+    expect(session.headers.get("set-cookie")).toContain("Max-Age=3600");
   });
 
   it("limits parent registrations per client", async () => {

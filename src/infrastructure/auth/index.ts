@@ -41,7 +41,7 @@ import { createStudentRoutes } from "./student-routes";
 /** Null when no Firebase backend (emulators or test project) is set up. */
 export function getAuthGateway(): AuthGateway | null {
   if (!isFirebaseConfigured()) return null;
-  return createFirebaseAuthGateway(getAdminAuth());
+  return createFirebaseAuthGateway(getAdminAuth(), getServerEnv().adminEmail);
 }
 
 let rateLimiter: RateLimiter | undefined;
@@ -67,11 +67,12 @@ export function getParentSignUpPolicy(): ParentSignUpPolicy {
 }
 
 export function getSessionRoutes() {
-  const { appEnv } = getServerEnv();
+  const { appEnv, adminEmail } = getServerEnv();
   return createSessionRoutes({
     ...rateLimitOptions(),
     gateway: getAuthGateway,
     parentSignUp: getParentSignUpPolicy,
+    adminEmail,
     terms: getTermsAcceptances,
     secureCookies: appEnv !== "development" && appEnv !== "test",
   });

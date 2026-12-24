@@ -11,7 +11,7 @@ import type { ParentStudentLinkRepository } from "./repositories";
  * created from a fresh Firebase ID token.
  */
 
-export const roles = ["parent", "student"] as const;
+export const roles = ["parent", "student", "admin"] as const;
 export type Role = (typeof roles)[number];
 export const roleSchema = z.enum(roles);
 
@@ -25,6 +25,7 @@ export interface SessionUser {
 export const sessionLifetimeMs: Record<Role, number> = {
   parent: 5 * 24 * 60 * 60 * 1000,
   student: 12 * 60 * 60 * 1000,
+  admin: 60 * 60 * 1000,
 };
 
 /** A session may only be started from a sign-in this recent. */
@@ -56,6 +57,36 @@ export function parentAllowlist(emails: Iterable<string>): ParentSignUpPolicy {
     kind: "allowlist",
     emails: new Set([...emails].map((email) => email.trim().toLowerCase())),
   };
+}
+
+/** Whether this confirmed address is the one admin address (ADR-027). */
+export function isAdminEmail(
+  adminEmail: string | undefined,
+  email: string | undefined,
+): boolean {
+  return (
+    !!adminEmail &&
+    !!email &&
+    email.trim().toLowerCase() === adminEmail.trim().toLowerCase()
+  );
+}
+
+/**
+ * The role to believe from a verified token or cookie. The admin role
+ * counts only while the account's confirmed email address is the one
+ * configured, so changing or removing the setting ends admin access at
+ * once, whatever the account's claim says (ADR-027).
+ */
+export function trustedRole(
+  claims: { role?: unknown; email?: string; emailVerified: boolean },
+  adminEmail: string | undefined,
+): Role | undefined {
+  const role = roleSchema.safeParse(claims.role);
+  if (!role.success) return undefined;
+  if (role.data !== "admin") return role.data;
+  return claims.emailVerified && isAdminEmail(adminEmail, claims.email)
+    ? "admin"
+    : undefined;
 }
 
 function mayRegisterAsParent(policy: ParentSignUpPolicy, email?: string) {
@@ -100,6 +131,7 @@ export type AuthErrorCode =
   | "role_conflict"
   | "provider_not_allowed"
   | "not_invited"
+  | "not_admin"
   | "email_not_verified";
 
 export class AuthError extends Error {
@@ -125,6 +157,40 @@ async function verify(gateway: AuthGateway, idToken: unknown) {
   }
 }
 
+/** Only accounts that sign in with a password may take a role. */
+function requirePasswordAccount(verified: VerifiedIdToken) {
+  if (
+    !(parentSignInProviders as readonly string[]).includes(
+      verified.signInProvider,
+    )
+  ) {
+    throw new AuthError("provider_not_allowed");
+  }
+}
+
+/**
+ * Gives the account with the configured admin address the admin role
+ * (ADR-027). Never a parent's or student's account: the admin account is
+ * separate. The address must be confirmed first.
+ */
+export async function registerAdmin(
+  gateway: AuthGateway,
+  idToken: unknown,
+  adminEmail: string | undefined,
+): Promise<SessionUser> {
+  const { verified } = await verify(gateway, idToken);
+  if (!isAdminEmail(adminEmail, verified.email)) {
+    throw new AuthError("not_admin");
+  }
+  if (verified.role && verified.role !== "admin") {
+    throw new AuthError("role_conflict");
+  }
+  requirePasswordAccount(verified);
+  if (!verified.emailVerified) throw new AuthError("email_not_verified");
+  await gateway.setRole(verified.uid, "admin");
+  return { uid: verified.uid, role: "admin" };
+}
+
 /**
  * Gives a newly signed-up parent account the parent role. Idempotent for
  * parents. Student accounts (signed in with a custom token) can never
@@ -135,17 +201,15 @@ export async function registerParent(
   gateway: AuthGateway,
   idToken: unknown,
   policy: ParentSignUpPolicy,
+  adminEmail?: string,
 ): Promise<SessionUser> {
   const { verified } = await verify(gateway, idToken);
   if (verified.role === "parent") return { uid: verified.uid, role: "parent" };
-  if (verified.role) throw new AuthError("role_conflict");
-  if (
-    !(parentSignInProviders as readonly string[]).includes(
-      verified.signInProvider,
-    )
-  ) {
-    throw new AuthError("provider_not_allowed");
+  // The admin address is for the admin account only (ADR-027).
+  if (verified.role || isAdminEmail(adminEmail, verified.email)) {
+    throw new AuthError("role_conflict");
   }
+  requirePasswordAccount(verified);
   if (!mayRegisterAsParent(policy, verified.email)) {
     throw new AuthError("not_invited");
   }
@@ -161,7 +225,7 @@ export interface StartedSession {
 }
 
 /**
- * Exchanges a fresh ID token for a session cookie. Parents need a
+ * Exchanges a fresh ID token for a session cookie. Adults need a
  * confirmed email address, including those who signed up before ADR-023;
  * students have no email address.
  */
@@ -175,7 +239,7 @@ export async function startSession(
   if (now.getTime() - verified.authTime.getTime() > maxSignInAgeMs) {
     throw new AuthError("stale_sign_in");
   }
-  if (verified.role === "parent" && !verified.emailVerified) {
+  if (verified.role !== "student" && !verified.emailVerified) {
     throw new AuthError("email_not_verified");
   }
   const lifetime = sessionLifetimeMs[verified.role];
@@ -218,7 +282,7 @@ export function toSessionUser(claims: {
 
 /**
  * May this user see this student's data? Students: only their own.
- * Parents: only students linked to them. The student ID comes from the
+ * Parents: only students linked to them. Admins: none (ADR-027). The student ID comes from the
  * request and is never trusted on its own.
  */
 export async function canAccessStudent(
@@ -227,5 +291,6 @@ export async function canAccessStudent(
   links: ParentStudentLinkRepository,
 ): Promise<boolean> {
   if (user.role === "student") return user.uid === studentId;
+  if (user.role !== "parent") return false;
   return links.isLinked(user.uid, studentId);
 }

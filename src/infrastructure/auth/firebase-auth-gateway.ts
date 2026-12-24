@@ -1,23 +1,38 @@
 import "server-only";
-import type { Auth } from "firebase-admin/auth";
+import type { Auth, DecodedIdToken } from "firebase-admin/auth";
 
 import {
   AuthError,
-  roleSchema,
   toSessionUser,
+  trustedRole,
   type AuthGateway,
 } from "@/modules/identity/session";
 
-/** AuthGateway backed by the Firebase Admin SDK. */
-export function createFirebaseAuthGateway(auth: Auth): AuthGateway {
+/**
+ * AuthGateway backed by the Firebase Admin SDK. `adminEmail` is the only
+ * address whose admin role is believed (ADR-027).
+ */
+export function createFirebaseAuthGateway(
+  auth: Auth,
+  adminEmail?: string,
+): AuthGateway {
+  const roleOf = (decoded: DecodedIdToken) =>
+    trustedRole(
+      {
+        role: decoded.role,
+        ...(decoded.email ? { email: decoded.email } : {}),
+        emailVerified: decoded.email_verified === true,
+      },
+      adminEmail,
+    );
+
   return {
     async verifyIdToken(idToken) {
       // checkRevoked: a token issued before sign-out-everywhere is refused.
       const decoded = await auth.verifyIdToken(idToken, true);
-      const role = roleSchema.safeParse(decoded.role);
       return {
         uid: decoded.uid,
-        role: role.success ? role.data : undefined,
+        role: roleOf(decoded),
         signInProvider: decoded.firebase.sign_in_provider,
         authTime: new Date(decoded.auth_time * 1000),
         ...(decoded.email ? { email: decoded.email } : {}),
@@ -38,7 +53,7 @@ export function createFirebaseAuthGateway(auth: Auth): AuthGateway {
         // Without checkRevoked this is a local signature check: no call
         // to Firebase once Google's public keys are cached.
         const decoded = await auth.verifySessionCookie(cookie, checkRevoked);
-        return toSessionUser({ uid: decoded.uid, role: decoded.role });
+        return toSessionUser({ uid: decoded.uid, role: roleOf(decoded) });
       } catch {
         return null;
       }

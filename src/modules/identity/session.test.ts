@@ -9,6 +9,7 @@ import {
   registerParent,
   startSession,
   toSessionUser,
+  trustedRole,
 } from "./session";
 
 const now = new Date("2026-12-04T12:00:00Z");
@@ -267,7 +268,7 @@ describe("toSessionUser", () => {
 
   it.each([
     { uid: "u1" },
-    { uid: "u1", role: "admin" },
+    { uid: "u1", role: "owner" },
     { uid: "a/b", role: "parent" },
     { uid: 5, role: "parent" },
   ])("rejects %j", (claims) => {
@@ -275,7 +276,52 @@ describe("toSessionUser", () => {
   });
 });
 
+describe("trustedRole", () => {
+  const claims = {
+    role: "admin",
+    email: "admin@example.test",
+    emailVerified: true,
+  };
+
+  it("believes the admin role only for the confirmed admin address (ADR-027)", () => {
+    expect(trustedRole(claims, "Admin@example.test")).toBe("admin");
+    expect(trustedRole(claims, undefined)).toBeUndefined();
+    expect(trustedRole(claims, "other@example.test")).toBeUndefined();
+    expect(
+      trustedRole({ ...claims, emailVerified: false }, "admin@example.test"),
+    ).toBeUndefined();
+    expect(
+      trustedRole({ role: "admin", emailVerified: true }, "admin@example.test"),
+    ).toBeUndefined();
+  });
+
+  it("believes other known roles as they are", () => {
+    expect(trustedRole({ ...claims, role: "parent" }, undefined)).toBe(
+      "parent",
+    );
+    expect(trustedRole({ ...claims, role: "owner" }, undefined)).toBe(
+      undefined,
+    );
+  });
+});
+
 describe("canAccessStudent", () => {
+  it("lets an admin see no student, even with a link (ADR-027)", async () => {
+    const repos = createInMemoryIdentityRepositories();
+    const child = await repos.studentProfiles.create({
+      username: "alex_8",
+      displayName: "Alex",
+      parentUid: "a1",
+    });
+    expect(
+      await canAccessStudent(
+        { uid: "a1", role: "admin" },
+        child.id,
+        repos.parentStudentLinks,
+      ),
+    ).toBe(false);
+  });
+
   it("lets students see only their own data", async () => {
     const { parentStudentLinks } = createInMemoryIdentityRepositories();
     const student = { uid: "s1", role: "student" } as const;

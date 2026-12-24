@@ -4,7 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-type Status = { role: "parent" | "student" } | null | "unknown";
+const dashboards = {
+  parent: { label: "a parent", href: "/parent" },
+  student: { label: "a student", href: "/student" },
+  admin: { label: "the admin", href: "/admin" },
+} as const;
+
+type Status = keyof typeof dashboards | null | "unknown";
 
 /**
  * Who is signed in, in the header. The header belongs to the root
@@ -24,7 +30,11 @@ export function AccountStatus() {
       .then((response) => (response.ok ? response.json() : null))
       .then((body: { user?: { role?: unknown } | null } | null) => {
         const role = body?.user?.role;
-        setStatus(role === "parent" || role === "student" ? { role } : null);
+        setStatus(
+          role === "parent" || role === "student" || role === "admin"
+            ? role
+            : null,
+        );
       })
       .catch(() => {
         if (!controller.signal.aborted) setStatus("unknown");
@@ -38,9 +48,9 @@ export function AccountStatus() {
   }
   return (
     <p className="flex items-center gap-2 text-sm">
-      <span>Signed in as a {status.role}</span>
+      <span>Signed in as {dashboards[status].label}</span>
       <Link
-        href={status.role === "parent" ? "/parent" : "/student"}
+        href={dashboards[status].href}
         className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
       >
         My dashboard

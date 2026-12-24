@@ -46,6 +46,18 @@ describe("AccountStatus", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  it("links the admin to the admin page (ADR-027)", async () => {
+    sessionIs({ role: "admin" });
+    render(<AccountStatus />);
+    expect(
+      await screen.findByText("Signed in as the admin"),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "My dashboard" })).toHaveAttribute(
+      "href",
+      "/admin",
+    );
+  });
+
   it("shows nothing rather than a wrong answer when the check fails", async () => {
     vi.stubGlobal(
       "fetch",

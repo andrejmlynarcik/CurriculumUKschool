@@ -117,7 +117,7 @@ src/
   app/
     student/
     parent/
-    admin/            (reserved; admin role not yet defined)
+    admin/            (admin sign-in and page; ADR-027)
     api/
   components/
     dashboard/
@@ -248,7 +248,10 @@ go through server APIs using the Admin SDK.
 Sessions (ADR-007): an HttpOnly session
 cookie created from a fresh Firebase ID
 token, and a server-set `role` claim
-(`parent` or `student`) on every account.
+(`parent`, `student` or `admin`) on every account.
+The `admin` role counts only while the account's
+confirmed address is `ADMIN_EMAIL` (ADR-027), and
+gives no access to students' records.
 
 Protected pages (`src/infrastructure/auth/access.ts`):
 every dashboard page calls `requireRole` and,

@@ -26,6 +26,7 @@ describe("parseServerEnv", () => {
       firebaseProjectId: undefined,
       pinPepper: undefined,
       parentSignUpAllowlist: undefined,
+      adminEmail: undefined,
       curriculumSource: "files",
       firebaseProject: undefined,
       // No keys: no AI provider is used (ADR-019).
@@ -35,6 +36,17 @@ describe("parseServerEnv", () => {
         cloudflare: undefined,
       },
     });
+  });
+
+  it("reads one admin address (ADR-027)", () => {
+    expect(
+      parseServerEnv({ ADMIN_EMAIL: " Admin@Example.test " }),
+    ).toMatchObject({ adminEmail: "admin@example.test" });
+    expect(
+      captureError({ ADMIN_EMAIL: "a@example.test,b@example.test" }).issues,
+    ).toEqual([
+      { variable: "ADMIN_EMAIL", problem: "must be one valid email address" },
+    ]);
   });
 
   it("uses the test environment under the test runner", () => {

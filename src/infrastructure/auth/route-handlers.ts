@@ -5,6 +5,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { UsernameTakenError } from "@/modules/identity/errors";
 import {
   AuthError,
+  registerAdmin,
   registerParent,
   startSession,
   type ParentSignUpPolicy,
@@ -42,6 +43,8 @@ export interface RateLimitOptions {
 export interface SessionRouteOptions extends RateLimitOptions {
   gateway: () => AuthGateway | null;
   parentSignUp: () => ParentSignUpPolicy;
+  /** The one address that may be the admin (ADR-027); none if unset. */
+  adminEmail?: string;
   terms: () => TermsAcceptanceRepository;
   secureCookies: boolean;
   now?: () => Date;
@@ -87,6 +90,7 @@ const statusFor: Record<AuthErrorCode, number> = {
   role_conflict: 403,
   provider_not_allowed: 403,
   not_invited: 403,
+  not_admin: 403,
   email_not_verified: 403,
 };
 
@@ -277,9 +281,22 @@ export function createSessionRoutes(options: SessionRouteOptions) {
           gateway,
           idToken,
           options.parentSignUp(),
+          options.adminEmail,
         );
         // If this fails, the dashboard asks the parent to agree again.
         await recordTerms(user.uid);
+        return NextResponse.json({ user });
+      }),
+
+    /**
+     * POST /api/v1/auth/admin — { idToken } → admin role, only for the
+     * configured admin address once it is confirmed (ADR-027).
+     */
+    registerAdmin: (request: NextRequest) =>
+      guarded(request, options, true, async (gateway) => {
+        await limitClient(request, options, rateLimits.adminRegistration);
+        const { idToken } = await readFields(request);
+        const user = await registerAdmin(gateway, idToken, options.adminEmail);
         return NextResponse.json({ user });
       }),
 

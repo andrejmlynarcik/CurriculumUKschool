@@ -21,6 +21,12 @@ export const rateLimits = {
     limit: 20,
     windowMs: 60 * 60_000,
   },
+  /** Taking the admin role, per client (ADR-027). */
+  adminRegistration: {
+    bucket: "admin-registration",
+    limit: 10,
+    windowMs: 60 * 60_000,
+  },
   /** Attempts to delete a parent account, per client. */
   parentDeletions: {
     bucket: "parent-deletions",
