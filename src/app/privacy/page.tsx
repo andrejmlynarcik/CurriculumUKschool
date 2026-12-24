@@ -163,8 +163,21 @@ export default function ParentPrivacyPage() {
           or object to how we use it, and to receive it in a portable form. You
           can download your child’s records yourself from their page. You can
           withdraw consent at any time without affecting what happened before.
-          If you are unhappy with how we use data, you can complain to the
-          Information Commissioner’s Office (ico.org.uk).
+        </p>
+      </NoticeSection>
+      <NoticeSection title="How to complain">
+        <p>
+          If you or your child are unhappy with how we use data, tell us at{" "}
+          <a href={`mailto:${privacyContactEmail}`} className="underline">
+            {privacyContactEmail}
+          </a>
+          . We will confirm we have your complaint within 30 days, look into it
+          without delay, and tell you the outcome. Say if it is urgent, and we
+          will look at it first.
+        </p>
+        <p>
+          You can also complain to the Information Commissioner’s Office
+          (ico.org.uk).
         </p>
       </NoticeSection>
     </article>

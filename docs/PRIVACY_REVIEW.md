@@ -1,6 +1,6 @@
 # Privacy Review
 
-Version: 0.17
+Version: 0.18
 Status: Draft for the product owner. Not signed off.
 Date: 2026-12-24
 Scope: the application as built up to M7 (commit `edaecd5`), with
@@ -204,10 +204,16 @@ time saved earlier without consent is never applied.
     The product owner accepted `docs/LEGITIMATE_INTERESTS.md` and the
     changed notices on 2026-12-24. Still needed: an adviser's view, including whether a parent's consent is enough for a
     student aged 13.
+13. **ICO purpose check** (`docs/ICO_CHECK.md`, version 0.18): the purpose
+    is allowed and the Children's code applies. The notices now say how to
+    complain to us, a legal duty they missed. Still needed: the product
+    owner's acceptance of that wording, a decision on asking the student
+    as well as the parent for consent, a check of parental responsibility,
+    and the data protection fee self-assessment.
 
 Items 1, 3 to 8 and 10 are done. Item 9 is open for Groq only,
-item 11 is open with it, item 2 needs the postal address, and item 12
-needs an adviser's view.
+item 11 is open with it, item 2 needs the postal address, item 12
+needs an adviser's view, and item 13 needs the decisions it lists.
 
 ## 9. Sign-off
 
@@ -235,4 +241,4 @@ records the decision here.
   2026-12-24 ("All yes", in a Claude Code session). This is not the
   sign-off of this review.
 - Signed off by: _not signed off_ (in section 8, items 2,
-  9, 11 and 12 are still open)
+  9, 11, 12 and 13 are still open)

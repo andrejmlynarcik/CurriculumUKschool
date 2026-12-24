@@ -24,6 +24,9 @@ describe("privacy notices", () => {
       screen.getByText(/does not sign in for 12 months/),
     ).toBeInTheDocument();
     expect(screen.getByText(/ico\.org\.uk/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/confirm we have your complaint within 30 days/),
+    ).toBeInTheDocument();
     for (const link of screen.getAllByRole("link", {
       name: "deeliter@gmail.com",
     })) {
@@ -43,6 +46,11 @@ describe("privacy notices", () => {
     expect(screen.getByRole("note")).toHaveTextContent(/^Not in use yet:/);
     expect(screen.getByText(/never your name/)).toBeInTheDocument();
     expect(screen.getByText(/ask us to stop/)).toBeInTheDocument();
+    expect(screen.getByText(/You can ask to see it/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/tell you we got your message within 30 days/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/ico\.org\.uk/)).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "longer notice for parents" }),
     ).toHaveAttribute("href", "/privacy");

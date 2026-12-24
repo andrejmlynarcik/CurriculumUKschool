@@ -80,7 +80,7 @@ engagement metrics.
   warning and a "Keep" button from 11 months; short-lived security data.
 - **Rights:** parents can see everything, download a student's records,
   delete a student or their whole account; the privacy notices explain
-  the rights and the right to complain to the ICO.
+  the rights and how to complain to us and to the ICO.
 - **Processors and transfers:** Google Firebase, Vercel and, with
   consent, AI providers. Their terms are listed for checking in
   `docs/PROCESSOR_CHECKLIST.md`.

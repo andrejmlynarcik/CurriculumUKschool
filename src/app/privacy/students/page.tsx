@@ -69,10 +69,28 @@ export default function StudentPrivacyPage() {
           deleted. Your parent can also delete it at any time.
         </p>
       </NoticeSection>
-      <NoticeSection title="If you are worried">
+      <NoticeSection title="Your rights">
         <p>
-          Talk to your parent. They can see, download or delete your data, and
-          can ask us questions. You can read the{" "}
+          It is your data. You can ask to see it, put mistakes right, have it
+          deleted, or stop us using it. Your parent can do this for you, or you
+          can email us yourself.
+        </p>
+      </NoticeSection>
+      <NoticeSection title="If you are worried or unhappy">
+        <p>
+          Talk to your parent, or email{" "}
+          <a href={`mailto:${privacyContactEmail}`} className="underline">
+            {privacyContactEmail}
+          </a>
+          . We will tell you we got your message within 30 days, look into it
+          and tell you what we found. If it is urgent, say so and tell us why.
+        </p>
+        <p>
+          You can also complain to the Information Commissioner’s Office
+          (ico.org.uk). It checks that people’s data is looked after properly.
+        </p>
+        <p>
+          You can read the{" "}
           <Link href="/privacy" className="underline">
             longer notice for parents
           </Link>{" "}
