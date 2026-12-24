@@ -1389,7 +1389,8 @@ Date:
 ### ADR-024: Backups and error alerts
 
 Status:
-Approved. Nothing is built or enabled yet.
+Approved. The server error log is built (`docs/ENVIRONMENTS.md` section
+15). The daily check waits for a live site, and backups for Blaze.
 
 Context:
 There is no backup of the database, and nothing tells the product owner
