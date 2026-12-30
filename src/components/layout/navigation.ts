@@ -16,6 +16,8 @@ export const mainNavItems: readonly NavItem[] = [
 export const studentNavItems: readonly NavItem[] = [
   { href: "/student", label: "Home", exact: true },
   { href: "/student/learn", label: "Learn" },
+  { href: "/student/progress", label: "Progress" },
+  { href: "/student/me", label: "Me" },
 ];
 
 /** True when `pathname` is the item's page or a page inside it. */

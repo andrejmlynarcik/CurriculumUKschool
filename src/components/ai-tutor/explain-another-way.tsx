@@ -11,7 +11,7 @@ import {
 const refusals: Record<string, string> = {
   ai_daily_limit: "You have used all your AI tutor questions for today.",
   ai_tutor_off: "The AI tutor is turned off.",
-  ai_not_agreed: "Say yes to the AI tutor on your dashboard first.",
+  ai_not_agreed: "Say yes to the AI tutor on your Me page first.",
   ai_unavailable: "The AI tutor is not available.",
   assessment_in_progress:
     "The AI tutor is not available while a timed check is running.",

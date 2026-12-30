@@ -35,6 +35,8 @@ describe("the student menu", () => {
         .map((item) => item.label);
     expect(current("/student")).toEqual(["Home"]);
     expect(current("/student/learn/mathematics")).toEqual(["Learn"]);
+    expect(current("/student/progress")).toEqual(["Progress"]);
+    expect(current("/student/me")).toEqual(["Me"]);
   });
 
   it("shows only to a signed-in student", () => {

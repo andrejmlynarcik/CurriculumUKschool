@@ -2,6 +2,7 @@ import {
   addStudent,
   expect,
   newParentPage,
+  openGroups,
   signInStudent,
   test,
   uniqueUsername,
@@ -19,7 +20,12 @@ test("a student revises a topic from exam readiness (ADR-016, M7 step 2)", async
   await signInStudent(page, username, "5162");
   await expect(page).toHaveURL("/student");
 
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "Progress" })
+    .click();
   const readiness = page.getByRole("region", { name: "Ready for tests?" });
+  await openGroups(readiness, "Ready for tests?", "Mathematics");
   await readiness
     .getByRole("link", { name: "Revise Algebra: Solving Linear Equations" })
     .click();

@@ -56,6 +56,7 @@ test("a parent sees revision insights against each upcoming exam (M7 step 4)", a
   // After a mock exam, its score shows against the exam.
   await page.goto("/student/sign-in");
   await signInStudent(page, username, "5938");
+  await page.getByRole("link", { name: /^Spring test/ }).click();
   await page
     .getByRole("region", { name: "Coming up" })
     .getByRole("button", { name: "Start a mock exam for Spring test" })

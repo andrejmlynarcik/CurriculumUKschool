@@ -60,7 +60,7 @@ async function Practice({ params }: { params: Params }) {
       <title>{`Practise: ${lesson.title}`}</title>
       <Breadcrumbs
         items={[
-          { label: "Dashboard", href: "/student" },
+          { label: "Home", href: "/student" },
           { label: "Learn", href: "/student/learn" },
           { label: subject.name, href: `/student/learn/${subject.id}` },
           { label: topic.name, href: topicHref },

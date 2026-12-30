@@ -12,7 +12,7 @@ export default function LearnPage() {
   return (
     <>
       <Breadcrumbs
-        items={[{ label: "Dashboard", href: "/student" }, { label: "Learn" }]}
+        items={[{ label: "Home", href: "/student" }, { label: "Learn" }]}
       />
       <h1 className="text-3xl font-bold">Choose a subject</h1>
       <Suspense fallback={<p role="status">Loading subjects…</p>}>

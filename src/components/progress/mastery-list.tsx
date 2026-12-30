@@ -28,11 +28,12 @@ const confidentOrAbove: ReadonlySet<MasteryLevel> = new Set([
   "mastered",
 ]);
 
+const confidentCount = (rows: readonly ObjectiveMasteryRow[]) =>
+  rows.filter((row) => confidentOrAbove.has(row.level)).length;
+
 function masterySummary(rows: readonly ObjectiveMasteryRow[]): string {
   const started = rows.filter((row) => row.level !== "not_started").length;
-  const confident = rows.filter((row) =>
-    confidentOrAbove.has(row.level),
-  ).length;
+  const confident = confidentCount(rows);
   return `${started} of ${rows.length} ${rows.length === 1 ? "objective" : "objectives"} started, ${confident} at Confident or above`;
 }
 
@@ -58,6 +59,7 @@ export function MasteryList({
           level={3}
           title={subject.subjectName}
           summary={masterySummary(subject.rows)}
+          bar={confidentCount(subject.rows) / subject.rows.length}
         >
           {subject.topics.map((topic) => (
             <CollapsibleGroup

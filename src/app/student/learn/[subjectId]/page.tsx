@@ -31,7 +31,7 @@ async function Subject({
       <title>{subject.name}</title>
       <Breadcrumbs
         items={[
-          { label: "Dashboard", href: "/student" },
+          { label: "Home", href: "/student" },
           { label: "Learn", href: "/student/learn" },
           { label: subject.name },
         ]}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { LineIcon } from "./line-icon";
 import {
   inStudentArea,
   isActivePath,
@@ -37,20 +38,7 @@ export function MainNav() {
   );
 }
 
-const icon = (paths: ReactNode) => (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 24 24"
-    className="size-5 shrink-0"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    {paths}
-  </svg>
-);
+const icon = (paths: ReactNode) => <LineIcon>{paths}</LineIcon>;
 
 const studentIcons: Record<string, ReactNode> = {
   "/student": icon(
@@ -58,6 +46,10 @@ const studentIcons: Record<string, ReactNode> = {
   ),
   "/student/learn": icon(
     <path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6zM12 6v13" />,
+  ),
+  "/student/progress": icon(<path d="M4 4v16h16M8 15l3-4 3 2 5-6" />),
+  "/student/me": icon(
+    <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 20c1-4 4-6 8-6s7 2 8 6" />,
   ),
 };
 
@@ -83,7 +75,11 @@ export function NavLinks({
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold sm:px-5 sm:text-base ${
+                className={`inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold sm:px-4 sm:text-base ${
+                  icons[item.href]
+                    ? "max-sm:min-h-14 max-sm:min-w-16 max-sm:flex-col max-sm:justify-center max-sm:gap-0.5 max-sm:px-1 max-sm:text-xs"
+                    : ""
+                } ${
                   active ? "bg-ink text-white" : "bg-white hover:bg-zinc-100"
                 }`}
               >

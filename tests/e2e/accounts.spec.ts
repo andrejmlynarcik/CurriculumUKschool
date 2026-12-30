@@ -50,6 +50,10 @@ test("a parent adds a student, who signs in to their dashboard", async ({
   expect(hoursLeft).toBeGreaterThan(11.9);
   expect(hoursLeft).toBeLessThanOrEqual(12);
 
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "Me", exact: true })
+    .click();
   await page.getByRole("button", { name: "Sign out" }).click();
   // Wait for sign-out to finish before checking the session is gone.
   await expect(page).toHaveURL("/student/sign-in");

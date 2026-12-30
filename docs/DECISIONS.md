@@ -1581,3 +1581,16 @@ mock-up of the welcome, home, learn and practice screens.
 
 Built in four steps: shared looks, menu and welcome page; student home,
 Progress and Me; learning pages; parent and admin pages.
+
+Step 2 (student home, Progress and Me):
+
+- Home has the next step, the week, and what is coming up. Everything
+  about progress is on Progress, in closed groups. What a parent can
+  see, the student's own choices (ADR-025) and signing out are on Me.
+  Exams have their own page, reached from Home.
+- What a parent can see is also said in full on Home, where the student
+  lands, with a link to Me.
+- The next lesson to start (ADR-015) is now looked for first in the
+  subject practised most recently. Before, a student working on maths
+  was always sent to the first subject in the alphabet. Parents see the
+  same suggestion.

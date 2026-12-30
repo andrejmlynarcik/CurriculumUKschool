@@ -46,16 +46,25 @@ export function AccountStatus() {
   if (status === null) {
     return <p className="text-sm text-slate-600">Not signed in</p>;
   }
+  const { href } = dashboards[status];
+  const menuHas =
+    status !== "admin" &&
+    (pathname === href || pathname.startsWith(`${href}/`));
   return (
-    <p className="flex items-center gap-2 text-sm">
+    // On a phone, a student's own pages leave the room to the page.
+    <p
+      className={`flex items-center gap-2 text-sm ${menuHas && status === "student" ? "max-sm:hidden" : ""}`}
+    >
       <span>Signed in as {dashboards[status].label}</span>
-      <Link
-        href={dashboards[status].href}
-        // On a phone the menu already offers it inside its own area.
-        className={`${pathname.startsWith(dashboards[status].href) ? "max-sm:hidden" : ""} inline-flex min-h-11 items-center font-semibold underline underline-offset-4`}
-      >
-        My dashboard
-      </Link>
+      {/* The menu already offers it inside its own area. */}
+      {menuHas ? null : (
+        <Link
+          href={href}
+          className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+        >
+          My dashboard
+        </Link>
+      )}
     </p>
   );
 }

@@ -60,8 +60,8 @@ export default function StudentPrivacyPage() {
       <NoticeSection title="Things you choose too">
         <p>
           Your parent can turn on an AI tutor or give you extra time in timed
-          checks and mock exams. Neither is used until you say yes on your
-          dashboard. You can say no, or stop at any time, on the same page.
+          checks and mock exams. Neither is used until you say yes on your Me
+          page. You can say no, or stop at any time, on the same page.
         </p>
         <p>
           The AI tutor gets the question, the right answer and your answer, but

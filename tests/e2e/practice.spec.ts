@@ -77,9 +77,21 @@ test("a student practises a lesson and gets feedback", async ({
   // The server kept the evidence: both correct, neither without help.
   const summary = "2 of 2 questions correct, 0 without help";
   await page.goto("/student");
-  const progress = page.getByRole("region", { name: "Your progress" });
+  // Home: practised today, and the next step is to try the lesson again.
+  await expect(
+    page.getByRole("listitem").filter({ hasText: /, today, practised/ }),
+  ).toHaveCount(1);
+  const next = page.getByRole("region", { name: "Carry on learning" });
+  await expect(next).toContainText("Mathematics");
+  await expect(
+    next.getByRole("link", { name: "Try again: Solving two-step equations" }),
+  ).toHaveAttribute("href", `${lesson}/practice`);
+
+  await page.goto("/student/progress");
+  const progress = page.getByRole("region", { name: "Lessons practised" });
   await openGroups(
     progress,
+    "Lessons practised",
     "Mathematics",
     "Algebra: Solving Linear Equations",
   );
@@ -98,6 +110,10 @@ test("a student practises a lesson and gets feedback", async ({
   await expect(mastery).toContainText("no question answered without help");
 
   // Revision: Beginner, so due a day after practising, not now.
+  await openGroups(
+    page.getByRole("region", { name: "Revision due" }),
+    "Revision due",
+  );
   await expect(
     page
       .getByRole("region", { name: "Coming up" })

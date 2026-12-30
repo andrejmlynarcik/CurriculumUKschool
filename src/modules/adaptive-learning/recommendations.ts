@@ -103,6 +103,31 @@ export function knowledgeGaps<T extends ObjectiveForAdvice>(
 }
 
 /**
+ * The subject practised most recently first, then the others, each in
+ * teaching order, so that the next lesson to start is in the subject the
+ * student is working on. Unchanged when nothing has been practised.
+ */
+export function currentSubjectFirst<
+  T extends Pick<ObjectiveForAdvice, "lastPractisedAt"> & { subjectId: string },
+>(objectives: readonly T[]): T[] {
+  let latest: T | undefined;
+  for (const objective of objectives) {
+    if (
+      objective.lastPractisedAt &&
+      (!latest?.lastPractisedAt ||
+        objective.lastPractisedAt > latest.lastPractisedAt)
+    ) {
+      latest = objective;
+    }
+  }
+  const current = (o: T) => o.subjectId === latest?.subjectId;
+  return [
+    ...objectives.filter(current),
+    ...objectives.filter((o) => !current(o)),
+  ];
+}
+
+/**
  * Up to 3 next steps, most important first:
  *
  * 1. practise again: each knowledge gap
